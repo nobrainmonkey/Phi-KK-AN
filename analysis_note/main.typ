@@ -33,7 +33,7 @@
 #align(center)[
   #title()
   #v(0.2em)
-  #text(size: 1.2em)[Xihe Han, Claude Opus 5.5 by Anthropic]
+  #text(size: 1.2em)[Xihe Han]
   #v(0.2em)
   #datetime.today().display("[month repr:long] [day], [year]")
 ]
