@@ -1,0 +1,18 @@
+# pT shape of the incoherent phi, variation mass_wide
+incoherent phi: scan of b in dN/dpT ~ pT exp(-b pT^2), 7 bins of reconstructed pT
+data: R = 0.1738, k = 0.894, total signal = 322.76 pairs
+MC: 3673342 selected pairs
+best b = 3.3474 (GeV/c)^-2, chi2/ndf = 2.99/5, p = 0.70
+chi2 < minimum + 1 from b = 3.0256 to 3.6720
+at the rho value b = 3.842 (grid 3.85): chi2/ndf = 5.37/6, p = 0.50
+references: no pT weight: chi2/ndf = 48.14/6;  rho pT histogram: chi2/ndf = 6.90/6
+unrounded: best_b = 3.3474387145, b_low = 3.0255795960, b_high = 3.6719664171
+
+pair pT [GeV/c]     data signal          rc at the best grid b (normalized to the data)
+0.300 - 0.425         39.90 +-  6.51       40.73
+0.425 - 0.525         51.97 +-  7.52       57.78
+0.525 - 0.600         58.73 +-  7.76       53.14
+0.600 - 0.675         59.23 +-  7.67       53.21
+0.675 - 0.750         47.46 +-  7.05       47.72
+0.750 - 0.825         32.68 +-  6.16       39.48
+0.825 - 0.900         32.80 +-  6.12       30.70

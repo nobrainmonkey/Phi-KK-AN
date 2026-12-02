@@ -1,0 +1,20 @@
+# coherent: fits of all pairs repeated on the saved histogram; R against the value saved by step 5
+exppower   R = 0.0870 (saved 0.0870), chi2/ndf = 39.7/34, M = 1018.10 MeV, sigma = 4.40 MeV
+sqrtlinear R = 0.1498 (saved 0.1498), chi2/ndf = 42.8/35, M = 1017.93 MeV, sigma = 4.00 MeV
+power      R = 0.1178 (saved 0.1178), chi2/ndf = 43.3/35, M = 1018.17 MeV, sigma = 4.31 MeV
+linear     R = 0.0976 (saved 0.0976), chi2/ndf = 46.1/35, M = 1018.39 MeV, sigma = 4.56 MeV
+R with the error from linear propagation of the fit covariance (not used): 0.0870 +- 0.1925; bootstrap: +- 0.0329
+   shape parameters of the nominal background: a = 1.92 +- 5.43, b = 14.98 +- 47.14, correlation 0.998
+like-sign pairs: fit range 2 (unlike-sign 126); mass window 0 (unlike-sign 54), sum of weights 0.00 (unlike-sign 44.06): 0.0% of the unlike-sign pairs in the window
+bootstrap of R: 993 resamples kept; 68% interval 0.0515 to 0.1172 (saved 0.0515 to 0.1172); sigma_R = 0.0329 (saved 0.0329)
+bootstrap of the yield: nominal S 38.72; resamples mean 39.06, RMS 6.40, central 68% 32.63 to 45.57 (half width 6.47); skewness +0.10, excess kurtosis +0.06
+pt bins: sum of S 38.72, sum of S_win(bin fits) 37.54, sum of W_win 44.06
+y bins: sum of S 38.72, sum of S_win(bin fits) 37.37, sum of W_win 44.06
+bin fit pT 0: S_win = 8.35 +- 2.71 (saved 8.35)
+bin fit pT 1: S_win = 11.71 +- 3.30 (saved 11.71)
+bin fit pT 2: S_win = 10.06 +- 3.02 (saved 10.06)
+bin fit pT 3: S_win = 7.42 +- 2.72 (saved 7.42)
+bin fit y 0: S_win = 8.40 +- 2.68 (saved 8.40)
+bin fit y 1: S_win = 12.23 +- 3.57 (saved 12.23)
+bin fit y 2: S_win = 16.75 +- 3.79 (saved 16.75)
+template fit: chi2/ndf = 34.9/35, mass shift 0.76 MeV, S_win = 39.28, R = 0.0793 (saved by the variation signal_template: 0.0793); Voigtian: chi2/ndf = 39.7/34, S_win = 37.48

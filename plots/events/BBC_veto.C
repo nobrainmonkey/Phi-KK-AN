@@ -50,7 +50,7 @@ void BBC_veto(TString input_file = "../../data/rho_pipi_upcdst.root") {
   gStyle->SetPalette(kBird);
 
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
 
   const double plot_lo = 0.5, lo = 0.6, hi = 1.2; // shown from plot_lo, fitted from lo
@@ -114,6 +114,7 @@ void BBC_veto(TString input_file = "../../data/rho_pipi_upcdst.root") {
   opt_cmp.xlabel = "M_{#pi#pi} [GeV/c^{2}]";
   opt_cmp.ylabel = "dN/dM_{#pi#pi} [(GeV/c^{2})^{-1}]";
   opt_cmp.showEntries = false;
+  opt_cmp.markerSize = 0.8; // dense spectrum
   opt_cmp.headroom = 1.8; // room for the selection lines above the rho peak
   TCanvas* c_cmp = PlotStyle::Draw({
     {spectrum[0], "No BBC veto", "E1", -1, 1},
@@ -170,18 +171,18 @@ void BBC_veto(TString input_file = "../../data/rho_pipi_upcdst.root") {
     band->Draw();
     TLine* nominal = new TLine(x0, eff_total.first, x1, eff_total.first);
     nominal->SetLineColor(PlotStyle::Color(1));
-    nominal->SetLineWidth(3);
+    nominal->SetLineWidth(2);
     nominal->Draw();
     TLine* counted = new TLine(x0, window_eff, x1, window_eff);
     counted->SetLineColor(kGray + 2);
     counted->SetLineStyle(2);
     counted->SetLineWidth(2);
     counted->Draw();
-    eff->SetLineWidth(3); // redraw on top of the band, in the legend style
+    eff->SetLineWidth(2); // redraw on top of the band, in the legend style
     eff->SetLineColor(kBlack);
     eff->SetMarkerColor(kBlack);
     eff->SetMarkerStyle(20);
-    eff->SetMarkerSize(0.9);
+    eff->SetMarkerSize(1.3);
     eff->Draw("E1 SAME");
     TLegend* legend = nullptr;
     for (TObject* obj : *c_e->GetListOfPrimitives())

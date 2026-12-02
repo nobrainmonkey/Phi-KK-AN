@@ -142,9 +142,10 @@ void pid_plots() {
   int nWindow = 0, nBefore = 0, nAfter = 0;
   for (Long64_t entry = 0; entry < tree->GetEntries(); ++entry) {
     tree->GetEntry(entry);
-    if (bbcEast != 0 || bbcWest != 0 || nPrimary != 2)
+    // Incoherent BBC veto, "both sides": reject only if East AND West fired.
+    if ((bbcEast != 0 && bbcWest != 0) || nPrimary != 2)
       continue;
-    if (std::abs(vz) > vzMax || std::hypot(vx, vy) > vrMax)
+    if (std::abs(vz - vzCentre) > vzHalfWidth || std::hypot(vx, vy) > vrMax)
       continue;
     if (hits1 < hitsMin || hits2 < hitsMin)
       continue;
@@ -249,7 +250,7 @@ void pid_plots() {
   kaonPlane.Write();
 
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "ZDCMB; incoherent region";
   opt.showEntries = false;
@@ -339,7 +340,7 @@ void pid_plots() {
         double limit = boundary == 0 ? kkMax : 15;
         TEllipse circle(0, 0, std::sqrt(limit), std::sqrt(limit));
         circle.SetFillStyle(0);
-        circle.SetLineColor(boundary == 0 ? kRed + 1 : kBlack);
+        circle.SetLineColor(boundary == 0 ? PlotStyle::Color(1) : kBlack);
         circle.SetLineStyle(boundary == 0 ? 1 : 2);
         circle.SetLineWidth(2);
         boundaries[boundary] = circle.DrawClone();
@@ -348,9 +349,9 @@ void pid_plots() {
       if (panel == 0) {
         TLatex text;
         text.SetNDC();
-        text.SetTextFont(62);
+        text.SetTextFont(42);
         text.SetTextSize(.035);
-        text.DrawLatex(.18, .90, "Run-19 Au+Au");
+        text.DrawLatex(.18, .90, "Au+Au, Run 19");
         text.SetTextFont(42);
         text.SetTextSize(.029);
         text.DrawLatex(.18, .85, "#sqrt{s_{NN}} = 200 GeV");
@@ -399,14 +400,14 @@ void pid_plots() {
       TLine kcut(kkMax, 0, kkMax, 80), picut(0, pipiMin, 20, pipiMin);
       kcut.SetLineStyle(2);
       picut.SetLineStyle(2);
-      picut.SetLineColor(kRed + 1);
+      picut.SetLineColor(PlotStyle::Color(1));
       TObject *kline = kcut.DrawClone();
       TObject *pionLine = picut.DrawClone();
       TLatex text;
       text.SetNDC();
-      text.SetTextFont(62);
+      text.SetTextFont(42);
       text.SetTextSize(.035);
-      text.DrawLatex(.18, .90, "Run-19 Au+Au");
+      text.DrawLatex(.18, .90, "Au+Au, Run 19");
       text.SetTextFont(42);
       text.SetTextSize(.029);
       text.DrawLatex(.18, .85, "#sqrt{s_{NN}} = 200 GeV");
@@ -484,8 +485,8 @@ void pid_plots() {
         TLine ratio(0, 0, xmax, eeFactor * xmax);
         cutE.SetLineStyle(2);
         ratio.SetLineStyle(3);
-        cutE.SetLineColor(kRed + 1);
-        ratio.SetLineColor(kRed + 1);
+        cutE.SetLineColor(PlotStyle::Color(1));
+        ratio.SetLineColor(PlotStyle::Color(1));
         cutE.SetLineWidth(2);
         ratio.SetLineWidth(2);
         TObject *eline = cutE.DrawClone();
@@ -498,7 +499,7 @@ void pid_plots() {
       if (species == 1) {
         TLine cutPi(0, pipiMin, xmax, pipiMin);
         cutPi.SetLineStyle(2);
-        cutPi.SetLineColor(kRed + 1);
+        cutPi.SetLineColor(PlotStyle::Color(1));
         TObject *pionLine = cutPi.DrawClone();
         legend.AddEntry(pionLine, Form("#chi^{2}_{#pi#pi} = %.0f", pipiMin),
                         "l");
@@ -506,9 +507,9 @@ void pid_plots() {
       if (panel == 0) {
         TLatex text;
         text.SetNDC();
-        text.SetTextFont(62);
+        text.SetTextFont(42);
         text.SetTextSize(.035);
-        text.DrawLatex(.18, .90, "Run-19 Au+Au");
+        text.DrawLatex(.18, .90, "Au+Au, Run 19");
         text.SetTextFont(42);
         text.SetTextSize(.029);
         text.DrawLatex(.18, .85, "#sqrt{s_{NN}} = 200 GeV");

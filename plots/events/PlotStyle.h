@@ -32,7 +32,7 @@ struct Options {
   bool logX = false;
   bool logY = false;
   bool showLegend = true;
-  bool showEntries = true; // Total TH1::GetEntries(), independent of display range.
+  bool showEntries = false; // Total TH1::GetEntries(); off by default (set true for QA plots only).
   bool shortEntries = true; // 850, 1.2K, 3.45M; false displays the full count.
   int width = 1100;
   int height = 800;
@@ -44,6 +44,7 @@ struct Options {
   double headroom = 1.45;
   double legendX1 = 0.50, legendX2 = 0.93, legendY2 = 0.925;
   double legendTextSize = 0.033;
+  double markerSize = 1.3;   // for spectra with many narrow bins set it smaller (e.g. 0.8)
   double annotationX = 0.18, annotationY = 0.915;
 
   // Automatic ranges are used until XRange / YRange is called.
@@ -96,8 +97,9 @@ inline std::string ShortNumber(double value) {
 }
 
 inline int Color(std::size_t index) {
+  // black, red, blue, green, orange, grey: the same six as plots/NoteStyle.h
   const char* colors[] = {
-    "#0072B2", "#D55E00", "#009E73", "#CC79A7", "#56B4E9", "#303030"
+    "#000000", "#C1272D", "#0057A8", "#1B7837", "#D9730D", "#6E6E6E"
   };
   return TColor::GetColor(colors[index % 6]);
 }
@@ -135,7 +137,8 @@ inline TCanvas* Draw(const std::vector<Series>& series,
   std::vector<TString> labels;
   double dataMin = 0, dataMax = 0, smallestPositive = 0;
   std::size_t legendEntries = 0;
-  const int styles[] = {1, 2, 3, 7, 9, 5};
+  const int styles[] = {1, 2, 7, 9, 3, 5};
+  const int markers[] = {20, 24, 21, 25, 22, 26}; // filled / open circle, square, triangle
 
   for (std::size_t i = 0; i < series.size(); ++i) {
     if (!series[i].hist || series[i].hist->GetDimension() != 1) {
@@ -150,13 +153,21 @@ inline TCanvas* Draw(const std::vector<Series>& series,
     h->SetTitle("");
     h->SetStats(false);
     h->SetFillStyle(0);
-    const int color = series[i].color < 0 ? Color(i) : series[i].color;
+    // Data series: black, then blue, then red (red is kept for fits and models), then the rest.
+    const int seriesColor[] = {0, 2, 1, 3, 4, 5};
+    const int color = series[i].color < 0 ? Color(seriesColor[i % 6]) : series[i].color;
     h->SetLineColor(color);
     h->SetMarkerColor(color);
-    h->SetLineWidth(3);
-    h->SetLineStyle(series[i].lineStyle == 0 ? styles[i % 6] : series[i].lineStyle);
-    h->SetMarkerStyle(20 + static_cast<int>(i % 4));
-    h->SetMarkerSize(0.9);
+    h->SetLineWidth(2);
+    // Points with error bars ("E", "P") always have solid lines; only histogram lines ("HIST")
+    // are told apart by the line style.
+    TString drawUpper = series[i].draw;
+    drawUpper.ToUpper();
+    const bool asPoints = drawUpper.Contains("E") || drawUpper.Contains("P");
+    const int autoStyle = asPoints ? 1 : styles[i % 6];
+    h->SetLineStyle(series[i].lineStyle == 0 ? autoStyle : series[i].lineStyle);
+    h->SetMarkerStyle(markers[i % 6]);
+    h->SetMarkerSize(opt.markerSize);
 
     // Reset inherited display ranges before applying this plot's configuration.
     h->GetXaxis()->SetRange(0, 0);
@@ -276,14 +287,12 @@ inline TCanvas* Draw(const std::vector<Series>& series,
   text.SetTextAlign(13);
   text.SetTextColor(kBlack);
   double textY = opt.annotationY;
-  if (!opt.title.IsNull()) {
-    text.SetTextFont(62);
-    text.SetTextSize(0.041);
-    text.DrawLatex(opt.annotationX, textY, opt.title);
-    textY -= 0.056;
-  }
-  text.SetTextFont(42);
+  text.SetTextFont(42); // regular weight: no bold line on the plots
   text.SetTextSize(0.036);
+  if (!opt.title.IsNull()) {
+    text.DrawLatex(opt.annotationX, textY, opt.title);
+    textY -= 0.050;
+  }
   if (!opt.subtitle.IsNull()) {
     text.DrawLatex(opt.annotationX, textY, opt.subtitle);
     textY -= 0.050;

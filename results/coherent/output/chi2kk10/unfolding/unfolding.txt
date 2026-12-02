@@ -1,0 +1,84 @@
+# Unfolding, coherent, variation chi2kk10. Iterative D'Agostini, 3 iterations, feed-in correction applied.
+# Errors: data only, from the propagated covariance.
+
+======================================================================
+Coherent pt unfolding (Iter 3, nominal rho response), yields: sideband (2-D sideband yields)
+======================================================================
+  pt bin 1 feed-in: nominal 0.984%, alternative 0.977%
+  pt bin 2 feed-in: nominal 0.967%, alternative 0.966%
+  pt bin 3 feed-in: nominal 0.973%, alternative 0.978%
+  pt bin 4 feed-in: nominal 1.059%, alternative 1.064%
+
+Bin   edges              Unfolded (Iter 3)             Bin-by-bin             Iter3/BBB   dN/dpt           phi prior (Iter 3)
+ 1  [ 0.000,  0.030]    632.257 +- 264.460 (41.8%)    694.040 +- 249.303    0.9110        21075 +-   8815     634.422
+ 2  [ 0.030,  0.050]   1630.985 +- 397.224 (24.4%)   1548.651 +- 437.433    1.0532        81549 +-  19861    1637.938
+ 3  [ 0.050,  0.065]   1427.457 +- 370.814 (26.0%)   1471.758 +- 424.616    0.9699        95164 +-  24721    1416.202
+ 4  [ 0.065,  0.100]   1177.225 +- 488.920 (41.5%)   1111.458 +- 425.374    1.0592        33635 +-  13969    1178.418
+Sum                   4867.924 +- 796.537 (16.4%)   4825.908               1.0087
+Refolding chi2 (4 bins) = 0.4116
+
+Correlation matrix (pt, Iter 3):
+  Bin 1:  +1.00  +0.19  -0.29  -0.06
+  Bin 2:  +0.19  +1.00  +0.32  -0.26
+  Bin 3:  -0.29  +0.32  +1.00  +0.20
+  Bin 4:  -0.06  -0.26  +0.20  +1.00
+
+======================================================================
+Coherent y unfolding (Iter 3, nominal rho response), yields: sideband (2-D sideband yields)
+======================================================================
+  y bin 1 feed-in: nominal 0.859%, alternative 1.118%
+  y bin 2 feed-in: nominal 1.140%, alternative 1.601%
+  y bin 3 feed-in: nominal 0.817%, alternative 1.049%
+
+Bin   edges              Unfolded (Iter 3)             Bin-by-bin             Iter3/BBB   dN/dy           phi prior (Iter 3)
+ 1  [-0.500, -0.250]    826.453 +- 280.256 (33.9%)    824.361 +- 282.144    1.0025         3306 +-   1121     836.840
+ 2  [-0.250,  0.250]   2523.963 +- 1029.940 (40.8%)   2464.073 +- 754.266    1.0243         5048 +-   2060    2543.656
+ 3  [ 0.250,  0.500]   1441.203 +- 320.650 (22.2%)   1440.404 +- 323.938    1.0006         5765 +-   1283    1458.373
+Sum                   4791.619 +- 1065.115 (22.2%)   4728.838               1.0133
+Refolding chi2 (3 bins) = 0.0001
+
+Correlation matrix (y, Iter 3):
+  Bin 1:  +1.00  -0.07  -0.01
+  Bin 2:  -0.07  +1.00  -0.09
+  Bin 3:  -0.01  -0.09  +1.00
+
+======================================================================
+Coherent pt unfolding (Iter 3, nominal rho response), yields: binfit (1-D bin fits)
+======================================================================
+  pt bin 1 feed-in: nominal 0.984%, alternative 0.977%
+  pt bin 2 feed-in: nominal 0.967%, alternative 0.966%
+  pt bin 3 feed-in: nominal 0.973%, alternative 0.978%
+  pt bin 4 feed-in: nominal 1.059%, alternative 1.064%
+
+Bin   edges              Unfolded (Iter 3)             Bin-by-bin             Iter3/BBB   dN/dpt           phi prior (Iter 3)
+ 1  [ 0.000,  0.030]    646.135 +- 256.214 (39.7%)    700.724 +- 239.236    0.9221        21538 +-   8540     648.289
+ 2  [ 0.030,  0.050]   1572.725 +- 379.320 (24.1%)   1498.876 +- 418.375    1.0493        78636 +-  18966    1579.745
+ 3  [ 0.050,  0.065]   1345.602 +- 357.059 (26.5%)   1385.979 +- 411.171    0.9709        89707 +-  23804    1334.307
+ 4  [ 0.065,  0.100]   1157.028 +- 450.875 (39.0%)   1094.905 +- 392.559    1.0567        33058 +-  12882    1157.837
+Sum                   4721.491 +- 756.147 (16.0%)   4680.485               1.0088
+Refolding chi2 (4 bins) = 0.3531
+
+Correlation matrix (pt, Iter 3):
+  Bin 1:  +1.00  +0.17  -0.30  -0.07
+  Bin 2:  +0.17  +1.00  +0.34  -0.26
+  Bin 3:  -0.30  +0.34  +1.00  +0.20
+  Bin 4:  -0.07  -0.26  +0.20  +1.00
+
+======================================================================
+Coherent y unfolding (Iter 3, nominal rho response), yields: binfit (1-D bin fits)
+======================================================================
+  y bin 1 feed-in: nominal 0.859%, alternative 1.118%
+  y bin 2 feed-in: nominal 1.140%, alternative 1.601%
+  y bin 3 feed-in: nominal 0.817%, alternative 1.049%
+
+Bin   edges              Unfolded (Iter 3)             Bin-by-bin             Iter3/BBB   dN/dy           phi prior (Iter 3)
+ 1  [-0.500, -0.250]    854.741 +- 268.310 (31.4%)    853.778 +- 270.560    1.0011         3419 +-   1073     865.484
+ 2  [-0.250,  0.250]   2287.101 +- 932.266 (40.8%)   2280.556 +- 685.393    1.0029         4574 +-   1865    2304.925
+ 3  [ 0.250,  0.500]   1384.189 +- 308.074 (22.3%)   1384.704 +- 311.640    0.9996         5537 +-   1232    1400.682
+Sum                   4526.031 +- 969.082 (21.4%)   4519.039               1.0015
+Refolding chi2 (3 bins) = 0.0000
+
+Correlation matrix (y, Iter 3):
+  Bin 1:  +1.00  -0.08  -0.01
+  Bin 2:  -0.08  +1.00  -0.10
+  Bin 3:  -0.01  -0.10  +1.00

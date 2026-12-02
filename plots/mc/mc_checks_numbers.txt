@@ -1,0 +1,16 @@
+coherent, misplaced fraction [%]: rate, fill, run, east, west
+  No weight           10.75   6.92  12.15   9.71   7.98
+  w(R)                 0.38   2.03   5.15   2.28   2.15
+  w(fill, R)           0.37   0.18   3.36   1.71   1.92
+  w(run)               3.38   0.18   0.40   2.07   2.41
+  w(run, R): used      0.34   0.22   0.51   1.42   1.40
+coherent, efficiency against |cos theta| [%]: 1.875 1.621 1.160 0.639 0.216 0.035 0.002 0.000 0.000 0.000
+coherent, fraction with 3 < V_r <= 5 cm: embedding 0.1590, data 0.1199 +- 0.0601
+incoherent, misplaced fraction [%]: rate, fill, run, east, west
+  No weight           10.26   6.23  11.57   9.11   7.22
+  w(R)                 0.38   2.23   5.01   2.16   2.09
+  w(fill, R)           0.36   0.15   3.55   1.80   2.02
+  w(run)               3.40   0.15   0.38   2.04   2.33
+  w(run, R): used      0.34   0.15   0.48   1.47   1.39
+incoherent, efficiency against |cos theta| [%]: 20.725 20.716 20.828 20.789 20.946 21.093 21.491 22.178 23.014 24.202
+incoherent, fraction with 3 < V_r <= 5 cm: embedding 0.0529, data 0.0160 +- 0.0111

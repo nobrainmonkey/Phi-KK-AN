@@ -1,0 +1,7 @@
+coherent: pairs in the mass window with chi2_KK <= 15: 54, 15-60: 0, > 60: 6
+coherent: pairs above the window with chi2_KK <= 15: 72, 15-60: 38, > 60: 233
+coherent: eps_PID = 1.0000, one-sided lower limit 0.9791 (68% CL), 0.9460 (95% CL)
+coherent, chi2 fit: kaon pairs 54.0, s = 1.086 +- 0.156, background 0.0 pairs in 0-60; efficiency of chi2_KK <= 15: 0.9990 +- 0.0010
+coherent, TOF kaon map on the MC pairs: efficiency of chi2_KK <= 15 for all bins 0.9899; per pT bin 0.9894 0.9900 0.9900 0.9901; per y bin 0.9928 0.9831 0.9931
+incoherent: TOF kaon donors 17406243, removed as non-kaons 35882
+incoherent: eps_PID of all selected MC pairs 0.9906; per pT bin 0.9911 0.9914 0.9912 0.9909 0.9903 0.9894 0.9886; per y bin 0.9902 0.9909 0.9907 0.9909 0.9902

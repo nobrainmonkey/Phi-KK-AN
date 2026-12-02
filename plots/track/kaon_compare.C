@@ -94,7 +94,7 @@ void kaon_compare() {
   fTofDraw.SetParameters(fTofFit.GetParameter(0) * 2 / nTof, fTofFit.GetParameter(1), fTofFit.GetParameter(2));
 
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "0.3 < p < 0.6 GeV/c";
   opt.xlabel = "n#sigma_{K}";

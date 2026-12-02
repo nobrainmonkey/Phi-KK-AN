@@ -1,0 +1,16 @@
+# Coherent PID efficiency, method 3: fit of the corrected chi2_KK in 0 - 60, pair pT <= 0.10 GeV/c
+# kaon pairs N/(2s) exp(-x/(2s)) + background B (n+1)/60^(n+1) x^n; raw pairs, Poisson likelihood
+
+[sideband] pairs in 0 - 60: 72 below the cut, 38 above
+  fit status 0, likelihood chi2 / ndf = 26.9 / 20
+  kaon pairs N = 70.3 +- 8.5, s = 0.962 +- 0.143;  background B = 39.7 +- 6.5, n = 1.04 +- 0.43
+  background below the cut: 2.36 pairs
+  PID efficiency (kaon shape below 15): 0.9996 +- 0.0005
+  comparison, Gamma shape: k = 0.65 +- 0.32, theta = 2.85 +- 1.40, status 0 -> efficiency 0.9980
+
+[window] pairs in 0 - 60: 54 below the cut, 0 above
+  fit status 0, likelihood chi2 / ndf = 2.5 / 21
+  kaon pairs N = 54.0 +- 7.3, s = 1.086 +- 0.156;  background B = 0.0 +- 0.5, n = 1.04 +- 0.00
+  background below the cut: 0.00 pairs
+  PID efficiency (kaon shape below 15): 0.9990 +- 0.0010
+  comparison, Gamma shape: k = 0.65 +- 0.28, theta = 3.14 +- 1.27, status 0 -> efficiency 0.9967

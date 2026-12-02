@@ -52,14 +52,27 @@
 //   uls_data->Draw("uls_phi_mass>>h(20,1,1.2)","uls_phi_pt<0.1 && abs(uls_kaon1_nsigma_kaon-1.6)<3 && abs(uls_kaon2_nsigma_kaon-1.6)<3 && uls_pair_BBC_Veto_East==0 && uls_pair_BBC_Veto_West==0 && abs(uls_phi_rapidity)<0.25")
 
 // ---- Sections --------------------------------------------------------------
+// Data
 #include "sections/01_introduction.typ"
 #include "sections/02_dataset_and_trigger.typ"
 #include "sections/03_event_selection.typ"
 #include "sections/04_track_selection_and_pid.typ"
-#include "sections/05_signal_extraction.typ"
-#include "sections/06_efficiencies.typ"
+#include "sections/05_candidates.typ"
+#include "sections/06_pileup.typ"
+#include "sections/07_yields.typ"
+// Corrections
+#include "sections/08_data_efficiencies.typ"
+#include "sections/09_monte_carlo.typ"
+// Results
+#include "sections/10_cross_sections.typ"
+#include "sections/11_systematics.typ"
+#include "sections/12_combined_fit.typ"
+#include "sections/13_theory.typ"
+#include "sections/14_summary.typ"
 
 // ---- Appendix --------------------------------------------------------------
 #counter(heading).update(0)
 #set heading(numbering: "A.1", supplement: [Appendix])
 #include "sections/A_candidate_tracks.typ"
+#include "sections/B_mass_fits.typ"
+#include "sections/C_variations.typ"

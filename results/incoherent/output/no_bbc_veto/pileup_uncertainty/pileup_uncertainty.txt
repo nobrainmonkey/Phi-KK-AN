@@ -1,0 +1,25 @@
+# Uncertainty of the pileup weight on the yields, incoherent, variation no_bbc_veto
+# yield S = W_win - R W_out with R = 0.1506; 795 pairs
+pairs in the mass window: 427, of which same-half: 328 (77%), mean weight of those 0.843
+nominal yield: 325.54 pairs
+
+A. statistics of the map (500 toy maps, bins independent)   B. bias of the method (weights divided by the closure)
+closure of the method (in_time_other, error-weighted mean over the vz bins): 0.9679 +- 0.0122, 2.6 sigma from 1
+bin                     yield  A: map stat    B: method
+pT 0.300-0.425          42.33        1.10%        2.43%
+pT 0.425-0.525          55.31        1.01%        2.29%
+pT 0.525-0.600          57.69        0.99%        2.47%
+pT 0.600-0.675          57.81        0.99%        2.61%
+pT 0.675-0.750          46.98        1.29%        2.84%
+pT 0.750-0.825          34.46        0.87%        2.11%
+pT 0.825-0.900          30.96        1.16%        2.99%
+y  -0.50 to -0.30        67.22        1.24%        3.28%
+y  -0.30 to -0.10        63.02        1.14%        2.60%
+y  -0.10 to  0.10        62.35        0.58%        1.38%
+y   0.10 to  0.30        65.15        0.80%        2.00%
+y   0.30 to  0.50        67.79        1.30%        3.26%
+all pairs              325.54        0.98%        2.53%
+
+C. vz of the phi candidates against the in-time luminous region (9 bins, normalised to the same total)
+with the pileup weight:    chi2/ndf = 5.7/8
+without the pileup weight: chi2/ndf = 6.3/8

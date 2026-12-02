@@ -1,0 +1,61 @@
+# In-time (pileup-weighted) yields from a mass fit in every 1-D bin, coherent, variation bkg_power
+# pairs per bin, not corrected for efficiency
+# mass window 1.00 < M < 1.04 GeV/c^2; fit range 0.987354 - 1.20 GeV/c^2, 40 bins
+# bin fits: mass, resolution and background shape fixed to the fit of all pairs
+
+# [exppower] Voigtian + q^{a} e^{-bq}
+all pairs: status 0, chi2/ndf 39.7/34, M = 1018.10 MeV, sigma = 4.40 MeV, S_win = 37.48 +- 12.54
+bin                       N_win            W_win        S_win (fit)   chi2/ndf status
+y  -0.50 to -0.25            12    9.31 +-  2.75     8.40 +-  2.68   35.7/38       0
+y  -0.25 to  0.25            19   16.13 +-  3.77    12.23 +-  3.57   36.4/38       0
+y   0.25 to  0.50            23   18.61 +-  3.92    16.75 +-  3.79   26.3/38       0
+pT 0.000-0.030 GeV/c        11    9.16 +-  2.79     8.35 +-  2.71   28.5/38       0
+pT 0.030-0.050 GeV/c        17   13.72 +-  3.41    11.71 +-  3.30   43.8/38       0
+pT 0.050-0.065 GeV/c        15   11.79 +-  3.09    10.06 +-  3.02   33.5/38       0
+pT 0.065-0.100 GeV/c        11    9.39 +-  2.86     7.42 +-  2.72   33.0/38       0
+
+# [sqrtlinear] Voigtian + #sqrt{q}(1 + aq)
+all pairs: status 0, chi2/ndf 42.8/35, M = 1017.93 MeV, sigma = 4.00 MeV, S_win = 34.36 +- 6.52
+bin                       N_win            W_win        S_win (fit)   chi2/ndf status
+y  -0.50 to -0.25            12    9.31 +-  2.75     7.87 +-  2.70   36.8/38       0
+y  -0.25 to  0.25            19   16.13 +-  3.77    10.21 +-  3.52   37.1/38       0
+y   0.25 to  0.50            23   18.61 +-  3.92    16.10 +-  3.80   27.2/38       0
+pT 0.000-0.030 GeV/c        11    9.16 +-  2.79     7.90 +-  2.71   29.1/38       0
+pT 0.030-0.050 GeV/c        17   13.72 +-  3.41    10.86 +-  3.29   45.8/38       0
+pT 0.050-0.065 GeV/c        15   11.79 +-  3.09     9.25 +-  3.00   33.1/38       0
+pT 0.065-0.100 GeV/c        11    9.39 +-  2.86     6.41 +-  2.72   33.9/38       0
+
+# [power] Voigtian + q^{a}
+all pairs: status 0, chi2/ndf 43.3/35, M = 1018.17 MeV, sigma = 4.31 MeV, S_win = 36.23 +- 6.50
+bin                       N_win            W_win        S_win (fit)   chi2/ndf status
+y  -0.50 to -0.25            12    9.31 +-  2.75     8.17 +-  2.70   36.8/38       0
+y  -0.25 to  0.25            19   16.13 +-  3.77    11.24 +-  3.59   38.2/38       0
+y   0.25 to  0.50            23   18.61 +-  3.92    16.58 +-  3.82   26.8/38       0
+pT 0.000-0.030 GeV/c        11    9.16 +-  2.79     8.15 +-  2.72   28.5/38       0
+pT 0.030-0.050 GeV/c        17   13.72 +-  3.41    11.46 +-  3.34   47.4/38       0
+pT 0.050-0.065 GeV/c        15   11.79 +-  3.09     9.74 +-  3.03   33.2/38       0
+pT 0.065-0.100 GeV/c        11    9.39 +-  2.86     6.96 +-  2.74   33.3/38       0
+
+# [linear] Voigtian + B_{0}(1 + aq)
+all pairs: status 0, chi2/ndf 46.1/35, M = 1018.39 MeV, sigma = 4.56 MeV, S_win = 37.65 +- 12.52
+bin                       N_win            W_win        S_win (fit)   chi2/ndf status
+y  -0.50 to -0.25            12    9.31 +-  2.75     8.38 +-  2.71   37.4/38       0
+y  -0.25 to  0.25            19   16.13 +-  3.77    12.02 +-  3.65   40.3/38       0
+y   0.25 to  0.50            23   18.61 +-  3.92    16.93 +-  3.83   26.9/38       0
+pT 0.000-0.030 GeV/c        11    9.16 +-  2.79     8.32 +-  2.72   28.4/38       0
+pT 0.030-0.050 GeV/c        17   13.72 +-  3.41    11.94 +-  3.38   49.4/38       0
+pT 0.050-0.065 GeV/c        15   11.79 +-  3.09    10.11 +-  3.06   33.6/38       0
+pT 0.065-0.100 GeV/c        11    9.39 +-  2.86     7.36 +-  2.76   33.6/38       0
+
+# Summary, nominal shape (power); RMS = spread of S_win over the four shapes;
+# last column: projection of the 2-D cells, W_win - R W_out (step 5)
+bin                       N_win   W_win (no sub)        S_win (fit)      RMS     2-D projection
+y  -0.50 to -0.25            12    9.31 +-  2.75     8.17 +-  2.70     0.21     7.65 +-  2.80
+y  -0.25 to  0.25            19   16.13 +-  3.77    11.24 +-  3.59     0.79    12.08 +-  3.91
+y   0.25 to  0.50            23   18.61 +-  3.92    16.58 +-  3.82     0.31    17.09 +-  3.95
+pT 0.000-0.030 GeV/c         11    9.16 +-  2.79     8.15 +-  2.72     0.18     7.95 +-  2.82
+pT 0.030-0.050 GeV/c         17   13.72 +-  3.41    11.46 +-  3.34     0.40    11.62 +-  3.46
+pT 0.050-0.065 GeV/c         15   11.79 +-  3.09     9.74 +-  3.03     0.34    10.40 +-  3.13
+pT 0.065-0.100 GeV/c         11    9.39 +-  2.86     6.96 +-  2.74     0.41     6.85 +-  2.95
+
+sum of the bin fits: y bins 35.99, pT bins 36.31; fit of all pairs 36.23 +- 6.50

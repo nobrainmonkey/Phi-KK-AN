@@ -1,0 +1,35 @@
+# Embedding against data, selected pairs in the mass window. Embedding scaled to the data; chi2 with the data errors only.
+
+=== coherent ===
+generated mass: all pairs mean 1019.17 MeV, selected pairs mean 1023.45 MeV; reconstructed mean 1018.14 MeV
+reconstructed - generated mass: mean -5.39 MeV, RMS 4.07 MeV
+mass fit, Voigtian : signal in the window 37.48 +- 12.54, mass 1018.10 MeV, sigma 4.40 MeV, chi2/ndf (bins with data) 64.2/29
+mass fit, template : signal in the window 39.28 +- 10.23, mass 1020.22 MeV (shift +0.76 MeV), chi2/ndf (bins with data) 61.1/30
+extra smearing of the template: sigma_extra [MeV], change of -2 ln L
+  (0.0, +0.00) (0.5, +0.02) (1.0, +0.10) (1.5, +0.26) (2.0, +0.52) (2.5, +0.88) (3.0, +1.36) (3.5, +1.96) (4.0, +2.68) (4.5, +3.53) (5.0, +4.49) (5.5, +5.55) (6.0, +6.71)
+  lowest at sigma_extra = 0.0 MeV, change 0.00
+kaon_nhits_fit_coherent          chi2/ndf =    9.2 / 18   mean: data 33.132 +- 0.873, embedding 31.592
+kaon_nhits_dedx_coherent         chi2/ndf =   31.6 / 22   mean: data 26.961 +- 0.952, embedding 23.183
+kaon_pt_coherent                 chi2/ndf =    8.5 /  9   mean: data 0.125 +- 0.002, embedding 0.122
+kaon_eta_coherent                chi2/ndf =   27.5 / 18   mean: data 0.239 +- 0.093, embedding 0.087
+zdc_rate_coherent                chi2/ndf =   13.0 /  7   mean: data 3.237 +- 0.084, embedding 3.085
+zdc_east_coherent                chi2/ndf =    8.3 /  9   mean: data 37.279 +- 0.622, embedding 36.651
+zdc_west_coherent                chi2/ndf =    5.2 /  6   mean: data 34.549 +- 0.384, embedding 34.566
+vz_selected_coherent             chi2/ndf =   24.6 / 17   mean: data -4.310 +- 2.798, embedding -4.499
+
+=== incoherent ===
+generated mass: all pairs mean 1019.17 MeV, selected pairs mean 1019.42 MeV; reconstructed mean 1019.09 MeV
+reconstructed - generated mass: mean -0.06 MeV, RMS 2.24 MeV
+mass fit, Voigtian : signal in the window 324.25 +- 18.98, mass 1019.56 MeV, sigma 1.83 MeV, chi2/ndf (bins with data) 138.8/130
+mass fit, template : signal in the window 322.21 +- 18.64, mass 1019.69 MeV (shift +0.23 MeV), chi2/ndf (bins with data) 138.1/131
+extra smearing of the template: sigma_extra [MeV], change of -2 ln L
+  (0.0, +0.00) (0.5, +0.30) (1.0, +1.28) (1.5, +3.63) (2.0, +7.98) (2.5, +14.64) (3.0, +23.53) (3.5, +34.42) (4.0, +46.93) (4.5, +60.43) (5.0, +74.79) (5.5, +89.74) (6.0, +105.01)
+  lowest at sigma_extra = 0.0 MeV, change 0.00
+kaon_nhits_fit_incoherent        chi2/ndf =   30.7 / 27   mean: data 50.439 +- 0.510, embedding 51.863
+kaon_nhits_dedx_incoherent       chi2/ndf =   26.8 / 30   mean: data 46.150 +- 0.534, embedding 47.521
+kaon_pt_incoherent               chi2/ndf =   24.0 / 17   mean: data 0.322 +- 0.004, embedding 0.320
+kaon_eta_incoherent              chi2/ndf =    7.2 / 18   mean: data 0.001 +- 0.021, embedding 0.003
+zdc_rate_incoherent              chi2/ndf =   33.1 /  8   mean: data 3.065 +- 0.031, embedding 3.088
+zdc_east_incoherent              chi2/ndf =    8.8 / 10   mean: data 36.236 +- 0.222, embedding 36.674
+zdc_west_incoherent              chi2/ndf =    2.5 /  8   mean: data 34.592 +- 0.148, embedding 34.574
+vz_selected_incoherent           chi2/ndf =   19.2 / 17   mean: data -5.725 +- 0.894, embedding -5.063

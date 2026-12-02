@@ -21,7 +21,7 @@
 // is about (0,0) as in vz.C.
 const TString kCut =
   "uls_phi_pt>=0.3&&uls_phi_pt<=0.9&&abs(uls_phi_rapidity)<0.5"
-  "&&uls_pair_BBC_Veto_East==0&&uls_pair_BBC_Veto_West==0&&abs(uls_pair_event_vz)<=100"
+  "&&uls_pair_BBC_Veto_East==0&&uls_pair_BBC_Veto_West==0&&abs(uls_pair_event_vz+5)<=45"
   "&&uls_pair_event_n_primary_tracks==2"
   "&&uls_phi_x2kk<=8&&uls_phi_x2pipi>=15&&uls_phi_x2ee>=10&&uls_phi_x2ee>2*uls_phi_x2kk";
 

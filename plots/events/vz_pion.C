@@ -91,7 +91,7 @@ void vz_pion(TString input_file = "../../data/rho_pipi_upcdst.root") {
   const TString selection = kSelection + kMassWindow;
 
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "ZDCMB";
 
@@ -146,6 +146,84 @@ void vz_pion(TString input_file = "../../data/rho_pipi_upcdst.root") {
     DrawLines(WithMassWindow(), opt.annotationX, BelowNote(opt));
     c_vz->Print(vz_name[i] + ".png");
     c_vz->Print(vz_name[i] + ".pdf");
+  }
+
+  // vx and vy after vr < 3 cm, All / ULS / LS (PDF only), with a double-Gaussian fit (common
+  // mean, binned likelihood) to All. The width reflects the two-track vertex resolution.
+  for (TString axis : {"x", "y"}) {
+    const TString name = "v" + axis + "_pion_vr3";
+    TH1D* v_uls = new TH1D(name + "_uls", "", 240, -3, 3);
+    TH1D* v_ls = new TH1D(name + "_ls", "", 240, -3, 3);
+    Project(uls_tree, "uls", v_uls, "P_phi_v" + axis, selection + vr_cut[1]);
+    Project(ls_tree, "ls", v_ls, "P_phi_v" + axis, selection + vr_cut[1]);
+    TH1D* v_all = static_cast<TH1D*>(v_uls->Clone(name + "_all"));
+    v_all->Add(v_ls);
+
+    const char* model = "[0]*exp(-0.5*((x-[1])/[2])^2)+[3]*exp(-0.5*((x-[1])/[4])^2)";
+    TF1* fit = new TF1(name + "_fit", model, -3, 3);
+    const double peak = v_all->GetMaximum();
+    fit->SetParameters(0.8 * peak, v_all->GetBinCenter(v_all->GetMaximumBin()), 0.3, 0.2 * peak, 1.0);
+    fit->SetParLimits(0, 0, 10 * peak);
+    fit->SetParLimits(2, 0.02, 0.6);  // narrow
+    fit->SetParLimits(3, 0, 10 * peak);
+    fit->SetParLimits(4, 0.6, 3.0);   // wide
+    v_all->Fit(fit, "QRLN0");
+    const double s1 = fit->GetParameter(2), s2 = fit->GetParameter(4);
+    const double w2 = fit->GetParameter(3) * s2 / (fit->GetParameter(0) * s1 + fit->GetParameter(3) * s2);
+    const double chi2 = v_all->Chisquare(fit, "R");
+    int ndf = -fit->GetNumberFreeParameters();
+    for (int bin = 1; bin <= v_all->GetNbinsX(); ++bin) ndf += v_all->GetBinContent(bin) > 0;
+    printf("v%s: mean=%.4f+-%.4f sigma1=%.4f+-%.4f sigma2=%.3f+-%.3f w2=%.3f chi2/ndf=%.0f/%d\n", axis.Data(),
+           fit->GetParameter(1), fit->GetParError(1), s1, fit->GetParError(2), s2, fit->GetParError(4), w2,
+           chi2, ndf);
+
+    PlotStyle::Options opt_v = opt;
+    opt_v.xlabel = "v_{" + axis + "} [cm]";
+    opt_v.ylabel = "Events / 0.025 cm";
+    opt_v.note = vz_note[1];
+    opt_v.legendX1 = 0.49;   // compact legend, fit summary beside it
+    opt_v.legendX2 = 0.69;
+    opt_v.legendTextSize = 0.027;
+    opt_v.showEntries = false; // keeps the legend clear of the fit summary
+    double ymax = 0;
+    for (int bin = 1; bin <= v_all->GetNbinsX(); ++bin) ymax = std::max(ymax, v_all->GetBinContent(bin));
+    opt_v.YRange(0, ymax / 0.62);
+    TCanvas* c_v = PlotStyle::Draw({
+      {v_all, "All"},
+      {v_uls, "ULS"},
+      {v_ls, "LS"}
+    }, opt_v);
+    if (!c_v) return;
+    c_v->cd();
+    TF1* narrow = new TF1(name + "_narrow", "gaus", -3, 3);
+    narrow->SetParameters(fit->GetParameter(0), fit->GetParameter(1), s1);
+    TF1* wide = new TF1(name + "_wide", "gaus", -3, 3);
+    wide->SetParameters(fit->GetParameter(3), fit->GetParameter(1), s2);
+    const int colors[3] = {PlotStyle::Color(1), PlotStyle::Color(2), PlotStyle::Color(3)}; // fit red, narrow blue, wide green
+    TF1* curves[3] = {fit, narrow, wide};
+    for (int i = 0; i < 3; ++i) {
+      curves[i]->SetNpx(1000);
+      curves[i]->SetLineColor(colors[i]);
+      curves[i]->SetLineWidth(i == 0 ? 3 : 2);
+      curves[i]->SetLineStyle(i == 0 ? 1 : 2);
+      curves[i]->Draw("SAME");
+    }
+    TLegend* legend = nullptr;
+    for (TObject* obj : *c_v->GetListOfPrimitives())
+      if ((legend = dynamic_cast<TLegend*>(obj))) break;
+    if (legend) {
+      legend->SetY1NDC(opt_v.legendY2 - 0.04 * 6);
+      legend->AddEntry(fit, "Double Gaussian (All)", "l");
+      legend->AddEntry(narrow, "Narrow", "l");
+      legend->AddEntry(wide, "Wide", "l");
+    }
+    DrawLines({TString::Format("#mu = %.3f #pm %.3f cm", fit->GetParameter(1), fit->GetParError(1)),
+               TString::Format("#sigma_{1} = %.3f #pm %.3f cm", s1, fit->GetParError(2)),
+               TString::Format("#sigma_{2} = %.2f #pm %.2f cm", s2, fit->GetParError(4)),
+               TString::Format("w_{2} = %.2f, #chi^{2}/ndf = %.0f/%d", w2, chi2, ndf)},
+              opt_v.legendX2 + 0.01, opt_v.legendY2 - 0.005, 0.027);
+    DrawLines(WithMassWindow(), opt.annotationX, BelowNote(opt));
+    c_v->Print(name + ".pdf");
   }
 
   // Double-Gaussian vz fits: ULS only and ULS - LS, with and without vr < 3 cm.

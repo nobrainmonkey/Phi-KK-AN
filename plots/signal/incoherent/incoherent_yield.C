@@ -15,6 +15,7 @@
 
 // Run from plots/signal/incoherent: root -l -b -q 'incoherent_yield.C'
 // Nominal raw yield: ULS count in 1.00 < M_KK < 1.04 GeV/c^2.
+// Selection as in results/incoherent/cuts.h; the BBC veto is "both sides".
 // Saves the selection plots, track/pair plots, and histograms in this
 // directory.
 void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
@@ -26,7 +27,7 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
   double chi2PionMin = 15;
   // No nominal electron rejection; its effect is studied in pid_study/.
   int nHitsMin = 20;
-  double vzMax = 100, vrMax = 5; // cm
+  double vzCentre = -5, vzHalfWidth = 45, vrMax = 5; // cm; |Vz + 5| <= 45
   TString outputDir = "./";
 
   // Input tree and kaon PID calibration.
@@ -240,9 +241,11 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
     bool inMassWindow = mass > massMin && mass < massMax;
 
     // Named cuts for the plots with one requirement omitted.
-    bool passBBC = bbcEast == 0 && bbcWest == 0;
+    // Incoherent BBC veto, "both sides": an event is rejected only if the East
+    // AND the West BBC fired (results/incoherent/cuts.h, cutBbcVeto = 2).
+    bool passBBC = !(bbcEast != 0 && bbcWest != 0);
     bool passMultiplicity = nPrimary == 2;
-    bool passVz = std::abs(vz) <= vzMax;
+    bool passVz = std::abs(vz - vzCentre) <= vzHalfWidth;
     bool passVr = vr <= vrMax;
     bool passHits = nhits1 >= nHitsMin && nhits2 >= nHitsMin;
     bool passPairPt = pairPt > pairPtMin && pairPt < pairPtMax;
@@ -408,7 +411,7 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
   // Save the cutflow table used by the analysis note.
   gSystem->mkdir(outputDir, true);
   TString stages[9] = {"Stored ULS pairs",
-                       "BBC veto",
+                       "BBC veto (both sides)",
                        "Two primary tracks",
                        "Vertex",
                        "Both tracks nHits >= 20",
@@ -419,10 +422,10 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
   // Math-formatted labels for the Typst note.
   TString tableStages[9] = {
       "Preselected ULS pairs",
-      "BBC veto",
+      "BBC veto (both sides)",
       R"($N_"prim" = 2$)",
-      Form(R"($abs(V_z) <= %.0f thin "cm"$; $V_r <= %.0f thin "cm"$)", vzMax,
-           vrMax),
+      Form(R"($abs(V_z + %.0f thin "cm") <= %.0f thin "cm"$; $V_r <= %.0f thin "cm"$)", -vzCentre,
+           vzHalfWidth, vrMax),
       Form(R"(Both tracks: $N_"hits" >= %d$)", nHitsMin),
       Form(R"($%.1f < p_T^(K K) < %.1f thin "GeV"\/c$)", pairPtMin, pairPtMax),
       Form(R"($abs(y_(K K)) < %.1f$)", pairYMax),
@@ -451,7 +454,7 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
   // Use the existing plot style for every figure.
   gStyle->SetPaperSize(26, 19);
   PlotStyle::Options style;
-  style.title = "Run-19 Au+Au";
+  style.title = "Au+Au, Run 19";
   style.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   style.note = "ZDCMB; incoherent region";
   style.legendX1 = 0.56;
@@ -465,12 +468,12 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
     DrawLines({"All other nominal cuts; no mass cut"}, opt.annotationX,
               BelowNote(opt), 0.032);
     c->Update();
-    TLine line0(-vzMax, 0, -vzMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    TLine line0(vzCentre - vzHalfWidth, 0, vzCentre - vzHalfWidth, 0.55 * c->GetUymax());
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
-    TLine line1(vzMax, 0, vzMax, 0.55 * c->GetUymax());
-    line1.SetLineColor(kRed + 1);
+    TLine line1(vzCentre + vzHalfWidth, 0, vzCentre + vzHalfWidth, 0.55 * c->GetUymax());
+    line1.SetLineColor(kGray + 2);
     line1.SetLineStyle(2);
     line1.DrawClone();
     c->Print(outputDir + "nm1_vz.pdf");
@@ -485,7 +488,7 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(vrMax, 0, vrMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_vr.pdf");
@@ -500,11 +503,11 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine lowerPt(pairPtMin, 0, pairPtMin, 0.55 * c->GetUymax());
-    lowerPt.SetLineColor(kRed + 1);
+    lowerPt.SetLineColor(kGray + 2);
     lowerPt.SetLineStyle(2);
     lowerPt.DrawClone();
     TLine line0(pairPtMax, 0, pairPtMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_pair_pt.pdf");
@@ -519,11 +522,11 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(-pairYMax, 0, -pairYMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     TLine line1(pairYMax, 0, pairYMax, 0.55 * c->GetUymax());
-    line1.SetLineColor(kRed + 1);
+    line1.SetLineColor(kGray + 2);
     line1.SetLineStyle(2);
     line1.DrawClone();
     c->Print(outputDir + "nm1_pair_y.pdf");
@@ -538,7 +541,7 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(chi2Max, 0, chi2Max, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_pid.pdf");
@@ -604,11 +607,11 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
     c->Update();
     TLine lower(massMin, 0, massMin, 0.45 * c->GetUymax());
     lower.SetLineStyle(2);
-    lower.SetLineColor(kRed + 1);
+    lower.SetLineColor(kGray + 2);
     lower.DrawClone();
     TLine upper(massMax, 0, massMax, 0.45 * c->GetUymax());
     upper.SetLineStyle(2);
-    upper.SetLineColor(kRed + 1);
+    upper.SetLineColor(kGray + 2);
     upper.DrawClone();
     c->Print(outputDir + "mass.pdf");
     c->Print(outputDir + "mass.png");
@@ -659,7 +662,8 @@ void incoherent_yield(TString input_file = "../../../data/phi-kk-mudst.root") {
   TParameter<double>("mass_window_high_GeV", massMax).Write();
   TNamed(
       "selection",
-      "BBC veto; two primary tracks; |Vz|<=100 cm; Vr<=5 cm; both nHits>=20; "
+      "BBC veto, both sides (reject only if East and West fired); two primary "
+      "tracks; |Vz+5|<=45 cm; Vr<=5 cm; both nHits>=20; "
       "0.3<pair pT<0.9 GeV/c; |pair y|<0.5; corrected chi2KK<=10; "
       "chi2pipi>=15; "
       "no electron or proton rejection; no "

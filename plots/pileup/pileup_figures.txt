@@ -1,0 +1,103 @@
+A. vz of the phi candidates in the mass window, |vz| <= 100 cm, no pileup weight (Gaussian fit over |vz| <= 100 cm, binned likelihood):
+   coherent phi         61 pairs, Gaussian sigma 33.3 +- 3.2 cm, rms 33.0 cm, fraction outside |vz + 5| <= 45 cm: 0.115
+   incoherent phi      440 pairs, Gaussian sigma 24.1 +- 0.8 cm, rms 23.8 cm, fraction outside |vz + 5| <= 45 cm: 0.064
+   TOF-matched rho   26375 pairs, Gaussian sigma 22.2 +- 0.1 cm, rms 22.0 cm, fraction outside |vz + 5| <= 45 cm: 0.046
+A. rho pairs in the TOF acceptance: TOF-matched 26375 (core 17871), no TOF match 7627 (core 2945)
+A. no TOF / TOF against the ZDC rate R [kHz]: core 0.116 +- 0.014 + (0.015 +- 0.004) R, chi2/ndf 2.9/2; tails -1.70 +- 0.37 + (1.47 +- 0.15) R, chi2/ndf 14.5/2
+A. rate bins [kHz] 1.5-2.5, 2.5-3.0, 3.0-3.5, 3.5-4.5: no TOF / TOF in the tails 1.35 1.77 3.50 4.61; tail / core TOF 0.072 0.070 0.038 0.030, no TOF 0.66 0.85 0.77 0.77
+
+B. coherent: rho pairs of step 3: 222188, with a valid ZDC vertex 67447 (0.304)
+B. coherent: TOF-matched among the valid: 39501 (0.586); calibration ZDC vertex = -66.6 + 8.492 * vz (raw units); resolution sigma 11.4 cm, window 22.7 cm
+B. coherent: calibration fit chi2/ndf = 19.1/16
+B. coherent: residual saved by the chain: sigma 11.4 cm, window 22.7 cm
+C. coherent, all pairs
+   |vz+5| [cm]   pairs   TOF pairs   f_pairs   f_chance   f_TOF    in-time fraction    saved by the chain
+    0-5          11256      7881      0.700     0.486      0.718    0.921 +- 0.027       0.921 +- 0.027
+    5-10         10726      7459      0.709     0.472      0.727    0.931 +- 0.025       0.931 +- 0.025
+   10-15          9361      6339      0.698     0.449      0.722    0.913 +- 0.026       0.913 +- 0.026
+   15-20          7781      5247      0.693     0.415      0.730    0.883 +- 0.024       0.883 +- 0.024
+   20-25          6123      3985      0.675     0.375      0.724    0.861 +- 0.025       0.861 +- 0.025
+   25-30          4665      2880      0.648     0.334      0.716    0.823 +- 0.026       0.823 +- 0.026
+   30-35          3519      1986      0.611     0.288      0.712    0.760 +- 0.027       0.760 +- 0.027
+   35-40          2573      1290      0.551     0.241      0.683    0.702 +- 0.030       0.702 +- 0.030
+   40-45          1897       843      0.510     0.205      0.708    0.607 +- 0.030       0.607 +- 0.030
+C. coherent, same-half pairs (the weight)
+   |vz+5| [cm]   pairs   TOF pairs   f_pairs   f_chance   f_TOF    in-time fraction    saved by the chain
+    0-5           7391      7881      0.702     0.485      0.718    0.930 +- 0.031       0.930 +- 0.031
+    5-10          6991      7459      0.699     0.471      0.727    0.889 +- 0.028       0.889 +- 0.028
+   10-15          5923      6339      0.685     0.447      0.722    0.867 +- 0.028       0.867 +- 0.028
+   15-20          4843      5247      0.678     0.415      0.730    0.836 +- 0.027       0.836 +- 0.027
+   20-25          3722      3985      0.651     0.373      0.724    0.793 +- 0.027       0.793 +- 0.027
+   25-30          2852      2880      0.615     0.335      0.716    0.735 +- 0.029       0.735 +- 0.029
+   30-35          2198      1986      0.558     0.288      0.712    0.637 +- 0.029       0.637 +- 0.029
+   35-40          1667      1290      0.479     0.241      0.683    0.537 +- 0.032       0.537 +- 0.032
+   40-45          1319       843      0.427     0.202      0.708    0.444 +- 0.030       0.444 +- 0.030
+C. coherent, crossing / opposite-half pairs
+   |vz+5| [cm]   pairs   TOF pairs   f_pairs   f_chance   f_TOF    in-time fraction    saved by the chain
+    0-5           3865      7881      0.696     0.486      0.718    0.905 +- 0.038       0.905 +- 0.038
+    5-10          3735      7459      0.730     0.472      0.727    1.000 +- 0.035       1.000 +- 0.035
+   10-15          3438      6339      0.720     0.452      0.722    0.994 +- 0.035       0.994 +- 0.035
+   15-20          2938      5247      0.717     0.416      0.730    0.959 +- 0.033       0.959 +- 0.033
+   20-25          2401      3985      0.713     0.378      0.724    0.969 +- 0.033       0.969 +- 0.033
+   25-30          1813      2880      0.700     0.333      0.716    0.960 +- 0.035       0.960 +- 0.035
+   30-35          1321      1986      0.698     0.288      0.712    0.966 +- 0.038       0.966 +- 0.038
+   35-40           906      1290      0.685     0.242      0.683    1.000 +- 0.046       1.000 +- 0.046
+   40-45           578       843      0.701     0.210      0.708    0.985 +- 0.049       0.985 +- 0.049
+C. coherent: largest difference between the in-time fraction recomputed here and the one saved by the chain: 0.000000
+C. coherent: closure of the method 0.9694 +- 0.0123; weight in the first / last bin 0.930 / 0.444
+D. coherent: same-half fraction of the rho pairs in the vertex window: 119999 / 194015 = 0.619
+D. coherent: phi pairs in the mass window: 54, same-half 49 (0.907); mean weight of all 0.816, of the same-half ones 0.797; yield S = 38.72
+D. coherent: mean weight of the mass-window pairs per pt bin: 0.833 0.807 0.786 0.853
+D. coherent: mean weight of the mass-window pairs per y bin: 0.776 0.849 0.809
+E. coherent: toy maps: yield 38.72 nominal, mean of the toys 38.72, RMS 0.484 = 1.25% of the nominal (chain: 1.25%)
+E. coherent: uncertainty of the whole sample: map statistics 1.25%, method 2.87%, together 3.13%
+E. coherent: closure of the method for the windows 1.5, 2, 2.5 sigma: 0.9707 +- 0.0123, 0.9694 +- 0.0123, 0.9658 +- 0.0135
+E. coherent: phi vz against the luminous region, chi2/ndf 12.3/8 with the weight, 15.4/8 without
+
+B. incoherent: rho pairs of step 3: 297530, with a valid ZDC vertex 74802 (0.251)
+B. incoherent: TOF-matched among the valid: 44128 (0.590); calibration ZDC vertex = -66.4 + 8.381 * vz (raw units); resolution sigma 11.7 cm, window 23.4 cm
+B. incoherent: calibration fit chi2/ndf = 16.6/16
+B. incoherent: residual saved by the chain: sigma 11.7 cm, window 23.4 cm
+C. incoherent, all pairs
+   |vz+5| [cm]   pairs   TOF pairs   f_pairs   f_chance   f_TOF    in-time fraction    saved by the chain
+    0-5          12560      8782      0.694     0.484      0.711    0.926 +- 0.027       0.926 +- 0.027
+    5-10         11939      8324      0.701     0.470      0.716    0.940 +- 0.025       0.940 +- 0.025
+   10-15         10452      7112      0.691     0.449      0.713    0.916 +- 0.025       0.916 +- 0.025
+   15-20          8681      5874      0.680     0.418      0.713    0.887 +- 0.025       0.887 +- 0.025
+   20-25          6788      4410      0.671     0.380      0.716    0.866 +- 0.024       0.866 +- 0.024
+   25-30          5176      3194      0.641     0.340      0.704    0.826 +- 0.026       0.826 +- 0.026
+   30-35          3876      2215      0.607     0.297      0.699    0.771 +- 0.027       0.771 +- 0.027
+   35-40          2828      1429      0.558     0.253      0.683    0.710 +- 0.030       0.710 +- 0.030
+   40-45          2090       952      0.510     0.210      0.689    0.625 +- 0.030       0.625 +- 0.030
+C. incoherent, same-half pairs (the weight)
+   |vz+5| [cm]   pairs   TOF pairs   f_pairs   f_chance   f_TOF    in-time fraction    saved by the chain
+    0-5           8197      8782      0.696     0.484      0.711    0.934 +- 0.030       0.934 +- 0.030
+    5-10          7733      8324      0.692     0.470      0.716    0.903 +- 0.028       0.903 +- 0.028
+   10-15          6562      7112      0.680     0.449      0.713    0.875 +- 0.028       0.875 +- 0.028
+   15-20          5400      5874      0.669     0.417      0.713    0.849 +- 0.027       0.849 +- 0.027
+   20-25          4086      4410      0.650     0.380      0.716    0.803 +- 0.028       0.803 +- 0.028
+   25-30          3148      3194      0.609     0.338      0.704    0.738 +- 0.029       0.738 +- 0.029
+   30-35          2406      2215      0.557     0.295      0.699    0.649 +- 0.030       0.649 +- 0.030
+   35-40          1821      1429      0.488     0.251      0.683    0.549 +- 0.031       0.549 +- 0.031
+   40-45          1444       952      0.433     0.209      0.689    0.467 +- 0.031       0.467 +- 0.031
+C. incoherent, crossing / opposite-half pairs
+   |vz+5| [cm]   pairs   TOF pairs   f_pairs   f_chance   f_TOF    in-time fraction    saved by the chain
+    0-5           4363      8782      0.691     0.486      0.711    0.910 +- 0.037       0.910 +- 0.037
+    5-10          4206      8324      0.718     0.470      0.716    1.000 +- 0.035       1.000 +- 0.035
+   10-15          3890      7112      0.709     0.450      0.713    0.985 +- 0.034       0.985 +- 0.034
+   15-20          3281      5874      0.699     0.420      0.713    0.951 +- 0.033       0.951 +- 0.033
+   20-25          2702      4410      0.702     0.380      0.716    0.961 +- 0.033       0.961 +- 0.033
+   25-30          2028      3194      0.691     0.343      0.704    0.964 +- 0.036       0.964 +- 0.036
+   30-35          1470      2215      0.688     0.301      0.699    0.972 +- 0.039       0.972 +- 0.039
+   35-40          1007      1429      0.684     0.256      0.683    1.000 +- 0.045       1.000 +- 0.045
+   40-45           646       952      0.681     0.214      0.689    0.983 +- 0.050       0.983 +- 0.050
+C. incoherent: largest difference between the in-time fraction recomputed here and the one saved by the chain: 0.000000
+C. incoherent: closure of the method 0.9675 +- 0.0123; weight in the first / last bin 0.934 / 0.467
+D. incoherent: same-half fraction of the rho pairs in the vertex window: 159106 / 260781 = 0.610
+D. incoherent: phi pairs in the mass window: 412, same-half 316 (0.767); mean weight of all 0.879, of the same-half ones 0.842; yield S = 319.92
+D. incoherent: mean weight of the mass-window pairs per pt bin: 0.874 0.900 0.878 0.863 0.884 0.895 0.856
+D. incoherent: mean weight of the mass-window pairs per y bin: 0.835 0.897 0.903 0.904 0.865
+E. incoherent: toy maps: yield 319.92 nominal, mean of the toys 319.86, RMS 3.163 = 0.99% of the nominal (chain: 0.99%)
+E. incoherent: uncertainty of the whole sample: map statistics 0.99%, method 2.54%, together 2.73%
+E. incoherent: closure of the method for the windows 1.5, 2, 2.5 sigma: 0.9679 +- 0.0121, 0.9675 +- 0.0123, 0.9648 +- 0.0137
+E. incoherent: phi vz against the luminous region, chi2/ndf 6.3/8 with the weight, 6.6/8 without

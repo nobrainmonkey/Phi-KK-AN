@@ -1,0 +1,20 @@
+# incoherent vertex efficiency from TOF-matched coherent di-pions, variation mass_narrow
+# vertex window -50 <= vz <= 40 cm
+mass fit: chi2/ndf=80.1/86 M_rho=0.7755 G_rho=0.1501 B/A=-0.739 C/A=0.285 M_w=0.7834 G_w=0.0164 phi=1.37 | window 0.60-0.95: ULS=68915 LS=578 f_p=3325 purity=0.9434
+vx: mean=-0.3322+-0.0015 sigma1=0.2929+-0.0019 sigma2=1.034+-0.009 w2=0.268 chi2/ndf=664/235
+vy: mean=-0.3545+-0.0016 sigma1=0.2908+-0.0020 sigma2=1.035+-0.009 w2=0.281 chi2/ndf=833/235
+
+# double-Gaussian vz fits; fractions inside -50 <= vz <= 40 cm
+# fit                          mu1    sigma1       mu2    sigma2       w2   chi2/ndf  f_narrow    f_both   f_count
+vz_pion_fit_uls            -5.4261   18.6193   -2.4604   33.9459  0.15059   108.6/65  0.984317  0.958641  0.957629
+vz_pion_fit_sub            -5.4442   18.3686   -2.9498   32.0793  0.18078    85.4/69  0.985679  0.959065  0.958719
+vz_pion_fit_vr3_uls        -5.4641   18.4043   -2.7721   31.9910  0.17515    64.2/54  0.985487  0.959909  0.959557
+vz_pion_fit_vr3_sub        -5.4580   18.3668   -2.8923   31.7312  0.18036    62.4/55  0.985687  0.959941  0.959631
+
+# in-time luminous region (vz_pion_fit_sub: ULS - LS, no Vr cut)
+lum_mu1    = -5.444212 cm
+lum_sigma1 = 18.368594 cm
+lum_mu2    = -2.949751 cm
+lum_sigma2 = 32.079252 cm
+lum_w2     = 0.180779
+eps_vz     = 0.959065 +- 0.001437   (f_both; +- = largest difference among f_both, f_count of the four fits)

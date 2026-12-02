@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out-of-Time Pileup in UPC φ</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --backdrop: #161a21;
+    --navy: #1f3a5f;
+    --intime: #1e8449;
+    --pileup: #c0392b;
+    --accent: #2c6fb3;
+    --chance: #2341a8;
+    --soft: #f4f6f9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--backdrop); overflow: hidden;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+  #deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; flex: none; }
+  .slide { position: absolute; inset: 0; background: var(--paper); display: none; padding: 46px 64px 54px;
+    border-radius: 6px; overflow: hidden; }
+  .slide.active { display: flex; flex-direction: column; }
+
+  /* Header */
+  .tag { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  h1 { font-size: 46px; line-height: 1.12; margin: 0 0 18px; color: #fff; font-weight: 700; }
+  h2 { font-size: 34px; line-height: 1.15; margin: 0 0 22px; color: var(--navy); font-weight: 700; }
+  h3 { font-size: 21px; margin: 0 0 8px; color: var(--navy); }
+  p, li { font-size: 21px; line-height: 1.42; }
+  ul { margin: 0; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  li::marker { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .small { font-size: 16px; line-height: 1.4; }
+  .tiny { font-size: 14px; line-height: 1.35; color: var(--muted); }
+  b.it { color: var(--intime); } b.pu { color: var(--pileup); }
+  .mono { font-family: Menlo, Consolas, monospace; font-size: 17px; }
+
+  /* Layout helpers */
+  .row { display: flex; gap: 34px; flex: 1; min-height: 0; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .col.narrow { flex: 0 0 38%; }
+  .col.wide { flex: 0 0 60%; }
+  .center { align-items: center; justify-content: center; }
+  .fig { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  .figbox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .cap { font-size: 15px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+  /* Callouts and cards */
+  .callout { border-left: 5px solid var(--pileup); background: #fbefed; padding: 14px 18px; border-radius: 4px;
+    font-size: 21px; line-height: 1.4; margin-top: 14px; }
+  .callout.blue { border-color: var(--accent); background: #eef4fb; }
+  .callout.green { border-color: var(--intime); background: #edf7f0; }
+  .cards { display: flex; gap: 18px; margin-top: 8px; }
+  .card { flex: 1; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card h3 { font-size: 19px; }
+  .card p { font-size: 17px; margin: 0; line-height: 1.4; }
+  .eq { font-size: 26px; text-align: center; margin: 14px 0; font-family: "Times New Roman", Times, serif; }
+  .eq i { font-style: italic; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--soft); }
+  table { border-collapse: collapse; font-size: 18px; width: 100%; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+  th { color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--navy); }
+  td:first-child, th:first-child { text-align: left; }
+  code.recipe { display: block; background: #1e2430; color: #e8ecf3; border-radius: 8px; padding: 16px 20px;
+    font-family: Menlo, Consolas, monospace; font-size: 15px; line-height: 1.55; white-space: pre; overflow: hidden; }
+  code.recipe .c { color: #8fa1bd; } code.recipe .k { color: #f0b46a; }
+
+  /* Dark slides */
+  .slide.dark { background: radial-gradient(ellipse at 30% 20%, #26354f 0%, #121823 70%); color: #e8ecf3; }
+  .slide.dark h2 { color: #fff; }
+  .slide.dark .tag { color: #8fb8e8; }
+  .slide.dark p, .slide.dark li { color: #d7dde8; }
+  .slide.title { justify-content: center; padding-left: 90px; }
+  .subtitle { font-size: 25px; color: #c9d3e3; margin: 0 0 34px; max-width: 900px; line-height: 1.35; }
+  .meta { font-size: 19px; color: #9fb0c8; line-height: 1.6; }
+
+  /* Roadmap */
+  .roadmap { display: flex; gap: 14px; margin-top: 18px; }
+  .step { flex: 1; border-radius: 10px; padding: 18px 16px; background: #fff; border: 2px solid var(--line); position: relative; }
+  .step .n { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+  .step h3 { font-size: 20px; margin: 6px 0 8px; }
+  .step p { font-size: 16px; margin: 0; color: var(--muted); line-height: 1.4; }
+  .slide.dark .step { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.20); }
+  .slide.dark .step h3 { color: #fff; }
+  .slide.dark .step p { color: #c9d3e3; }
+  .slide.dark .step .n { color: #8fb8e8; }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%);
+    color: var(--accent); font-size: 22px; font-weight: 700; }
+
+  /* Footer and controls */
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between;
+    font-size: 13px; color: #9aa3b2; }
+  .slide.dark .foot { color: #7f8ba0; }
+  #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--accent); transition: width .25s; }
+  #hint { position: fixed; right: 14px; bottom: 10px; font-size: 12px; color: #6b7487; }
+  /* Visualizer embedded on its slide: large frame, small text */
+  .slide.embed { padding: 20px 28px 32px; }
+  .embed-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
+  .embed-head h2 { margin: 0; font-size: 28px; }
+  .embed-head .tag { margin-bottom: 2px; font-size: 13px; }
+  .embed-frame { flex: 1; min-height: 0; border-radius: 8px; overflow: hidden; background: #0b0e14; }
+  .embed-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .embed-notes { font-size: 13px; color: var(--muted); margin: 7px 0 0; line-height: 1.3; }
+  .slide.embed .foot { bottom: 9px; left: 28px; right: 28px; }
+  button.mini { padding: 7px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--soft);
+    color: var(--navy); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  button.mini:hover { background: #e7edf6; }
+
+  /* Visualizer: launch button on the slide, full-window overlay outside the scaled stage */
+  .launch { display: flex; align-items: center; gap: 20px; padding: 26px 34px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg, #1f3a5f, #2c6fb3); color: #fff; font-size: 24px; text-align: left;
+    cursor: pointer; box-shadow: 0 10px 30px rgba(31,58,95,.35); font-family: inherit; }
+  .launch:hover { filter: brightness(1.1); }
+  .launch-icon { font-size: 34px; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.18);
+    display: flex; align-items: center; justify-content: center; padding-left: 5px; }
+  .launch-sub { font-size: 17px; color: #c9d8ec; }
+  #viz { position: fixed; inset: 0; z-index: 50; background: #000; }
+  #viz[hidden] { display: none; }
+  #viz iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #vizClose { position: fixed; top: 12px; right: 12px; z-index: 51; padding: 9px 16px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(20,24,32,.85); color: #fff; font-size: 15px;
+    cursor: pointer; font-family: inherit; }
+  a { color: var(--accent); }
+  .slide.dark a { color: #8fb8e8; }
+
+  @media print {
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #deck { position: static; display: block; }
+    #stage { transform: none !important; width: auto; height: auto; }
+    .slide { display: flex !important; flex-direction: column; position: relative; width: 1280px; height: 720px;
+      page-break-after: always; border-radius: 0; }
+    #progress, #hint, #viz { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="deck"><div id="stage">
+
+<!-- 1. Title -->
+<section class="slide dark title">
+  <div class="tag">STAR UPC · φ → K⁺K⁻ analysis</div>
+  <h1>Out-of-time pileup in UPC φ → K⁺K⁻</h1>
+  <p class="subtitle">Showing it is there, measuring it with coherent ρ⁰ → π⁺π⁻ using the TOF and ZDC, and correcting the φ pair by pair</p>
+  <p class="meta">Run-19 Au+Au, √s<sub>NN</sub> = 200 GeV, zdcmb trigger<br>Xihe Han · November 2026</p>
+  <div class="foot"><span></span><span>← → to navigate</span></div>
+</section>
+
+<!-- 2. The problem -->
+<section class="slide">
+  <div class="tag">The problem</div>
+  <h2>Our kaons never reach a fast detector</h2>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li>The TPC is <b>slow</b>: electrons drift up to 210 cm at 5.45 cm/μs, about <b>40 μs</b>, or roughly <b>375 RHIC bunch crossings</b> (107 ns apart).</li>
+        <li>Tracks from any collision in that window land in the same TPC frame: <b class="pu">out-of-time (OOT) pileup</b>.</li>
+        <li>The usual cure is a <b>fast detector</b> (TOF, BEMC) that only sees the triggered crossing: keep tracks with a hit there.</li>
+        <li>Our decay kaons are soft (p ≲ 0.3 GeV/c) and curl up before the TOF at r ≈ 2.1 m: <b>0 of 60</b> coherent φ mass-window pairs have a TOF-matched kaon.</li>
+      </ul>
+      <div class="callout">No per-pair veto is possible. The pileup has to be <b>measured</b> and <b>corrected statistically</b>.</div>
+    </div>
+    <div class="col center">
+      <svg viewBox="0 0 560 330" width="100%">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker>
+        </defs>
+        <rect x="40" y="120" width="480" height="70" rx="6" fill="#eef4fb" stroke="#2c6fb3" stroke-width="1.5"/>
+        <text x="280" y="108" text-anchor="middle" font-size="16" fill="#2c6fb3" font-weight="700">TPC readout: collisions within ±40 μs (~375 crossings each side)</text>
+        <line x1="20" y1="215" x2="545" y2="215" stroke="#5b6475" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="545" y="238" text-anchor="end" font-size="14" fill="#5b6475">time</text>
+        <g stroke="#9aa3b2" stroke-width="1">
+          <line x1="46" y1="209" x2="46" y2="221"/><line x1="58" y1="209" x2="58" y2="221"/><line x1="70" y1="209" x2="70" y2="221"/><line x1="82" y1="209" x2="82" y2="221"/><line x1="94" y1="209" x2="94" y2="221"/><line x1="106" y1="209" x2="106" y2="221"/><line x1="118" y1="209" x2="118" y2="221"/><line x1="130" y1="209" x2="130" y2="221"/><line x1="142" y1="209" x2="142" y2="221"/><line x1="154" y1="209" x2="154" y2="221"/><line x1="166" y1="209" x2="166" y2="221"/><line x1="178" y1="209" x2="178" y2="221"/><line x1="190" y1="209" x2="190" y2="221"/><line x1="202" y1="209" x2="202" y2="221"/><line x1="214" y1="209" x2="214" y2="221"/><line x1="226" y1="209" x2="226" y2="221"/><line x1="238" y1="209" x2="238" y2="221"/><line x1="250" y1="209" x2="250" y2="221"/><line x1="262" y1="209" x2="262" y2="221"/><line x1="274" y1="209" x2="274" y2="221"/><line x1="286" y1="209" x2="286" y2="221"/><line x1="298" y1="209" x2="298" y2="221"/><line x1="310" y1="209" x2="310" y2="221"/><line x1="322" y1="209" x2="322" y2="221"/><line x1="334" y1="209" x2="334" y2="221"/><line x1="346" y1="209" x2="346" y2="221"/><line x1="358" y1="209" x2="358" y2="221"/><line x1="370" y1="209" x2="370" y2="221"/><line x1="382" y1="209" x2="382" y2="221"/><line x1="394" y1="209" x2="394" y2="221"/><line x1="406" y1="209" x2="406" y2="221"/><line x1="418" y1="209" x2="418" y2="221"/><line x1="430" y1="209" x2="430" y2="221"/><line x1="442" y1="209" x2="442" y2="221"/><line x1="454" y1="209" x2="454" y2="221"/><line x1="466" y1="209" x2="466" y2="221"/><line x1="478" y1="209" x2="478" y2="221"/><line x1="490" y1="209" x2="490" y2="221"/><line x1="502" y1="209" x2="502" y2="221"/><line x1="514" y1="209" x2="514" y2="221"/>
+        </g>
+        <text x="46" y="246" font-size="13" fill="#9aa3b2">bunch crossings, 107 ns apart (schematic)</text>
+        <rect x="276" y="128" width="8" height="54" fill="#1e8449"/>
+        <circle cx="280" cy="215" r="8" fill="#1e8449"/>
+        <text x="280" y="275" text-anchor="middle" font-size="15" fill="#1e8449" font-weight="700">trigger t₀ (ZDC coincidence)</text>
+        <text x="292" y="146" font-size="13" fill="#1e8449" font-weight="700">TOF / BEMC gate:</text>
+        <text x="292" y="162" font-size="13" fill="#1e8449">one crossing</text>
+        <g fill="#c0392b">
+          <circle cx="94" cy="215" r="7"/><circle cx="178" cy="215" r="7"/><circle cx="394" cy="215" r="7"/><circle cx="478" cy="215" r="7"/>
+        </g>
+        <text x="136" y="196" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="700">earlier collisions</text>
+        <text x="436" y="196" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="700">later collisions</text>
+        <text x="280" y="302" text-anchor="middle" font-size="15" fill="#5b6475">All of them leave tracks in the TPC frame;</text>
+        <text x="280" y="322" text-anchor="middle" font-size="15" fill="#5b6475">only a fast detector knows which crossing fired.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>Out-of-time pileup in UPC φ</span><span class="num"></span></div>
+</section>
+
+<!-- 3. What pileup looks like in the TPC -->
+<section class="slide">
+  <div class="tag">The problem</div>
+  <h2>A pileup pair is real, but reconstructed at the wrong v<sub>z</sub></h2>
+  <div class="row" style="flex-direction:column; gap:10px">
+    <div class="cards">
+      <div class="card"><h3>z comes from drift time</h3><p>Hit z is measured from the arrival time relative to the trigger t₀. A collision Δt away is shifted by <b>v<sub>d</sub>Δt</b> (0.58 cm per crossing).</p></div>
+      <div class="card"><h3>Opposite in the two halves</h3><p>Electrons drift to the east endcap in the east half and to the west endcap in the west half, so the two halves shift in <b>opposite</b> directions.</p></div>
+      <div class="card"><h3>Consequence</h3><p>A two-track OOT pair can survive as a good-looking vertex at a fake v<sub>z</sub>, spread over the whole TPC length.</p></div>
+    </div>
+    <div class="figbox">
+      <svg viewBox="0 18 900 345" width="100%" height="100%">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2c6fb3"/></marker>
+        </defs>
+        <!-- three panels: x offsets 0, 300, 600 -->
+        <g id="p1">
+          <rect x="20" y="40" width="240" height="210" fill="#f7f9fc" stroke="#9aa3b2"/>
+          <line x1="140" y1="40" x2="140" y2="250" stroke="#2c6fb3" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="10" y1="250" x2="270" y2="250" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="20" y1="205" x2="260" y2="205" stroke="#d0d5de" stroke-dasharray="3 3"/>
+          <text x="80" y="32" text-anchor="middle" font-size="13" fill="#2c6fb3">← drift (east)</text>
+          <text x="200" y="32" text-anchor="middle" font-size="13" fill="#2c6fb3">(west) drift →</text>
+          <line x1="151" y1="250" x2="208" y2="70" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="151" y1="250" x2="243" y2="115" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="188" y1="205" x2="231" y2="70" stroke="#c0392b" stroke-width="3"/>
+          <line x1="205" y1="205" x2="258" y2="127" stroke="#c0392b" stroke-width="3" />
+          <line x1="174" y1="250" x2="188" y2="205" stroke="#c0392b" stroke-width="2" stroke-dasharray="2 3"/>
+          <line x1="174" y1="250" x2="205" y2="205" stroke="#c0392b" stroke-width="2" stroke-dasharray="2 3"/>
+          <circle cx="151" cy="250" r="5" fill="#9aa3b2"/>
+          <circle cx="174" cy="250" r="6" fill="#c0392b"/>
+          <line x1="153" y1="262" x2="172" y2="262" stroke="#c0392b" stroke-width="1.5" marker-end="url(#ah)"/>
+          <text x="140" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">Both tracks in one half</text>
+          <text x="140" y="310" text-anchor="middle" font-size="14" fill="#5b6475">whole pair shifts together:</text>
+          <text x="140" y="327" text-anchor="middle" font-size="14" fill="#5b6475">survives at a fake v<tspan baseline-shift="sub" font-size="10">z</tspan></text>
+        </g>
+        <g transform="translate(300,0)">
+          <rect x="20" y="40" width="240" height="210" fill="#f7f9fc" stroke="#9aa3b2"/>
+          <line x1="140" y1="40" x2="140" y2="250" stroke="#2c6fb3" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="10" y1="250" x2="270" y2="250" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="20" y1="205" x2="260" y2="205" stroke="#d0d5de" stroke-dasharray="3 3"/>
+          <text x="80" y="32" text-anchor="middle" font-size="13" fill="#2c6fb3">← drift (east)</text>
+          <text x="200" y="32" text-anchor="middle" font-size="13" fill="#2c6fb3">(west) drift →</text>
+          <line x1="174" y1="250" x2="111" y2="70" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="175" y1="205" x2="157" y2="152" stroke="#c0392b" stroke-width="3"/>
+          <line x1="123" y1="152" x2="94" y2="70" stroke="#c0392b" stroke-width="3"/>
+          <line x1="123" y1="140" x2="157" y2="140" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="123" y1="134" x2="123" y2="146" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="157" y1="134" x2="157" y2="146" stroke="#1d2433" stroke-width="1.5"/>
+          <text x="166" y="128" font-size="14" font-weight="700" fill="#1d2433">gap 2v<tspan baseline-shift="sub" font-size="10">d</tspan>|Δt|</text>
+          <circle cx="174" cy="250" r="5" fill="#9aa3b2"/>
+          <text x="140" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#1e8449">Track crosses the membrane</text>
+          <text x="140" y="310" text-anchor="middle" font-size="14" fill="#5b6475">the two halves shift apart:</text>
+          <text x="140" y="327" text-anchor="middle" font-size="14" fill="#5b6475">track broken, not reconstructed</text>
+        </g>
+        <g transform="translate(600,0)">
+          <rect x="20" y="40" width="240" height="210" fill="#f7f9fc" stroke="#9aa3b2"/>
+          <line x1="140" y1="40" x2="140" y2="250" stroke="#2c6fb3" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="10" y1="250" x2="270" y2="250" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="20" y1="205" x2="260" y2="205" stroke="#d0d5de" stroke-dasharray="3 3"/>
+          <text x="80" y="32" text-anchor="middle" font-size="13" fill="#2c6fb3">← drift (east)</text>
+          <text x="200" y="32" text-anchor="middle" font-size="13" fill="#2c6fb3">(west) drift →</text>
+          <line x1="143" y1="250" x2="220" y2="70" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="143" y1="250" x2="66" y2="70" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="179" y1="205" x2="237" y2="70" stroke="#c0392b" stroke-width="3"/>
+          <line x1="106" y1="205" x2="49" y2="70" stroke="#c0392b" stroke-width="3"/>
+          <line x1="160" y1="250" x2="179" y2="205" stroke="#c0392b" stroke-width="2" stroke-dasharray="2 3"/>
+          <line x1="126" y1="250" x2="106" y2="205" stroke="#c0392b" stroke-width="2" stroke-dasharray="2 3"/>
+          <circle cx="160" cy="250" r="5" fill="#c0392b"/><circle cx="126" cy="250" r="5" fill="#c0392b"/>
+          <line x1="126" y1="263" x2="160" y2="263" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="126" y1="257" x2="126" y2="269" stroke="#1d2433" stroke-width="1.5"/>
+          <line x1="160" y1="257" x2="160" y2="269" stroke="#1d2433" stroke-width="1.5"/>
+          <text x="140" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#1e8449">One track in each half</text>
+          <text x="140" y="310" text-anchor="middle" font-size="14" fill="#5b6475">back-projections split by 2v<tspan baseline-shift="sub" font-size="10">d</tspan>|Δt|:</text>
+          <text x="140" y="327" text-anchor="middle" font-size="14" fill="#5b6475">no common vertex</text>
+        </g>
+        <g font-size="13" fill="#5b6475">
+          <line x1="20" y1="350" x2="44" y2="350" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 4"/><text x="50" y="354">true path</text>
+          <line x1="140" y1="350" x2="164" y2="350" stroke="#c0392b" stroke-width="3"/><text x="170" y="354">reconstructed (hits)</text>
+          <line x1="330" y1="350" x2="354" y2="350" stroke="#2c6fb3" stroke-width="2" stroke-dasharray="6 4"/><text x="360" y="354">central membrane, z = 0</text>
+          <text x="560" y="354">side view: z horizontal, r vertical, beamline at bottom</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>Animated version: <a href="https://star-tpc-pileup.vercel.app/" target="_blank">star-tpc-pileup.vercel.app</a> (scenes 3–6)</span><span class="num"></span></div>
+</section>
+
+<!-- 4. Interactive visualizer -->
+<section class="slide noclick embed">
+  <div class="embed-head">
+    <div><div class="tag">The problem · interactive</div><h2>See it in 3D: STAR TPC pileup visualizer</h2></div>
+    <div style="display:flex; align-items:center; gap:14px">
+      <a class="tiny" href="https://star-tpc-pileup.vercel.app/" target="_blank">star-tpc-pileup.vercel.app</a>
+      <button class="mini" id="vizOpen" type="button">⤢ Full window</button>
+    </div>
+  </div>
+  <div class="embed-frame"><iframe data-src="https://star-tpc-pileup.vercel.app/" title="STAR TPC pileup 3D visualizer" allow="fullscreen"></iframe></div>
+  <p class="embed-notes">Scenes: <b>3</b> OOT pileup &amp; v<sub>z</sub> smearing · <b>4</b> same or opposite sides · <b>5</b> CM crossing · <b>6</b> E–W matching ·
+    <b>7</b> TOF veto · <b>8</b> pair rapidity &nbsp;|&nbsp; click outside the app, then ← → for the slides</p>
+  <div class="foot"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 5. Why it matters at 3 kHz -->
+<section class="slide">
+  <div class="tag">The problem</div>
+  <h2>Why it matters even at a ~3 kHz ZDC rate</h2>
+  <div class="row">
+    <div class="col">
+      <div class="cards" style="flex-direction:column; gap:16px">
+        <div class="card" style="border-left:5px solid var(--intime)"><h3>An in-time pair needs the trigger</h3><p>It must come with the ZDC coincidence (mutual Coulomb excitation, XnXn) that fired zdcmb, a small fraction of all coherent production.</p></div>
+        <div class="card" style="border-left:5px solid var(--pileup)"><h3>A pileup pair needs nothing</h3><p>Any ρ or φ produced in any of the ~375 crossings within the drift time can land in the frame, with or without neutrons.</p></div>
+        <div class="card" style="border-left:5px solid var(--accent)"><h3>So pileup is enhanced</h3><p>Pileup per in-time pair scales with luminosity × drift window ÷ P(XnXn). It is not negligible at ⟨R<sub>ZDC</sub>⟩ ≈ 3.1 kHz.</p></div>
+      </div>
+    </div>
+    <div class="col">
+      <h3>The plan of this talk</h3>
+      <div class="box" style="font-size:19px; line-height:1.55">
+        <b>1.</b> Show the evidence for pileup<br>
+        <b>2.</b> Use the TOF and the ZDC to gauge it, with coherent ρ⁰ → π⁺π⁻<br>
+        <b>3.</b> Extract the in-time fraction of pairs<br>
+        <b>4.</b> Separate crossing / opposite-half pairs from same-half pairs<br>
+        <b>5.</b> Apply the ρ⁰ map to the φ, pair by pair
+      </div>
+      <div class="callout blue">ρ⁰ is the ideal calibration sample: same production, same trigger, ~10³× the statistics, and its pions <b>do</b> reach the TOF.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Out-of-time pileup in UPC φ</span><span class="num"></span></div>
+</section>
+
+<!-- 6. Section: evidence -->
+<section class="slide dark title">
+  <div class="tag">Part 1</div>
+  <h1>Evidence for pileup</h1>
+  <p class="subtitle">The φ vertex distribution is too wide, and a pileup-enriched ρ⁰ sample shows where the extra width comes from.</p>
+  <div class="foot"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 7. Evidence 1: phi vz -->
+<section class="slide">
+  <div class="tag">1 · Evidence</div>
+  <h2>The φ vertex distribution is too wide</h2>
+  <div class="figbox" style="flex:0 0 330px"><img class="fig" src="figures/phi_vz.png" alt="phi vz"></div>
+  <div class="row" style="margin-top:14px">
+    <div class="col">
+      <table>
+        <tr><th>sample (|v<sub>z</sub>| ≤ 100 cm)</th><th>Gaussian σ</th><th>rms</th></tr>
+        <tr><td>coherent φ, mass window</td><td><b class="pu">33 ± 3 cm</b></td><td>33.0 cm</td></tr>
+        <tr><td>incoherent φ, mass window</td><td><b class="pu">25 ± 1 cm</b></td><td>24.4 cm</td></tr>
+        <tr><td>in-time ρ⁰ (TOF-matched)</td><td><b class="it">20.6 cm</b></td><td></td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="callout">In-time φ should be <b>narrower</b> than ρ⁰, not wider: the φ acceptance falls with |v<sub>z</sub>| (MC efficiency 0.009 at the centre, 0.002 at ±100 cm), which predicts σ ≈ 19 cm.</div>
+    </div>
+  </div>
+  <div class="foot"><span>phi_vz.C</span><span class="num"></span></div>
+</section>
+
+<!-- 8. Evidence 2: rho TOF vs no TOF -->
+<section class="slide">
+  <div class="tag">1 · Evidence</div>
+  <h2>ρ⁰ without a TOF match is much wider</h2>
+  <div class="row">
+    <div class="col narrow">
+      <ul>
+        <li>Split ρ⁰ → π⁺π⁻ by whether a pion has a TOF hit. The TOF only sees the triggered crossing, so <b class="it">TOF-matched = in time</b>; pileup can only be in the <b class="pu">no-TOF</b> sample.</li>
+        <li>Both samples require <b>|η| &lt; 0.5, p<sub>T</sub> &gt; 0.2 GeV/c</b> per track, so every track reaches the TOF from any v<sub>z</sub>: geometry cannot explain a difference.</li>
+        <li>TOF-matched: σ = <b class="it">20.6 cm</b>, 4.6% of pairs outside |v<sub>z</sub>+5| ≤ 45 cm.</li>
+        <li>No TOF: σ = <b class="pu">31.3 cm</b> in the core, plus a flat plateau to ±100 cm: <b class="pu">33%</b> outside the window. The ratio reaches ~50 at the edges.</li>
+      </ul>
+    </div>
+    <div class="col figbox"><img class="fig" src="figures/tof_vz.png" alt="tof vz"></div>
+  </div>
+  <div class="foot"><span>tof_vz.C · normalized in |v<sub>z</sub>+5| &lt; 20 cm</span><span class="num"></span></div>
+</section>
+
+<!-- 9. Evidence 3: rate dependence of the no-TOF / TOF ratios -->
+<section class="slide">
+  <div class="tag">1 · Evidence</div>
+  <h2>The no-TOF excess grows with luminosity</h2>
+  <div class="row">
+    <div class="col figbox" style="flex:0 0 55%"><img class="fig" src="figures/rate_dep.png" alt="no-TOF / TOF ratios vs ZDC rate"></div>
+    <div class="col">
+      <p style="margin-top:0">Ratio of no-TOF to TOF-matched ρ⁰ pairs in bins of the ZDC coincidence rate R, with a straight-line fit:</p>
+      <table>
+        <tr><th>ratio</th><th>fit [R in kHz]</th><th>χ²/ndf</th></tr>
+        <tr><td>R<sub>core</sub>, |v<sub>z</sub>+5| &lt; 20 cm</td><td>0.12 + <b>0.015</b> R</td><td>2.9/2</td></tr>
+        <tr><td>R<sub>tail</sub>, |v<sub>z</sub>+5| &gt; 50 cm</td><td>−1.70 + <b class="pu">1.47</b> R</td><td>14.5/2</td></tr>
+      </table>
+      <ul class="small" style="margin-top:14px">
+        <li class="small"><b>Core</b>: nearly flat (slope 0.015 ± 0.004 /kHz). Inside the luminous region the no-TOF pairs are mostly in-time pairs that missed the TOF, a constant efficiency.</li>
+        <li class="small"><b>Tails</b>: rises 3.4× from 2 to 4 kHz, a slope ~100× the core one (1.47 ± 0.15 /kHz).</li>
+      </ul>
+      <div class="callout" style="font-size:19px">Outside the luminous region the no-TOF excess grows with luminosity, as out-of-time pileup must.</div>
+      <p class="tiny" style="margin-top:10px">Not a perfect line: the in-time (TOF) tail itself shrinks at high rate (next slide), which steepens R<sub>tail</sub>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>rate_dep.C · same selection as the TOF vs no-TOF v<sub>z</sub> plot</span><span class="num"></span></div>
+</section>
+
+<!-- 10. Evidence 4: at every rate -->
+<section class="slide">
+  <div class="tag">1 · Evidence</div>
+  <h2>…and the plateau is there at every luminosity</h2>
+  <div class="row">
+    <div class="col figbox"><img class="fig" src="figures/rate_dep_frac.png" alt="rate dependence"></div>
+    <div class="col narrow">
+      <p style="margin-top:0">Tail / core fraction (|v<sub>z</sub>+5| &gt; 50 over &lt; 20 cm) in bins of the ZDC coincidence rate:</p>
+      <table>
+        <tr><th>rate [kHz]</th><th>TOF</th><th>no TOF</th></tr>
+        <tr><td>1.5–2.5</td><td>0.072</td><td>0.66</td></tr>
+        <tr><td>2.5–3.0</td><td>0.070</td><td>0.85</td></tr>
+        <tr><td>3.0–3.5</td><td>0.038</td><td>0.77</td></tr>
+        <tr><td>3.5–4.5</td><td>0.030</td><td>0.77</td></tr>
+      </table>
+      <ul class="small" style="margin-top:14px">
+        <li class="small">No-TOF tail is <b>10–25×</b> the in-time tail in every rate bin.</li>
+        <li class="small">The in-time tail itself narrows above 3 kHz (beam conditions), which is why R<sub>tail</sub> bends upward. The per-run ZDC-vertex measurement (next part) is the cleaner rate test.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>rate_dep.C</span><span class="num"></span></div>
+</section>
+
+<!-- 10. Section: TOF and ZDC -->
+<section class="slide dark title">
+  <div class="tag">Part 2</div>
+  <h1>Two clocks: the TOF and the ZDC</h1>
+  <p class="subtitle">The TOF gives an in-time reference sample. The ZDC says where the collision that fired the trigger happened, for every event.</p>
+  <div class="foot"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 11. ZDC vertex vs TPC vz -->
+<section class="slide">
+  <div class="tag">2 · TOF and ZDC</div>
+  <h2>In-time pairs follow the ZDC vertex; pileup pairs do not</h2>
+  <div class="figbox" style="flex:0 0 330px"><img class="fig" src="figures/itf_1.png" alt="ZDC vertex vs TPC vz"></div>
+  <div class="cards" style="margin-top:14px">
+    <div class="card"><h3>ZDC vertex</h3><p>From the east–west timing of the ZDC neutrons: the z of the <b>trigger</b> collision. Valid for ~35% of events, equally with and without TOF.</p></div>
+    <div class="card" style="border-left:5px solid var(--intime)"><h3>TOF-matched (left)</h3><p>On the diagonal: the TPC and the ZDC measure the same collision.</p></div>
+    <div class="card" style="border-left:5px solid var(--pileup)"><h3>No TOF (right)</h3><p>The same diagonal plus a <b>horizontal band</b>: the ZDC vertex sits in the luminous region while the pair is anywhere in v<sub>z</sub>. The pair did not come from the trigger collision.</p></div>
+  </div>
+  <div class="foot"><span>in_time_fraction.C, page 1 · coherent ρ⁰ (p<sub>T</sub> &lt; 0.1 GeV/c), log z</span><span class="num"></span></div>
+</section>
+
+<!-- 12. Calibration and window -->
+<section class="slide">
+  <div class="tag">2 · TOF and ZDC</div>
+  <h2>Calibrate the ZDC vertex with in-time pairs, then define "follows"</h2>
+  <div class="row">
+    <div class="col">
+      <div class="figbox"><img class="fig" src="figures/itf_2.png" alt="calibration"></div>
+      <p class="cap">TOF pairs: profile of the left panel, ZDC vertex = −68.0 + 8.85 v<sub>z</sub> (raw units ≈ mm)</p>
+    </div>
+    <div class="col">
+      <div class="figbox"><img class="fig" src="figures/itf_3.png" alt="residual"></div>
+      <p class="cap">Residual ZDC − TPC: core σ = 11.1 cm, so a pair <b>follows</b> if |residual| &lt; 2σ = 22 cm</p>
+    </div>
+  </div>
+  <div class="callout blue" style="margin-top:8px">The Gaussian is fitted to the core only (±40 cm): the ZDC tails are not Gaussian, and in-time pairs in them are counted by f<sub>TOF</sub> later.</div>
+  <div class="foot"><span>in_time_fraction.C, pages 2–3</span><span class="num"></span></div>
+</section>
+
+<!-- 13. Pass fraction vs vz -->
+<section class="slide">
+  <div class="tag">2 · TOF and ZDC</div>
+  <h2>Far from the centre, no-TOF pairs pass only by chance</h2>
+  <div class="row">
+    <div class="col figbox" style="flex:0 0 60%"><img class="fig" src="figures/itf_4.png" alt="pass fraction"></div>
+    <div class="col">
+      <p style="margin-top:0">Fraction of pairs whose ZDC vertex follows their TPC v<sub>z</sub>:</p>
+      <ul>
+        <li><b>TOF-matched</b>: ~0.75 everywhere, the ZDC's own pass rate for in-time pairs.</li>
+        <li><b class="pu">No TOF</b>: ~0.7 at the centre, then falls.</li>
+        <li><b style="color:var(--chance)">Random ZDC vertex</b> (from another event): the pass rate of a pair with an unrelated ZDC vertex, i.e. of pure pileup.</li>
+      </ul>
+      <div class="callout">Beyond |v<sub>z</sub>| ≈ 70 cm the no-TOF pairs pass no more often than a random ZDC vertex: they are essentially <b>all pileup</b>.</div>
+    </div>
+  </div>
+  <div class="foot"><span>in_time_fraction.C, page 4</span><span class="num"></span></div>
+</section>
+
+<!-- 14. Section: in-time fraction -->
+<section class="slide dark title">
+  <div class="tag">Part 3</div>
+  <h1>Extracting the in-time fraction</h1>
+  <p class="subtitle">Three pass rates per v<sub>z</sub> bin, one equation, one unknown.</p>
+  <div class="foot"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 15. The formula -->
+<section class="slide">
+  <div class="tag">3 · In-time fraction</div>
+  <h2>Solve for the in-time fraction x in each |v<sub>z</sub>+5| bin</h2>
+  <div class="row" style="flex:0 0 auto; gap:28px">
+    <div class="col">
+      <table>
+        <tr><th>pass rate</th><th>measured on</th><th>meaning</th></tr>
+        <tr><td>f<sub>TOF</sub></td><td>TOF-matched pairs</td><td>in-time pairs that pass</td></tr>
+        <tr><td>f<sub>chance</sub></td><td>pairs × random ZDC vertex</td><td>pileup pairs that pass by luck</td></tr>
+        <tr><td>f<sub>all</sub></td><td>all pairs</td><td>what we observe</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="eq" style="margin-top:0">f<sub>all</sub> = <i>x</i> · f<sub>TOF</sub> + (1 − <i>x</i>) · f<sub>chance</sub></div>
+      <div class="eq" style="color:var(--navy); margin-bottom:8px"><b><i>x</i> = (f<sub>all</sub> − f<sub>chance</sub>) / (f<sub>TOF</sub> − f<sub>chance</sub>)</b></div>
+      <div class="box small" style="padding:8px 14px">Example, |v<sub>z</sub>+5| = 40–50 cm: (0.507 − 0.177) / (0.746 − 0.177) = <b>0.58</b>. The naive f<sub>all</sub>/f<sub>TOF</sub> = 0.68 counts lucky pileup passes as in time.</div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px; gap:24px">
+    <div class="col figbox"><img class="fig" src="figures/itf_5.png" alt="pass rates"></div>
+    <div class="col figbox"><img class="fig" src="figures/itf_6.png" alt="in-time fraction"></div>
+  </div>
+  <div class="foot"><span>in_time_fraction.C, pages 5–6 · all coherent ρ⁰ pairs</span><span class="num"></span></div>
+</section>
+
+<!-- 16. Section: topology -->
+<section class="slide dark title">
+  <div class="tag">Part 4</div>
+  <h1>Which pairs can be pileup at all?</h1>
+  <p class="subtitle">The two TPC halves drift in opposite directions, so the vertex topology tells in-time pairs apart for free.</p>
+  <div class="foot"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 17. Topology rules -->
+<section class="slide">
+  <div class="tag">4 · Topology</div>
+  <h2>Crossing and opposite-half pairs cannot be pileup</h2>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li><b class="it">Membrane-crossing track</b>: torn apart by 2v<sub>d</sub>|Δt| at z = 0 (1.17 cm already for one crossing), so it is not reconstructed as one track.</li>
+        <li><b class="it">One track in each half</b>: the back-projections separate by 2v<sub>d</sub>|Δt| on the beamline, so the two tracks do not share a vertex.</li>
+        <li><b class="pu">Both tracks in one half</b>: the pair moves together and survives at a fake v<sub>z</sub>. Only these can be pileup.</li>
+      </ul>
+      <div class="box small" style="margin-top:10px">From the vertex counters, per pair:<br>
+        <span class="mono">sameHalf = !(n_cross_cm &gt; 0 || (n_west_only &gt; 0 &amp;&amp; n_east_only &gt; 0))</span></div>
+    </div>
+    <div class="col">
+      <div class="figbox"><img class="fig" src="figures/itf_7.png" alt="pass rates by topology"></div>
+      <p class="cap">Pass rates by topology: crossing / opposite pairs sit on f<sub>TOF</sub>; same-half pairs fall to the random level.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Animated: <a href="https://star-tpc-pileup.vercel.app/" target="_blank">star-tpc-pileup.vercel.app</a>, scenes "CM crossing" and "E–W matching"</span><span class="num"></span></div>
+</section>
+
+<!-- 18. Topology result -->
+<section class="slide">
+  <div class="tag">4 · Topology</div>
+  <h2>Measured: all the pileup is in same-half pairs</h2>
+  <div class="row">
+    <div class="col figbox" style="flex:0 0 56%"><img class="fig" src="figures/itf_8.png" alt="in-time by topology"></div>
+    <div class="col">
+      <table>
+        <tr><th>|v<sub>z</sub>+5| [cm]</th><th>same half</th><th>crossing / opposite</th></tr>
+        <tr><td>0–10</td><td>0.90 ± 0.02</td><td>0.98 ± 0.02</td></tr>
+        <tr><td>20–30</td><td>0.77 ± 0.02</td><td>0.99 ± 0.02</td></tr>
+        <tr><td>40–50</td><td>0.40 ± 0.02</td><td>1.01 ± 0.03</td></tr>
+        <tr><td>60–70</td><td>0.11 ± 0.02</td><td>1.06 ± 0.08</td></tr>
+        <tr><td>80–90</td><td>0.03 ± 0.01</td><td>0.85 ± 0.12</td></tr>
+      </table>
+      <div class="callout green">Crossing / opposite-half pairs are <b>in time</b> in every bin, as the drift argument predicts. Same-half pairs carry <b>all</b> the pileup: ~10% at the centre, almost all of it beyond 60 cm.</div>
+    </div>
+  </div>
+  <div class="foot"><span>in_time_fraction.C, page 8 · coherent ρ⁰</span><span class="num"></span></div>
+</section>
+
+<!-- 19. Section: plan -->
+<section class="slide dark title">
+  <div class="tag">Part 5</div>
+  <h1>Correcting the φ, pair by pair</h1>
+  <p class="subtitle">Measure the same-half in-time fraction with ρ⁰ in the analysis window, and give every φ pair a weight from its own v<sub>z</sub> and topology.</p>
+  <div class="foot"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 20. The map -->
+<section class="slide">
+  <div class="tag">5 · The plan</div>
+  <h2>The ρ⁰ map in the analysis window</h2>
+  <div class="row">
+    <div class="col figbox" style="flex:0 0 56%"><img class="fig" src="figures/pileup_map.png" alt="pileup map"></div>
+    <div class="col">
+      <ul>
+        <li>5 cm bins in |v<sub>z</sub>+5| ≤ 45 cm, the analysis vertex window.</li>
+        <li>Coherent (p<sub>T</sub> &lt; 0.1) and incoherent (0.3–0.9 GeV/c) ρ⁰ measured separately, each with its own ZDC calibration, then combined: they agree.</li>
+        <li><b class="pu">Same half</b>: 0.93 at the centre → 0.45 at 40–45 cm.</li>
+        <li><b>Crossing / opposite</b>: ≈ 1 in every bin.</li>
+        <li>All pairs: 0.92 → 0.63 (for files without the vertex counters).</li>
+      </ul>
+      <p class="tiny">Statistical error ≈ 0.03 per bin. No kinematic axis: a split by track direction moved the φ yields by 2–3%, taken as a systematic.</p>
+    </div>
+  </div>
+  <div class="foot"><span>pileup_map.C → pileup_map.root</span><span class="num"></span></div>
+</section>
+
+<!-- 21. Pair-by-pair weights -->
+<section class="slide">
+  <div class="tag">5 · The plan</div>
+  <h2>Every φ pair gets its own weight</h2>
+  <div class="row">
+    <div class="col">
+<code class="recipe"><span class="c">// for each φ candidate with |vz + 5| ≤ 45 cm</span>
+<span class="k">bool</span> sameHalf = !(nCrossCm &gt; 0 ||
+                 (nWestOnly &gt; 0 &amp;&amp; nEastOnly &gt; 0));
+<span class="k">double</span> w = sameHalf
+    ? hSame-&gt;GetBinContent(hSame-&gt;FindBin(fabs(vz + 5)))
+    : 1.0;    <span class="c">// crossing / opposite: always in time</span>
+
+<span class="c">// per pT or y bin</span>
+S_in-time = S_win × ⟨w⟩_window pairs</code>
+      <ul class="small" style="margin-top:14px">
+        <li class="small">w is the probability that this pair is in time; nobody knows <i>which</i> pairs are pileup, only how many.</li>
+        <li class="small">The MC needs no change: the embedding has no pileup, and ε<sub>Vz</sub> = 0.960 comes from in-time di-pions.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Why per pair, not one factor</h3>
+      <table>
+        <tr><th>same-half fraction</th><th>φ</th><th>ρ⁰</th></tr>
+        <tr><td>coherent</td><td><b>0.91</b></td><td>0.64</td></tr>
+        <tr><td>incoherent</td><td><b>0.77</b></td><td>0.58</td></tr>
+      </table>
+      <p class="small">The decay kaons go off together, so far more φ pairs are same-half than ρ⁰ pairs, and the mix changes with rapidity. A single ρ⁰ factor would under-correct the φ.</p>
+      <div class="callout blue small" style="font-size:18px">Preliminary corrections (new production): coherent <b>18.7%</b>, incoherent <b>13.6%</b>.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Same-half split vs all-pairs map: 18.7% vs 14.4% (coherent), 13.6% vs 12.4% (incoherent)</span><span class="num"></span></div>
+</section>
+
+<!-- 22. Per-y -->
+<section class="slide">
+  <div class="tag">5 · The plan</div>
+  <h2>The correction follows the pair topology in rapidity</h2>
+  <div class="row">
+    <div class="col figbox" style="flex:0 0 58%"><img class="fig" src="figures/phi_y_1.png" alt="phi pileup vs y"></div>
+    <div class="col">
+      <table>
+        <tr><th>incoherent y bin</th><th>same half</th><th>correction</th></tr>
+        <tr><td>[−0.5, −0.3)</td><td>0.97</td><td>17.7%</td></tr>
+        <tr><td>[−0.3, −0.1)</td><td>0.84</td><td>12.1%</td></tr>
+        <tr><td>[−0.1, 0.1)</td><td>0.43</td><td>10.7%</td></tr>
+        <tr><td>[0.1, 0.3)</td><td>0.61</td><td>11.6%</td></tr>
+        <tr><td>[0.3, 0.5)</td><td>0.94</td><td>14.5%</td></tr>
+      </table>
+      <ul class="small" style="margin-top:12px">
+        <li class="small">At central y the kaons often reach opposite halves (w = 1); at |y| &gt; 0.3 almost every pair is same-half.</li>
+        <li class="small">The independent v<sub>z</sub>-tail fraction (green) rises toward large |y| the same way.</li>
+        <li class="small">Coherent: 15% central, 19–23% outer bins.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>pileup_phi_y.C · mass-window pairs, |v<sub>z</sub>+5| ≤ 45 cm</span><span class="num"></span></div>
+</section>
+
+<!-- 23. Uncertainties -->
+<section class="slide">
+  <div class="tag">5 · The plan</div>
+  <h2>Uncertainties and cross-checks</h2>
+  <div class="row">
+    <div class="col">
+      <table>
+        <tr><th>source</th><th>coherent</th><th>incoherent</th></tr>
+        <tr><td>topology assumption (split vs all-pairs map)</td><td>4.3%</td><td>1.2%</td></tr>
+        <tr><td>map statistics (toys)</td><td>1.2%</td><td>1.2%</td></tr>
+        <tr><td>φ vs ρ⁰ mean ZDC rate</td><td>~1%</td><td>~1%</td></tr>
+        <tr><td>ZDC window 2σ → 3σ</td><td>0.4%</td><td>0.2%</td></tr>
+        <tr><td>coherent-only vs combined ρ⁰</td><td>0.2%</td><td>0.1%</td></tr>
+        <tr><td><b>total</b></td><td><b>≈ 4.6%</b></td><td><b>≈ 2.0%</b></td></tr>
+      </table>
+      <p class="tiny">For comparison, the statistical errors are ≈ 14% (coherent) and ≈ 6% (incoherent). Nearly fully correlated across bins: a normalization uncertainty.</p>
+    </div>
+    <div class="col">
+      <h3>Cross-checks</h3>
+      <ul class="small">
+        <li class="small"><b>φ's own ZDC vertex</b>: in-time fraction 0.96 ± 0.23 (coherent) vs 0.78 predicted. Consistent, but too few pairs to constrain.</li>
+        <li class="small"><b>v<sub>z</sub>-tail fraction vs y</b>: same shape as the predicted correction.</li>
+        <li class="small"><b>Per-run rate scaling</b>: pileup fraction vs run ZDC rate, to be redone with f<sub>TOF</sub> matched to each pair's v<sub>z</sub>.</li>
+        <li class="small"><b>|v<sub>z</sub>| ≤ 100 cm</b> vs the window, after weighting.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Out-of-time pileup in UPC φ</span><span class="num"></span></div>
+</section>
+
+<!-- 24. Summary -->
+<section class="slide dark">
+  <div class="tag">Summary</div>
+  <h2>From a problem to a correction</h2>
+  <div class="roadmap">
+    <div class="step"><div class="n">1 · EVIDENCE</div><h3>φ v<sub>z</sub> too wide</h3><p>σ = 33 / 25 cm vs 21 cm in time. No-TOF ρ⁰: 33% outside the window vs 4.6%.</p></div>
+    <div class="step"><div class="n">2 · TWO CLOCKS</div><h3>TOF and ZDC</h3><p>TOF = in-time reference. ZDC vertex = where the trigger collision was.</p></div>
+    <div class="step"><div class="n">3 · MEASURE</div><h3>In-time fraction</h3><p>x = (f<sub>all</sub> − f<sub>chance</sub>)/(f<sub>TOF</sub> − f<sub>chance</sub>), 0.92 at the centre → 0.58 at 45 cm.</p></div>
+    <div class="step"><div class="n">4 · TOPOLOGY</div><h3>Same half only</h3><p>Crossing / opposite pairs are in time; all pileup is in same-half pairs.</p></div>
+    <div class="step"><div class="n">5 · CORRECT</div><h3>Per-pair weights</h3><p>w = sameHalf ? map(|v<sub>z</sub>+5|) : 1. Coherent ~19%, incoherent ~14%.</p></div>
+  </div>
+  <p style="margin-top:34px; font-size:22px; color:#d7dde8">Next: rebuild the per-run rate check, fold the weights into the yield macros, and finalize the systematics.</p>
+  <div class="foot"><span>Visualizer: <a href="https://star-tpc-pileup.vercel.app/" target="_blank">star-tpc-pileup.vercel.app</a></span><span class="num"></span></div>
+</section>
+
+<!-- 25. Backup -->
+<section class="slide">
+  <div class="tag">Backup</div>
+  <h2>Incoherent rapidity before and after the correction</h2>
+  <div class="row" style="gap:24px">
+    <div class="col">
+      <div class="figbox"><img class="fig" src="figures/phi_y_3.png" alt="incoherent dS/dy, absolute"></div>
+      <p class="cap">Absolute dS<sub>win</sub>/dy, change per bin in red</p>
+    </div>
+    <div class="col">
+      <div class="figbox"><img class="fig" src="figures/phi_y_2.png" alt="incoherent shape, normalized"></div>
+      <p class="cap">Same, each normalized to unit area</p>
+    </div>
+  </div>
+  <div class="row" style="flex:0 0 auto; margin-top:10px; gap:24px">
+    <div class="col"><p class="small" style="margin:0">Each bin drops by <b class="pu">10.7–17.7%</b>; in total S<sub>win</sub> 251.9 → 217.7 (<b class="pu">−13.6%</b>). The largest changes are in the outer bins, where nearly every pair is same-half.</p></div>
+    <div class="col"><p class="small" style="margin:0">In shape, the edge bins come down by 1–5% and the inner ones rise by 1–3%, well inside the ~15% statistical errors: the correction is mostly a normalization.</p></div>
+  </div>
+  <div class="foot"><span>pileup_phi_y.C, pages 2–3</span><span class="num"></span></div>
+</section>
+
+</div></div>
+<div id="viz" hidden>
+  <button id="vizClose" type="button">× Back to slides</button>
+  <iframe id="vizFrame" title="STAR TPC pileup 3D visualizer" allow="fullscreen"></iframe>
+</div>
+<div id="progress"></div>
+<div id="hint">← → · Home / End · F fullscreen</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.98;
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, i) => el.classList.toggle('active', i === current));
+    // Embedded apps load the first time their slide is shown, not with the deck.
+    slides[current].querySelectorAll('iframe[data-src]').forEach((f) => {
+      if (!f.getAttribute('src')) f.setAttribute('src', f.dataset.src);
+    });
+    const num = slides[current].querySelector('.num');
+    if (num) num.textContent = (current + 1) + ' / ' + slides.length;
+    progress.style.width = (100 * (current + 1) / slides.length) + '%';
+    if (location.hash !== '#' + (current + 1)) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  // 3D visualizer: loaded on first use, shown full window above the slides.
+  const viz = document.getElementById('viz');
+  const vizFrame = document.getElementById('vizFrame');
+  function openViz() {
+    if (!vizFrame.getAttribute('src')) vizFrame.setAttribute('src', 'https://star-tpc-pileup.vercel.app/');
+    viz.hidden = false;
+    vizFrame.focus();
+  }
+  function closeViz() {
+    viz.hidden = true;
+    window.focus();
+  }
+  document.getElementById('vizOpen').addEventListener('click', openViz);
+  document.getElementById('vizClose').addEventListener('click', closeViz);
+
+  document.addEventListener('keydown', (e) => {
+    if (!viz.hidden) { if (e.key === 'Escape') closeViz(); return; }
+    if (['ArrowRight', 'PageDown', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); show(current + 1); }
+    else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+    }
+  });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('a, iframe, button')) return;
+    // On the embedded-app slide a click outside the app only takes the keyboard back.
+    if (slides[current].classList.contains('noclick')) { window.focus(); return; }
+    if (e.clientX > window.innerWidth / 2) show(current + 1); else show(current - 1);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const n = parseInt(location.hash.replace('#', ''), 10);
+    if (!isNaN(n) && n - 1 !== current) show(n - 1);
+  });
+  window.addEventListener('resize', fit);
+  fit();
+  const start = parseInt(location.hash.replace('#', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

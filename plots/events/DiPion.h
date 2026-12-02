@@ -122,12 +122,13 @@ void DrawSodingFit(TH1D* sub, TF1* fit, PlotStyle::Options opt, const std::vecto
   const double lo = fit->GetXmin(), hi = fit->GetXmax();
   struct Component { int term; TString label; int color; int style; };
   const Component components[kNTerms] = {
-    {kRhoBW, "#rho^{0} BW", PlotStyle::Color(0), 1},
-    {kRhoPiPi, "#rho^{0} interference #pi#pi", PlotStyle::Color(4), 2},
-    {kOmegaBW, "#omega BW", PlotStyle::Color(2), 1},
-    {kOmegaRho, "#omega interference #rho^{0}", TColor::GetColor("#E69F00"), 2},
-    {kOmegaPiPi, "#omega interference #pi#pi", PlotStyle::Color(5), 3},
-    {kNonRes, "Non-resonant #pi#pi", PlotStyle::Color(3), 2}};
+    // one colour per resonance, one line style per term: rho blue, omega green, non-resonant orange
+    {kRhoBW, "#rho^{0} BW", PlotStyle::Color(2), 1},
+    {kRhoPiPi, "#rho^{0} interference #pi#pi", PlotStyle::Color(2), 2},
+    {kOmegaBW, "#omega BW", PlotStyle::Color(3), 1},
+    {kOmegaRho, "#omega interference #rho^{0}", PlotStyle::Color(3), 2},
+    {kOmegaPiPi, "#omega interference #pi#pi", PlotStyle::Color(3), 3},
+    {kNonRes, "Non-resonant #pi#pi", PlotStyle::Color(4), 7}};
   std::vector<TF1*> parts;
   double ylow = 0;
   for (const Component& c : components) {
@@ -137,7 +138,7 @@ void DrawSodingFit(TH1D* sub, TF1* fit, PlotStyle::Options opt, const std::vecto
     part->SetNpx(1000);
     part->SetLineColor(c.color);
     part->SetLineStyle(c.style);
-    part->SetLineWidth(3);
+    part->SetLineWidth(2);
     ylow = std::min(ylow, part->GetMinimum(lo, hi));
     parts.push_back(part);
   }
@@ -145,7 +146,7 @@ void DrawSodingFit(TH1D* sub, TF1* fit, PlotStyle::Options opt, const std::vecto
   fp->SetParameters(fit->GetParameter(8), fit->GetParameter(9));
   fp->SetLineColor(kGray + 1);
   fp->SetLineStyle(9);
-  fp->SetLineWidth(3);
+  fp->SetLineWidth(2);
   ylow = std::min(ylow, std::min(fp->Eval(lo), fp->Eval(hi)));
   ylow *= 1.15;
 
@@ -156,6 +157,7 @@ void DrawSodingFit(TH1D* sub, TF1* fit, PlotStyle::Options opt, const std::vecto
   opt.legendX1 = 0.49;
   opt.legendX2 = 0.69;
   opt.legendTextSize = 0.027;
+  opt.markerSize = 0.8; // 2.5 MeV bins around the omega: large markers would merge
   double ymax = 0;
   for (int bin = 1; bin <= sub->GetNbinsX(); ++bin)
     ymax = std::max(ymax, sub->GetBinContent(bin) + sub->GetBinError(bin));
@@ -171,7 +173,7 @@ void DrawSodingFit(TH1D* sub, TF1* fit, PlotStyle::Options opt, const std::vecto
   fp->Draw("SAME");
   fit->SetNpx(1000);
   fit->SetLineColor(PlotStyle::Color(1));
-  fit->SetLineWidth(4);
+  fit->SetLineWidth(3);
   fit->Draw("SAME");
 
   TLegend* legend = nullptr;

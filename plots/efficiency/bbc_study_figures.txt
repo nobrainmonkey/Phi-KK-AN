@@ -1,0 +1,99 @@
+incoherent rho, ZDC East: fraction with ADC < 200: 0.160, 200-700: 0.229, >= 700: 0.611
+incoherent rho, ZDC West: fraction with ADC < 200: 0.156, 200-700: 0.216, >= 700: 0.628
+rho: fraction passing the veto against pair pT
+pT [GeV/c]       either side         both sides
+0.000 - 0.050   0.8257 +- 0.0022   0.9913 +- 0.0006
+0.050 - 0.100   0.8113 +- 0.0025   0.9890 +- 0.0007
+0.100 - 0.150   0.7695 +- 0.0070   0.9784 +- 0.0026
+0.150 - 0.200   0.7458 +- 0.0079   0.9822 +- 0.0028
+0.200 - 0.300   0.6992 +- 0.0064   0.9722 +- 0.0027
+0.300 - 0.425   0.6753 +- 0.0066   0.9676 +- 0.0028
+0.425 - 0.525   0.6338 +- 0.0088   0.9695 +- 0.0038
+0.525 - 0.600   0.6257 +- 0.0116   0.9576 +- 0.0054
+0.600 - 0.675   0.6014 +- 0.0129   0.9641 +- 0.0059
+0.675 - 0.750   0.5770 +- 0.0147   0.9485 +- 0.0073
+0.750 - 0.825   0.5587 +- 0.0157   0.9493 +- 0.0074
+0.825 - 0.900   0.5198 +- 0.0182   0.9504 +- 0.0087
+
+rho: fraction passing the veto against the ZDC coincidence rate [kHz]
+series 0, 1.0 - 2.5: 0.8228 +- 0.0036
+series 0, 2.5 - 3.0: 0.8196 +- 0.0049
+series 0, 3.0 - 3.5: 0.8164 +- 0.0029
+series 0, 3.5 - 5.0: 0.8190 +- 0.0030
+series 1, 1.0 - 2.5: 0.6328 +- 0.0087
+series 1, 2.5 - 3.0: 0.6190 +- 0.0117
+series 1, 3.0 - 3.5: 0.6287 +- 0.0070
+series 1, 3.5 - 5.0: 0.6233 +- 0.0073
+series 2, 1.0 - 2.5: 0.9685 +- 0.0038
+series 2, 2.5 - 3.0: 0.9619 +- 0.0051
+series 2, 3.0 - 3.5: 0.9629 +- 0.0031
+series 2, 3.5 - 5.0: 0.9580 +- 0.0034
+
+coherent: P(BBC side fired) against the ZDC class (1n, few, many)
+series 0, class 1n: 0.0155 +- 0.0010
+series 0, class few: 0.0340 +- 0.0015
+series 0, class many: 0.1172 +- 0.0021
+series 1, class 1n: 0.0632 +- 0.0020
+series 1, class few: 0.0686 +- 0.0022
+series 1, class many: 0.0685 +- 0.0016
+series 2, class 1n: 0.0400 +- 0.0016
+series 2, class few: 0.0658 +- 0.0022
+series 2, class many: 0.1989 +- 0.0025
+series 3, class 1n: 0.1148 +- 0.0026
+series 3, class few: 0.1229 +- 0.0028
+series 3, class many: 0.1294 +- 0.0022
+coherent: both sides fired, all classes: observed 0.0097, expected if independent 0.0086
+
+incoherent: P(BBC side fired) against the ZDC class (1n, few, many)
+series 0, class 1n: 0.0376 +- 0.0044
+series 0, class few: 0.0746 +- 0.0051
+series 0, class many: 0.2259 +- 0.0047
+series 1, class 1n: 0.1748 +- 0.0079
+series 1, class few: 0.1624 +- 0.0069
+series 1, class many: 0.1572 +- 0.0041
+series 2, class 1n: 0.0821 +- 0.0058
+series 2, class few: 0.1373 +- 0.0064
+series 2, class many: 0.3302 +- 0.0051
+series 3, class 1n: 0.2717 +- 0.0091
+series 3, class few: 0.2627 +- 0.0077
+series 3, class many: 0.2394 +- 0.0049
+incoherent: both sides fired, all classes: observed 0.0376, expected if independent 0.0388
+
+coherent phi: yield with a veto / yield without, from the chain variations
+pT [GeV/c]       both sides          either side
+0.000 - 0.030   0.999 +- 0.016   0.780 +- 0.139  
+0.030 - 0.050   1.000 +- 0.012   0.893 +- 0.102  
+0.050 - 0.065   0.999 +- 0.015   0.886 +- 0.114  
+0.065 - 0.100   0.997 +- 0.023   0.788 +- 0.159  
+all bins, both sides: 0.999 +- 0.008
+all bins, either side: 0.843 +- 0.063
+
+incoherent phi: yield with a veto / yield without, from the chain variations
+pT [GeV/c]       both sides          either side
+0.300 - 0.425   0.975 +- 0.032   0.731 +- 0.073  
+0.425 - 0.525   0.953 +- 0.034   0.706 +- 0.067  
+0.525 - 0.600   0.972 +- 0.028   0.548 +- 0.067  
+0.600 - 0.675   0.996 +- 0.021   0.596 +- 0.066  
+0.675 - 0.750   0.988 +- 0.030   0.701 +- 0.072  
+0.750 - 0.825   0.996 +- 0.031   0.731 +- 0.086  
+0.825 - 0.900   1.019 +- 0.037   0.701 +- 0.095  
+all bins, both sides: 0.983 +- 0.011
+all bins, either side: 0.663 +- 0.028
+
+coherent, no BBC veto, 0.60 < M < 0.95: ULS 54609, LS 328, LS/ULS 0.0060
+
+incoherent, no BBC veto, 0.60 < M < 0.95: ULS 29744, LS 6494, LS/ULS 0.2183
+
+no BBC veto, against pair pT: LS/ULS in the window; (ULS-LS) in 0.50-0.60 over 0.70-0.85
+0.000 - 0.050   0.0028   0.211
+0.050 - 0.100   0.0097   0.212
+0.100 - 0.150   0.0779   0.557
+0.150 - 0.200   0.1072   0.553
+0.200 - 0.300   0.1384   0.505
+0.300 - 0.425   0.1772   0.507
+0.425 - 0.525   0.2124   0.524
+0.525 - 0.600   0.2367   0.541
+0.600 - 0.675   0.2522   0.509
+0.675 - 0.750   0.2597   0.534
+0.750 - 0.825   0.2436   0.473
+0.825 - 0.900   0.2610   0.381

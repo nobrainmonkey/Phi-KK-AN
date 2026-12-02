@@ -1,0 +1,10 @@
+# MC event weights, incoherent, variation unfolding
+luminous region: mu1 = -5.451, sigma1 = 18.473, mu2 = -2.948, sigma2 = 32.377 cm, w2 = 0.1692
+MC: 32328500 events, 1653235 (5.11%) not in the good-run data (w = 0)
+data in (run, R) bins without MC: 0.009%
+14682500 of 32328500 events at 18.6 cm: f_narrow = 0.4542
+w_run_zdc: effective sample size n_eff / N = 0.845
+unweighted misplaced vs data: rate 10.25%, fill 6.17%, run 11.31%
+weighted   misplaced vs data: rate 0.01%, fill 0.00%, run 0.01%
+w_vz inside the window: n_eff / N = 0.965, closure max |weighted MC / f_lum - 1| = 0.0051
+w_vz: 1.318 at -5 cm, 0.490 / 0.518 at the window edges -50 / 40 cm

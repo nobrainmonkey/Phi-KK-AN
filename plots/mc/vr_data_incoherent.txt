@@ -1,0 +1,3 @@
+# V_r of the incoherent phi candidates: data (pileup weighted, sideband subtracted, R = 0.1364) against the embedding
+data, V_r <= 5 cm: 319.92 pairs; 3 < V_r <= 5 cm: 19.48 pairs; V_r > 5 cm (up to 10): 7.23 pairs
+fraction of the pairs at V_r <= 5 cm that have 3 < V_r <= 5 cm: data 0.061 +- 0.013, embedding 0.053

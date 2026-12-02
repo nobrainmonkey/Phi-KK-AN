@@ -1,0 +1,136 @@
+# Combined fit of dsigma/dpT^2: A_coh |F_WS(R, a = 0.535 fm)|^2 [1 - c exp(-pT^2/(2 s^2))] + incoherent
+# R is the Woods-Saxon half-density radius. Low-pT suppression fixed to the coherent rho0 values: c = 0.9137 +- 0.0072, s = 20.53 +- 1.00 MeV/c
+
+=== incoherent exponential ===
+fit status 0, chi2/ndf = 1.87/7
+A_coh  = 436.8017 +- 105.8666
+R      = 7.2043 +- 0.8033 fm
+A_inc  = 1.3249 +- 0.1799
+b      = 3.3952 +- 0.3142
+correlation of (A_coh, R, A_inc, b):
+ +1.000 +0.770 -0.012 -0.011
+ +0.770 +1.000 -0.004 -0.004
+ -0.012 -0.004 +1.000 +0.905
+ -0.011 -0.004 +0.905 +1.000
+bin [pT^2]              data                   fit (bin average)    pull
+0.00000 - 0.00090     162.0322 +-  64.2635     163.9035          -0.03
+0.00090 - 0.00250     210.8648 +-  51.3376     222.1387          -0.22
+0.00250 - 0.00423     166.9766 +-  44.1397     148.1215          +0.43
+0.00423 - 0.01000      40.7185 +-  17.4859      43.6994          -0.17
+0.09000 - 0.18062       0.8525 +-   0.1354       0.8466          +0.04
+0.18062 - 0.27563       0.5639 +-   0.0807       0.6138          -0.62
+0.27563 - 0.36000       0.4819 +-   0.0653       0.4520          +0.46
+0.36000 - 0.45563       0.3653 +-   0.0480       0.3333          +0.67
+0.45563 - 0.56250       0.2341 +-   0.0352       0.2366          -0.07
+0.56250 - 0.68062       0.1435 +-   0.0260       0.1617          -0.70
+0.68062 - 0.81000       0.1125 +-   0.0215       0.1063          +0.29
+
+=== incoherent dipole ===
+fit status 0, chi2/ndf = 2.98/7
+A_coh  = 435.4227 +- 100.3311
+R      = 7.2048 +- 0.8037 fm
+A_inc  = 1.6616 +- 0.2832
+Q02    = 0.7912 +- 0.1010
+correlation of (A_coh, R, A_inc, Q02):
+ +1.000 +0.782 +0.025 -0.022
+ +0.782 +1.000 +0.009 -0.008
+ +0.025 +0.009 +1.000 -0.941
+ -0.022 -0.008 -0.941 +1.000
+bin [pT^2]              data                   fit (bin average)    pull
+0.00000 - 0.00090     162.0322 +-  64.2635     163.7219          -0.03
+0.00090 - 0.00250     210.8648 +-  51.3376     221.7572          -0.21
+0.00250 - 0.00423     166.9766 +-  44.1397     147.9614          +0.43
+0.00423 - 0.01000      40.7185 +-  17.4859      43.8620          -0.18
+0.09000 - 0.18062       0.8525 +-   0.1354       0.8970          -0.33
+0.18062 - 0.27563       0.5639 +-   0.0807       0.6080          -0.55
+0.27563 - 0.36000       0.4819 +-   0.0653       0.4326          +0.75
+0.36000 - 0.45563       0.3653 +-   0.0480       0.3167          +1.01
+0.45563 - 0.56250       0.2341 +-   0.0352       0.2291          +0.14
+0.56250 - 0.68062       0.1435 +-   0.0260       0.1644          -0.80
+0.68062 - 0.81000       0.1125 +-   0.0215       0.1175          -0.23
+
+=== for comparison: exponential, coherent part WITHOUT the low-pT suppression ===
+chi2/ndf = 4.71/7, A_coh = 250.7 +- 55.7, R = 5.97 +- 0.84 fm
+
+=== sensitivity to c and s (refits at +-1 sigma: c +- 0.0072, s +- 1.0 MeV/c) ===
+exponential  R: +0.010 fm from c, +0.076 fm from s, together 0.077 fm;   b: +0.0000 from c, -0.0001 from s, together 0.0001
+dipole       R: +0.010 fm from c, +0.077 fm from s, together 0.077 fm;   Q02: -0.0000 from c, +0.0000 from s, together 0.0000
+
+=== 68% band of the total curve, exponential shape: -low +high, relative to the curve ===
+pT^2          curve      statistical only        with c and s
+0.00044    176.9898     -22.7% +21.4%          -23.2% +21.7%
+0.00170    227.6790     -19.3% +15.8%          -19.2% +15.6%
+0.00334    148.1880     -20.5% +13.1%          -20.9% +13.0%
+0.00702     37.3274     -43.7% +40.9%          -44.5% +39.3%
+0.13297      0.8464     - 9.8% + 8.9%          - 9.8% + 9.0%
+0.22623      0.6147     - 8.3% + 6.9%          - 8.3% + 7.0%
+0.32242      0.4434     - 7.0% + 5.5%          - 7.0% + 5.5%
+0.41317      0.3258     - 6.8% + 5.0%          - 6.8% + 5.0%
+0.51104      0.2337     - 7.7% + 5.9%          - 7.7% + 5.8%
+0.63208      0.1549     - 9.8% + 8.7%          - 9.8% + 8.7%
+0.75459      0.1022     -12.6% +11.9%          -12.6% +11.9%
+
+=== systematic errors of R and b: the exponential fit for every variation ===
+nominal: R = 7.204 +- 0.803 fm, b = 3.395 +- 0.314 (GeV/c)^-2
+source              variation (coherent / incoherent)          | R [fm]          Delta   ratio test  | b               Delta   ratio test 
+N_prim cut          no_nprim2 / no_nprim2                      |  7.19 +- 0.82   -0.02    0.09 pass  |  3.42 +- 0.31   +0.03    0.51 pass 
+vertex r            vr3 / vr3                                  |  7.78 +- 0.82   +0.57    3.92 full  |  3.45 +- 0.32   +0.05    1.93 full 
+vertex z            vz35 / vz35                                |  7.28 +- 0.86   +0.08    0.26 none  |  3.47 +- 0.33   +0.08    0.75 none 
+vertex z            vz100 / vz100                              |  7.25 +- 0.80   +0.04    0.37 none  |  3.28 +- 0.31   -0.12    2.78 none 
+nhits               nhits15 / nhits15                          |  7.20 +- 0.80   +0.00    0.06 pass  |  3.40 +- 0.31   +0.00    0.03 pass 
+nhits               nhits25 / nhits25                          |  8.08 +- 0.97   +0.88    1.63 GREY  |  3.61 +- 0.33   +0.21    2.12 FAIL 
+chi2_KK             chi2kk10 / chi2kk8                         |  7.05 +- 0.79   -0.15    1.17 GREY  |  3.30 +- 0.31   -0.10    8.17 FAIL 
+chi2_KK             chi2kk20 / chi2kk15                        |  7.21 +- 0.80   +0.01    0.08 pass  |  3.43 +- 0.32   +0.03    0.64 pass 
+chi2_pipi           nominal / chi2pipi10                       |  7.20 +- 0.80   +0.00    0.02 pass  |  3.40 +- 0.31   -0.00    0.03 pass 
+chi2_pipi           nominal / chi2pipi20                       |  7.20 +- 0.80   +0.00    0.02 pass  |  3.40 +- 0.31   -0.00    0.03 pass 
+BBC veto            no_bbc_veto / no_bbc_veto                  |  7.10 +- 0.81   -0.11    0.89 none  |  3.48 +- 0.32   +0.09    2.57 none 
+BBC veto            bbc_both_sides / nominal                   |  7.10 +- 0.81   -0.10    0.84 none  |  3.40 +- 0.31   +0.00    0.07 none 
+BBC veto            nominal / bbc_either_side                  |  7.21 +- 0.80   +0.00    0.04 none  |  3.41 +- 0.40   +0.02    0.07 none 
+mass window         mass_narrow / mass_narrow                  |  7.03 +- 0.81   -0.17    1.41 full  |  3.45 +- 0.31   +0.05    1.20 full 
+mass window         mass_wide / mass_wide                      |  7.43 +- 0.81   +0.22    4.26 full  |  3.36 +- 0.32   -0.04    0.76 full 
+signal shape        signal_template / signal_template          |  7.18 +- 0.79   -0.02    0.14 full  |  3.40 +- 0.32   +0.01    0.20 full 
+fit range           fitmax115 / fitmax115                      |  7.10 +- 0.80   -0.11    5.10 full  |  3.40 +- 0.32   +0.01    0.09 full 
+fit range           fitmax110 / fitmax110                      |  7.08 +- 0.83   -0.13    0.65 full  |  3.39 +- 0.32   -0.00    0.06 full 
+yield method        @yield / @yield                            |  7.23 +- 0.79   +0.02    0.15 full  |  3.44 +- 0.30   +0.05    0.51 full 
+correction method   @correction / @correction                  |  7.33 +- 0.75   +0.13    0.43 full  |  3.39 +- 0.34   -0.00    0.03 full 
+correction method   @correction2d / @correction2d              |  7.07 +- 0.89   -0.14    0.36 full  |  3.40 +- 0.31   +0.00    0.06 full 
+background shape    bkg_power / bkg_power                      |  7.29 +- 0.84   +0.09    0.39 none  |  3.40 +- 0.31   +0.00    0.12 none 
+background shape    bkg_linear / bkg_linear                    |  7.23 +- 0.84   +0.03    0.11 none  |  3.39 +- 0.31   -0.00    0.04 none 
+background shape    nominal / bkg_sqrtlinear                   |  7.20 +- 0.80   +0.00    0.00 none  |  3.40 +- 0.31   +0.00    0.08 none 
+pileup window       pileup_window15 / pileup_window15          |  7.18 +- 0.81   -0.02    0.33 full  |  3.40 +- 0.31   +0.00    0.10 full 
+pileup window       pileup_window25 / pileup_window25          |  7.21 +- 0.80   +0.01    0.18 full  |  3.40 +- 0.31   +0.00    0.14 full 
+generated pT shape  ptshape_phi / nominal                      |  7.21 +- 0.80   +0.00    0.08 full  |  3.40 +- 0.31   -0.00    0.03 full 
+generated pT shape  nominal / ptshape_low                      |  7.20 +- 0.80   -0.00    0.59 full  |  3.39 +- 0.31   -0.01    0.73 full 
+generated pT shape  nominal / ptshape_high                     |  7.20 +- 0.80   -0.00    0.63 full  |  3.40 +- 0.31   +0.01    0.66 full 
+generated y shape   nominal / yshape_data                      |  7.20 +- 0.80   +0.00    0.01 none  |  3.40 +- 0.31   +0.00    0.09 none 
+
+source                  R [fm]          b   decision
+N_prim cut               0.000      0.000   Barlow test. For the cross sections this source is a 4.1% scale of both samples, which does not move R or b.
+vertex r                 0.571      0.052   Full difference of vr3, as for the coherent cross section. The shift comes mostly from the refitted sideband ratio and pileup map, not from the vertex resolution.
+vertex z                 0.000      0.000   Nothing assigned, as for the cross sections.
+nhits                    0.000      0.188   Barlow test, as for the cross sections.
+chi2_KK                  0.000      0.096   Barlow test, as for the cross sections.
+chi2_pipi                0.000      0.000   Barlow test (no pair is affected).
+BBC veto                 0.000      0.000   Nothing assigned, as for the cross sections: the BBC treatments agree, what is left is in the error of eps_BBC (a scale).
+mass window              0.224      0.053   Full difference, the larger of mass_narrow and mass_wide.
+signal shape             0.021      0.008   Full difference of signal_template.
+fit range                0.125      0.006   Full difference, the larger of fitmax115 and fitmax110.
+yield method             0.025      0.049   Full difference: 1-D bin fits against the sideband yield.
+correction method        0.139      0.004   Full difference, the larger of the two alternatives to the nominal correction of each sample (coherent: 1-D and 2-D bin by bin; incoherent: unfolding and 2-D bin by bin).
+background shape         0.000      0.000   Nothing assigned, as for the cross sections: the shape only enters through the sideband ratio, whose bootstrap uncertainty is in the statistical errors the fit uses.
+pileup window            0.020      0.002   Full difference, the larger of the 1.5 and 2.5 sigma windows of the pileup weight.
+generated pT shape       0.003      0.006   Full difference, the largest of ptshape_phi (coherent) and ptshape_low, ptshape_high (incoherent).
+generated y shape        0.000      0.000   Dropped, as for the cross sections (decision of 2026-12-03); the refit with the incoherent variation is still printed.
+incoherent form          0.000          -   Dipole against exponential incoherent shape in the fit.
+TOTAL systematic         0.642      0.229   in quadrature
+
+result (exponential incoherent shape):
+R = 7.20 +- 0.80 (stat) +- 0.64 (syst) +- 0.08 (c, s) fm     Woods-Saxon half-density radius, a = 0.535 fm fixed
+b = 3.40 +- 0.31 (stat) +- 0.23 (syst) +- 0.00 (c, s) (GeV/c)^-2
+
+=== overlap of the two samples ===
+exponential: incoherent part inside the coherent bins: 0.81% 0.59% 0.88% 2.96%; all coherent bins 1.29%
+exponential: coherent part inside the incoherent bins: 0.755% 0.085% 0.012% 0.004% 0.002% 0.001% 0.000%; all incoherent bins 0.242%
+dipole: incoherent part inside the coherent bins: 1.01% 0.74% 1.10% 3.66%; all coherent bins 1.60%
+dipole: coherent part inside the incoherent bins: 0.711% 0.086% 0.013% 0.005% 0.002% 0.001% 0.000%; all incoherent bins 0.239%
+used as the uncertainty (the larger of the two shapes): incoherent part in the coherent sample 1.60%, coherent part in the incoherent sample 0.242%

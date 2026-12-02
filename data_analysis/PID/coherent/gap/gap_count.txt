@@ -1,0 +1,8 @@
+# Coherent PID efficiency, method 1: count in the phi sample (raw pairs, no PID cut applied)
+# corrected chi2_KK              <= 15    15 - 60     > 60
+mass window 1.00 - 1.04           54          0          6
+above the window, 1.04 - 1.20      72         38        233
+
+efficiency of chi2_KK <= 15 = 54 / 54 = 1.0000
+one-sided lower limit: 0.9791 at 68% CL, 0.9460 at 95% CL
+background expected in the gap of the window: 0.98 pairs (scale 0.0258 = window / above at chi2 > 60)

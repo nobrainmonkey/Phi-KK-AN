@@ -1,0 +1,22 @@
+# coherent N_prim == 2 data/MC factor, variation nhits25
+# data: coherent rho, ../../data/rho-pipi-mudst-pileup.root
+#   BBC veto, vr <= 5 cm, |vz - (-5)| <= 45 cm, nhits >= 25, |nSigmaPion| < 3, 0.6 < M < 0.95 GeV/c^2,
+#   |y| < 1, pair pT <= 0.1 GeV/c, >= 1 TOF-matched pion, ULS - LS
+# embedding: coherent phi, output/mc_minitree/minitree.root, no event weight
+#   BBC veto, both kaons on one vertex, unlike sign, nhits_fit >= 26, |vz - (-5)| <= 45 cm, vr <= 5 cm,
+#   |y| < 0.5, pair pT <= 0.1 GeV/c, pair vertex with exactly 2 primary tracks
+data_uls_pass          71988
+data_uls_fail          11894
+data_ls_pass           303
+data_ls_fail           157
+data_pass              71685
+data_fail              11737
+loss_data              0.140694 +- 0.001204 (stat)
+mc_pairs_vertex_2to4   94065
+mc_pairs_vertex_2      90711
+mc_pass                79078
+mc_fail                11633
+loss_embedding         0.128242 +- 0.001110 (stat)
+mc_eps_nprim_all_pairs 0.840674
+f_nprim                0.985716 = 0.859306 / 0.871758
+f_nprim_err            0.015 (assigned)

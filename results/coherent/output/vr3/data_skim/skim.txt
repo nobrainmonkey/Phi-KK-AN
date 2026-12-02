@@ -1,0 +1,5 @@
+# coherent data skim, variation vr3
+# |vz - (-5)| <= 45 cm, vr <= 3 cm, nhits >= 20, |y| < 0.5, pT <= 0.1 GeV/c, chi2_KK <= 15
+# fit range 0.987354 - 1.2 GeV/c^2, mass window 1 - 1.04 GeV/c^2
+uls pairs in the fit range: 111; in the mass window: 46 (46 with the track-pT flag), sum of w = 37.92
+ls  pairs in the fit range: 2; in the mass window: 0 (0 with the track-pT flag), sum of w = 0.00

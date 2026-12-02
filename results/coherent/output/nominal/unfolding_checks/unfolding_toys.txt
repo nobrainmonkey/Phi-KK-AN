@@ -1,0 +1,125 @@
+# Toy test of the unfolding, coherent, variation nominal
+# 10000 toys per case, seed 42, R fixed to 0.0870 (its uncertainty is not in the toy errors)
+# A (even entries): response and prior; B (odd entries): truth. Negative-yield toys are not unfolded and count as not covered.
+
+=== pair pt, B generated with the nominal shape (rho slope) ===
+measured signal 38.72 weighted pairs; toys with a negative yield in some bin: 24 of 10000
+1 iteration
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     833.2    -0.88        22.9          22.7               0.992          1.077        1.008                      66.8           +0.29      +0.95
+  2    1806.9    -0.36        17.4          17.5               1.001          1.028        0.999                      68.1           +0.19      +0.96
+  3    1138.8    -0.04        19.2          19.1               0.999          1.035        1.001                      67.9           +0.21      +0.94
+  4    1024.5    -0.96        29.2          29.3               1.002          1.077        0.998                      67.2           +0.33      +0.96
+2 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     833.2    -0.69        30.3          30.1               0.993          1.140        1.007                      67.0           +0.39      +0.97
+  2    1806.9    -0.52        20.2          20.3               1.004          1.040        0.996                      67.8           +0.21      +0.96
+  3    1138.8    -0.24        23.9          23.9               1.001          1.065        0.999                      67.4           +0.28      +0.93
+  4    1024.5    -0.69        38.6          38.8               1.005          1.146        0.995                      66.7           +0.42      +0.97
+3 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     833.2    -0.52        35.5          35.3               0.995          1.208        1.005                      66.7           +0.43      +0.97
+  2    1806.9    -0.65        22.8          23.0               1.006          1.051        0.994                      67.9           +0.24      +0.97
+  3    1138.8    -0.24        28.2          28.4               1.005          1.099        0.995                      67.2           +0.36      +0.94
+  4    1024.5    -0.74        43.5          43.8               1.007          1.235        0.993                      66.6           +0.44      +0.96
+5 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     833.2    -0.37        42.2          42.2               0.999          1.428        1.001                      66.8           +0.47      +0.95
+  2    1806.9    -0.84        27.2          27.5               1.011          1.071        0.989                      67.7           +0.27      +0.96
+  3    1138.8    +0.20        35.8          36.2               1.014          1.172        0.987                      66.7           +0.46      +0.96
+  4    1024.5    -1.30        48.2          48.6               1.008          1.696        0.992                      66.3           +0.44      +0.92
+10 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     833.2    -0.43        50.5          50.7               1.004          7.775        0.996                      66.2           +0.46      +0.86
+  2    1806.9    -1.28        34.7          35.4               1.019          1.157        0.981                      67.7           +0.29      +0.86
+  3    1138.8    +1.91        49.4          50.8               1.028          1.484        0.973                      65.8           +0.56      +0.93
+  4    1024.5    -3.06        52.9          53.6               1.014          35.732        0.986                      65.7           +0.42      +0.80
+
+=== pair pt, B generated with the phi slope, A with the nominal one ===
+measured signal 38.72 weighted pairs; toys with a negative yield in some bin: 7 of 10000
+1 iteration
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     790.6    +0.99        23.4          23.5               1.004          1.067        0.996                      68.8           +0.23      +0.95
+  2    1764.9    +0.35        17.8          17.7               0.997          1.029        1.003                      68.2           +0.20      +0.96
+  3    1159.3    -0.18        19.1          19.0               0.994          1.037        1.006                      67.4           +0.22      +0.94
+  4    1121.3    -3.73        27.7          27.6               0.996          1.096        1.004                      66.5           +0.32      +0.96
+2 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     790.6    -0.10        30.8          31.0               1.009          1.139        0.991                      68.0           +0.33      +0.97
+  2    1764.9    -0.58        20.7          20.6               0.996          1.049        1.004                      67.7           +0.24      +0.96
+  3    1159.3    +0.06        23.6          23.6               0.998          1.061        1.002                      67.1           +0.30      +0.93
+  4    1121.3    -1.04        36.8          36.8               1.000          1.138        1.000                      67.0           +0.39      +0.97
+3 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     790.6    -0.34        35.9          36.3               1.013          1.212        0.987                      67.5           +0.39      +0.97
+  2    1764.9    -1.06        23.3          23.2               0.997          1.066        1.003                      67.6           +0.27      +0.97
+  3    1159.3    +0.13        27.9          28.0               1.006          1.092        0.994                      66.8           +0.37      +0.94
+  4    1121.3    -0.02        41.5          41.6               1.003          1.195        0.997                      67.0           +0.41      +0.96
+5 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     790.6    -0.27        42.7          43.4               1.017          1.420        0.983                      67.1           +0.43      +0.95
+  2    1764.9    -1.51        27.7          27.7               1.000          1.093        1.000                      67.1           +0.30      +0.96
+  3    1159.3    +0.41        35.3          35.9               1.018          1.168        0.983                      67.2           +0.47      +0.96
+  4    1121.3    +0.24        45.9          46.2               1.006          1.470        0.994                      66.9           +0.40      +0.92
+10 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1     790.6    -0.12        51.2          52.3               1.022          4.311        0.979                      66.8           +0.43      +0.86
+  2    1764.9    -2.05        35.4          35.6               1.007          1.191        0.993                      66.7           +0.29      +0.86
+  3    1159.3    +1.65        48.8          50.4               1.033          1.525        0.968                      66.4           +0.57      +0.93
+  4    1121.3    -0.97        50.1          50.9               1.017          16.236        0.984                      67.2           +0.37      +0.79
+
+=== pair y, B generated with the nominal shape (rho slope) ===
+measured signal 38.72 weighted pairs; toys with a negative yield in some bin: 0 of 10000
+1 iteration
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1200.8    -1.49        24.3          24.2               0.997          1.080        1.003                      67.0           +0.22      +0.97
+  2    2401.5    -0.83        29.9          30.0               1.003          1.056        0.997                      67.5           +0.26      +0.98
+  3    1201.1    +0.41        22.5          22.3               0.990          1.060        1.010                      67.6           +0.23      +0.98
+2 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1200.8    -1.85        26.5          26.4               0.996          1.084        1.004                      67.1           +0.21      +0.98
+  2    2401.5    -0.09        37.3          37.6               1.008          1.145        0.992                      67.5           +0.37      +0.97
+  3    1201.1    +0.30        24.3          24.1               0.990          1.062        1.010                      67.6           +0.23      +0.99
+3 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1200.8    -1.85        26.9          26.9               0.997          1.085        1.003                      67.2           +0.21      +0.98
+  2    2401.5    -0.16        39.9          40.3               1.009          1.377        0.991                      67.4           +0.37      +0.96
+  3    1201.1    +0.33        24.7          24.5               0.990          1.063        1.010                      67.6           +0.23      +0.99
+5 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1200.8    -1.73        27.2          27.1               0.997          1.086        1.003                      67.2           +0.22      +0.98
+  2    2401.5    -0.57        41.4          41.7               1.008          9.385        0.992                      67.6           +0.33      +0.94
+  3    1201.1    +0.45        24.9          24.7               0.991          1.063        1.009                      67.7           +0.24      +0.99
+10 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1200.8    -1.64        27.2          27.2               0.998          1.085        1.002                      67.3           +0.22      +0.98
+  2    2401.5    -0.85        41.8          42.1               1.007          13331.099        0.993                      67.9           +0.29      +0.92
+  3    1201.1    +0.52        25.0          24.7               0.991          1.063        1.009                      67.7           +0.24      +0.99
+
+=== pair y, B generated with the phi slope, A with the nominal one ===
+measured signal 38.72 weighted pairs; toys with a negative yield in some bin: 1 of 10000
+1 iteration
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1208.9    -2.16        24.0          24.0               1.001          1.077        0.999                      67.5           +0.23      +0.97
+  2    2417.9    -1.46        29.8          29.8               0.999          1.062        1.001                      67.5           +0.28      +0.98
+  3    1209.3    -0.12        22.3          22.2               0.996          1.057        1.004                      67.4           +0.21      +0.98
+2 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1208.9    -2.52        26.1          26.2               1.003          1.078        0.997                      67.6           +0.22      +0.98
+  2    2417.9    -0.75        37.1          37.3               1.007          1.133        0.993                      67.3           +0.38      +0.97
+  3    1209.3    -0.21        24.0          23.9               0.997          1.057        1.003                      67.3           +0.21      +0.99
+3 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1208.9    -2.52        26.6          26.7               1.003          1.078        0.997                      67.6           +0.23      +0.98
+  2    2417.9    -0.82        39.7          40.0               1.008          1.218        0.992                      67.3           +0.38      +0.96
+  3    1209.3    -0.18        24.4          24.3               0.998          1.057        1.002                      67.5           +0.21      +0.99
+5 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1208.9    -2.40        26.8          26.9               1.004          1.078        0.996                      67.5           +0.23      +0.98
+  2    2417.9    -1.23        41.1          41.4               1.007          1.892        0.993                      67.4           +0.34      +0.94
+  3    1209.3    -0.07        24.6          24.5               0.998          1.057        1.002                      67.6           +0.22      +0.99
+10 iterations
+  bin   truth    bias [%]   spread [%]   reported error [%]   error/spread   pull width   pull width (fixed error)   coverage [%]   skewness   corr(value, error)
+  1    1208.9    -2.32        26.8          27.0               1.004          1.078        0.996                      67.6           +0.23      +0.98
+  2    2417.9    -1.51        41.6          41.9               1.006          63.284        0.994                      67.6           +0.30      +0.92
+  3    1209.3    +0.00        24.6          24.6               0.999          1.057        1.001                      67.6           +0.22      +0.99

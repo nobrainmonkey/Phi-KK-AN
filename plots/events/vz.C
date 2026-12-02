@@ -28,9 +28,10 @@ void vz(TString input_file = "../../data/phi-kk-mudst-vz.root") {
   opt.xlabel = "v_{r} [cm]";
   opt.ylabel = "Events / 0.1 cm";
   opt.logY = true;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "ZDCMB, BBC veto, two-track vertex";
+  opt.legendX1 = 0.72; // short labels: keep the legend clear of the note line
   TCanvas* c_vr = PlotStyle::Draw({
     {vr_all, "All"},
     {vr_uls, "ULS"},
@@ -84,7 +85,7 @@ void vz(TString input_file = "../../data/phi-kk-mudst-vz.root") {
   PlotStyle::Options opt2 = opt;
   opt2.xlabel = "v_{x} [cm]";
   opt2.ylabel = "v_{y} [cm]";
-  opt2.showEntries = true;
+  opt2.showEntries = false;
 
   // x spans are 1.2x the y spans so circles stay round on the 1100x800 canvas.
   // vx:vy before any cut.

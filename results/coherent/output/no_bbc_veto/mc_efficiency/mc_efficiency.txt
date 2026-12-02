@@ -1,0 +1,19 @@
+# MC efficiency, coherent, variation no_bbc_veto
+pT weight with b = 404.68 (GeV/c)^-2, c = 0.9152, s = 20.248 MeV/c
+sums of weights: generated inside the vertex window 29413888.9, selected 211627.6, selected / generated 0.00719
+
+pair pT [GeV/c]     rc / mc
+0.000 - 0.030       0.010819 +- 0.000075
+0.030 - 0.050       0.007959 +- 0.000051
+0.050 - 0.065       0.007383 +- 0.000060
+0.065 - 0.100       0.006941 +- 0.000048
+
+pair y              rc / mc
+-0.50 to -0.25      0.009945 +- 0.000065
+-0.25 to  0.25      0.005112 +- 0.000033
+ 0.25 to  0.50      0.012212 +- 0.000071
+
+2-D, rows = pair y, columns = pair pT:   rc / mc
+-0.50 to -0.25   0.012747  0.010096  0.009037  0.008443  
+-0.25 to  0.25   0.007478  0.004783  0.004563  0.004394  
+ 0.25 to  0.50   0.015580  0.012173  0.011357  0.010536  

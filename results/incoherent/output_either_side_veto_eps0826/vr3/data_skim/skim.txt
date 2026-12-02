@@ -1,0 +1,5 @@
+# incoherent data skim, variation vr3
+# |vz - (-5)| <= 45 cm, vr <= 3 cm, nhits >= 20, |y| < 0.5, 0.3 < pT < 0.9 GeV/c, chi2_KK <= 10, chi2_pipi >= 15
+# fit range 0.987354 - 1.2 GeV/c^2, mass window 1 - 1.04 GeV/c^2
+uls pairs in the fit range: 456; in the mass window: 260 (1 with the track-pT flag), sum of w = 229.86
+ls  pairs in the fit range: 38; in the mass window: 8 (0 with the track-pT flag), sum of w = 6.84

@@ -23,7 +23,7 @@ const TString kOut = "PID/";
 
 PlotStyle::Options BaseOptions(const TString& xlabel, const TString& ylabel) {
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "70-80%, TOF kaon sample";
   opt.xlabel = xlabel;
@@ -75,7 +75,7 @@ void kaon_tof_qa(TString input_file = "/Users/xihehan/phi-kk-results/data/kaon_m
       h->SetLineColor(PlotStyle::Color(0));
       h->SetLineWidth(2);
       h->GetYaxis()->SetTitle("Events");
-      h->SetMarkerSize(1.2);
+      h->SetMarkerSize(1.3);
       gStyle->SetPaintTextFormat(".3g");
       h->Draw("HIST TEXT0");
       c->Print(kOut + "event_counter.pdf");

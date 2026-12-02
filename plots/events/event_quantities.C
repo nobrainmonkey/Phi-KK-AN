@@ -11,11 +11,11 @@ void event_quantities(TString input_file = "../../data/phi-kk-mudst.root") {
   PlotStyle::Options opt;
   opt.xlabel = "Coincidence rate [Hz]"; // Assumes stored x values are in Hz.
   opt.ylabel = "Counts";
-  opt.showEntries = true;             // Show each histogram's total entry count.
+  opt.showEntries = false;            // no entry counts in the legend
   opt.XRange(0, 6000);                 // 0-6 kHz in the stored Hz coordinates
   // opt.YRange(0, 50000);            // Optional; otherwise auto-scale both curves.
   // opt.logY = true;                 // Automatic positive y range on a log axis.
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "ZDCMB";
 
@@ -34,8 +34,8 @@ void event_quantities(TString input_file = "../../data/phi-kk-mudst.root") {
   opt2_zdcua.xlabel = "ZDC UA [ADC]";
   opt2_zdcua.logY = true;
     opt2_zdcua.ylabel = "Counts";
-    opt2_zdcua.showEntries = true;
-    opt2_zdcua.title = "Run-19 Au+Au";
+    opt2_zdcua.showEntries = false;
+    opt2_zdcua.title = "Au+Au, Run 19";
     opt2_zdcua.subtitle = "#sqrt{s_{NN}} = 200 GeV";
     opt2_zdcua.note = "ZDCMB";
     TCanvas* canvas_zdcua = PlotStyle::Draw({

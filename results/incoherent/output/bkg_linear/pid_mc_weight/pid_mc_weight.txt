@@ -1,0 +1,4 @@
+# PID weight of the MC, incoherent, variation bkg_linear
+first filled bin of the map: 18 (p = 0.17 - 0.18 GeV/c)
+minitree entries: 32328500, friend entries: 32328500
+entries with both kaons reconstructed: 7971297, their mean pid_p = 0.989476 (no analysis cut)

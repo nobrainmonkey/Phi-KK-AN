@@ -1,0 +1,31 @@
+# Checks of the embedding, incoherent
+
+1. misplaced fraction (1/2) sum |MC - data| of the normalized distributions [%]
+weighting        rate     fill      run     east     west
+none            10.26     6.23    11.57     9.11     7.22
+rate             0.38     2.23     5.01     2.16     2.09
+fill_rate        0.36     0.15     3.55     1.80     2.02
+run              3.40     0.15     0.38     2.04     2.33
+run_rate         0.34     0.15     0.48     1.47     1.39
+
+   efficiency of simple selections [%] for pairs generated in the fiducial region, and its change to the analysis weight
+weighting          two-track vertex           + N_prim = 2             + BBC veto         full selection
+none             26.1851 (+0.46%)     22.6982 (+0.56%)     22.6842 (+0.56%)     21.2381 (+0.57%)
+rate             26.1136 (+0.19%)     22.6223 (+0.22%)     22.6083 (+0.23%)     21.1664 (+0.23%)
+fill_rate        26.0955 (+0.12%)     22.5917 (+0.09%)     22.5777 (+0.09%)     21.1374 (+0.09%)
+run              26.1012 (+0.14%)     22.6084 (+0.16%)     22.5937 (+0.16%)     21.1524 (+0.16%)
+run_rate         26.0647 (+0.00%)     22.5718 (+0.00%)     22.5575 (+0.00%)     21.1184 (+0.00%)
+
+3. vertex r: fraction of the selected pairs with 3 < V_r <= 5 cm
+   embedding 0.0529;  data 0.0160 +- 0.0111 (sideband yield 319.92 with V_r <= 5 cm, 314.79 with V_r <= 3 cm)
+
+4. hits: fraction of the pairs with the smaller N_hits between 15 and 19, among those with at least 15
+   embedding 0.0003;  data 0.0000 (0.00 of 362.05 weighted pairs in the mass window)
+   embedding, fraction below 20 among all selected pairs: 0.0005
+
+2. decay angle: chi2 of the generated cos(theta) against 3/4 (1 - cos^2 theta), 20 bins
+   all             14222269 pairs, chi2/ndf = 29.4/19
+   lower pT half   7114473 pairs, chi2/ndf = 26.9/19
+   upper pT half   7107796 pairs, chi2/ndf = 16.3/19
+   |y| < 0.25      7114282 pairs, chi2/ndf = 37.5/19
+   |y| >= 0.25     7107987 pairs, chi2/ndf = 21.4/19

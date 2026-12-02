@@ -1,0 +1,3 @@
+# V_r of the coherent phi candidates: data (pileup weighted, sideband subtracted, R = 0.0870) against the embedding
+data, V_r <= 5 cm: 38.72 pairs; 3 < V_r <= 5 cm: 6.64 pairs; V_r > 5 cm (up to 10): 1.67 pairs
+fraction of the pairs at V_r <= 5 cm that have 3 < V_r <= 5 cm: data 0.171 +- 0.060, embedding 0.159

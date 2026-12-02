@@ -16,7 +16,7 @@
 // Mean nSigmaKaon vs momentum for kaons from phi -> K+K- in the UPC data, for comparison with the
 // TOF kaons of kaon_tof.C (run that first for the overlay).
 //
-// Selection (ULS pairs): BBC veto, exactly 2 primary tracks in the event, |Vz| <= 100 cm,
+// Selection (ULS pairs): BBC veto, exactly 2 primary tracks in the event, |Vz + 5| <= 45 cm,
 // Vr < 5 cm (event vertex), pair rapidity |y| < 0.5; both tracks |nSigmaKaon| <= 5.
 // Tag and probe: a track is used (probe) when the other track (tag) passes the pion rejection
 // |nSigmaPion| >= 3, so the pion rejection is never applied to the track whose nSigmaKaon is measured.
@@ -82,7 +82,7 @@ void kaon_phi(TString input_file = "../../data/phi-kk-mudst.root") {
   while (reader.Next()) {
     if (*bbc_east != 0 || *bbc_west != 0) continue;
     if (*n_primary != 2) continue;
-    if (std::abs(*vz) > 100 || std::hypot(*vx, *vy) >= 5) continue;
+    if (std::abs(*vz + 5) > 45 || std::hypot(*vx, *vy) >= 5) continue;
     if (std::abs(*rapidity) >= 0.5) continue;
     if (std::abs(*nsk1) > 5 || std::abs(*nsk2) > 5) continue;
     const bool inWin = *mass > kWinLo && *mass < kWinHi;
@@ -167,7 +167,7 @@ void kaon_phi(TString input_file = "../../data/phi-kk-mudst.root") {
 
   // Mass spectrum with the fit, window, and sideband.
   PlotStyle::Options om;
-  om.title = "Run-19 Au+Au";
+  om.title = "Au+Au, Run 19";
   om.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   om.note = "Tag |n#sigma_{#pi}| #geq 3, probe |n#sigma_{K}| #leq 5, |y| < 0.5";
   om.xlabel = "M_{KK} [GeV/c^{2}]";
@@ -176,13 +176,15 @@ void kaon_phi(TString input_file = "../../data/phi-kk-mudst.root") {
   TCanvas* cm = PlotStyle::Draw({{hMass, "", "E1", kBlack}}, om);
   if (cm) {
     cm->Update();
-    fMass->SetLineColor(kRed + 1);
+    fMass->SetLineColor(PlotStyle::Color(1));
+    fMass->SetLineWidth(3);
     fMass->SetNpx(500);
     fMass->Draw("SAME");
     for (double x : {kWinLo, kWinHi, kSideLo, kSideHi}) {
       TLine* l = new TLine(x, cm->GetUymin(), x, 0.55 * cm->GetUymax());
       l->SetLineStyle(2);
-      l->SetLineColor(x < 1.05 ? kAzure + 2 : kGray + 2);
+      l->SetLineColor(kGray + 2);
+      l->SetLineStyle(x < 1.05 ? 2 : 3); // window dashed, sideband dotted
       l->Draw();
     }
     cm->Print(kOut + "mass.pdf");
@@ -193,7 +195,7 @@ void kaon_phi(TString input_file = "../../data/phi-kk-mudst.root") {
   std::unique_ptr<TFile> fTof(TFile::Open("PID/nsigmakaon_mean_vs_p.root", "READ"));
   if (fTof && !fTof->IsZombie() && (hTof = fTof->Get<TH1D>("hMeanNSigmaKaon"))) hTof->SetDirectory(nullptr);
   PlotStyle::Options op;
-  op.title = "Run-19 Au+Au";
+  op.title = "Au+Au, Run 19";
   op.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   op.note = "#phi #rightarrow K^{+}K^{-} tag and probe";
   op.xlabel = "p [GeV/c]";
@@ -202,8 +204,9 @@ void kaon_phi(TString input_file = "../../data/phi-kk-mudst.root") {
   op.XRange(0.1, 1.0);
   op.YRange(-0.5, 3);
   op.legendX1 = 0.55;
-  std::vector<PlotStyle::Series> series = {{hMean, "#phi kaons", "E1", kRed + 1}};
-  if (hTof) series.push_back({hTof, "TOF kaons (70-80%)", "E1", kGray + 2});
+  // phi kaons: black filled circles (first series); TOF kaons: blue open circles (second series)
+  std::vector<PlotStyle::Series> series = {{hMean, "#phi kaons", "E1"}};
+  if (hTof) series.push_back({hTof, "TOF kaons (70-80%)", "E1"});
   TCanvas* cp = PlotStyle::Draw(series, op);
   if (cp) {
     TLine zero(0.1, 0, 1.0, 0);
@@ -230,7 +233,7 @@ void kaon_phi(TString input_file = "../../data/phi-kk-mudst.root") {
                                    {side, "sideband (scaled)", "HIST", kAzure + 1},
                                    {hSub[b], "subtracted", "E1", kBlack}}, o);
     if (!cb) continue;
-    fits[b]->SetLineColor(kRed + 1);
+    fits[b]->SetLineColor(PlotStyle::Color(1));
     fits[b]->SetLineWidth(2);
     fits[b]->SetNpx(400);
     fits[b]->Draw("SAME");

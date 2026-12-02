@@ -1,0 +1,9 @@
+coherent rho shape, refit in this macro: b = 410.6, c = 0.914, s = 20.53 MeV/c, chi2/ndf = 47.9/36 (the chain: see the next line)
+coherent rho shape: b = 410.6 +- 4.6 (GeV/c)^-2, c = 0.914 +- 0.007, s = 20.53 +- 0.48 MeV/c
+coherent rho shape: chi2 at the bin centres, 0 - 0.10 GeV/c: 47.9 for 40 points
+coherent phi scan: best b = 385 (GeV/c)^-2, chi2_min + 1 from 299 to 481; chi2 at best 7.07, at the rho b = 411: 7.14 (10 bins)
+incoherent rho slope, refit in this macro: b = 3.842 +- 0.054, chi2/ndf = 290.7/118
+incoherent rho slope (reference): b = 3.842 +- 0.054 (GeV/c)^-2 on 0.30 - 0.90 GeV/c
+incoherent phi scan: best b = 3.395 (GeV/c)^-2, chi2_min + 1 from 3.078 to 3.714
+coherent rapidity shape: a = -1.24 +- 2.30 in N (1 + a y^2), chi2/ndf = 2.07/1; flat: chi2/ndf = 2.28/2
+incoherent rapidity shape: a = 0.74 +- 0.98 in N (1 + a y^2), chi2/ndf = 0.01/3; flat: chi2/ndf = 0.65/4

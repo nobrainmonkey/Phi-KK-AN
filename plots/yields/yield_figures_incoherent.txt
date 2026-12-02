@@ -1,0 +1,25 @@
+# incoherent: fits of all pairs repeated on the saved histogram; R against the value saved by step 5
+exppower   R = 0.1364 (saved 0.1364), chi2/ndf = 118.7/134, M = 1019.56 MeV, sigma = 1.83 MeV
+sqrtlinear R = 0.1392 (saved 0.1392), chi2/ndf = 118.7/135, M = 1019.56 MeV, sigma = 1.83 MeV
+power      R = 0.1403 (saved 0.1403), chi2/ndf = 119.0/135, M = 1019.57 MeV, sigma = 1.82 MeV
+linear     R = 0.1350 (saved 0.1350), chi2/ndf = 121.7/135, M = 1019.59 MeV, sigma = 1.85 MeV
+R with the error from linear propagation of the fit covariance (not used): 0.1364 +- 0.0203; bootstrap: +- 0.0267
+   shape parameters of the nominal background: a = 0.56 +- 0.22, b = 1.89 +- 2.36, correlation 0.869
+like-sign pairs: fit range 68 (unlike-sign 754); mass window 9 (unlike-sign 412), sum of weights 7.63 (unlike-sign 362.07): 2.2% of the unlike-sign pairs in the window
+bootstrap of R: 1000 resamples kept; 68% interval 0.1031 to 0.1566 (saved 0.1031 to 0.1566); sigma_R = 0.0267 (saved 0.0267)
+bootstrap of the yield: nominal S 319.92; resamples mean 321.50, RMS 20.53, central 68% 300.66 to 343.19 (half width 21.26); skewness +0.03, excess kurtosis -0.16
+pt bins: sum of S 319.92, sum of S_win(bin fits) 324.80, sum of W_win 362.07
+y bins: sum of S 319.92, sum of S_win(bin fits) 324.57, sum of W_win 362.07
+bin fit pT 0: S_win = 41.93 +- 6.40 (saved 41.93)
+bin fit pT 1: S_win = 53.49 +- 7.20 (saved 53.49)
+bin fit pT 2: S_win = 59.27 +- 7.57 (saved 59.27)
+bin fit pT 3: S_win = 58.47 +- 7.48 (saved 58.47)
+bin fit pT 4: S_win = 45.66 +- 6.83 (saved 45.66)
+bin fit pT 5: S_win = 33.34 +- 5.83 (saved 33.34)
+bin fit pT 6: S_win = 32.64 +- 5.76 (saved 32.64)
+bin fit y 0: S_win = 69.00 +- 7.97 (saved 69.00)
+bin fit y 1: S_win = 61.63 +- 7.83 (saved 61.63)
+bin fit y 2: S_win = 60.08 +- 7.86 (saved 60.08)
+bin fit y 3: S_win = 65.31 +- 8.17 (saved 65.30)
+bin fit y 4: S_win = 68.56 +- 8.15 (saved 68.56)
+template fit: chi2/ndf = 119.0/135, mass shift 0.23 MeV, S_win = 322.21, R = 0.1449 (saved by the variation signal_template: 0.1449); Voigtian: chi2/ndf = 118.7/134, S_win = 324.25

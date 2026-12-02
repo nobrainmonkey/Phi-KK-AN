@@ -1,0 +1,18 @@
+# pT shape of the incoherent phi, variation pileup_window25
+incoherent phi: scan of b in dN/dpT ~ pT exp(-b pT^2), 7 bins of reconstructed pT
+data: R = 0.1370, k = 0.898, total signal = 321.56 pairs
+MC: 3635230 selected pairs
+best b = 3.3963 (GeV/c)^-2, chi2/ndf = 1.63/5, p = 0.90
+chi2 < minimum + 1 from b = 3.0796 to 3.7154
+at the rho value b = 3.842 (grid 3.85): chi2/ndf = 3.64/6, p = 0.73
+references: no pT weight: chi2/ndf = 49.41/6;  rho pT histogram: chi2/ndf = 4.59/6
+unrounded: best_b = 3.3962848869, b_low = 3.0796200555, b_high = 3.7153955344
+
+pair pT [GeV/c]     data signal          rc at the best grid b (normalized to the data)
+0.300 - 0.425         41.58 +-  6.53       41.11
+0.425 - 0.525         52.98 +-  7.47       58.02
+0.525 - 0.600         56.26 +-  7.53       53.15
+0.600 - 0.675         57.88 +-  7.52       53.00
+0.675 - 0.750         46.68 +-  6.93       47.28
+0.750 - 0.825         34.46 +-  6.15       38.91
+0.825 - 0.900         31.72 +-  5.91       30.07

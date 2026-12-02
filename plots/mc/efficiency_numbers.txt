@@ -1,0 +1,20 @@
+=== coherent ===
+rc / mc against pt [%]: 1.080 +- 0.008 0.793 +- 0.005 0.736 +- 0.006 0.694 +- 0.005
+rc / mc against y [%]: 0.992 +- 0.006 0.510 +- 0.003 1.220 +- 0.007
+efficiency against vz: straight line 0.7740 + 0.00147 x [%], relative change over the range 17.2%
+efficiency against rate: straight line 0.8623 + -0.02201 x [%], relative change over the range -11.1%
+closure in pt (data yields against the weighted reconstructed embedding, normalized to the data): chi2/ndf = 1.04/3
+closure in y (data yields against the weighted reconstructed embedding, normalized to the data): chi2/ndf = 2.42/2
+resolution: pair pT mean -0.16, RMS 11.65 MeV/c; pair y RMS 0.0262
+
+=== incoherent ===
+rc / mc against pt [%]: 9.424 +- 0.018 17.351 +- 0.026 24.326 +- 0.034 29.068 +- 0.036 32.704 +- 0.038 35.694 +- 0.039 38.233 +- 0.039
+rc / mc against y [%]: 21.278 +- 0.026 21.580 +- 0.027 20.969 +- 0.026 21.573 +- 0.027 21.561 +- 0.027
+efficiency against vz: straight line 21.0859 + 0.00811 x [%], relative change over the range 3.5%
+efficiency against rate: straight line 22.6411 + -0.48953 x [%], relative change over the range -9.3%
+PID efficiency alone against pt: 0.9911 0.9914 0.9912 0.9909 0.9903 0.9894 0.9886
+PID efficiency alone against y: 0.9902 0.9909 0.9907 0.9909 0.9902
+closure in pt (data yields against the weighted reconstructed embedding, normalized to the data): chi2/ndf = 1.62/6
+closure in y (data yields against the weighted reconstructed embedding, normalized to the data): chi2/ndf = 0.66/4
+resolution: pair pT mean -6.16, RMS 9.84 MeV/c; pair y RMS 0.0060
+

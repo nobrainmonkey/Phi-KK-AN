@@ -110,7 +110,7 @@ void kaon_tof(TString input_file = "/Users/xihehan/phi-kk-results/data/kaon_muds
   out.Close();
 
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "70-80%, TOF kaons";
   opt.xlabel = "p [GeV/c]";
@@ -153,7 +153,7 @@ void kaon_tof(TString input_file = "/Users/xihehan/phi-kk-results/data/kaon_muds
     TCanvas* cb = PlotStyle::Draw({{hNSigma[b], "", "E1", kBlack}}, o);
     if (!cb) continue;
     if (fits[b]) {
-      fits[b]->SetLineColor(kRed + 1);
+      fits[b]->SetLineColor(PlotStyle::Color(1));
       fits[b]->SetLineWidth(2);
       fits[b]->SetNpx(400);
       fits[b]->Draw("SAME");

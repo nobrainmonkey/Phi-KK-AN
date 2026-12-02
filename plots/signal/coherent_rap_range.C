@@ -13,13 +13,14 @@
 #include <fstream>
 
 // Run from plots/signal: root -l -b -q 'coherent_rap_range.C'
-// Mass spectra in four signed-rapidity windows, before the final track-pT cut.
-// All other nominal cuts are applied; the stored preselection is unchanged.
+// Mass spectra in four signed-rapidity windows.
+// All nominal cuts except the pair rapidity are applied (results/coherent/cuts.h:
+// BBC veto "either side", no track pT requirement); the stored preselection is unchanged.
 // Windows: [-0.5,-0.25), [-0.25,0.25], (0.25,0.5], (0.5,1].
 void coherent_rap_range(TString input_file = "../../data/phi-kk-mudst.root") {
   double pairPtMax = 0.1; // GeV/c
   double chi2Max = 15;
-  double vzMax = 100, vrMax = 5; // cm
+  double vzCentre = -5, vzHalfWidth = 45, vrMax = 5; // cm; |Vz + 5| <= 45
   int nHitsMin = 20;
   double massMin = 1.00, massMax = 1.04; // GeV/c^2
   TString outputDir = "coherent_rap_range/";
@@ -106,7 +107,7 @@ void coherent_rap_range(TString input_file = "../../data/phi-kk-mudst.root") {
       continue;
     if (nPrimary != 2)
       continue;
-    if (std::abs(vz) > vzMax || std::hypot(vx, vy) > vrMax)
+    if (std::abs(vz - vzCentre) > vzHalfWidth || std::hypot(vx, vy) > vrMax)
       continue;
     if (nhits1 < nHitsMin || nhits2 < nHitsMin)
       continue;
@@ -181,9 +182,9 @@ void coherent_rap_range(TString input_file = "../../data/phi-kk-mudst.root") {
   // Same plot style and linear axes as the nominal extraction.
   gStyle->SetPaperSize(26, 19);
   PlotStyle::Options style;
-  style.title = "Run-19 Au+Au";
+  style.title = "Au+Au, Run 19";
   style.subtitle = "#sqrt{s_{NN}} = 200 GeV";
-  style.note = "ZDCMB; no final track-p_{T} cut";
+  style.note = "ZDCMB";
   style.legendX1 = 0.56;
   style.headroom =
       1.65; // Space for the rapidity and count labels above the errors.
@@ -202,11 +203,11 @@ void coherent_rap_range(TString input_file = "../../data/phi-kk-mudst.root") {
     c->Update();
     TLine lower(massMin, 0, massMin, 0.45 * c->GetUymax());
     lower.SetLineStyle(2);
-    lower.SetLineColor(kRed + 1);
+    lower.SetLineColor(kGray + 2);
     lower.DrawClone();
     TLine upper(massMax, 0, massMax, 0.45 * c->GetUymax());
     upper.SetLineStyle(2);
-    upper.SetLineColor(kRed + 1);
+    upper.SetLineColor(kGray + 2);
     upper.DrawClone();
     c->Print(outputDir + Form("mass_rapidity_bin%d.pdf", i));
     summary->cd(i + 1);
@@ -223,16 +224,16 @@ void coherent_rap_range(TString input_file = "../../data/phi-kk-mudst.root") {
     TCanvas *c = PlotStyle::Draw({{h_y_window, "Mass window", "E1"},
                                   {h_y_outside_window, "Outside window", "E1"}},
                                  opt);
-    DrawLines({"No pair-rapidity or final track-p_{T} cut"}, opt.annotationX,
+    DrawLines({"All other nominal cuts; no pair-rapidity cut"}, opt.annotationX,
               BelowNote(opt), 0.032);
     c->Update();
     TLine lower(-0.5, 0, -0.5, 0.45 * c->GetUymax());
     lower.SetLineStyle(2);
-    lower.SetLineColor(kRed + 1);
+    lower.SetLineColor(kGray + 2);
     lower.DrawClone();
     TLine upper(0.5, 0, 0.5, 0.45 * c->GetUymax());
     upper.SetLineStyle(2);
-    upper.SetLineColor(kRed + 1);
+    upper.SetLineColor(kGray + 2);
     upper.DrawClone();
     c->Print(outputDir + "pair_rapidity.pdf");
     c->Print(outputDir + "pair_rapidity.png");
@@ -261,9 +262,9 @@ void coherent_rap_range(TString input_file = "../../data/phi-kk-mudst.root") {
   TParameter<double>("mass_window_low_GeV", massMin).Write();
   TParameter<double>("mass_window_high_GeV", massMax).Write();
   TNamed("selection",
-         "BBC veto; two primary tracks; |Vz|<=100 cm; Vr<=5 cm; both "
+         "BBC veto; two primary tracks; |Vz+5|<=45 cm; Vr<=5 cm; both "
          "nHits>=20; pair pT<=0.1 GeV/c; corrected chi2KK<=15; "
-         "no final track pT cut; no pair rapidity cut; stored preselection "
+         "no track pT requirement; no pair rapidity cut; stored preselection "
          "unchanged.")
       .Write();
   TNamed("rapidity_bins",

@@ -15,16 +15,20 @@
 
 // Run from plots/signal: root -l -b -q 'coherent_yield.C'
 // Nominal raw yield: ULS count in 1.00 < M_KK < 1.04 GeV/c^2.
+// Selection as in results/coherent/cuts.h: BBC veto "either side", and NO
+// track pT requirement. The requirement "both tracks pT <= 0.20 GeV/c" was
+// considered and not adopted; it is only shown in two study plots
+// (nm1_track_pt_max, mass_track_pt_selection).
 // Saves the selection plots, track/pair plots, and histograms in coherent/.
 void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   // Nominal cuts.
   double massMin = 1.00, massMax = 1.04; // GeV/c^2; strict window edges
   double pairPtMax = 0.1;                // GeV/c
   double pairYMax = 0.5;
-  double trackPtMax = 0.20; // GeV/c; upper limit on each track
+  double trackPtMax = 0.20; // GeV/c; considered, NOT applied (study plots only)
   double chi2Max = 15;
   int nHitsMin = 20;
-  double vzMax = 100, vrMax = 5; // cm
+  double vzCentre = -5, vzHalfWidth = 45, vrMax = 5; // cm; |Vz + 5| <= 45
   TString outputDir = "coherent/";
 
   // Input tree and kaon PID calibration.
@@ -145,8 +149,10 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
       new TH1D("nm1_pid", ";#chi^{2}_{KK} (corrected);Pairs", 30, 0, 150);
   TH1D *h_nm1_track_pt_max = new TH1D(
       "nm1_track_pt_max", ";max(p_{T,1}, p_{T,2}) [GeV/c];Pairs", 30, 0, 0.6);
-  TH1D *h_mass_before_track_pt = new TH1D(
-      "mass_before_track_pt", ";M_{KK} [GeV/c^{2}];Pairs", 55, 0.98, 1.20);
+  // Study of the track pT requirement that was not adopted: the nominal mass
+  // spectrum again, with the requirement applied.
+  TH1D *h_mass_with_track_pt = new TH1D(
+      "mass_with_track_pt", ";M_{KK} [GeV/c^{2}];Pairs", 55, 0.98, 1.20);
 
   // Pair and track diagnostics inside the mass window.
   TH1D *h_pair_pt =
@@ -156,7 +162,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   TH1D *h_pair_phi =
       new TH1D("pair_phi", ";#varphi_{KK} [rad];Pairs", 12, -M_PI, M_PI);
   TH1D *h_track_pt =
-      new TH1D("track_pt", ";p_{T}^{track} [GeV/c];Tracks", 20, 0, trackPtMax);
+      new TH1D("track_pt", ";p_{T}^{track} [GeV/c];Tracks", 30, 0, 0.3);
   TH1D *h_track_p = new TH1D("track_p", ";p^{track} [GeV/c];Tracks", 20, 0, 1);
   TH1D *h_track_eta = new TH1D("track_eta", ";#eta^{track};Tracks", 20, -2, 2);
   TH1D *h_track_phi =
@@ -185,7 +191,8 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   TH1D *h_all_pair_rapidity =
       (TH1D *)h_pair_rapidity->Clone("all_pair_rapidity");
   TH1D *h_all_pair_phi = (TH1D *)h_pair_phi->Clone("all_pair_phi");
-  TH1D *h_all_track_pt = (TH1D *)h_track_pt->Clone("all_track_pt");
+  TH1D *h_all_track_pt =
+      new TH1D("all_track_pt", ";p_{T}^{track} [GeV/c];Tracks", 60, 0, 0.6);
   TH1D *h_all_track_p = (TH1D *)h_track_p->Clone("all_track_p");
   TH1D *h_all_track_eta = (TH1D *)h_track_eta->Clone("all_track_eta");
   TH1D *h_all_track_phi = (TH1D *)h_track_phi->Clone("all_track_phi");
@@ -207,8 +214,10 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   TH1D *h_all_track_nsigma_proton =
       (TH1D *)h_track_nsigma_proton->Clone("all_track_nsigma_proton");
 
-  Long64_t counts[9] = {0}, windows[9] = {0};
+  Long64_t counts[8] = {0}, windows[8] = {0};
   int nSelected = 0, nWindow = 0;
+  // Pairs that would also pass the track pT requirement (not applied).
+  int nSelectedTrackPt = 0, nWindowTrackPt = 0;
 
   // Loop over unlike-sign pairs.
   for (Long64_t entry = 0; entry < tree->GetEntries(); ++entry) {
@@ -244,7 +253,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     // Named cuts for the plots with one requirement omitted.
     bool passBBC = bbcEast == 0 && bbcWest == 0;
     bool passMultiplicity = nPrimary == 2;
-    bool passVz = std::abs(vz) <= vzMax;
+    bool passVz = std::abs(vz - vzCentre) <= vzHalfWidth;
     bool passVr = vr <= vrMax;
     bool passHits = nhits1 >= nHitsMin && nhits2 >= nHitsMin;
     bool passPairPt = pairPt <= pairPtMax;
@@ -255,29 +264,35 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     // Each selection-check histogram applies all the other cuts, with no mass
     // cut.
     if (passBBC && passMultiplicity && passVr && passHits && passPairPt &&
-        passRapidity && passPID && passTrackPt) {
+        passRapidity && passPID) {
       h_nm1_vz->Fill(vz);
     }
     if (passBBC && passMultiplicity && passVz && passHits && passPairPt &&
-        passRapidity && passPID && passTrackPt) {
+        passRapidity && passPID) {
       h_nm1_vr->Fill(vr);
     }
     if (passBBC && passMultiplicity && passVz && passVr && passHits &&
-        passRapidity && passPID && passTrackPt) {
+        passRapidity && passPID) {
       h_nm1_pair_pt->Fill(pairPt);
     }
     if (passBBC && passMultiplicity && passVz && passVr && passHits &&
-        passPairPt && passPID && passTrackPt) {
+        passPairPt && passPID) {
       h_nm1_pair_y->Fill(pairY);
     }
     if (passBBC && passMultiplicity && passVz && passVr && passHits &&
-        passPairPt && passRapidity && passTrackPt) {
+        passPairPt && passRapidity) {
       h_nm1_pid->Fill(chi2);
     }
     if (passBBC && passMultiplicity && passVz && passVr && passHits &&
         passPairPt && passRapidity && passPID) {
+      // Study of the requirement that was not adopted.
       h_nm1_track_pt_max->Fill(maxTrackPt);
-      h_mass_before_track_pt->Fill(mass);
+      if (passTrackPt) {
+        h_mass_with_track_pt->Fill(mass);
+        nSelectedTrackPt++;
+        if (inMassWindow)
+          nWindowTrackPt++;
+      }
     }
 
     // Apply the nominal cuts in order and count pairs after each step.
@@ -325,12 +340,6 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     counts[7]++;
     if (inMassWindow)
       windows[7]++;
-
-    if (!passTrackPt)
-      continue;
-    counts[8]++;
-    if (inMassWindow)
-      windows[8]++;
 
     nSelected++;
     h_mass->Fill(mass);
@@ -411,38 +420,38 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   calibration->Close();
   file->Close();
   printf("Selected ULS pairs: %d; nominal raw yield: %d\n", nSelected, nWindow);
+  printf("With both tracks pT <= %.2f (not applied): %d pairs, %d in the window\n",
+         trackPtMax, nSelectedTrackPt, nWindowTrackPt);
 
   // Save the cutflow table used by the analysis note.
   gSystem->mkdir(outputDir, true);
-  TString stages[9] = {"Stored ULS pairs",
-                       "BBC veto",
+  TString stages[8] = {"Stored ULS pairs",
+                       "BBC veto (either side)",
                        "Two primary tracks",
                        "Vertex",
                        "Both tracks nHits >= 20",
                        "Pair pT <= 0.1",
                        "Abs(y) < 0.5",
-                       "Corrected kaon PID",
-                       Form("Both track pT <= %.2f", trackPtMax)};
+                       "Corrected kaon PID"};
   // Math-formatted labels for the Typst note.
-  TString tableStages[9] = {
+  TString tableStages[8] = {
       "Preselected ULS pairs",
-      "BBC veto",
+      "BBC veto (either side)",
       R"($N_"prim" = 2$)",
-      Form(R"($abs(V_z) <= %.0f thin "cm"$; $V_r <= %.0f thin "cm"$)", vzMax,
-           vrMax),
+      Form(R"($abs(V_z + %.0f thin "cm") <= %.0f thin "cm"$; $V_r <= %.0f thin "cm"$)", -vzCentre,
+           vzHalfWidth, vrMax),
       Form(R"(Both tracks: $N_"hits" >= %d$)", nHitsMin),
       Form(R"($p_T^(K K) <= %.1f thin "GeV"\/c$)", pairPtMax),
       Form(R"($abs(y_(K K)) < %.1f$)", pairYMax),
-      Form(R"($chi^2_(K K) <= %.0f$)", chi2Max),
-      Form(R"(Both tracks: $p_T <= %.2f thin "GeV"\/c$)", trackPtMax)};
-  TH1D *h_cutflow = new TH1D("cutflow", "Cumulative ULS pair counts", 9, 0, 9);
+      Form(R"($chi^2_(K K) <= %.0f$)", chi2Max)};
+  TH1D *h_cutflow = new TH1D("cutflow", "Cumulative ULS pair counts", 8, 0, 8);
   TH1D *h_cutflow_window =
-      new TH1D("cutflow_window", "Cumulative ULS window counts", 9, 0, 9);
+      new TH1D("cutflow_window", "Cumulative ULS window counts", 8, 0, 8);
   std::ofstream table((outputDir + "cutflow.typ").Data());
   table << "#table(columns: (2fr, 1fr, 1fr), align: (left, right, right), "
            "stroke: none, table.hline(), table.header([Cumulative selection], "
            "[All masses], [Mass window]), table.hline(),\n";
-  for (int i = 0; i < 9; ++i) {
+  for (int i = 0; i < 8; ++i) {
     h_cutflow->SetBinContent(i + 1, counts[i]);
     h_cutflow_window->SetBinContent(i + 1, windows[i]);
     h_cutflow->GetXaxis()->SetBinLabel(i + 1, stages[i]);
@@ -458,7 +467,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   // Use the existing plot style for every figure.
   gStyle->SetPaperSize(26, 19);
   PlotStyle::Options style;
-  style.title = "Run-19 Au+Au";
+  style.title = "Au+Au, Run 19";
   style.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   style.note = "ZDCMB";
   style.legendX1 = 0.56;
@@ -472,12 +481,12 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     DrawLines({"All other nominal cuts; no mass cut"}, opt.annotationX,
               BelowNote(opt), 0.032);
     c->Update();
-    TLine line0(-vzMax, 0, -vzMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    TLine line0(vzCentre - vzHalfWidth, 0, vzCentre - vzHalfWidth, 0.55 * c->GetUymax());
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
-    TLine line1(vzMax, 0, vzMax, 0.55 * c->GetUymax());
-    line1.SetLineColor(kRed + 1);
+    TLine line1(vzCentre + vzHalfWidth, 0, vzCentre + vzHalfWidth, 0.55 * c->GetUymax());
+    line1.SetLineColor(kGray + 2);
     line1.SetLineStyle(2);
     line1.DrawClone();
     c->Print(outputDir + "nm1_vz.pdf");
@@ -492,7 +501,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(vrMax, 0, vrMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_vr.pdf");
@@ -507,7 +516,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(pairPtMax, 0, pairPtMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_pair_pt.pdf");
@@ -522,11 +531,11 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(-pairYMax, 0, -pairYMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     TLine line1(pairYMax, 0, pairYMax, 0.55 * c->GetUymax());
-    line1.SetLineColor(kRed + 1);
+    line1.SetLineColor(kGray + 2);
     line1.SetLineStyle(2);
     line1.DrawClone();
     c->Print(outputDir + "nm1_pair_y.pdf");
@@ -544,7 +553,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     TLine line0(
         chi2Max, std::pow(10., c->GetUymin()), chi2Max,
         std::pow(10., c->GetUymin() + 0.55 * (c->GetUymax() - c->GetUymin())));
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_pid.pdf");
@@ -555,11 +564,11 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     opt.xlabel = h_nm1_track_pt_max->GetXaxis()->GetTitle();
     opt.ylabel = "Pairs";
     TCanvas *c = PlotStyle::Draw({{h_nm1_track_pt_max, "ULS", "E1"}}, opt);
-    DrawLines({"All other nominal cuts; no mass cut"}, opt.annotationX,
+    DrawLines({"All nominal cuts; no mass cut"}, opt.annotationX,
               BelowNote(opt), 0.032);
     c->Update();
     TLine line0(trackPtMax, 0, trackPtMax, 0.55 * c->GetUymax());
-    line0.SetLineColor(kRed + 1);
+    line0.SetLineColor(kGray + 2);
     line0.SetLineStyle(2);
     line0.DrawClone();
     c->Print(outputDir + "nm1_track_pt_max.pdf");
@@ -615,10 +624,13 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     PlotStyle::Options opt = style;
     opt.xlabel = "M_{KK} [GeV/c^{2}]";
     opt.ylabel = "Pairs / 4 MeV/c^{2}";
-    TCanvas *c = PlotStyle::Draw({{h_mass_before_track_pt, "Before cut", "E1"},
-                                  {h_mass, "After cut", "E1"}},
-                                 opt);
-    DrawLines({Form("Both tracks p_{T} #leq %.2f GeV/c", trackPtMax)},
+    opt.legendX1 = 0.50;
+    TCanvas *c = PlotStyle::Draw(
+        {{h_mass, "Nominal", "E1"},
+         {h_mass_with_track_pt,
+          Form("p_{T}^{track} #leq %.2f GeV/c", trackPtMax), "E1"}},
+        opt);
+    DrawLines({"Track p_{T} requirement: not applied"},
               opt.annotationX, BelowNote(opt), 0.032);
     c->Print(outputDir + "mass_track_pt_selection.pdf");
     delete c;
@@ -627,18 +639,18 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
     PlotStyle::Options opt = style;
     opt.xlabel = "M_{KK} [GeV/c^{2}]";
     opt.ylabel = "Pairs / 4 MeV/c^{2}";
-    opt.XRange(0.98, 1.10);
+    opt.XRange(0.98, 1.20);
     TCanvas *c = PlotStyle::Draw({{h_mass, "ULS", "E1"}}, opt);
     DrawLines({Form("Nominal raw yield: %d", nWindow)}, opt.annotationX,
               BelowNote(opt), 0.032);
     c->Update();
     TLine lower(massMin, 0, massMin, 0.45 * c->GetUymax());
     lower.SetLineStyle(2);
-    lower.SetLineColor(kRed + 1);
+    lower.SetLineColor(kGray + 2);
     lower.DrawClone();
     TLine upper(massMax, 0, massMax, 0.45 * c->GetUymax());
     upper.SetLineStyle(2);
-    upper.SetLineColor(kRed + 1);
+    upper.SetLineColor(kGray + 2);
     upper.DrawClone();
     c->Print(outputDir + "mass.pdf");
     delete c;
@@ -660,7 +672,7 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   h_nm1_pair_y->Write();
   h_nm1_pid->Write();
   h_nm1_track_pt_max->Write();
-  h_mass_before_track_pt->Write();
+  h_mass_with_track_pt->Write();
   h_pair_pt->Write();
   h_pair_rapidity->Write();
   h_pair_phi->Write();
@@ -679,7 +691,15 @@ void coherent_yield(TString input_file = "../../data/phi-kk-mudst.root") {
   h_track_p_dedx->Write();
   TParameter<int>("raw_uls_selected", nSelected).Write();
   TParameter<int>("raw_uls_window", nWindow).Write();
-  TParameter<double>("track_pt_max_GeV", trackPtMax).Write();
+  TParameter<int>("final_track_pt_cut_applied", 0).Write();
+  TParameter<double>("track_pt_max_considered_GeV", trackPtMax).Write();
+  TParameter<int>("selected_with_track_pt", nSelectedTrackPt).Write();
+  TParameter<int>("window_with_track_pt", nWindowTrackPt).Write();
+  TNamed("selection",
+         "BBC veto, either side (East = West = 0); two primary tracks; "
+         "|Vz+5|<=45 cm; Vr<=5 cm; both nHits>=20; pair pT<=0.1 GeV/c; "
+         "|pair y|<0.5; corrected chi2KK<=15; no track pT requirement.")
+      .Write();
   TParameter<double>("pair_pt_max_GeV", pairPtMax).Write();
   TParameter<double>("pair_abs_y_max", pairYMax).Write();
   TParameter<double>("mass_window_low_GeV", massMin).Write();

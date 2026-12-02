@@ -1,0 +1,16 @@
+# incoherent BBC veto efficiency from rho0 -> pi+ pi-, variation bbc_either_side
+# veto: either-side BBC veto
+# rho selection: P_pair_n_tof_matched>=1&&abs(P_kaon1_nsigma_pion)<3&&abs(P_kaon2_nsigma_pion)<3&&P_phi_pt>0.3&&P_phi_pt<0.9&&abs(P_phi_rapidity)<0.5
+sample             chi2/ndf  M_rho [GeV]     G_rho [GeV]     B/A             C/A             G_w [MeV]       phi_w       
+BBC_veto_pre       78.5/86   0.8021+-0.0136  0.2054+-0.0888  -0.740+-0.135  1.007+-0.678  46.6+-20.0  1.35+-0.98
+                   yield(all - f_p) = 12880 +- 1539, rho BW = 14614 +- 2080
+BBC_veto_post      86.3/86   0.7809+-0.0074  0.1812+-0.0200  -0.589+-0.096  0.358+-0.144  13.1+- 8.9  0.41+-0.58
+                   yield(all - f_p) = 8172 +- 719, rho BW = 9176 +- 836
+BBC_veto_rejected  91.8/86   0.8100+-0.0141  0.2200+-0.1173  -0.816+-0.166  1.295+-0.484  50.0+-17.4  1.24+-0.87
+                   yield(all - f_p) = 4342 +- 484, rho BW = 4795 +- 1576
+
+BBC veto efficiency, pass / (pass + rejected):
+eps_bbc        = 0.653009 +- 0.032163   yield(all - f_p), NOMINAL
+eps_bbc_rho_bw = 0.656775 +- 0.076887   rho Breit-Wigner yield
+eps_bbc_count  = 0.613893 +- 0.004580   direct ULS - LS count, 0.6 < M < 1.2 GeV/c^2
+cross-check, pass / all: yield(all - f_p) 0.6344 | rho BW 0.6279 | count 0.6139; closure (pass + rejected) / all: 0.9715

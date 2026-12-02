@@ -1,0 +1,17 @@
+# incoherent: pT slope of the incoherent rho0, variation no_bbc_veto
+# |vz - (-5)| <= 45 cm, vr <= 5 cm, nominal sample |y| < 0.5
+incoherent rho: dN/dpT = A * pT * exp(-b * pT^2)
+
+|y| < 0.5, TOF matched: 23350 pairs in 0.30 < pT < 0.90 (ULS - LS)
+  range [GeV/c]              b [(GeV/c)^-2]     chi2/ndf
+  0.30 - 0.90 (nominal)    3.790 +- 0.053      296.8/118
+  0.30 - 0.70              4.457 +- 0.089      135.1/78
+  0.40 - 0.90              3.435 +- 0.063      173.8/98
+
+|y| < 1, TOF matched: 41527 pairs in 0.30 < pT < 0.90 (ULS - LS)
+  range [GeV/c]              b [(GeV/c)^-2]     chi2/ndf
+  0.30 - 0.90 (nominal)    3.713 +- 0.040      337.7/118
+  0.30 - 0.70              4.373 +- 0.068      129.6/78
+  0.40 - 0.90              3.369 +- 0.047      175.1/98
+
+saved (nominal sample, nominal range): rho_b = 3.7900881615 +- 0.0526348390 (GeV/c)^-2

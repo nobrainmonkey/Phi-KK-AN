@@ -1,0 +1,48 @@
+# In-time (pileup-weighted) yields, coherent, variation mass_wide; pairs per bin, not corrected for efficiency
+# mass window 0.99 < M < 1.04 GeV/c^2; fit range 0.987354 - 1.20 GeV/c^2, 40 bins
+# weighted pairs in the fit range: 105.44
+
+# Integrated fits: R = B_win / B_out
+exppower   status 0, chi2/ndf   39.7/34  M = 1018.10 MeV, sigma = 4.40 MeV, S_win(fit) =   38.12 +- 12.76, B_win =   6.66, B_out =   59.45, R = 0.1121
+sqrtlinear status 0, chi2/ndf   42.8/35  M = 1017.93 MeV, sigma = 4.00 MeV, S_win(fit) =   34.93 +-  6.63, B_win =  11.15, B_out =   58.26, R = 0.1914
+power      status 0, chi2/ndf   43.3/35  M = 1018.17 MeV, sigma = 4.31 MeV, S_win(fit) =   36.85 +-  6.61, B_win =   8.78, B_out =   58.64, R = 0.1498
+linear     status 0, chi2/ndf   46.1/35  M = 1018.39 MeV, sigma = 4.56 MeV, S_win(fit) =   38.30 +- 12.74, B_win =   7.33, B_out =   58.59, R = 0.1251
+nominal R = 0.1121 (exppower); RMS of R over the 3 shapes in use = 0.0156
+sqrtlinear is NOT used for this sample (cuts.h): its sqrt(q) rise at threshold is not expected after the efficiency turn-on, and the fit is worse.
+bootstrap of R: 1000 resamples, 7 fits failed; 68% interval 0.0688 to 0.1492; sigma_R = 0.0402
+  sqrtlinear R = 0.1914 is +2.0 sigma_R from the nominal   (not used)
+  power      R = 0.1498 is +0.9 sigma_R from the nominal
+  linear     R = 0.1251 is +0.3 sigma_R from the nominal
+
+# 2-D (y, pT): N_win = raw pairs; W_win, W_out = sums of w; S = W_win - R W_out
+# error of S = sqrt(sum w^2 (win) + R^2 sum w^2 (out) + (W_out sigma_R)^2); the last part is common to all bins
+y               pT [GeV/c]     N_win            W_win    W_out                  S
+-0.50 to -0.25  0.000-0.030       2    1.37 +-  0.99     2.96     1.04 +-  1.02
+-0.50 to -0.25  0.030-0.050       6    4.68 +-  1.95     4.35     4.19 +-  1.97
+-0.50 to -0.25  0.050-0.065       4    3.26 +-  1.66     1.57     3.09 +-  1.67
+-0.50 to -0.25  0.065-0.100       0    0.00 +-  0.00     5.23    -0.59 +-  0.32
+-0.25 to  0.25  0.000-0.030       4    3.60 +-  1.81     4.53     3.10 +-  1.83
+-0.25 to  0.25  0.030-0.050       5    4.30 +-  1.98    10.19     3.16 +-  2.05
+-0.25 to  0.25  0.050-0.065       6    4.58 +-  1.91     6.70     3.83 +-  1.95
+-0.25 to  0.25  0.065-0.100       5    4.65 +-  2.08    11.98     3.30 +-  2.17
+ 0.25 to  0.50  0.000-0.030       5    4.18 +-  1.88     2.79     3.87 +-  1.89
+ 0.25 to  0.50  0.030-0.050       8    6.28 +-  2.28     1.76     6.08 +-  2.28
+ 0.25 to  0.50  0.050-0.065       5    3.94 +-  1.77     3.48     3.55 +-  1.78
+ 0.25 to  0.50  0.065-0.100       6    4.74 +-  1.96     4.32     4.26 +-  1.97
+
+# Projection onto pair pT (sum over y)
+pT [GeV/c]     N_win            W_win    W_out                  S
+0.000-0.030      11    9.16 +-  2.79    10.27     8.01 +-  2.84
+0.030-0.050      19   15.26 +-  3.59    16.30    13.43 +-  3.67
+0.050-0.065      15   11.79 +-  3.09    11.75    10.47 +-  3.15
+0.065-0.100      11    9.39 +-  2.86    21.53     6.98 +-  3.02
+
+# Projection onto pair rapidity (sum over pT)
+y                N_win            W_win    W_out                  S
+-0.50 to -0.25      12    9.31 +-  2.75    14.10     7.73 +-  2.83
+-0.25 to  0.25      20   17.13 +-  3.90    33.39    13.39 +-  4.17
+ 0.25 to  0.50      24   19.15 +-  3.96    12.36    17.77 +-  4.00
+
+# Total
+N_win = 56, W_win = 45.59 +- 6.20, W_out = 59.85, S = 38.89 +- 6.70 (stat, R fixed: 6.25; from R: W_out sigma_R = 2.41); RMS(R) * W_out = 0.94
+S_win of the nominal integrated fit, for comparison: 38.12 +- 12.76

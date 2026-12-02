@@ -1,0 +1,105 @@
+# Checks of the unfolding, coherent, variation nominal
+# generated shape pT exp(-b pT^2) [1 - c exp(-pT^2/(2 s^2))], c = 0.9137, s = 20.53 MeV/c
+# nominal (rho): b = 410.6 (GeV/c)^-2; alternative (phi): b = 385.0 (GeV/c)^-2
+# half A = even source entries (response, prior), half B = odd source entries (fake data). R is not varied.
+check: nominal response of this macro against step 16, largest relative difference of a cell: 4.44e-16
+
+3A. Same-slope closure: A (rho) unfolds B (rho), unfolded / generated - 1 [%], +- statistics of B, pair pt
+iter        bin 1              bin 2              bin 3              bin 4      
+   1    -1.03 +- 0.71    -0.53 +- 0.61    -0.12 +- 0.64    -0.67 +- 0.75
+   2    -1.33 +- 0.94    -0.42 +- 0.72    +0.03 +- 0.82    -0.74 +- 0.99
+   3    -1.54 +- 1.10    -0.32 +- 0.82    +0.14 +- 0.99    -0.82 +- 1.11
+   4    -1.70 +- 1.23    -0.23 +- 0.90    +0.21 +- 1.14    -0.90 +- 1.20
+   5    -1.83 +- 1.33    -0.16 +- 0.98    +0.27 +- 1.28    -0.97 +- 1.26
+   6    -1.93 +- 1.42    -0.10 +- 1.06    +0.30 +- 1.41    -1.02 +- 1.30
+   7    -2.01 +- 1.49    -0.05 +- 1.12    +0.33 +- 1.53    -1.06 +- 1.34
+   8    -2.08 +- 1.55    -0.01 +- 1.18    +0.34 +- 1.65    -1.09 +- 1.38
+   9    -2.13 +- 1.60    +0.03 +- 1.24    +0.35 +- 1.75    -1.12 +- 1.41
+  10    -2.18 +- 1.64    +0.06 +- 1.30    +0.35 +- 1.85    -1.14 +- 1.44
+
+3A. Same-slope closure: A (rho) unfolds B (rho), unfolded / generated - 1 [%], +- statistics of B, pair y
+iter        bin 1              bin 2              bin 3      
+   1    -1.34 +- 0.82    -0.77 +- 0.91    +0.39 +- 0.76
+   2    -1.43 +- 0.89    -0.85 +- 1.15    +0.51 +- 0.82
+   3    -1.44 +- 0.91    -0.88 +- 1.24    +0.53 +- 0.83
+   4    -1.44 +- 0.92    -0.89 +- 1.27    +0.54 +- 0.84
+   5    -1.43 +- 0.92    -0.90 +- 1.29    +0.54 +- 0.84
+   6    -1.43 +- 0.92    -0.90 +- 1.29    +0.54 +- 0.84
+   7    -1.43 +- 0.92    -0.90 +- 1.29    +0.54 +- 0.84
+   8    -1.43 +- 0.92    -0.90 +- 1.29    +0.54 +- 0.84
+   9    -1.43 +- 0.92    -0.90 +- 1.29    +0.54 +- 0.84
+  10    -1.43 +- 0.92    -0.90 +- 1.29    +0.54 +- 0.84
+
+3B. Reweighted stress test: A (rho) unfolds B (phi slope), unfolded / generated - 1 [%], +- statistics of B, pair pt
+iter        bin 1              bin 2              bin 3              bin 4      
+   1    +0.73 +- 0.73    +0.20 +- 0.61    -0.25 +- 0.63    -3.91 +- 0.72
+   2    -0.94 +- 0.95    -0.41 +- 0.72    +0.45 +- 0.81    -1.65 +- 0.95
+   3    -1.66 +- 1.11    -0.62 +- 0.82    +0.70 +- 0.98    -0.71 +- 1.08
+   4    -1.98 +- 1.24    -0.68 +- 0.90    +0.76 +- 1.14    -0.32 +- 1.15
+   5    -2.14 +- 1.35    -0.67 +- 0.98    +0.75 +- 1.28    -0.15 +- 1.21
+   6    -2.24 +- 1.43    -0.64 +- 1.05    +0.71 +- 1.40    -0.07 +- 1.25
+   7    -2.30 +- 1.51    -0.60 +- 1.12    +0.65 +- 1.52    -0.03 +- 1.29
+   8    -2.34 +- 1.57    -0.55 +- 1.18    +0.60 +- 1.64    -0.00 +- 1.32
+   9    -2.38 +- 1.62    -0.51 +- 1.24    +0.54 +- 1.74    +0.02 +- 1.35
+  10    -2.42 +- 1.67    -0.47 +- 1.30    +0.48 +- 1.84    +0.04 +- 1.37
+
+3B. Reweighted stress test: A (rho) unfolds B (phi slope), unfolded / generated - 1 [%], +- statistics of B, pair y
+iter        bin 1              bin 2              bin 3      
+   1    -2.22 +- 0.80    -1.58 +- 0.90    -0.45 +- 0.75
+   2    -2.32 +- 0.88    -1.65 +- 1.14    -0.34 +- 0.81
+   3    -2.32 +- 0.90    -1.68 +- 1.22    -0.32 +- 0.82
+   4    -2.32 +- 0.90    -1.68 +- 1.26    -0.31 +- 0.83
+   5    -2.32 +- 0.90    -1.69 +- 1.27    -0.31 +- 0.83
+   6    -2.32 +- 0.91    -1.69 +- 1.27    -0.31 +- 0.83
+   7    -2.32 +- 0.91    -1.69 +- 1.27    -0.31 +- 0.83
+   8    -2.32 +- 0.91    -1.69 +- 1.28    -0.31 +- 0.83
+   9    -2.32 +- 0.91    -1.69 +- 1.28    -0.31 +- 0.83
+  10    -2.32 +- 0.91    -1.69 +- 1.28    -0.31 +- 0.83
+
+3C. Prior check on the data: unfolded with the phi-slope response and prior / with the nominal ones - 1 [%], pair pt
+iter        bin 1              bin 2              bin 3              bin 4      
+   1    -1.75             -0.90             +0.06             +3.52         
+   2    -0.32             -0.13             -0.42             +1.14         
+   3    +0.20             +0.25             -0.49             +0.09         
+   4    +0.35             +0.44             -0.44             -0.42         
+   5    +0.36             +0.53             -0.35             -0.69         
+   6    +0.32             +0.58             -0.25             -0.85         
+   7    +0.27             +0.60             -0.16             -0.96         
+   8    +0.23             +0.61             -0.09             -1.04         
+   9    +0.20             +0.61             -0.03             -1.10         
+  10    +0.18             +0.61             +0.03             -1.16         
+
+3C. Prior check on the data: unfolded with the phi-slope response and prior / with the nominal ones - 1 [%], pair y
+iter        bin 1              bin 2              bin 3      
+   1    +0.72             +0.55             +0.71         
+   2    +0.75             +0.51             +0.72         
+   3    +0.76             +0.49             +0.72         
+   4    +0.76             +0.48             +0.72         
+   5    +0.76             +0.48             +0.72         
+   6    +0.76             +0.48             +0.72         
+   7    +0.76             +0.48             +0.72         
+   8    +0.76             +0.48             +0.72         
+   9    +0.76             +0.48             +0.72         
+  10    +0.76             +0.48             +0.72         
+
+diagonal fractions, pair pt:
+  stability (generated in the bin -> reconstructed in it): 0.659 0.577 0.460 0.719
+  purity (reconstructed in the bin <- generated in it):    0.621 0.621 0.450 0.654
+  feed-in from outside the truth acceptance, per reco bin: 0.0098 0.0097 0.0097 0.0106
+
+diagonal fractions, pair y:
+  stability (generated in the bin -> reconstructed in it): 0.876 1.000 0.889
+  purity (reconstructed in the bin <- generated in it):    0.991 0.715 0.987
+  feed-in from outside the truth acceptance, per reco bin: 0.0086 0.0114 0.0082
+
+relative statistical error of the corrected yield [%], pair pt (sideband yield)
+correction     bin 1   bin 2   bin 3   bin 4
+binbybin        34.1    28.5    29.1    39.5      corrected yields:  766 +- 261  1535 +- 438  1462 +- 425  1083 +- 428
+binbybin2d      36.8    33.3    31.7    44.2      corrected yields:  771 +- 284  1374 +- 458  1546 +- 490  1180 +- 522
+unfolding       39.7    24.3    26.4    42.9      corrected yields:  708 +- 281  1638 +- 399  1399 +- 370  1142 +- 490
+
+relative statistical error of the corrected yield [%], pair y (sideband yield)
+correction     bin 1   bin 2   bin 3
+binbybin        34.7    30.2    22.6      corrected yields:  816 +- 283  2574 +- 777  1434 +- 324
+binbybin2d      34.9    30.0    22.7      corrected yields:  809 +- 282  2616 +- 785  1446 +- 328
+unfolding       34.3    39.7    22.4      corrected yields:  819 +- 281  2678 +- 1063  1436 +- 321

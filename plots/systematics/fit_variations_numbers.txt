@@ -1,0 +1,62 @@
+variation_R: nominal 7.204 +- 0.803 (stat), systematic 0.642
+  no nprim2                            7.188 +- 0.825   shift -0.016
+  vr3                                  7.775 +- 0.816   shift +0.571
+  vz35                                 7.285 +- 0.859   shift +0.080
+  vz100                                7.245 +- 0.796   shift +0.041
+  nhits15                              7.205 +- 0.803   shift +0.001
+  nhits25                              8.079 +- 0.966   shift +0.875
+  chi2kk10 / chi2kk8                   7.050 +- 0.793   shift -0.154
+  chi2kk20 / chi2kk15                  7.210 +- 0.800   shift +0.006
+  nominal / chi2pipi10                 7.204 +- 0.803   shift +0.000
+  nominal / chi2pipi20                 7.204 +- 0.803   shift +0.000
+  no bbc veto                          7.099 +- 0.812   shift -0.105
+  bbc both sides / nominal             7.104 +- 0.812   shift -0.100
+  nominal / bbc either side            7.208 +- 0.795   shift +0.004
+  mass narrow                          7.031 +- 0.813   shift -0.173
+  mass wide                            7.429 +- 0.805   shift +0.224
+  signal template                      7.183 +- 0.789   shift -0.021
+  fitmax115                            7.099 +- 0.803   shift -0.106
+  fitmax110                            7.079 +- 0.826   shift -0.125
+  yield                                7.229 +- 0.786   shift +0.025
+  correction                           7.334 +- 0.746   shift +0.129
+  correction2d                         7.065 +- 0.892   shift -0.139
+  bkg power                            7.293 +- 0.835   shift +0.089
+  bkg linear                           7.231 +- 0.838   shift +0.027
+  nominal / bkg sqrtlinear             7.204 +- 0.803   shift +0.000
+  pileup window15                      7.185 +- 0.806   shift -0.020
+  pileup window25                      7.215 +- 0.801   shift +0.010
+  ptshape phi / nominal                7.206 +- 0.804   shift +0.002
+  nominal / ptshape low                7.201 +- 0.803   shift -0.003
+  nominal / ptshape high               7.203 +- 0.803   shift -0.001
+  nominal / yshape data                7.204 +- 0.803   shift +0.000
+variation_slope: nominal 3.395 +- 0.314 (stat), systematic 0.229
+  no nprim2                            3.424 +- 0.309   shift +0.029
+  vr3                                  3.447 +- 0.315   shift +0.052
+  vz35                                 3.473 +- 0.331   shift +0.078
+  vz100                                3.278 +- 0.311   shift -0.117
+  nhits15                              3.396 +- 0.315   shift +0.001
+  nhits25                              3.608 +- 0.330   shift +0.213
+  chi2kk10 / chi2kk8                   3.299 +- 0.314   shift -0.096
+  chi2kk20 / chi2kk15                  3.429 +- 0.319   shift +0.034
+  nominal / chi2pipi10                 3.395 +- 0.314   shift -0.000
+  nominal / chi2pipi20                 3.395 +- 0.314   shift -0.000
+  no bbc veto                          3.483 +- 0.316   shift +0.088
+  bbc both sides / nominal             3.395 +- 0.314   shift +0.000
+  nominal / bbc either side            3.412 +- 0.403   shift +0.017
+  mass narrow                          3.449 +- 0.311   shift +0.053
+  mass wide                            3.357 +- 0.318   shift -0.038
+  signal template                      3.403 +- 0.317   shift +0.008
+  fitmax115                            3.401 +- 0.320   shift +0.006
+  fitmax110                            3.391 +- 0.320   shift -0.004
+  yield                                3.445 +- 0.299   shift +0.049
+  correction                           3.391 +- 0.342   shift -0.004
+  correction2d                         3.398 +- 0.310   shift +0.003
+  bkg power                            3.398 +- 0.313   shift +0.003
+  bkg linear                           3.394 +- 0.311   shift -0.002
+  nominal / bkg sqrtlinear             3.398 +- 0.311   shift +0.003
+  pileup window15                      3.397 +- 0.315   shift +0.002
+  pileup window25                      3.397 +- 0.314   shift +0.001
+  ptshape phi / nominal                3.395 +- 0.314   shift -0.000
+  nominal / ptshape low                3.389 +- 0.314   shift -0.006
+  nominal / ptshape high               3.401 +- 0.314   shift +0.006
+  nominal / yshape data                3.396 +- 0.314   shift +0.001

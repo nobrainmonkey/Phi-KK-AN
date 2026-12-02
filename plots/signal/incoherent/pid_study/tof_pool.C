@@ -191,13 +191,15 @@ void tof_pool() {
     do {
       costh = toyRng.Uniform(-1, 1);
     } while (toyRng.Uniform() >
-             1 - costh * costh); // sin^2(theta), helicity frame
+             1 - costh * costh); // sin^2(theta) about the beam axis
     double angle = toyRng.Uniform(-TMath::Pi(), TMath::Pi());
     double pstar = .5 * std::sqrt(mass * mass - 4 * .493677 * .493677);
     TVector3 direction(pstar * std::sqrt(1 - costh * costh) * std::cos(angle),
                        pstar * std::sqrt(1 - costh * costh) * std::sin(angle),
                        pstar * costh);
-    direction.RotateUz(parent.Vect().Unit());
+    // theta is measured from the beam (z) axis in the phi rest frame, as in
+    // the embedding: the rest-frame axes are parallel to the lab axes, so the
+    // direction is not rotated before the boost.
     TLorentzVector plus(direction, mass / 2), minus(-direction, mass / 2);
     plus.Boost(parent.BoostVector());
     minus.Boost(parent.BoostVector());
@@ -417,7 +419,7 @@ void tof_pool() {
          << "Generated-phi check: " << generatedPairs
          << " decays; joint parent pT/y sampled from " << nParents
          << " nominal mass-window data pairs before electron rejection,\n"
-         << "sin^2(theta) helicity distribution, natural width 4.249 MeV.\n";
+         << "sin^2(theta) about the beam axis in the phi rest frame, natural width 4.249 MeV.\n";
   for (int b = 1; b <= 3; ++b) {
     report << "Generated phi, pT " << ptEdges[b - 1] << "-" << ptEdges[b]
            << ": before electron cuts " << toyBefore.GetBinContent(b)
@@ -429,7 +431,7 @@ void tof_pool() {
          matched[0], total[0], rejected[0], matched[0], sumLoss[0], matched[0]);
 
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "ZDCMB; incoherent region";
   opt.xlabel = "Pair p_{T} [GeV/c]";
@@ -460,7 +462,7 @@ void tof_pool() {
                  Form("TOF coverage: %d/%d ULS pairs", matched[0], total[0]));
   text.DrawLatex(
       .18, .51,
-      "Generated #phi: data parent (p_{T}, y); sin^{2}(#theta) helicity decay");
+      "Generated #phi: data parent (p_{T}, y); sin^{2}(#theta) about the beam axis");
   c->Print("figures/tof_electron_loss.png");
   c->Print("figures/tof_electron_loss.pdf");
   delete c;
@@ -477,7 +479,7 @@ void tof_pool() {
                       "#chi^{2}_{ee} #geq %.0f#chi^{2}_{KK}",
                       eeMin, eeFactor));
   text.DrawLatex(.18, .57,
-                 "Data parent (p_{T}, y); sin^{2}(#theta) helicity decay");
+                 "Data parent (p_{T}, y); sin^{2}(#theta) about the beam axis");
   c->Print("figures/tof_generated_phi.png");
   c->Print("figures/tof_generated_phi.pdf");
   delete c;

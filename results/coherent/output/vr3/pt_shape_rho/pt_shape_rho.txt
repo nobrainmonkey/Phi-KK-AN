@@ -1,0 +1,20 @@
+# coherent: pT shape of the coherent rho0, variation vr3
+# |vz - (-5)| <= 45 cm, vr <= 3 cm, nominal sample |y| < 0.5
+coherent rho: dN/dpT = A pT exp(-b pT^2) [1 - c exp(-pT^2 / (2 s^2))] + incoherent (fixed from 0.25 < pT < 0.60)
+
+|y| < 0.5, TOF matched: 42232 pairs at pT < 0.1 (ULS - LS), incoherent b = 5.9, incoherent share of pT < 0.1: 0.029
+  range [GeV/c]            b [(GeV/c)^-2]                c        s [MeV/c]     chi2/ndf
+  0.00 - 0.10 (nominal)   411.8 +-  4.7    0.919 +- 0.007    20.54 +- 0.50     42.4/36
+  0.00 - 0.08             426.9 +-  9.0    0.920 +- 0.007    21.54 +- 0.74     35.4/28
+  0.00 - 0.12             402.6 +-  3.8    0.919 +- 0.008    19.86 +- 0.43     77.2/44
+
+|y| < 1, TOF matched: 72329 pairs at pT < 0.1 (ULS - LS), incoherent b = 5.7, incoherent share of pT < 0.1: 0.029
+  range [GeV/c]            b [(GeV/c)^-2]                c        s [MeV/c]     chi2/ndf
+  0.00 - 0.10 (nominal)   406.3 +-  3.5    0.899 +- 0.006    20.27 +- 0.38     46.2/36
+  0.00 - 0.08             414.3 +-  6.4    0.900 +- 0.006    20.82 +- 0.53     33.0/28
+  0.00 - 0.12             396.2 +-  2.8    0.898 +- 0.006    19.51 +- 0.33    108.3/44
+
+# saved: nominal sample (|y| < 0.5, TOF matched), fit 0 - 0.10 GeV/c
+rho_b = 411.790844 +- 4.694384 (GeV/c)^-2
+rho_c = 0.919121 +- 0.007292
+rho_s = 0.02054047 +- 0.00049578 GeV/c

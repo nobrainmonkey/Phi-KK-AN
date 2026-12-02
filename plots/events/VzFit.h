@@ -37,12 +37,10 @@ TCanvas* Draw2D(TH2* h, const PlotStyle::Options& opt) {
   text.SetNDC();
   text.SetTextAlign(13);
   double textY = opt.annotationY;
-  text.SetTextFont(62);
-  text.SetTextSize(0.041);
-  text.DrawLatex(opt.annotationX, textY, opt.title);
-  textY -= 0.056;
-  text.SetTextFont(42);
+  text.SetTextFont(42); // regular weight, as in PlotStyle.h
   text.SetTextSize(0.036);
+  text.DrawLatex(opt.annotationX, textY, opt.title);
+  textY -= 0.050;
   text.DrawLatex(opt.annotationX, textY, opt.subtitle);
   textY -= 0.050;
   text.DrawLatex(opt.annotationX, textY, opt.note);
@@ -74,16 +72,19 @@ void DrawLines(const std::vector<TString>& lines, double x, double y, double siz
 const double kDraw2DRight = 0.83;
 
 // NDC height just below the title / subtitle / note block of PlotStyle and Draw2D.
-inline double BelowNote(const PlotStyle::Options& opt) { return opt.annotationY - 0.056 - 0.050 - 0.050; }
+inline double BelowNote(const PlotStyle::Options& opt) { return opt.annotationY - 0.050 - 0.050 - 0.050; }
 
-// Fraction of a Gaussian inside |vz| < zcut.
-double GausFraction(double mean, double sigma, double zcut = 100) {
-  return 0.5 * (TMath::Erf((zcut - mean) / (std::sqrt(2.) * sigma)) -
-                TMath::Erf((-zcut - mean) / (std::sqrt(2.) * sigma)));
+// Vertex selection window |vz + 5 cm| <= 45 cm.
+const double kVzLow = -50, kVzHigh = 40; // cm
+
+// Fraction of a Gaussian inside kVzLow <= vz <= kVzHigh.
+double GausFraction(double mean, double sigma, double zlow = kVzLow, double zhigh = kVzHigh) {
+  return 0.5 * (TMath::Erf((zhigh - mean) / (std::sqrt(2.) * sigma)) -
+                TMath::Erf((zlow - mean) / (std::sqrt(2.) * sigma)));
 }
 
 // Double-Gaussian vz fit; draws data, total, narrow and wide components, and
-// reports |vz| < 100 cm fractions for the narrow Gaussian, both Gaussians, and a direct count.
+// reports |vz + 5| <= 45 cm fractions for the narrow Gaussian, both Gaussians, and a direct count.
 // extra: optional lines drawn below the annotation (e.g. selection criteria).
 void FitVz(TH1D* h, PlotStyle::Options opt, TString label, TString name,
            const std::vector<TString>& extra = {}) {
@@ -100,7 +101,7 @@ void FitVz(TH1D* h, PlotStyle::Options opt, TString label, TString name,
   const double w2 = a2 / (a1 + a2);
   const double f_narrow = GausFraction(m1, s1);
   const double f_both = (1 - w2) * f_narrow + w2 * GausFraction(m2, s2);
-  const double f_count = h->Integral(h->FindBin(-99.999), h->FindBin(99.999)) / h->Integral();
+  const double f_count = h->Integral(h->FindBin(kVzLow + 1e-3), h->FindBin(kVzHigh - 1e-3)) / h->Integral();
   printf("%-28s mu1=%6.2f s1=%5.2f | mu2=%6.2f s2=%6.1f w2=%.3f | chi2/ndf=%6.1f/%d |"
          " f_narrow=%.4f f_both=%.4f f_count=%.4f\n",
          name.Data(), m1, s1, m2, s2, w2, fit.GetChisquare(), fit.GetNDF(),
@@ -123,7 +124,7 @@ void FitVz(TH1D* h, PlotStyle::Options opt, TString label, TString name,
   narrow->SetParameters(fit.GetParameter(0), m1, s1);
   TF1* wide = new TF1("wide_" + name, "gaus", -range, range);
   wide->SetParameters(fit.GetParameter(3), m2, s2);
-  const int colors[3] = {PlotStyle::Color(1), PlotStyle::Color(0), PlotStyle::Color(2)};
+  const int colors[3] = {PlotStyle::Color(1), PlotStyle::Color(2), PlotStyle::Color(3)}; // fit red, narrow blue, wide green
   TF1* curves[3] = {total, narrow, wide};
   for (int i = 0; i < 3; ++i) {
     curves[i]->SetNpx(1000);
@@ -133,10 +134,10 @@ void FitVz(TH1D* h, PlotStyle::Options opt, TString label, TString name,
     curves[i]->Draw("SAME");
   }
 
-  // |vz| = 100 cm selection boundaries, stopping below the annotation and fit summary.
+  // |vz + 5| = 45 cm selection boundaries, stopping below the annotation and fit summary.
   canvas->Update();
   const double line_top = canvas->GetUymin() + 0.70 * (canvas->GetUymax() - canvas->GetUymin());
-  for (double z : {-100., 100.}) {
+  for (double z : {kVzLow, kVzHigh}) {
     TLine* edge = new TLine(z, canvas->GetUymin(), z, line_top);
     edge->SetLineColor(kGray + 2);
     edge->SetLineStyle(2);
@@ -164,9 +165,9 @@ void FitVz(TH1D* h, PlotStyle::Options opt, TString label, TString name,
   const TString lines[5] = {
     TString::Format("#sigma_{1} = %.1f cm, #sigma_{2} = %.1f cm", s1, s2),
     TString::Format("w_{2} = %.3f, #chi^{2}/ndf = %.0f/%d", w2, fit.GetChisquare(), fit.GetNDF()),
-    TString::Format("f_{narrow}(|v_{z}|<100) = %.4f", f_narrow),
-    TString::Format("f_{both}(|v_{z}|<100) = %.4f", f_both),
-    TString::Format("f_{count}(|v_{z}|<100) = %.4f", f_count)};
+    TString::Format("f_{narrow}(|v_{z}+5|#leq45) = %.4f", f_narrow),
+    TString::Format("f_{both}(|v_{z}+5|#leq45) = %.4f", f_both),
+    TString::Format("f_{count}(|v_{z}+5|#leq45) = %.4f", f_count)};
   for (const TString& line : lines) {
     text.DrawLatex(x, y, line);
     y -= 0.037;

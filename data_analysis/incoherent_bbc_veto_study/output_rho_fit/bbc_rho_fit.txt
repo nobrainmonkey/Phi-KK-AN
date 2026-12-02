@@ -1,0 +1,23 @@
+# BBC veto efficiency from rho0 -> pi pi, Soding fits of the passing and the rejected pairs
+# efficiency = Y_pass / (Y_pass + Y_rejected)
+
+coherent, veto either side (check of BBC_veto.C)
+  passing : chi2/ndf   84.7/86, yield(all - f_p)    55730 +-   722, rho BW    59688 +-   990, count    58644 +-  244
+  rejected: chi2/ndf   87.0/86, yield(all - f_p)    11722 +-   315, rho BW    12818 +-   479, count    13153 +-  118
+  efficiency, yield(all - f_p): 0.8262 +- 0.0043   NOMINAL
+  efficiency, rho BW          : 0.8232 +- 0.0059
+  efficiency, ULS - LS count  : 0.8168 +- 0.0015
+
+incoherent, veto either side
+  passing : chi2/ndf   86.3/86, yield(all - f_p)     8172 +-   719, rho BW     9176 +-   836, count    12602 +-  138
+  rejected: chi2/ndf   91.8/86, yield(all - f_p)     4342 +-   485, rho BW     4795 +-  1576, count     7926 +-  126
+  efficiency, yield(all - f_p): 0.6530 +- 0.0322   NOMINAL
+  efficiency, rho BW          : 0.6568 +- 0.0769
+  efficiency, ULS - LS count  : 0.6139 +- 0.0046
+
+incoherent, veto both sides
+  passing : chi2/ndf   77.3/86, yield(all - f_p)    11942 +-  1288, rho BW    13562 +-  1684, count    19702 +-  182
+  rejected: chi2/ndf  102.8/86, yield(all - f_p)      564 +-   230, rho BW      778 +-   302, count      826 +-   45
+  efficiency, yield(all - f_p): 0.9549 +- 0.0181   NOMINAL
+  efficiency, rho BW          : 0.9458 +- 0.0209
+  efficiency, ULS - LS count  : 0.9598 +- 0.0021

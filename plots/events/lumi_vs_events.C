@@ -41,7 +41,7 @@ void StylePad(TVirtualPad* p, double bottom) {
 
 void Annotate() {
   TLatex t; t.SetNDC(); t.SetTextFont(42);
-  t.SetTextSize(0.040); t.DrawLatex(0.18, 0.88, "Run-19 Au+Au");
+  t.SetTextSize(0.040); t.DrawLatex(0.18, 0.88, "Au+Au, Run 19");
   t.SetTextSize(0.034); t.DrawLatex(0.18, 0.83, "#sqrt{s_{NN}} = 200 GeV");
   t.DrawLatex(0.18, 0.78, "ZDCMB");
 }
@@ -89,10 +89,11 @@ void lumi_vs_events(TString input_file = "../../data/phi-kk-mudst.root",
     gr->SetPoint(gr->GetN(), i, ratio);
   }
 
-  const int blue = TColor::GetColor("#0072B2");
-  const int orange = TColor::GetColor("#D55E00");
-  for (TGraph* g : {gGood, gRatio}) { g->SetMarkerStyle(20); g->SetMarkerSize(1.4); g->SetMarkerColor(blue); }
-  for (TGraph* g : {gDropped, gRatioDropped}) { g->SetMarkerStyle(24); g->SetMarkerSize(1.6); g->SetMarkerColor(orange); g->SetLineColor(orange); }
+  // good runs: black filled circles; runs dropped by the QA: blue open circles
+  const int blue = kBlack;
+  const int orange = TColor::GetColor("#0057A8");
+  for (TGraph* g : {gGood, gRatio}) { g->SetMarkerStyle(20); g->SetMarkerSize(2.2); g->SetMarkerColor(blue); }
+  for (TGraph* g : {gDropped, gRatioDropped}) { g->SetMarkerStyle(24); g->SetMarkerSize(2.6); g->SetMarkerColor(orange); g->SetLineColor(orange); }
 
   // --- N_events vs L_int, with a proportional fit to GoodRun points ---
   TCanvas* c = new TCanvas("cLumiVsEvents", "cLumiVsEvents", 2200, 1000);
@@ -178,8 +179,8 @@ void lumi_vs_events(TString input_file = "../../data/phi-kk-mudst.root",
     TGraph* gs = good ? sGood : sDropped;
     gs->SetPoint(gs->GetN(), rate, sigma);
   }
-  for (TGraph* g : {zGood, sGood}) { g->SetMarkerStyle(20); g->SetMarkerSize(1.4); g->SetMarkerColor(blue); }
-  for (TGraph* g : {zDropped, sDropped}) { g->SetMarkerStyle(24); g->SetMarkerSize(1.6); g->SetMarkerColor(orange); }
+  for (TGraph* g : {zGood, sGood}) { g->SetMarkerStyle(20); g->SetMarkerSize(2.2); g->SetMarkerColor(blue); }
+  for (TGraph* g : {zDropped, sDropped}) { g->SetMarkerStyle(24); g->SetMarkerSize(2.6); g->SetMarkerColor(orange); }
 
   TCanvas* cz = new TCanvas("cZdcVsLumi", "cZdcVsLumi", 2200, 1000);
   cz->Divide(2, 1, 0.001, 0.001);

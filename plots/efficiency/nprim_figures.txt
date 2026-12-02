@@ -1,0 +1,20 @@
+coherent rho, ULS - LS: pass 74847, fail 12261, loss = 0.1408 +- 0.0012
+incoherent rho, ULS - LS: pass 25638, fail 6628, loss = 0.2054 +- 0.0022
+incoherent minus coherent rho loss: 0.0647 (in-time extra tracks of the event; not corrected)
+coherent chain: loss_data 0.1408, loss_embedding 0.1269, f_Nprim 0.9841 +- 0.015 (assigned)
+incoherent chain: loss_data 0.1408, loss_embedding 0.1363, f_Nprim 0.9948 +- 0.015 (assigned)
+coherent rho: pairs with one / two TOF-matched pions 59095 / 28013, TOF matching efficiency per pion 0.487
+incoherent rho: pairs with one / two TOF-matched pions 23648 / 8618, TOF matching efficiency per pion 0.422
+coherent rho: fraction of pairs with 1-5 extra primaries 0.0703, 6-20 0.0432, more than 20 0.0273
+coherent rho: failing pairs, pair vertex not highest ranked: 6460; rms of dz 112 cm, same-crossing expectation 28 cm
+coherent rho: at most one extra in-time TOF hit: pass 0.940, fail 0.898; five or more: pass 0.0026, fail 0.0130
+incoherent rho: fraction of pairs with 1-5 extra primaries 0.1048, 6-20 0.0616, more than 20 0.0390
+incoherent rho: failing pairs, pair vertex not highest ranked: 3526; rms of dz 100 cm, same-crossing expectation 28 cm
+incoherent rho: at most one extra in-time TOF hit: pass 0.876, fail 0.642; five or more: pass 0.0067, fail 0.1364
+coherent rho: mean extra in-time TOF hits per bin of extra primaries: 0.26 0.39 0.50 0.52 0.48 0.38 0.51 0.32
+incoherent rho: mean extra in-time TOF hits per bin of extra primaries: 0.49 0.92 1.39 1.72 2.26 4.64 7.25 3.95
+coherent embedding: pairs at a 2-track vertex 164825, failing N_prim = 2: 20915 (loss 0.1269)
+incoherent embedding: pairs at a 2-track vertex 4489341, failing N_prim = 2: 611784 (loss 0.1363)
+coherent rho data          extra primaries 0: 0.8592, 1 to 4: 0.0613, 5 or more: 0.0795
+coherent phi embedding     extra primaries 0: 0.8731, 1 to 4: 0.0557, 5 or more: 0.0712
+incoherent phi embedding   extra primaries 0: 0.8637, 1 to 4: 0.0559, 5 or more: 0.0804

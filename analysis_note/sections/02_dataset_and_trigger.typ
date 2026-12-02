@@ -26,11 +26,14 @@ The trigger configuration is summarized below:
 
 The absence of a TOF requirement is essential for this analysis: as discussed above, the decay kaons are largely too soft to reach the TOF, so a trigger requiring TOF hits would remove most of the coherent signal.
 
-The analyzed dataset was recorded with ZDC coincidence rates ranging from $1.5 "kHz"$ to $5.0 "kHz"$, as shown in @fig:run19_zdcmb_rate. This corresponds to a clean, low-luminosity running condition. At this collision rate, the mean time separation between collisions is $200$–$700 thin upright(mu)"s"$, which is much longer than the TPC drift time of $~40 thin upright(mu)"s"$.
+The analyzed dataset was recorded with ZDC coincidence rates between $1.35$ and $6.6 "kHz"$, with 99.6% of the events between $1.5$ and $5.0 "kHz"$, as shown in @fig:run19_zdcmb_rate. This corresponds to a clean, low-luminosity running condition. At this rate, the mean time between ZDC coincidences, which include mutual electromagnetic dissociation besides hadronic collisions, is $200$–$700 thin upright(mu)"s"$, much longer than the TPC drift time of $~40 thin upright(mu)"s"$, so a second hadronic collision in the same event is rare.
+This does not make pileup negligible for this analysis: photoproduced pairs from other bunch crossings need no neutron coincidence, are far more frequent than the ZDC coincidence rate suggests, and make up 12 to 18% of the selected two-track vertices (@sec:pileup).
 
 #figure(image("../../plots/events/all_bbc_zdc_coin.pdf", width: 75%), caption: [ZDC and BBC coincidence rates for the Run-19 Au+Au zdcmb trigger.])<fig:run19_zdcmb_rate>
 
-In the Run-19 trigger configuration, there is no cut on the ZDC ADC values, so no ZDC selection efficiency is applied in this analysis. The unattenuated ZDC ADC values that saturate the 12-bit ADC range are placed in the overflow bin, which appears as a spike at the right edge of the ZDC ADC distribution in @fig:run19_zdcua.
+In the Run-19 trigger configuration, there is no cut on the ZDC ADC values, so no ZDC selection efficiency is applied in this analysis.
+The trigger is taken as fully efficient for events with at least one neutron in each ZDC; this is an assumption of the analysis and no uncertainty is assigned to it.
+The unattenuated ZDC ADC values that saturate the 12-bit ADC range are placed in the overflow bin, which appears as a spike at the right edge of the ZDC ADC distribution in @fig:run19_zdcua.
 #figure(image("../../plots/events/all_zdc_ua.pdf", width: 75%), caption: [ZDC unattenuated ADC values for the Run-19 Au+Au zdcmb trigger.])<fig:run19_zdcua>
 
 
@@ -38,6 +41,7 @@ In the Run-19 trigger configuration, there is no cut on the ZDC ADC values, so n
 == Luminosity
 
 The integrated luminosity for the zdcmb trigger is obtained from the #link("https://www.star.bnl.gov/protected/common/common2019/trigger2019/lumiAu200GeV/")[STAR luminosity database for Run-19], where it is determined from the ZDC coincidence rate and the ZDC coincidence cross section. The corresponding net cross section, extracted as the slope of the live ZDC coincidences in each run, $chevron.l R_"ZDC" chevron.r times t_"run" times "livetime"$, versus the database luminosity, is $12.2 "b"$ (@fig:run19_lumi_vs_zdc_rate); here $t_"run"$ is the run duration. The number of recorded events versus the integrated luminosity for each run is shown in @fig:run19_lumi_vs_events and exhibits a strong linear correlation, indicating that the luminosity determination is consistent for all analyzed runs. The integrated luminosity for the zdcmb trigger before bad-run removal is $L_"int" = 13.2666 thin upright(mu)"b"^(-1)$, with a prescale factor of 1.
+The uncertainty of the luminosity is common to all results and is listed with the quantities that are not part of the systematic total (@sec:syst_fixed).
 
 #figure(
   image("../../plots/events/zdc_rate_vs_lumi.pdf", width: 100%),

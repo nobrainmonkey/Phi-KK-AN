@@ -1,0 +1,25 @@
+Processing make_minitree.C...
+rcf_pT0to0p15_vz18p6_0.root: 2982750 events
+rcf_pT0to0p15_vz18p6_1.root: 2983000 events
+osc_pT0to0p15_vz18p6_0.root: 2979000 events
+osc_pT0to0p15_vz18p6_1.root: 2949000 events
+osc_pT0to0p15_vz18p6_2.root: 2940000 events
+osc_pT0to0p15_vz40_0.root: 3600000 events
+osc_pT0to0p15_vz40_1.root: 3600000 events
+osc_pT0to0p15_vz40_2.root: 3600000 events
+osc_pT0to0p15_vz40_3.root: 3600000 events
+osc_pT0to0p15_vz40_4.root: 3369000 events
+rcf_pT0to1_vz18p6_0.root: 2984500 events
+rcf_pT0to1_vz18p6_1.root: 2779000 events
+osc_pT0to1_vz18p6_0.root: 2997000 events
+osc_pT0to1_vz18p6_1.root: 2964000 events
+osc_pT0to1_vz18p6_2.root: 2958000 events
+osc_pT0to1_vz40_0.root: 3567000 events
+osc_pT0to1_vz40_1.root: 3522000 events
+osc_pT0to1_vz40_2.root: 3519000 events
+osc_pT0to1_vz40_3.root: 3519000 events
+osc_pT0to1_vz40_4.root: 3519000 events
+sample 0: read 32602750 events, skipped 1647240 with w = 0 and 0 without a generated K+K- pair
+          written 30955510 entries, 274443 with both kaons reconstructed
+sample 1: read 32328500 events, skipped 1653235 with w = 0 and 0 without a generated K+K- pair
+          written 30675265 entries, 7574530 with both kaons reconstructed

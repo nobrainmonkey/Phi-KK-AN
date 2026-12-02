@@ -19,7 +19,7 @@
 
 // Track, pair and event QA for the ULS and LS pair trees of phi-kk-mudst.root, built on
 // track_skim.C. Selection: BBC veto (east and west), exactly 2 primary tracks in the event and
-// |Vz| < 100 cm; nothing else beyond the production cuts. Both tracks of every pair are filled.
+// |Vz + 5| <= 45 cm; nothing else beyond the production cuts. Both tracks of every pair are filled.
 // Output: PDF files in qa/{track,track2d,pair,event}/.
 
 const double kC = 29.9792458; // speed of light [cm/ns]
@@ -29,7 +29,7 @@ const double kC = 29.9792458; // speed of light [cm/ns]
 // is computed from (Eq. nsigma of the note). Filled from ULS and LS tracks together.
 const double kExpWindow = 0.3;
 const char* kExpName[4] = {"e", "#pi", "K", "p"};
-const int kExpColor[4] = {kMagenta + 1, kRed + 1, kBlack, kGray + 2};
+const int kExpColor[4] = {TColor::GetColor("#D9730D"), TColor::GetColor("#C1272D"), kBlack, kGray + 3}; // e orange, pi red, K black, p dark grey
 TProfile* gExpected[4] = {nullptr, nullptr, nullptr, nullptr};
 
 void FillExpected(double p, double de, const double nsigma[4]) {
@@ -46,8 +46,8 @@ TGraph* ExpectedGraph(int i) {
     if (gExpected[i]->GetBinEntries(b) >= 5)
       g->SetPoint(g->GetN(), gExpected[i]->GetBinCenter(b), gExpected[i]->GetBinContent(b));
   g->SetLineColor(kExpColor[i]);
-  g->SetLineWidth(3);
-  g->SetLineStyle(i == 2 ? 1 : 2);
+  g->SetLineWidth(2);
+  g->SetLineStyle(i == 2 ? 1 : (i == 3 ? 7 : 2));
   return g;
 }
 
@@ -184,11 +184,11 @@ struct Hists {
 };
 
 // ---- Plotting -------------------------------------------------------------------
-const std::vector<TString> kSelection = {"BBC veto, N_{prim} = 2", "|V_{z}| < 100 cm"};
+const std::vector<TString> kSelection = {"BBC veto, N_{prim} = 2", "|V_{z} + 5| #leq 45 cm"};
 
 PlotStyle::Options BaseOptions() {
   PlotStyle::Options opt;
-  opt.title = "Run-19 Au+Au";
+  opt.title = "Au+Au, Run 19";
   opt.subtitle = "#sqrt{s_{NN}} = 200 GeV";
   opt.note = "ZDCMB";
   opt.legendX1 = 0.56;
@@ -231,7 +231,7 @@ void PtRegions(Hists& uls, Hists& ls, const TString& out) {
     t.SetTextFont(42);
     t.SetTextSize(0.034);
     t.SetTextAlign(11);
-    t.SetTextColor(r.color + 2);
+    t.SetTextColor(kBlack); // no coloured text
     // Labels sit at the bottom, right of each region's lower edge, clear of the histograms.
     // Arrows point from the boundary line into the region.
     if (r.lo > 0) t.DrawLatex(r.lo + 0.01, ylo * 2.0, TString(r.label) + " #rightarrow");
@@ -393,7 +393,7 @@ void track_qa(TString input_file = "../../data/phi-kk-mudst.root") {
   while (uls_reader.Next()) {
     if (*uls_pair_BBC_Veto_East != 0 || *uls_pair_BBC_Veto_West != 0) continue;
     if (*uls_pair_event_n_primary_tracks != 2) continue;
-    if (std::abs(*uls_pair_event_vz) >= 100) continue;
+    if (std::abs(*uls_pair_event_vz + 5) > 45) continue;
     {
       Track t{*uls_kaon1_nhits, *uls_kaon1_nhitsfit, *uls_kaon1_nhitsDEdx, *uls_kaon1_nhitsposs,
               *uls_kaon1_charge, *uls_kaon1_pt, *uls_kaon1_eta, *uls_kaon1_azimuthal_angle,
@@ -539,7 +539,7 @@ void track_qa(TString input_file = "../../data/phi-kk-mudst.root") {
   while (ls_reader.Next()) {
     if (*ls_pair_BBC_Veto_East != 0 || *ls_pair_BBC_Veto_West != 0) continue;
     if (*ls_pair_event_n_primary_tracks != 2) continue;
-    if (std::abs(*ls_pair_event_vz) >= 100) continue;
+    if (std::abs(*ls_pair_event_vz + 5) > 45) continue;
     {
       Track t{*ls_kaon1_nhits, *ls_kaon1_nhitsfit, *ls_kaon1_nhitsDEdx, *ls_kaon1_nhitsposs,
               *ls_kaon1_charge, *ls_kaon1_pt, *ls_kaon1_eta, *ls_kaon1_azimuthal_angle,

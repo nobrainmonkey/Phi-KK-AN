@@ -1,0 +1,31 @@
+# MC histograms for the note, coherent, nominal cuts and weights of results/coherent/
+MC events 32602750, not in the good-run data (w = 0): 1647240 (5.05%)
+f_narrow (events generated with sigma_z = 18.6 cm) = 0.4550
+w_run_zdc: n_eff / N = 0.842
+w_vz, generated inside the vertex window: n_eff / N = 0.965
+full weight (event x pT), generated inside the vertex window: n_eff / N = 0.417
+selected pairs: 137021 MC events, sum of weights 211601.3, n_eff = 76366
+unweighted misplaced against the data: rate 10.68% fill 6.80% run 11.79%
+weighted   misplaced against the data: rate 0.01% fill 0.00% run 0.01%
+w_vz closure inside the window: max |weighted MC / luminous region - 1| = 0.0079
+check: selected sum of weights, this macro / chain rc_pt = 211601.3 / 211601.3 = 1.00000
+
+MC cut flow, weighted pairs generated inside the vertex window, |y| < 0.5 and the pT range of the sample
+cut                                   pairs of previous of generated
+generated                        26185827.9     1.0000    1.00000
+both kaons reconstructed           262869.7     0.0100    0.01004
+on one vertex                      261981.3     0.9966    0.01000
+vertex has 2 primaries             249970.1     0.9542    0.00955
+N_{prim} = 2 in the event          218616.3     0.8746    0.00835
+BBC veto                           218057.2     0.9974    0.00833
+N_{hits} #geq 20                   217845.6     0.9990    0.00832
+vertex window                      217375.5     0.9978    0.00830
+V_{r} #leq 5 cm                    210896.3     0.9702    0.00805
+pair y, p_{T}                      208651.6     0.9894    0.00797
+mass window                        208059.9     0.9972    0.00795
+
+resolution of the selected pairs: pair pT mean -0.16 MeV/c, RMS 11.65 MeV/c; pair y RMS 0.0262
+mass: reconstructed - generated mean -5.39 MeV/c^2, RMS 4.07 MeV/c^2
+mass of the selected pairs: generated mean 1023.45, reconstructed mean 1018.14 MeV/c^2 (all generated: 1019.17)
+data: 44.1 weighted unlike-sign pairs in the mass window
+mean N_fit: MC 31.59, data 33.13 +- 0.87;  mean dE/dx hits: MC 23.18, data 26.96 +- 0.95

@@ -1,0 +1,74 @@
+# Systematic uncertainties, Coherent phi -> K+K-. Rules: header of systematics.C and ../SYSTEMATICS.md.
+# nominal method: yield sideband, correction unfolding
+# nominal: 1.0064 +- 0.1615 mb (sum of the pT bins, bins in quadrature)
+
+PART 1: every variation
+source               variation                Delta  sigma_Delta   ratio test  
+N_prim cut           no_nprim2               -14.7%         7.8%    1.88       
+vertex r             vr3                      +2.8%         7.7%    0.37 full  
+vertex z             vz35                     -5.8%         3.0%    1.90       
+vertex z             vz100                    -1.7%         3.7%    0.46       
+nhits                nhits15                  -0.0%         0.4%    0.07 pass  
+nhits                nhits25                  +9.4%        16.0%    0.59 pass  
+chi2_KK              chi2kk10                 -0.4%         2.1%    0.19 pass  
+chi2_KK              chi2kk20                 +0.0%         1.3%    0.03 pass  
+BBC veto             no_bbc_veto              -2.4%         5.7%    0.42       
+BBC veto             bbc_both_sides           -1.7%         5.4%    0.31       
+mass window          mass_narrow              +2.2%
+mass window          mass_wide                -0.3%
+signal shape         signal_template          +1.3%
+fit range            fitmax115                +1.2%
+fit range            fitmax110                +1.6%
+yield method         @binfit_unfolding        -3.3%
+correction method    @sideband_binbybin       -0.8%
+correction method    @sideband_binbybin2d     -0.3%
+background shape     bkg_power                -5.1%
+background shape     bkg_linear               -1.8%
+generated pT shape   ptshape_phi              -0.0%
+generated pT shape   ptshape_phi              +0.6%   on the sum of the y bins: used for the dsigma/dy bins
+
+PART 2: every source
+source               assigned      treatment decision
+N_prim cut             4.1%        fixed     The cut loses events to random pileup tracks, the same in both samples. The incoherent sample measures the data-MC mismatch of that loss (it fails the Barlow test: 4.1%). The coherent shift of -14.7% rests on 2 pairs failing the cut where 7.5 are expected and is compatible with 4.1%. Same uncertainty for both samples; the central value is not changed.
+vertex r               2.8%        full      Full difference of vr3, by decision. The Barlow test passes, but the shift has the same origin as in the incoherent sample, which fails it: R refitted and the pileup map rebuilt on the reduced sample (the vr distributions of data and MC agree).
+vertex z               0.0%        none      Nothing assigned. vz35 fails the formula only because its error shrinks with its value; the pairs it removes (3.7 where 2.2 are expected) are a 1 sigma change. vz100 passes.
+nhits                  0.0%        Barlow    Barlow test of nhits15 and nhits25.
+chi2_KK                0.0%        Barlow    Barlow test of chi2kk10 and chi2kk20.
+BBC veto               0.0%        none      Nothing assigned. The three BBC treatments (either side, both sides, no veto) agree within the test; what is left is covered by the error of eps_BBC.
+mass window            2.2%        full      Full difference, the larger of mass_narrow and mass_wide. Not a subset (pairs leaving the window become sideband pairs), so no Barlow test. It tests the window efficiency of the simulation.
+signal shape           1.3%        full      Full difference of signal_template: the reconstructed mass distribution of the simulation in place of the Voigtian, in the fit for R and in the bin fits.
+fit range              1.6%        full      Full difference, the larger of fitmax115 and fitmax110: the same events with another fit range.
+yield method           3.3%        full      Full difference: 1-D bin fits against the sideband yield, same events, both with the nominal correction.
+correction method      0.8%        full      Full difference, the larger of two alternatives to the nominal 1-D unfolding (3 iterations), same events: the 1-D bin by bin and the 2-D bin by bin.
+background shape       0.0%        none      Nothing assigned. The shape only enters through R, and the bootstrap uncertainty of R is in the statistical error (step 5); bkg_power and bkg_linear are within it. The sqrt(q) shape is not used for coherent (efficiency turn-on at threshold, worse fit).
+pileup weight          3.1%        pileup    Statistics of the pileup map (toy maps, bins independent) and the closure of its method, in quadrature (step 19).
+generated pT shape     0.0%        full      Full difference of ptshape_phi: the slope fitted to the phi data (step 13) in place of the rho slope, in the pT weight of the MC. The dsigma/dy bins get the value evaluated on the y sum.
+generated y shape      0.0%        none      Dropped (decisions of 2026-12-01 and 2026-12-03). The MC is flat in rapidity; the fitted slope of the measured dsigma/dy, a = -1.24 +- 2.30, is compatible with flat, so a reweighting to it is not a known uncertainty. With the unfolding as nominal the rapidity weight does not enter the response of the pT spectrum at all.
+incoherent overlap   +0.0 -1.6%   overlap   Incoherent production inside the coherent bins, from the combined fit (../combined/joint_fit.C), the larger of the exponential and the dipole form. One-sided: the coherent cross section can only be lower. No correction is applied.
+eps_BBC                0.5%        fixed     Error of the BBC veto efficiency from the Soding fits of rho0 (step 8).
+eps_Vz                 0.1%        fixed     Largest difference among the four luminous-region fits (step 7).
+kaon PID             +2.0 -0.0%   fixed     eps_PID = 1.00 - 0.02 from the count of pairs above the chi2_KK cut (step 15). The efficiency can only be lower, so the cross section only higher.
+branching ratio        1.0%        fixed     PDG: 0.491 +- 0.005.
+  in dsigma/dy bins    0.6%        full      generated pT shape evaluated on the cross section summed over the y bins; replaces the value above in the dsigma/dy bins only.
+
+PART 3: totals
+TOTAL systematic     +7.8 -7.7%   in quadrature
+statistical           16.7%
+global, assigned by hand, NOT in the total: tracking efficiency 0.0%, luminosity 0.0%
+
+result: sigma = 1.0064 +- 0.1677 (stat) +0.0783 -0.0773 (syst) mb
+
+per bin, dsigma/dpT [mb/(GeV/c)]: value, statistical, systematic
+   0.000 -  0.030      4.8610 +-  1.9279 (stat) + 0.3781 - 0.3686 (syst)   [+7.8 -7.6%]
+   0.030 -  0.050     16.8692 +-  4.1070 (stat) + 1.3120 - 1.2740 (syst)   [+7.8 -7.6%]
+   0.050 -  0.065     19.2023 +-  5.0761 (stat) + 1.4934 - 1.4587 (syst)   [+7.8 -7.6%]
+   0.065 -  0.100      6.7186 +-  2.8852 (stat) + 0.5225 - 0.5615 (syst)   [+7.8 -8.4%]
+per bin, dsigma/dpT^2 [mb/(GeV/c)^2]: value, statistical, systematic
+  0.0000 - 0.0009    162.0322 +- 64.2635 (stat) +12.6019 -12.2881 (syst)
+  0.0009 - 0.0025    210.8648 +- 51.3376 (stat) +16.3998 -15.9255 (syst)
+  0.0025 - 0.0042    166.9766 +- 44.1397 (stat) +12.9864 -12.6844 (syst)
+  0.0042 - 0.0100     40.7185 +- 17.4859 (stat) + 3.1668 - 3.4030 (syst)
+per bin, dsigma/dy [mb]: value, statistical, systematic
+   -0.50 to -0.25      0.6742 +-  0.2315 (stat) + 0.0526 - 0.0520 (syst)   [+7.8 -7.7%]
+   -0.25 to  0.25      1.1031 +-  0.4380 (stat) + 0.0860 - 0.0850 (syst)   [+7.8 -7.7%]
+    0.25 to  0.50      1.1826 +-  0.2646 (stat) + 0.0923 - 0.0912 (syst)   [+7.8 -7.7%]

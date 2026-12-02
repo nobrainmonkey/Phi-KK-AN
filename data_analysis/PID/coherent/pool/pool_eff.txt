@@ -1,0 +1,13 @@
+# Coherent PID efficiency from the TOF kaon map (chi2_KK <= 15), coherent MC, rho pT weight
+all bins together: 0.9899
+
+pair pT [GeV/c]    PID efficiency
+0.000 - 0.030     0.9894
+0.030 - 0.050     0.9900
+0.050 - 0.065     0.9900
+0.065 - 0.100     0.9901
+
+pair y             PID efficiency
+-0.50 to -0.25     0.9928
+-0.25 to  0.25     0.9831
+ 0.25 to  0.50     0.9931

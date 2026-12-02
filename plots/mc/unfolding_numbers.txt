@@ -1,0 +1,56 @@
+=== coherent: 3 iterations ===
+migration pt, fraction reconstructed in the bin it was generated in: 0.659 0.577 0.460 0.719
+corrected yields per bin, pt (nominal: unfolding)
+  binbybin        765.7 +-  261.4    1535.0 +-  438.2    1462.0 +-  425.1    1083.3 +-  427.7
+    / nominal     1.081               0.937               1.045               0.949          
+    rel. err.     34.1%               28.5%               29.1%               39.5%          
+  binbybin2d      771.2 +-  283.8    1373.7 +-  458.0    1546.4 +-  490.4    1179.8 +-  521.7
+    / nominal     1.089               0.838               1.106               1.033          
+    rel. err.     36.8%               33.3%               31.7%               44.2%          
+  unfolding       708.2 +-  280.9    1638.5 +-  398.9    1398.8 +-  369.8    1142.0 +-  490.4
+    / nominal     1.000               1.000               1.000               1.000          
+    rel. err.     39.7%               24.3%               26.4%               42.9%          
+  alternative prior / unfolded: 1.0020 1.0025 0.9951 1.0009
+refolding chi2, pt: 0.5077 for 4 bins
+migration y, fraction reconstructed in the bin it was generated in: 0.876 1.000 0.889
+corrected yields per bin, y (nominal: unfolding)
+  binbybin        815.7 +-  282.7    2574.3 +-  776.5    1434.0 +-  324.2
+    / nominal     0.997               0.961               0.999          
+    rel. err.     34.7%               30.2%               22.6%          
+  binbybin2d      809.2 +-  282.1    2616.2 +-  784.7    1445.6 +-  328.0
+    / nominal     0.989               0.977               1.007          
+    rel. err.     34.9%               30.0%               22.7%          
+  unfolding       818.5 +-  281.0    2678.5 +- 1063.5    1435.8 +-  321.3
+    / nominal     1.000               1.000               1.000          
+    rel. err.     34.3%               39.7%               22.4%          
+  alternative prior / unfolded: 1.0076 1.0049 1.0072
+refolding chi2, y: 0.0002 for 3 bins
+
+=== incoherent: 3 iterations ===
+migration pt, fraction reconstructed in the bin it was generated in: 0.992 0.903 0.873 0.879 0.887 0.891 0.922
+corrected yields per bin, pt (nominal: binbybin)
+  binbybin        438.1 +-   69.6     303.8 +-   43.5     230.5 +-   31.3     198.1 +-   26.0     141.9 +-   21.4      96.1 +-   17.4      82.5 +-   15.8
+    / nominal     1.000               1.000               1.000               1.000               1.000               1.000               1.000          
+    rel. err.     15.9%               14.3%               13.6%               13.1%               15.1%               18.2%               19.1%          
+  binbybin2d      438.3 +-   69.0     303.7 +-   42.9     230.0 +-   30.9     198.4 +-   25.8     141.7 +-   21.1      96.0 +-   17.2      82.4 +-   15.4
+    / nominal     1.001               1.000               0.998               1.002               0.999               0.999               0.998          
+    rel. err.     15.7%               14.1%               13.4%               13.0%               14.9%               17.9%               18.7%          
+  unfolding       444.1 +-   79.1     298.9 +-   48.1     229.6 +-   34.6     199.8 +-   28.5     142.6 +-   23.3      94.7 +-   19.0      82.9 +-   16.3
+    / nominal     1.014               0.984               0.996               1.009               1.005               0.985               1.005          
+    rel. err.     17.8%               16.1%               15.1%               14.2%               16.3%               20.1%               19.6%          
+  alternative prior / unfolded: 1.0014 1.0010 1.0004 1.0005 1.0006 1.0003 1.0026
+refolding chi2, pt: 0.0005 for 7 bins
+migration y, fraction reconstructed in the bin it was generated in: 0.979 0.982 0.988 0.982 0.981
+corrected yields per bin, y (nominal: binbybin)
+  binbybin        315.4 +-   38.6     288.7 +-   37.4     285.1 +-   38.4     289.2 +-   38.8     317.0 +-   40.4
+    / nominal     1.000               1.000               1.000               1.000               1.000          
+    rel. err.     12.2%               13.0%               13.5%               13.4%               12.7%          
+  binbybin2d      318.1 +-   43.4     293.1 +-   41.8     297.7 +-   45.2     297.8 +-   44.2     283.8 +-   39.8
+    / nominal     1.009               1.015               1.044               1.030               0.895          
+    rel. err.     13.6%               14.3%               15.2%               14.8%               14.0%          
+  unfolding       315.5 +-   38.7     288.1 +-   38.4     285.0 +-   39.5     288.7 +-   39.8     317.1 +-   40.6
+    / nominal     1.000               0.998               1.000               0.998               1.000          
+    rel. err.     12.3%               13.3%               13.9%               13.8%               12.8%          
+  alternative prior / unfolded: 1.0290 1.0281 1.0297 1.0276 1.0277
+refolding chi2, y: 0.0000 for 5 bins
+

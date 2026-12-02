@@ -19,3 +19,20 @@ mc_analysis/lib/
 mc_analysis/*.pdf
 CVS/
 .consign
+
+# results chain: compiled reader library, logs, and plots of the variations
+# (all txt outputs are tracked; plots only for the current nominal, systematics, and combined)
+results/*/lib/
+results/**/*.log
+results/*/output*/**/*.pdf
+results/*/output*/**/*.png
+!results/*/output/nominal/**/*.pdf
+!results/*/output/nominal/**/*.png
+!results/*/output/systematics/**/*.pdf
+!results/*/output/systematics/**/*.png
+!results/combined/output/**/*.pdf
+!results/combined/output/**/*.png
+
+# Local editor and tool settings
+.vscode/
+.claude/

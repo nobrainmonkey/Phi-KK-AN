@@ -1,6 +1,8 @@
 Incoherent PID study
 
 Edit cuts.h for the input files, event cuts, pair cuts, mass window and PID cuts.
+The BBC veto is "both sides" (reject only if East AND West fired), as in
+results/incoherent/cuts.h; it is applied in pid_plots.C.
 Both inputs and the kaon correction are SL23e.
 
 Run in this directory, in this order:
@@ -12,8 +14,8 @@ pid_plots.C
   Makes KK versus ee, pipi and pp plots, the four 1-D chi2 plots, and the
   kaon/electron/pion/proton nSigma plots. Kaon nSigma and KK are corrected.
   All PID distributions use 1.00 < M_KK < 1.04 GeV/c^2.
-  In 1-D, blue is before PID and orange has KK and pion cuts applied,
-  before electron cuts. The 2-D plots use ROOT COLZ, with cut lines overlaid.
+  In 1-D, black filled circles are before PID and blue open circles have the
+  KK and pion cuts applied, before electron cuts. The 2-D plots use ROOT COLZ, with cut lines overlaid.
   The nSigma plots include both tracks. Errors account for the two tracks
   belonging to the same counted pair.
   The mass comparison holds KK and pion cuts fixed, then turns BOTH electron
@@ -34,7 +36,8 @@ tof_pool.C
   curves. These raw counts include any background in the window.
   The generated sample takes parent pT and y together from one randomly
   chosen nominal mass-window data pair, before electron rejection.
-  It samples all 298 selected pairs, preserving their pT/y correlation.
+  It samples all selected mass-window pairs (412 with the both-sides BBC
+  veto), preserving their pT/y correlation.
   Mass and decay angles are still generated; daughters receive TOF donors.
   Independent random streams keep this check separate from the direct
   measured-daughter prediction. Both use the same three pair-pT bins.
