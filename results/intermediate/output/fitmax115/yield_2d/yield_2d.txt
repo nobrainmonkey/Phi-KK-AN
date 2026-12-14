@@ -1,0 +1,33 @@
+# In-time (pileup-weighted) yields, intermediate, variation fitmax115; pairs per bin, not corrected for efficiency
+# mass window 1.00 < M < 1.04 GeV/c^2; fit range 0.987354 - 1.15 GeV/c^2, 40 bins
+# weighted pairs in the fit range: 61.96
+
+# Integrated fits: R = B_win / B_out
+exppower   status 0, chi2/ndf   37.7/34  M = 1016.92 MeV, sigma = 3.67 MeV, S_win(fit) =   16.98 +-  6.09, B_win =   4.66, B_out =   39.52, R = 0.1180
+sqrtlinear status 0, chi2/ndf   40.2/35  M = 1016.96 MeV, sigma = 3.51 MeV, S_win(fit) =   15.70 +-  4.72, B_win =   6.51, B_out =   39.01, R = 0.1669
+power      status 0, chi2/ndf   39.5/35  M = 1017.02 MeV, sigma = 3.63 MeV, S_win(fit) =   16.39 +-  4.57, B_win =   5.53, B_out =   39.26, R = 0.1408
+linear     status 0, chi2/ndf   39.9/35  M = 1017.16 MeV, sigma = 3.81 MeV, S_win(fit) =   17.33 +-  4.31, B_win =   4.33, B_out =   39.47, R = 0.1096
+nominal R = 0.1180 (exppower); RMS of R over the 4 shapes in use = 0.0222
+bootstrap of R: 1000 resamples, 15 fits failed; 68% interval 0.0749 to 0.1548; sigma_R = 0.0400
+  sqrtlinear R = 0.1669 is +1.2 sigma_R from the nominal
+  power      R = 0.1408 is +0.6 sigma_R from the nominal
+  linear     R = 0.1096 is -0.2 sigma_R from the nominal
+
+# 2-D (y, pT): N_win = raw pairs; W_win, W_out = sums of w; S = W_win - R W_out
+# error of S = sqrt(sum w^2 (win) + R^2 sum w^2 (out) + (W_out sigma_R)^2); the last part is common to all bins
+y               pT [GeV/c]     N_win            W_win    W_out                  S
+-0.50 to  0.50  0.100-0.200      12   10.22 +-  2.98    21.21     7.72 +-  3.14
+-0.50 to  0.50  0.200-0.300      13   11.80 +-  3.30    18.73     9.59 +-  3.42
+
+# Projection onto pair pT (sum over y)
+pT [GeV/c]     N_win            W_win    W_out                  S
+0.100-0.200      12   10.22 +-  2.98    21.21     7.72 +-  3.14
+0.200-0.300      13   11.80 +-  3.30    18.73     9.59 +-  3.42
+
+# Projection onto pair rapidity (sum over pT)
+y                N_win            W_win    W_out                  S
+-0.50 to  0.50      25   22.02 +-  4.45    39.94    17.31 +-  4.78
+
+# Total
+N_win = 25, W_win = 22.02 +- 4.45, W_out = 39.94, S = 17.31 +- 4.78 (stat, R fixed: 4.51; from R: W_out sigma_R = 1.60); RMS(R) * W_out = 0.89
+S_win of the nominal integrated fit, for comparison: 16.98 +- 6.09

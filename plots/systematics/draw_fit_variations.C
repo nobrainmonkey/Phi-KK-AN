@@ -1,9 +1,9 @@
 // Run from plots/systematics/, after results/combined/joint_fit.C:   root -l -b -q draw_fit_variations.C
 //
-// COMBINED FIT OF dsigma/dpT^2 REPEATED FOR EVERY VARIATION of the two chains: the fitted Woods-Saxon
+// COMBINED FIT OF dsigma/dpT^2 REPEATED FOR EVERY VARIATION of the three chains: the fitted Woods-Saxon
 // radius R and the incoherent slope b of each refit, with its fit error, against the nominal fit
-// (vertical line) and its statistical error (band). A variation is named "coherent variation /
-// incoherent variation"; when both chains use the same one the name is written once. How a shift is
+// (vertical line) and its statistical error (band). Variation tags follow increasing pair pT. Identical tags
+// are printed once and a dash marks a region held at nominal. How a shift is
 // turned into a systematic uncertainty of R and b (Barlow test, full difference or nothing, source by
 // source as for the cross sections) is in the header of results/combined/joint_fit.C and in
 // results/SYSTEMATICS.md; the table is in results/combined/output/joint_fit.txt.
@@ -45,7 +45,7 @@ void draw_fit_variations()
         }
         double margin = 0.08 * (high - low);
         TCanvas *c = noteCanvas(Form("c_fit_%d", q));
-        c->SetLeftMargin(0.33);
+        c->SetLeftMargin(0.44);
         c->SetTopMargin(0.075); // a title line above the frame
         TH2F *frame = new TH2F(Form("frame_fit_%d", q), "", 10, low - margin, high + margin, nRows, 0, nRows);
         noteAxis(frame->GetXaxis());
@@ -53,17 +53,18 @@ void draw_fit_variations()
         frame->GetXaxis()->SetTitle(axis[q]);
         frame->GetXaxis()->SetTitleOffset(1.15);
         frame->GetXaxis()->SetNdivisions(510);
-        frame->GetYaxis()->SetLabelSize(0.026);
+        frame->GetYaxis()->SetLabelSize(0.031);
         frame->GetYaxis()->SetTickLength(0);
         TGraphErrors *points = new TGraphErrors();
         for (int k = 0; k < nRows; k++)
         {
-            // "a / b" -> "a" if both are the same; drop the '@' of the method variations
             TString label = hist->GetXaxis()->GetBinLabel(k + 2);
             label.ReplaceAll("@", "");
-            int slash = label.Index(" / ");
-            TString first = label(0, slash), second = label(slash + 3, label.Length() - slash - 3);
-            if (first == second) label = first;
+            int a=label.Index(" / "),b=label.Index(" / ",a+3);
+            if(a<0 || b<0) throw std::runtime_error("Expected coherent / intermediate / incoherent variation tags");
+            TString left=label(0,a),mid=label(a+3,b-a-3),right=label(b+3,label.Length()-b-3);
+            if(left==mid && mid==right) label=left;
+            else label.ReplaceAll("nominal","-");
             label.ReplaceAll("_", " ");
             frame->GetYaxis()->SetBinLabel(nRows - k, label);
             points->SetPoint(k, hist->GetBinContent(k + 2), nRows - k - 0.5);
@@ -83,7 +84,7 @@ void draw_fit_variations()
         points->SetLineWidth(2);
         points->SetMarkerSize(0.9);
         points->Draw("P SAME");
-        noteText(0.33, 0.985, "Au+Au, Run 19", 13);
+        noteText(0.44, 0.985, "13-point fit", 13);
         noteText(0.955, 0.985, "Band: nominal fit #pm stat.", 33);
         c->RedrawAxis();
         c->Print(Form("%s.pdf", fileName[q]));

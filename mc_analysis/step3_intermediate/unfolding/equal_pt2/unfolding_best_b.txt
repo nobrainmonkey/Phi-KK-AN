@@ -1,0 +1,23 @@
+# MC correction only. Step 5 sideband yields. Pair pT (low,high] GeV/c. Iterations = 1.
+# BBB errors include MC efficiency statistics. Unfolded errors use the data covariance at fixed response.
+# Shared background covariance before feed-in correction = 0.419372741
+# best_b 14.51398822, held fixed in errors. Swapped prior and closure reference use the original combined spectrum.
+
+best_b    (response and prior matched unless noted)
+pT interval            raw S +- err       rc/mc     BBB +- err        unfolded +- err     unfolded/BBB   BBB dN/dpt +- err   unfolded dN/dpt +- err   swapped prior only +- err
+(0.1000000,0.2236068]  8.9381 +- 3.3329  0.0134325   665.41 +- 248.16   665.41 +- 246.67    1.00000       5383.27 +- 2007.68   5383.27 +- 1995.59     611.47 +- 227.54
+(0.2236068,0.3000000]  8.0250 +- 3.1538  0.0374827   214.10 +-  84.14   214.10 +-  72.40    1.00000       2802.57 +- 1101.47   2802.57 +-  947.71     151.07 +- 44.06
+Unfolded sum 879.51 +- 271.96   correlation 0.22050   max refold residual in data errors 0.000000
+Iteration   lower +- error       upper +- error
+ 1       665.409 +- 246.669      214.097 +-  72.399
+ 2       665.409 +- 276.379      214.097 +-  79.027
+ 3       665.409 +- 284.409      214.097 +-  80.846
+ 4       665.409 +- 286.474      214.097 +-  81.316
+ 5       665.409 +- 287.000      214.097 +-  81.436
+ 6       665.409 +- 287.134      214.097 +-  81.466
+ 7       665.409 +- 287.168      214.097 +-  81.474
+ 8       665.409 +- 287.176      214.097 +-  81.476
+ 9       665.409 +- 287.178      214.097 +-  81.476
+10       665.409 +- 287.179      214.097 +-  81.476
+Other spectrum as pseudodata, bin 1, corrected/truth: BBB 1.102517  unfolded 1.107461
+Other spectrum as pseudodata, bin 2, corrected/truth: BBB 1.135738  unfolded 1.059551

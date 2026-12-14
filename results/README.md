@@ -1,28 +1,31 @@
-# Results: data to cross section, in one pass
+# Results for φ → K⁺K⁻
 
-Two folders, each a complete and independent chain from the data tuples and the MC files to
-dσ/dy, dσ/dpT and dσ/dpT²:
+Three independent ROOT chains measure the pair pT spectrum at |y| < 0.5. Each
+corrects the data in pT, then divides the corrected cross section in a bin by
+ΔpT or Δ(pT²). The 13 bins cover the full interval up to 0.9 GeV/c.
 
-| folder | analysis |
-|---|---|
-| `coherent/` | coherent φ → K⁺K⁻, pair pT ≤ 0.1 GeV/c |
-| `incoherent/` | incoherent φ → K⁺K⁻, 0.3 < pair pT < 0.9 GeV/c |
+| folder | pair pT [GeV/c] | pT bins | y bins | nominal correction |
+|---|---|---|---|---|
+| `coherent/` | pT ≤ 0.10 | 4 | 3 | unfolding, 3 iterations |
+| [intermediate/](intermediate/README.md) | 0.10 < pT ≤ 0.30 | 2 | — | unfolding, 1 iteration |
+| `incoherent/` | 0.30 < pT < 0.90 | 7 | 5 | bin by bin |
 
-Nothing is shared between the two folders and nothing is read from `plots/`, `mc_analysis/`
-or `data_analysis/`. The only outside inputs are the files listed in `inputs.h`: the tuples in
-`data/`, the MC files and the UPCDst class sources in `mc/`, and the luminosity table
-`lumi_by_run.txt` (a copy is in each folder).
+The two inclusive intermediate bins measure the sum of coherent and incoherent
+production. The lower one includes 0.20 GeV/c. The two outer regions also
+provide dσ/dy. The chains read the files in each `inputs.h` and the local
+`lumi_by_run.txt`. They share analysis helpers and require no products from
+`data_analysis/`, `mc_analysis/` or `plots/`.
 
 ## How to run
 
 ```bash
-./run_all.sh                    # both chains, nominal cuts
-./run_all.sh nhits25            # both chains, one variation
-coherent/run.sh                 # one chain
+./run_all.sh                    # all three chains, nominal cuts
+./run_all.sh nhits25            # all three chains, one variation
+intermediate/run.sh             # one chain
 incoherent/run.sh chi2pipi20    # one chain, one variation
 ```
 
-A single step, from inside a folder:
+Use the ROOT command for a single step from its sample directory.
 
 ```bash
 root -l -b -q 'step05_yield_2d.C("nominal")'
@@ -36,14 +39,13 @@ root -l -b -q 'step05_yield_2d.C("nominal")'
 
 ## Where the cuts are
 
-`cuts.h` in each folder is the only place with cut values, analysis bins and method choices.
-Every step macro starts with `setCuts(variation)`.
+`cuts.h` in each folder defines the cut values, analysis bins and method choices.
+The selection steps call `setCuts(variation)`.
 
-To add a systematic variation: add one `else if` block to `setCuts` in `cuts.h`, then run
-`./run.sh <name>`. The data skim, the yields, the event weights, every efficiency and the cross
-section are redone with that value and written to `output/<name>/`.
-
-Variations already defined (each has been run once, see the table further down):
+Define a variation in `setCuts`, then run `./run.sh <name>`. Register it in
+`run_systematics.sh` for the outer samples or `intermediate/variations.txt`
+for the middle one. Select sample-specific settings with the individual
+drivers. The common `yshape_data` run covers the two outer samples.
 
 | group | names |
 |---|---|
@@ -51,15 +53,16 @@ Variations already defined (each has been run once, see the table further down):
 | pileup weight | `pileup_window15`, `pileup_window25` |
 | vertex and track | `vz35`, `vz100`, `vr3`, `nhits15`, `nhits25` |
 | PID, coherent | `chi2kk10`, `chi2kk20` |
-| PID, incoherent | `chi2kk8`, `chi2kk15`, `chi2pipi10`, `chi2pipi20` |
+| PID, intermediate and incoherent | `chi2kk8`, `chi2kk15`, `chi2pipi10`, `chi2pipi20` |
 | mass and background | `mass_narrow`, `mass_wide`, `fitmax115`, `fitmax110`, `bkg_sqrtlinear`, `bkg_power`, `bkg_linear` |
-| methods | `yield_binfit`, `unfolding`, `yield_binfit_unfolding` |
+| methods, outer samples | `yield_binfit`, `unfolding`, `yield_binfit_unfolding` |
 | signal shape | `signal_template` |
-| generated shapes of the MC | `ptshape_phi` (coherent), `ptshape_low`, `ptshape_high` (incoherent), `yshape_data` |
+| generated shapes of the MC | `ptshape_phi` (coherent), `ptshape_low`, `ptshape_high` (incoherent), `yshape_data` (outer samples) |
+| intermediate prior and stability tests | `ptshape_dipole`, `ptshape_flat`, `ptshape_best_b`, `iter2`–`iter4`, `massbins20`, `massbins30` |
 
 ## The steps
 
-Steps 1 to 11 are the same in both folders (the files differ only in their sample-specific cuts).
+Steps 1–11 have the same purpose in all three chains. The intermediate yields use one rapidity interval.
 
 | step | what it does | main output |
 |---|---|---|
@@ -76,7 +79,7 @@ Steps 1 to 11 are the same in both folders (the files differ only in their sampl
 | 10 `luminosity` | integrated luminosity of the good runs | `lumi_nominal` |
 | 11 `mc_event_weights` | MC event weights in (run, ZDC rate) and in true vz | `w_run_zdc`, `w_vz` |
 
-Coherent only:
+### Coherent steps 12–19
 
 | step | what it does | main output |
 |---|---|---|
@@ -89,7 +92,7 @@ Coherent only:
 | 18 `cross_section` | dσ/dy, dσ/dpT, dσ/dpT² | `cross_section.root` |
 | 19 `pileup_uncertainty` | uncertainty of the pileup weight on the yields (systematics input) | `rel_map_stat_*`, `rel_method_*` |
 
-Incoherent only:
+### Incoherent steps 12–20
 
 | step | what it does | main output |
 |---|---|---|
@@ -103,63 +106,100 @@ Incoherent only:
 | 19 `cross_section` | dσ/dy, dσ/dpT, dσ/dpT² | `cross_section.root` |
 | 20 `pileup_uncertainty` | uncertainty of the pileup weight on the yields (systematics input) | `rel_map_stat_*`, `rel_method_*` |
 
+### Intermediate steps 12–20
+
+Steps 12–13 and 16–20 follow the incoherent sequence with the full rapidity
+interval integrated. The pair PID probability weights the reconstructed MC.
+Step 14 uses the [fixed 11-point fit](combined/reference_11pt/README.md)
+to weight the flat generated pT distribution by 2pT dσ/d(pT²), normalized
+to unit area. Its coherent term includes low-pT interference. The nominal
+incoherent term is exponential with b = 3.3952 (GeV/c)⁻². The dipole is
+the assigned alternative. Each shape supplies both the response and the
+starting prior. The step 15 scan of b is a check. Step 18 applies one
+D’Agostini iteration and step 19 saves both differential spectra and their
+statistical covariance matrices. Step 20 evaluates the pileup uncertainty.
+
 ## Systematic uncertainties and final plots
 
 ```bash
-./run_systematics.sh            # nominal, every variation, combined fit, systematics, final plots
+./run_systematics.sh            # all three nominal runs, then variations and final outputs
+./run_systematics.sh --reuse    # rebuild from existing nominal and varied cross sections
 ```
 
-| | σ(|y| < 0.5) | statistical | systematic |
+The driver accepts a job count before `--reuse` (default six). Use `--reuse`
+only for completed chains with unchanged inputs and selections. Both modes
+run the 13-point joint fit, the three systematic budgets, the final plots
+and the ROOT panels in `../plots/systematics/` and `../plots/intermediate/`.
+Check `log_systematics/` for failures.
+
+| | σ(\|y\| < 0.5) | statistical | systematic |
 |---|---|---|---|
-| coherent, pT ≤ 0.1 GeV/c (unfolded, 3 iterations) | 1.006 mb | ± 0.168 | +0.078 −0.077 |
-| incoherent, 0.3 < pT < 0.9 GeV/c (bin by bin) | 0.263 mb | ± 0.018 | ± 0.020 |
+| coherent, pT ≤ 0.1 GeV/c (unfolded, 3 iterations) | 1.0064 mb | ± 0.1677 | +0.0783 −0.0770 |
+| intermediate, 0.1 < pT ≤ 0.3 GeV/c (unfolded, 1 iteration) | 0.1476 mb | ± 0.0473 | ± 0.0175 |
+| incoherent, 0.3 < pT < 0.9 GeV/c (bin by bin) | 0.2630 mb | ± 0.0181 | ± 0.0197 |
 
-Tracking efficiency and luminosity are global, assigned by hand, and not included.
+Tracking efficiency and luminosity are unassigned and excluded.
+The table gives the uncertainty on each integral. The same per-bin rules apply to pT and rapidity.
+Use the same relative errors in the matching pT² bin.
 
-- `SYSTEMATICS.md`: every source, its value and the decision behind it.
+- The shared helper `PtSystematics.h` evaluates nhits and PID cut variations
+  with a Barlow test in each bin. Mass window, signal template, fit range,
+  yield, correction and generated pT shape use the largest full shift per
+  source and bin. Only the outer samples have a downward overlap term.
+- The N_prim, vertex, BBC and pileup assignments are common within each
+  sample. The +2% coherent PID count limit is separate from varying the cut.
+- For the integral compare the sums of whole spectra. The joint fit uses
+  full signed variations. It resolves the overlap in pT only, so the
+  sample-wide downward fraction applies across rapidity.
+- `pt_assignments.txt` and `y_assignments.txt` give the signed shifts and
+  tests in `output/systematics/`. The y files apply only to the outer samples. The note reads
+  `pt_summary.tsv` and `y_summary.tsv` for the differential and source tables. For the ROOT inputs, output keys and commands
+  to rebuild the figures see [SYSTEMATICS.md](SYSTEMATICS.md).
 - `<sample>/systematics.C` → `<sample>/output/systematics/`: the table, the bands, every source
   on its own, and one ROOT file per source in `sources/`.
-- `combined/joint_fit.C` → `combined/output/joint_fit.*`: the combined fit of dσ/dpT² of both
-  samples (Woods-Saxon radius R and incoherent slope b with statistical and systematic errors,
-  the 68% band of the curve, the refit of every variation) and the overlap of the two. This is the
-  one place where the two chains are used together; it needs the variations of both chains.
-- `combined/final_plots.C` → `combined/output/final_*.pdf` and `final_results.txt`: the final
-  cross sections with both uncertainties, in linear and log scale. The `*_theory` versions add the
-  bSat curves; the two theory files are copies kept in `combined/theory/`.
+- `combined/joint_fit.C` compares bin averages with the 13 points using diagonal
+  statistical errors. The exponential fit gives χ²/ndf = 3.01/9,
+  R = 6.98 ± 0.77 (stat) ± 0.79 (syst) ± 0.08 (c, s) fm and
+  b = 3.33 ± 0.29 (stat) ± 0.24 (syst) ± 0.0006 (c, s) (GeV/c)⁻².
+  The 13-point result leaves the step 14 reference fixed.
+- `combined/final_plots.C` writes `combined/output/final_results.txt`,
+  `final_results.root` and the linear and log plots. The `*_theory` plots
+  add the bSat curves from `combined/theory/`. Their intermediate bin
+  averages sum the coherent and incoherent contributions. For incoherent
+  flux 5.83, the predicted sums are 2.9090 and 1.3232 mb/(GeV/c)².
 
 ## The result
 
-`<folder>/output/<variation>/cross_section/`:
+Each chain writes to `<folder>/output/<variation>/cross_section/`.
 
-- `cross_section.root`: `dsigma_dy`, `dsigma_dpt`, `dsigma_dpt2`, plus every factor as a
-  `TParameter` and the yields and efficiencies that went in.
-- `cross_section.txt`: every bin and every factor.
-- `cross_section.pdf`: the three cross sections.
+- `cross_section.root` contains `dsigma_dpt`, `dsigma_dpt2` and the factors,
+  yields and efficiencies. The two outer samples add `dsigma_dy`.
+  The intermediate sample saves `cov_dsigma_dpt` and `cov_dsigma_dpt2`.
+- `cross_section.txt` lists every bin and factor.
+- `cross_section.pdf` shows the relevant spectra.
 
-The cross section is made in four ways, and all four are always saved:
+Each chain saves all four yield and correction combinations.
 
-| | bin by bin | unfolding (3 iterations) |
+| | bin by bin | unfolding |
 |---|---|---|
-| 2-D sideband yield (step 5) | `*_sideband_binbybin` (nominal, INCOHERENT) | `*_sideband_unfolding` (nominal, COHERENT) |
+| 2-D sideband yield (step 5) | `*_sideband_binbybin` (nominal, INCOHERENT) | `*_sideband_unfolding` (nominal, COHERENT and INTERMEDIATE) |
 | 1-D bin fits (step 6) | `*_binfit_binbybin` | `*_binfit_unfolding` |
 
 The histograms without a suffix are the combination chosen by `yieldMethod` and
-`correctionMethod` in `cuts.h`. Since 2026-12-03 the nominal correction differs between the
-samples: the coherent pT bins migrate, so the coherent result is unfolded; the incoherent bins
-do not, so the incoherent result stays bin by bin. `systematics.C` and `combined/joint_fit.C`
+`correctionMethod` in `cuts.h`. Coherent and intermediate measurements use unfolding to correct migration. The wider incoherent bins use the bin-by-bin correction. `systematics.C` and `combined/joint_fit.C`
 read the choice from the nominal `cross_section.root`.
 
-A fifth version, `*_sideband_binbybin2d`, is a cross-check only: every (y, pT) cell is divided
-by its own efficiency and the cells are then added.
+In the two outer samples the `*_sideband_binbybin2d` variation divides each (y, pT) cell by its own
+efficiency before projection. It probes the joint acceptance and enters the
+correction-method envelope alongside the alternative 1-D correction.
 
-Checks of the unfolding (same-slope closure, reweighted stress test, real-data prior check,
+For the outer samples the checks of the unfolding (same-slope closure, reweighted stress test, real-data prior check,
 toys at the data statistics) are separate macros, `check_unfolding_*.C`, run for the nominal
-settings only; they write to `output/nominal/unfolding_checks/`.
+settings only. They write to `output/nominal/unfolding_checks/`.
 
-Units are mb, mb/(GeV/c) and mb/(GeV/c)². Errors are statistical only; they include the
-uncertainty of the sideband ratio R (bootstrap, step 5). How every uncertainty is obtained is
-in `SYSTEMATICS.md`. The sample is the zdcmb
-trigger, so these are cross sections with mutual neutron emission.
+Units are mb, mb/(GeV/c) and mb/(GeV/c)². Errors at this step are statistical.
+The sideband yields include the bootstrap uncertainty of R from step 5.
+The zdcmb trigger selects mutual neutron emission.
 
 ## Formula
 
@@ -171,26 +211,26 @@ sigma (bin) = -------------------------------------------------
 
 - `N_corrected`: the yield of the bin corrected with the MC (bin by bin or unfolded). The yield
   already carries the pileup weight and the background subtraction.
-- `eps_PID`: coherent, from data, a separate factor; incoherent, inside `N_corrected` as the
-  weight `pid_p` on every reconstructed MC pair.
+- `eps_PID` is a separate data factor for coherent production. The intermediate and incoherent
+  chains include it in `N_corrected` as the weight `pid_p` on every reconstructed MC pair.
 - With `no_bbc_veto` the BBC veto is dropped in data and MC and `eps_BBC` is 1. With `no_nprim2`
   the N_prim cut is dropped in data and MC and `f_Nprim` is 1; the pileup weight is not changed.
 
 ## The BBC veto
 
-`cutBbcVeto` in `cuts.h` chooses the veto, and the same veto is applied to the data, the MC and
-the ρ samples of the calibration steps (pileup weight, ε_Vz, N_prim factor, ρ pT shape):
+The data selection, the zero-bias event in the embedding and the ρ calibration
+samples use `cutBbcVeto`. The step 9 data control tuple has mode 1 built in.
 
 | `cutBbcVeto` | an event is rejected if | nominal of |
 |---|---|---|
 | 1, "either side" | BBC East **or** BBC West fired | coherent |
-| 2, "both sides" | BBC East **and** BBC West fired | incoherent |
+| 2, "both sides" | BBC East **and** BBC West fired | intermediate, incoherent |
 | 0 | never | |
 
 Step 8 measures the efficiency of the chosen veto with ρ in the pair pT region of the sample
-(coherent: pT < 0.1; incoherent: 0.3 < pT < 0.9, |y| < 0.5), because the loss grows with pair pT:
-the either-side veto removes 17% of coherent ρ but 35% of incoherent ρ and φ. The both-sides veto
-removes about 4% in the incoherent region and still rejects events with activity on both sides.
+at |y| < 0.5. The loss grows with pair pT.
+The either-side veto removes 17% of coherent ρ but 35% of incoherent ρ and φ. The both-sides veto
+removes 2.5% in the intermediate region and 4.5% in the incoherent region.
 The study behind this choice is in `data_analysis/incoherent_bbc_veto_study/`.
 
 ## Nominal results (statistical errors only)
@@ -200,93 +240,99 @@ Integrated over |y| < 0.5, 2-D sideband yield:
 | | bin by bin | unfolding | 2-D bin by bin |
 |---|---|---|---|
 | coherent, pT ≤ 0.1 GeV/c | 0.998 ± 0.169 mb | **1.006 ± 0.168 mb** (nominal) | 1.003 ± 0.185 mb |
-| incoherent, 0.3 < pT < 0.9 GeV/c | **0.263 ± 0.018 mb** (nominal) | 0.263 ± 0.019 mb | 0.263 mb |
+| intermediate, 0.1 < pT ≤ 0.3 GeV/c | 0.145 ± 0.046 mb | **0.148 ± 0.047 mb** (nominal) | — |
+| incoherent, 0.3 < pT < 0.9 GeV/c | **0.263 ± 0.018 mb** (nominal) | 0.263 ± 0.020 mb | 0.263 ± 0.017 mb |
 
-These are the sums of the pT bins; the sums of the y bins agree within 0.005 mb.
+The table sums over pT. The nominal sums over y are 1.016 mb (coherent) and 0.264 mb (incoherent).
 
-Factors:
-
-| | coherent | incoherent |
-|---|---|---|
-| BBC veto | either side | both sides |
-| ε_PID | 1.000 (separate factor) | 0.989–0.991 (inside the MC correction) |
-| ε_Vz | 0.9596 | 0.9591 |
-| ε_BBC | 0.8262 ± 0.0043 | 0.9549 ± 0.0181 |
-| f_Nprim | 0.9841 | 0.9948 |
-| L [μb⁻¹] | 12.6759 | 12.6759 |
-| BR | 0.491 | 0.491 |
+| factor | coherent | intermediate | incoherent |
+|---|---|---|---|
+| BBC veto | either side | both sides | both sides |
+| ε_PID | 1.000 (separate) | 0.9874–0.9890 (MC) | 0.989–0.991 (MC) |
+| ε_Vz | 0.9596 | 0.9591 | 0.9591 |
+| ε_BBC | 0.8262 ± 0.0043 | 0.9749 ± 0.0270 | 0.9549 ± 0.0181 |
+| f_Nprim | 0.9841 | 0.9885 | 0.9948 |
+| L [μb⁻¹] | 12.6759 | 12.6759 | 12.6759 |
+| BR | 0.491 | 0.491 | 0.491 |
 
 The per-bin values are in `<folder>/output/nominal/cross_section/cross_section.txt`.
 
-## Variations run so far
+## Integrated variations
 
-Every predefined variation, full chain, rerun on 2026-12-01 after the bootstrap uncertainty of
-R went into the statistical error. Sum of the pT bins, |y| < 0.5, 2-D sideband yield with the
-bin-by-bin correction, statistical errors only. Since 2026-12-03 the nominal coherent correction
-is the 1-D unfolding (3 iterations); the coherent shifts with the nominal correction, which the
-note quotes, are in `coherent/output/systematics/systematics.txt`. The change is relative to the
-nominal of the sample. The samples overlap almost fully with nominal, so the statistical errors do not tell
-how significant a change is. How these become uncertainties is in `SYSTEMATICS.md`.
+These cross sections for |y| < 0.5 use the sideband yield and the nominal
+correction in each sample. Errors are statistical, including the common
+sideband term. A signed change is the shift of the integral relative to its
+sample nominal. The separate Barlow diagnostic uses the quadrature of bin
+errors. The assignments are in [SYSTEMATICS.md](SYSTEMATICS.md).
 
-| variation | coherent [mb] | change | incoherent [mb] | change |
-|---|---|---|---|---|
-| `nominal` | 0.998 ± 0.169 | | 0.2630 ± 0.0181 | |
-| `no_nprim2` | 0.853 ± 0.148 | −14.6% | 0.2510 ± 0.0167 | −4.6% |
-| `no_bbc_veto` | 0.972 ± 0.157 | −2.6% | 0.2569 ± 0.0176 | −2.3% |
-| `bbc_either_side` | nominal | | 0.2661 ± 0.0220 | +1.2% |
-| `bbc_both_sides` | 0.979 ± 0.158 | −1.9% | nominal | |
-| `pileup_window15` | 0.997 ± 0.169 | −0.1% | 0.2628 ± 0.0181 | −0.1% |
-| `pileup_window25` | 1.000 ± 0.169 | +0.2% | 0.2644 ± 0.0182 | +0.5% |
-| `vz35` | 0.941 ± 0.165 | −5.7% | 0.2617 ± 0.0191 | −0.5% |
-| `vz100` | 0.981 ± 0.164 | −1.7% | 0.2579 ± 0.0176 | −1.9% |
-| `vr3` | 1.034 ± 0.183 | +3.6% | 0.2745 ± 0.0188 | +4.4% |
-| `nhits15` | 0.998 ± 0.169 | 0.0% | 0.2628 ± 0.0182 | −0.1% |
-| `nhits25` | 1.104 ± 0.246 | +10.6% | 0.2685 ± 0.0199 | +2.1% |
-| `chi2kk10` | 0.994 ± 0.167 | −0.4% | — | |
-| `chi2kk20` | 0.999 ± 0.167 | +0.1% | — | |
-| `chi2kk8` | — | | 0.2564 ± 0.0177 | −2.5% |
-| `chi2kk15` | — | | 0.2644 ± 0.0190 | +0.5% |
-| `chi2pipi10` | — | | 0.2630 ± 0.0181 | 0.0% |
-| `chi2pipi20` | — | | 0.2630 ± 0.0181 | 0.0% |
-| `mass_narrow` | 1.018 ± 0.166 | +2.0% | 0.2674 ± 0.0177 | +1.7% |
-| `mass_wide` | 0.999 ± 0.175 | +0.1% | 0.2600 ± 0.0188 | −1.1% |
-| `fitmax115` | 1.008 ± 0.170 | +1.0% | 0.2622 ± 0.0187 | −0.3% |
-| `fitmax110` | 1.011 ± 0.185 | +1.4% | 0.2627 ± 0.0191 | −0.1% |
-| `bkg_sqrtlinear` | 0.896 ± 0.172 (not used) | −10.3% | 0.2623 ± 0.0173 | −0.3% |
-| `bkg_power` | 0.948 ± 0.165 | −5.0% | 0.2620 ± 0.0175 | −0.4% |
-| `bkg_linear` | 0.981 ± 0.179 | −1.7% | 0.2633 ± 0.0176 | +0.1% |
-| `signal_template` | 1.010 ± 0.166 | +1.2% | 0.2609 ± 0.0180 | −0.8% |
-| `ptshape_phi` | 1.000 ± 0.169 | +0.2% | — | |
-| `ptshape_low` | — | | 0.2621 ± 0.0180 | −0.3% |
-| `ptshape_high` | — | | 0.2638 ± 0.0182 | +0.3% |
-| `yshape_data` | 1.037 ± 0.176 | +4.0% | 0.2628 ± 0.0181 | −0.1% |
+| variation | coherent [mb] | change | intermediate [mb] | change | incoherent [mb] | change |
+|---|---|---|---|---|---|---|
+| `nominal` | 1.0064 ± 0.1677 | — | 0.1476 ± 0.0473 | — | 0.2630 ± 0.0181 | — |
+| `no_nprim2` | 0.8580 ± 0.1471 | −14.74% | 0.1388 ± 0.0413 | −5.92% | 0.2510 ± 0.0167 | −4.55% |
+| `no_bbc_veto` | 0.9822 ± 0.1572 | −2.41% | 0.1552 ± 0.0483 | +5.16% | 0.2569 ± 0.0176 | −2.32% |
+| `bbc_both_sides` | 0.9892 ± 0.1583 | −1.70% | nominal | — | nominal | — |
+| `pileup_window15` | 1.0062 ± 0.1675 | −0.02% | 0.1472 ± 0.0472 | −0.27% | 0.2628 ± 0.0181 | −0.05% |
+| `pileup_window25` | 1.0087 ± 0.1682 | +0.23% | 0.1485 ± 0.0476 | +0.63% | 0.2644 ± 0.0182 | +0.55% |
+| `vz35` | 0.9484 ± 0.1634 | −5.77% | 0.1450 ± 0.0491 | −1.72% | 0.2617 ± 0.0191 | −0.46% |
+| `vz100` | 0.9892 ± 0.1625 | −1.71% | 0.1452 ± 0.0463 | −1.62% | 0.2579 ± 0.0176 | −1.91% |
+| `vr3` | 1.0347 ± 0.1845 | +2.82% | 0.1410 ± 0.0528 | −4.47% | 0.2745 ± 0.0188 | +4.37% |
+| `nhits15` | 1.0061 ± 0.1676 | −0.03% | 0.1475 ± 0.0473 | −0.03% | 0.2628 ± 0.0182 | −0.05% |
+| `nhits25` | 1.1011 ± 0.2373 | +9.41% | 0.1648 ± 0.0622 | +11.67% | 0.2685 ± 0.0199 | +2.11% |
+| `chi2kk10` | 1.0024 ± 0.1657 | −0.40% | — | — | — | — |
+| `chi2kk20` | 1.0069 ± 0.1662 | +0.05% | — | — | — | — |
+| `mass_narrow` | 1.0288 ± 0.1655 | +2.22% | 0.1359 ± 0.0438 | −7.88% | 0.2674 ± 0.0177 | +1.70% |
+| `mass_wide` | 1.0029 ± 0.1730 | −0.34% | 0.1495 ± 0.0503 | +1.33% | 0.2600 ± 0.0188 | −1.13% |
+| `fitmax115` | 1.0183 ± 0.1689 | +1.19% | 0.1509 ± 0.0483 | +2.22% | 0.2622 ± 0.0187 | −0.28% |
+| `fitmax110` | 1.0229 ± 0.1841 | +1.64% | 0.1675 ± 0.0508 | +13.53% | 0.2627 ± 0.0191 | −0.11% |
+| `bkg_sqrtlinear` | 0.9019 ± 0.1711 | −10.38% | 0.1376 ± 0.0494 | −6.76% | 0.2623 ± 0.0173 | −0.25% |
+| `bkg_power` | 0.9552 ± 0.1642 | −5.09% | 0.1446 ± 0.0482 | −2.00% | 0.2620 ± 0.0175 | −0.36% |
+| `bkg_linear` | 0.9887 ± 0.1783 | −1.76% | 0.1560 ± 0.0461 | +5.69% | 0.2633 ± 0.0176 | +0.13% |
+| `signal_template` | 1.0191 ± 0.1650 | +1.26% | 0.1450 ± 0.0475 | −1.76% | 0.2609 ± 0.0180 | −0.78% |
+| `ptshape_phi` | 1.0063 ± 0.1676 | −0.01% | — | — | — | — |
+| `yshape_data` | 1.0064 ± 0.1682 | 0.00% | — | — | 0.2628 ± 0.0181 | −0.07% |
+| `bbc_either_side` | nominal | — | 0.1445 ± 0.0514 | −2.10% | 0.2661 ± 0.0220 | +1.18% |
+| `chi2kk8` | — | — | 0.1469 ± 0.0480 | −0.42% | 0.2564 ± 0.0177 | −2.51% |
+| `chi2kk15` | — | — | 0.1487 ± 0.0475 | +0.80% | 0.2644 ± 0.0190 | +0.57% |
+| `chi2pipi10` | — | — | 0.1476 ± 0.0473 | +0.00% | 0.2630 ± 0.0181 | 0.00% |
+| `chi2pipi20` | — | — | 0.1476 ± 0.0473 | +0.00% | 0.2630 ± 0.0181 | 0.00% |
+| `ptshape_low` | — | — | — | — | 0.2621 ± 0.0180 | −0.33% |
+| `ptshape_high` | — | — | — | — | 0.2638 ± 0.0182 | +0.34% |
+| `massbins20` | — | — | 0.1461 ± 0.0474 | −1.02% | — | — |
+| `massbins30` | — | — | 0.1471 ± 0.0473 | −0.29% | — | — |
+| `ptshape_dipole` | — | — | 0.1474 ± 0.0472 | −0.10% | — | — |
+| `ptshape_flat` | — | — | 0.1473 ± 0.0470 | −0.20% | — | — |
+| `ptshape_best_b` | — | — | 0.1596 ± 0.0506 | +8.16% | — | — |
+| `iter2` | — | — | 0.1541 ± 0.0519 | +4.40% | — | — |
+| `iter3` | — | — | 0.1552 ± 0.0526 | +5.13% | — | — |
+| `iter4` | — | — | 0.1553 ± 0.0527 | +5.25% | — | — |
 
-Methods, nominal cuts (these are the other three results of the nominal run; the variations
-`yield_binfit`, `unfolding` and `yield_binfit_unfolding` only change which one is written
-without a suffix):
+The method variations below use the same nominal cuts. For the yield
+test change only the extraction. For the correction test keep the sideband
+yield and compare the available alternative corrections with nominal.
 
-| yield, correction | coherent [mb] | change | incoherent [mb] | change |
-|---|---|---|---|---|
-| sideband, unfolding | 1.006 ± 0.162 | +0.9% | 0.2633 ± 0.0191 | +0.1% |
-| bin fits, bin by bin | 0.965 ± 0.154 | −3.3% | 0.2674 ± 0.0166 | +1.7% |
-| bin fits, unfolding | 0.974 ± 0.152 | −2.4% | 0.2677 ± 0.0186 | +1.8% |
+| yield and correction | coherent [mb] | change | intermediate [mb] | change | incoherent [mb] | change |
+|---|---|---|---|---|---|---|
+| sideband, 1-D bin by bin | 0.9979 ± 0.1688 | −0.85% | 0.1449 ± 0.0456 | −1.80% | 0.2630 ± 0.0181 | 0.00% |
+| sideband, unfolding | 1.0064 ± 0.1677 | 0.00% | 0.1476 ± 0.0473 | 0.00% | 0.2633 ± 0.0200 | +0.11% |
+| sideband, 2-D bin by bin | 1.0030 ± 0.1845 | −0.34% | — | — | 0.2629 ± 0.0169 | −0.03% |
+| bin fits, 1-D bin by bin | 0.9651 ± 0.1538 | −4.11% | 0.1370 ± 0.0395 | −7.16% | 0.2674 ± 0.0166 | +1.71% |
+| bin fits, unfolding | 0.9735 ± 0.1519 | −3.27% | 0.1389 ± 0.0409 | −5.86% | 0.2677 ± 0.0186 | +1.80% |
 
-- The three BBC treatments agree. Incoherent: both sides 0.263, either side with its own
-  efficiency (0.653 from incoherent ρ) 0.266, no veto 0.257. Coherent: either side 0.998, both
-  sides 0.979, no veto 0.972.
-- `bkg_sqrtlinear` is not used for coherent: the √q rise at threshold is not expected after the
-  efficiency turn-on and its fit is worse (`SYSTEMATICS.md`, section 2).
-- The nhits variations regenerate the pileup weight since 2026-12-01 (before, step 3 had the
-  cut fixed at 20).
+- The intermediate uncertainty uses `fitmax115` and `ptshape_dipole`. The shorter
+  `fitmax110` sideband, histogram binning, flat and best-scan priors and iterations
+  2–4 are checks. See [the assignments](SYSTEMATICS.md).
+- The BBC choice is tested with its matching efficiency. Assign the uncertainty of the fitted efficiency once per sample.
+- `bkg_sqrtlinear` is excluded for coherent production because the efficiency turns on at threshold. The free threshold exponent describes the measured spectrum better.
+- The nhits variations regenerate the pileup map and the embedding efficiency.
 - `no_nprim2`, coherent: the data gain 2 pairs in the mass window (54 → 56) while the MC
   efficiency rises by 14% and f_Nprim goes from 0.984 to 1.
 - `nhits25`, coherent: the yield drops from 38.7 to 23.1.
-- `chi2pipi10`, `chi2pipi20`: no unlike-sign pair has χ²_ππ between 10 and 20 after the χ²_KK
+- Incoherent `chi2pipi10`, `chi2pipi20`: no unlike-sign pair has χ²_ππ between 10 and 20 after the χ²_KK
   cut, and the PID map moves by less than 10⁻⁴.
 
 ## Agreement with the step-by-step analysis
 
-The chain was checked piece by piece against the outputs in `data_analysis/`, `mc_analysis/`
+The coherent and incoherent chains were checked piece by piece against the outputs in `data_analysis/`, `mc_analysis/`
 and `plots/`:
 
 | piece | agreement |
@@ -298,32 +344,24 @@ and `plots/`:
 | MC efficiency rc/mc, corrected yields, unfolded yields | within 4×10⁻⁴ |
 | incoherent slope b | 3.42993 against 3.42986 |
 
-The 4×10⁻⁴ comes from the MC event weights: each folder now normalises `w_run_zdc` with its own
-MC sample (before: coherent and incoherent MC together), and the luminous region enters with
-the fitted values, not the rounded ones.
-
-This agreement was established with the either-side BBC veto and ε_BBC = 0.826 in both folders.
-The coherent nominal still is that analysis (rerun after the BBC change: identical). The
-incoherent nominal was then changed on purpose to the both-sides veto: 0.210 ± 0.016 mb before,
-0.263 ± 0.017 mb now. The outputs of the earlier incoherent runs are kept in
-`incoherent/output_either_side_veto_eps0826/`.
+The MC event weights use the sample-specific normalization of `w_run_zdc`
+and the fitted luminous-region parameters. The validation above uses the
+either-side BBC control selection. For the incoherent result the both-sides
+veto and the corresponding measured efficiency enter together.
 
 ## Things to know
 
-- The N_prim factor (step 9) counts every embedded event, also those outside the good-run data,
-  as the original did. Using only good-run events would give 0.981 for coherent, not 0.984.
-- The data side of the N_prim factor cannot follow the BBC veto: its input tuple
-  (`data/rho-pipi-mudst-pileup.root`) was skimmed with the either-side veto already applied. In
-  the incoherent chain only the embedding side of f_Nprim uses the both-sides veto.
+- The N_prim factor (step 9) counts every embedded event, including events outside the good-run list. Using only good-run events would give 0.981 for coherent, compared with the nominal 0.984.
+- The N_prim data control uses the input tuple
+  `data/rho-pipi-mudst-pileup.root`, skimmed with the either-side veto already applied. In
+  the intermediate and incoherent chains only the embedding side of f_Nprim uses the both-sides veto.
 - ε_BBC of the incoherent chain: the nominal is the fit yield, as for coherent, 0.955 ± 0.018.
   The plain ULS − LS count gives 0.960 ± 0.002 and the φ sample itself 0.971 ± 0.011.
 - The coherent PID efficiency subtracts the background expected in the gap above the cut. With
   the nominal cuts the gap is empty and ε_PID = 1.
 - Unfolding errors come from the data only; the bin-by-bin errors also contain the MC statistics.
-- The uncertainty of R is common to all bins. The sum over the bins adds it linearly for the
-  sideband yield with the bin-by-bin correction; the unfolded sums keep the bins independent.
-- The slope fit of the incoherent MC (step 15) uses the analysis bins by default; that is the
-  slope the analysis used. `step15_pt_shape.C("nominal", 12)` gives the 12-bin scan.
-- Steps 7, 8 and the response steps keep the structure of the macros they were copied from
-  (helper headers `VzFit.h`, `DiPion.h`, `PlotStyle.h`), so that their numbers are reproduced.
+- The sideband ratio R is common to all bins in a sample. The coherent sum estimates its
+  contribution using the bin-by-bin efficiency. The intermediate sum includes the full
+  step 19 covariance, including the shared R term. The joint fit uses diagonal errors.
+- The incoherent step 15 slope fit uses the analysis bins. `step15_pt_shape.C("nominal", 12)` gives the 12-bin scan.
 - BR = 0.491 is set in `cuts.h`.

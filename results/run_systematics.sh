@@ -1,48 +1,87 @@
 #!/bin/bash
-# Runs everything the systematic uncertainties need, for both chains:
-#   1. the nominal chain of both samples (some variations read its outputs)
-#   2. every variation, several chains at a time
-#   3. the combined fit (R, b, bands, overlap of the two samples), the systematics of both samples, the final plots
-#
-#     ./run_systematics.sh        6 chains at a time (each takes about 3 to 5 minutes)
-#     ./run_systematics.sh 2      2 at a time
-#
-# A variation is a name of setCuts in cuts.h; each one redoes the whole chain into
-# <sample>/output/<variation>/. What every variation is for, and how its shift becomes an
-# uncertainty: SYSTEMATICS.md.
+# From results/: ./run_systematics.sh [jobs] [--reuse]
+# Default: run nominal for all three samples first, then the variations.
+# --reuse requires finished cross sections with unchanged selections and inputs.
+# Both modes rebuild the joint fit, assignments, result plots and note panels.
+set -euo pipefail
+cd "$(dirname "$0")"
+jobs=6
+if [[ ${1:-} =~ ^[1-9][0-9]*$ ]]; then jobs=$1; shift; fi
+reuse=0
+if [[ ${1:-} == --reuse ]]; then reuse=1; shift; fi
+if (( $# )); then echo "Usage: ./run_systematics.sh [jobs] [--reuse]" >&2; exit 2; fi
 
-cd "$(dirname "$0")" || exit 1
-JOBS=${1:-6}
-
-COMMON="no_nprim2 no_bbc_veto vz35 vz100 vr3 nhits15 nhits25 mass_narrow mass_wide fitmax115 fitmax110 bkg_power bkg_linear pileup_window15 pileup_window25 signal_template yshape_data"
-COHERENT="$COMMON bbc_both_sides chi2kk10 chi2kk20 ptshape_phi"
-INCOHERENT="$COMMON bbc_either_side chi2kk8 chi2kk15 chi2pipi10 chi2pipi20 bkg_sqrtlinear ptshape_low ptshape_high"
+samples=(coherent intermediate incoherent)
+common="no_nprim2 no_bbc_veto vz35 vz100 vr3 nhits15 nhits25 mass_narrow mass_wide fitmax115 fitmax110 bkg_power bkg_linear pileup_window15 pileup_window25 signal_template yshape_data"
+coherent="$common bbc_both_sides chi2kk10 chi2kk20 ptshape_phi"
+incoherent="$common bbc_either_side chi2kk8 chi2kk15 chi2pipi10 chi2pipi20 bkg_sqrtlinear ptshape_low ptshape_high"
+# The @method entries are read directly from the nominal cross-section file.
+intermediate=$(awk '
+    /^[[:space:]]*(#|$)/ {next}
+    NF!=3 || seen[$1]++ || $1=="nominal" || $1 !~ /^(@yield|@correction|[a-zA-Z0-9_]+)$/ {exit 2}
+    $1 !~ /^@/ {print $1}
+' intermediate/variations.txt) || { echo "Invalid intermediate/variations.txt" >&2; exit 2; }
+[[ -n $intermediate ]] || { echo "Empty intermediate variation list" >&2; exit 2; }
 
 mkdir -p log_systematics
-rm -f log_systematics/failed.txt
+: > log_systematics/failed.txt
 run_list() {
-    xargs -P "$JOBS" -L 1 sh -c './$0/run.sh $1 > log_systematics/$0_$1.log 2>&1 || echo "$0 $1" >> log_systematics/failed.txt'
-    if [ -s log_systematics/failed.txt ]; then
-        echo "these chains FAILED (see log_systematics/):"
-        cat log_systematics/failed.txt
-        exit 1
+    if ! xargs -P "$jobs" -n 2 /bin/bash -c '
+        sample=$1 v=$2
+        log="log_systematics/${sample}_${v}.log"
+        out="$sample/output/$v"
+        if [[ $reuse == 0 ]]; then
+            if ! "./$sample/run.sh" "$v" > "$log" 2>&1; then
+                echo "$sample $v (see $log)" >>log_systematics/failed.txt
+                exit 1
+            fi
+        fi
+        if [[ ! -s $out/cross_section/cross_section.root || -e $out/.incomplete || -e $out/.running ||
+             ( $v == nominal && ! -s $out/pileup_uncertainty/pileup_uncertainty.root ) ]]; then
+            echo "$sample $v (missing or incomplete outputs)" >>log_systematics/failed.txt
+            exit 1
+        fi
+    ' _; then
+        echo "Incomplete batch. Check log_systematics/failed.txt." >&2
+        cat log_systematics/failed.txt >&2
+        return 1
     fi
 }
-
+export reuse
+if (( reuse )); then echo "Checking saved outputs without rerunning the sample chains"; fi
 echo "=== nominal"
-printf '%s\n' "coherent nominal" "incoherent nominal" | run_list
+printf '%s nominal\n' "${samples[@]}" | run_list
 echo "=== variations"
 {
-    for v in $COHERENT; do echo "coherent $v"; done
-    for v in $INCOHERENT; do echo "incoherent $v"; done
+    for v in $coherent; do echo "coherent $v"; done
+    for v in $intermediate; do echo "intermediate $v"; done
+    for v in $incoherent; do echo "incoherent $v"; done
 } | run_list
 
-echo "=== combined fit, systematics, final plots"
-(cd combined && root -l -b -q joint_fit.C > ../log_systematics/joint_fit.log 2>&1) || exit 1
-for sample in incoherent coherent; do
-    (cd $sample && root -l -b -q systematics.C > ../log_systematics/${sample}_systematics.log 2>&1) || exit 1
-    grep 'sigma =' log_systematics/${sample}_systematics.log
+# A successful ROOT process must also publish each requested file.
+run_macro() {
+    local dir=$1 macro=$2 log="log_systematics/$3.log" stamp="log_systematics/$3.start.log" product
+    shift 3
+    echo "=== $dir/$macro.C"
+    : > "$stamp"
+    if ! (cd "$dir" && root -l -b -q "$macro.C") > "$log" 2>&1; then
+        tail -25 "$log" >&2
+        return 1
+    fi
+    for product in "$@"; do
+        if [[ ! -s $dir/$product || $dir/$product -ot $stamp ]]; then
+            echo "Missing or stale $dir/$product after $macro.C (see $log)" >&2
+            return 1
+        fi
+    done
+}
+run_macro combined joint_fit joint_fit output/joint_fit.{root,txt,pdf}
+for sample in "${samples[@]}"; do
+    run_macro "$sample" systematics "${sample}_systematics" output/systematics/{systematics.root,systematics.txt,pt_assignments.txt,pt_summary.tsv}
+    grep 'sigma =' "log_systematics/${sample}_systematics.log"
 done
-(cd combined && root -l -b -q final_plots.C > ../log_systematics/final_plots.log 2>&1) || exit 1
-echo "tables:  coherent/output/systematics/systematics.txt, incoherent/output/systematics/systematics.txt"
-echo "plots:   combined/output/final_*.pdf, <sample>/output/systematics/"
+run_macro combined final_plots final_plots output/{final_results.txt,final_dpt.pdf,final_dy.pdf,final_dpt2_log.pdf,final_dpt2_linear.pdf,final_dpt2_log_theory.pdf,final_dpt2_linear_theory.pdf}
+run_macro ../plots/systematics draw_systematics draw_systematics systematics_numbers.txt
+run_macro ../plots/systematics draw_fit_variations draw_fit_variations fit_variations_numbers.txt
+run_macro ../plots/intermediate draw_intermediate draw_intermediate intermediate_numbers.txt
+echo "Results: combined/output/final_results.txt and <sample>/output/systematics/"

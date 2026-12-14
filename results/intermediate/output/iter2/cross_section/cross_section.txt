@@ -1,0 +1,34 @@
+# Cross sections, intermediate phi -> K+K-, variation iter2. Statistical errors only.
+eps_PID  is inside the correction (the weight pid_p on the MC pairs)
+eps_Vz   = 0.9591
+eps_BBC  = 0.9749   (BBC veto: both sides)
+f_Nprim  = 0.9885
+L        = 12.6759 ub^-1
+BR       = 0.4910
+product  = 5.7526 ub^-1
+# MC response and prior: Combined, iterations: 2
+THE result: yield sideband, correction unfolding
+
+# yield: sideband, correction: binbybin
+pT [GeV/c]        S                 N_corrected          dsigma/dpT [mb/(GeV/c)]   dsigma/dpT^2 [mb/(GeV/c)^2]
+0.100 - 0.200     7.54 +-  3.09      595.5 +-  244.4        1.0352 +-  0.4249           3.4506 +-   1.4162
+0.200 - 0.300     9.43 +-  3.39      238.2 +-   85.6        0.4140 +-  0.1488           0.8281 +-   0.2975
+sum of the pT bins: sigma(|y| < 0.5, 0.1 < pT <= 0.3 GeV/c) = 0.1449 +- 0.0456 mb
+
+# yield: sideband, correction: unfolding   <-- THE result
+pT [GeV/c]        S                 N_corrected          dsigma/dpT [mb/(GeV/c)]   dsigma/dpT^2 [mb/(GeV/c)^2]
+0.100 - 0.200     7.54 +-  3.09      642.6 +-  284.8        1.1171 +-  0.4951           3.7237 +-   1.6503
+0.200 - 0.300     9.43 +-  3.39      243.7 +-   84.4        0.4236 +-  0.1467           0.8472 +-   0.2934
+sum of the pT bins: sigma(|y| < 0.5, 0.1 < pT <= 0.3 GeV/c) = 0.1541 +- 0.0519 mb
+
+# yield: binfit, correction: binbybin
+pT [GeV/c]        S                 N_corrected          dsigma/dpT [mb/(GeV/c)]   dsigma/dpT^2 [mb/(GeV/c)^2]
+0.100 - 0.200     6.76 +-  2.68      534.0 +-  211.8        0.9282 +-  0.3683           3.0941 +-   1.2275
+0.200 - 0.300    10.06 +-  3.24      254.2 +-   81.9        0.4419 +-  0.1424           0.8838 +-   0.2847
+sum of the pT bins: sigma(|y| < 0.5, 0.1 < pT <= 0.3 GeV/c) = 0.1370 +- 0.0395 mb
+
+# yield: binfit, correction: unfolding
+pT [GeV/c]        S                 N_corrected          dsigma/dpT [mb/(GeV/c)]   dsigma/dpT^2 [mb/(GeV/c)^2]
+0.100 - 0.200     6.76 +-  2.68      567.5 +-  247.0        0.9866 +-  0.4294           3.2885 +-   1.4313
+0.200 - 0.300    10.06 +-  3.24      258.4 +-   80.4        0.4491 +-  0.1397           0.8983 +-   0.2794
+sum of the pT bins: sigma(|y| < 0.5, 0.1 < pT <= 0.3 GeV/c) = 0.1436 +- 0.0448 mb

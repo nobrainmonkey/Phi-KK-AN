@@ -1,25 +1,25 @@
 = Candidate Selection <sec:candidates>
-This section combines the event selection (@sec:event_selection) with the track requirements of @sec:tracks to select coherent and incoherent $phi.alt$ candidates.
+This section combines the event selection (@sec:event_selection) with the track requirements of @sec:tracks to select $phi.alt$ candidates in three ranges of pair transverse momentum.
 The cutflow tables start from the preselected ULS pairs of @sec:tracks and count pairs over the full mass range, $M_(K K) < 1.2 thin "GeV"\/c^2$, and in the mass window $1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$.
 The counts in this section are numbers of pairs without the pileup weight; the yields are extracted in @sec:yields.
 An $N-1$ distribution shows one variable with all other nominal requirements applied; no mass-window requirement is applied to these distributions.
 In the figures, dashed lines mark the cut values of the plotted variable, or the mass window in mass spectra.
 Requirements that were studied and not adopted are described where they arise and are summarized in @sec:cand_alternatives.
 
-== Coherent and Incoherent Regions <sec:pt_regions>
+== Pair Transverse Momentum Regions <sec:pt_regions>
 
 In coherent production the photon couples to the nucleus as a whole, so the pair $p_T$ is limited by the nuclear size, $p_T^(K K) lt.tilde planck c \/ R_"Au"$; incoherent production on individual nucleons extends to much larger $p_T^(K K)$.
-We define the two regions by a cut on the pair $p_T$ alone:
-$ "coherent:" p_T^(K K) <= 0.1 thin "GeV"\/c, wide "incoherent:" 0.3 < p_T^(K K) < 0.9 thin "GeV"\/c. $ <eq:pt_regions>
-The interval between them, 0.1 to $0.3 thin "GeV"\/c$, is left out: there the tail and the diffractive structure of the coherent spectrum and the rising incoherent spectrum are of similar size, and a cut on $p_T$ cannot separate them.
-What remains of each process in the region of the other is evaluated with the combined fit (@sec:joint_overlap).
+We assign each pair to a single sample using its reconstructed $p_T$,
+$ "coherent" & quad p_T^(K K) <= 0.10 thin "GeV"\/c, \
+  "intermediate" & quad 0.10 < p_T^(K K) <= 0.30 thin "GeV"\/c, \
+  "incoherent" & quad 0.30 < p_T^(K K) < 0.90 thin "GeV"\/c. $ <eq:pt_regions>
+The intermediate interval covers the diffractive structure of the coherent spectrum where incoherent production also contributes. We measure their sum there. The combined fit estimates the fraction of each process in the region dominated by the other (@sec:joint_overlap).
 The upper limit of the incoherent region is the pair $p_T$ up to which the kaons can be identified by $dif E slash dif x$ alone (@sec:incoh_electron).
 
-@fig:pt_regions shows the pair $p_T$ of the preselected pairs with the event selection of @sec:tracks, before any kaon identification.
-The ULS spectrum has a pronounced coherent peak below $0.1 thin "GeV"\/c$ that is absent in the LS pairs, and the two regions are well separated by the $p_T$ cut alone.
-This separation depends only on the nuclear form factor and not on the produced vector meson, so it holds even though the sample is still dominated by pions at this stage.
+@fig:pt_regions shows the pair $p_T$ of the preselected pairs with the event selection of @sec:tracks, before the final kaon identification.
+The ULS spectrum has a pronounced coherent peak below $0.1 thin "GeV"\/c$ that is absent in the LS pairs. The nuclear form factor sets the scale of this peak even though pions dominate the sample at this stage.
 
-#figure(image("../../plots/track/qa/pair/pair_pt_regions.pdf", width: 60%), caption: [Pair $p_T$ of ULS and LS pairs, with the coherent and incoherent regions of @eq:pt_regions.]) <fig:pt_regions>
+#figure(image("../../plots/track/qa/pair/pair_pt_regions.pdf", width: 60%), caption: [Pair $p_T$ of preselected ULS and LS pairs with the either-side BBC veto. The arrows mark the two outer regions. The intermediate interval lies between the lines at 0.10 and $0.30 thin "GeV"\/c$. The final veto depends on the region (@sec:event_selection).]) <fig:pt_regions>
 
 == Coherent Candidates <sec:coh_selection>
 
@@ -319,9 +319,17 @@ The like-sign pairs are not subtracted separately: the subtraction of @sec:yield
   [#figure(image("../../plots/signal/incoherent/pair_phi.pdf", width: 100%), caption: [Pair azimuth of the incoherent mass-window pairs.]) <fig:incoh_pair_phi>],
 )
 
+== Intermediate Candidates <sec:intermediate_selection>
+
+We apply the requirements in @tab:incoh_selection to the intermediate interval of @eq:pt_regions. The two samples share the both-sides BBC veto and the kaon and pion identification cuts. We impose no additional single-track $p_T$ cut.
+The fit range contains 101 ULS and six LS pairs. Of these, 25 ULS and no LS pairs lie in the mass window.
+
+We divide the sample at $p_T=0.20 thin "GeV"\/c$. The equal widths in pair $p_T$ give 12 and 13 mass-window pairs, sufficient to measure two yields with a shared sideband ratio (@sec:yield_intermediate). The bins are $(0.10,0.20]$ and $(0.20,0.30] thin "GeV"\/c$, with $0.20 thin "GeV"\/c$ in the lower bin. Both integrate over $abs(y)<0.5$.
+The efficiency and migration correction uses these same $p_T$ bins. The corresponding $p_T^2$ widths are 0.03 and $0.05 thin ("GeV"\/c)^2$.
+
 == Summary of the Selection and Its Reasons <sec:cand_reasons>
 
-@tab:cand_reasons collects every requirement of the two selections with the reason for its value and the place where its efficiency is corrected.
+@tab:cand_reasons summarizes the selections and the corrections for their efficiencies.
 
 #figure(
   kind: table,
@@ -329,24 +337,25 @@ The like-sign pairs are not subtracted separately: the subtraction of @sec:yield
     table.hline(),
     table.header([Requirement], [Reason], [Corrected by]),
     table.hline(),
-    [zdcmb trigger], [No dedicated UPC trigger was recorded, and the zdcmb trigger has no TOF requirement; the kaons do not reach the TOF. Defines the measurement as production with mutual neutron emission.], [not corrected; part of the definition],
+    [zdcmb trigger], [Requires mutual neutron emission without a TOF condition on the soft kaons.], [not corrected; part of the definition],
     [Bad runs removed], [Standard run QA of the TPC.], [luminosity of the good runs],
-    [$abs(V_z + 5 thin "cm") <= 45 thin "cm"$], [Centered on the luminous region, so that in-time vertices are lost symmetrically. Outside it the out-of-time pairs dominate and the pileup weight becomes small and uncertain.], [$epsilon_(V_z)$ (@sec:vz_nominal)],
-    [$V_r <= 5 thin "cm"$], [Keeps the beam region and removes the vertices at the $10 thin "cm"$ boundary of the vertex finder (@sec:vz_upclike). The ring of vertices from interactions in the beam pipe at $3.8 thin "cm"$ (@sec:vz_upclike) is inside, but the $V_r$ distribution of the $phi.alt$ candidates agrees with the embedding (@fig:mc_vr_coh); the tighter requirement $V_r <= 3 thin "cm"$ is a variation.], [embedding],
+    [$abs(V_z + 5 thin "cm") <= 45 thin "cm"$], [Centered on the luminous region. Out-of-time pairs dominate outside this window.], [$epsilon_(V_z)$ (@sec:vz_nominal)],
+    [$V_r <= 5 thin "cm"$], [Removes vertices at the $10 thin "cm"$ limit of the vertex finder. The $3.8 thin "cm"$ beam-pipe ring lies inside this cut (@sec:vz_upclike). The $phi.alt$ candidates agree with the embedding (@fig:mc_vr_coh).], [embedding],
     [$N_"prim" = 2$ in the event], [Selects the exclusive final state and rejects hadronic collisions. Also removes signal events overlapped by another collision.], [embedding and $f_(N_"prim")$ (@sec:nprim)],
     [BBC veto, either side (coherent)], [Rapidity gap on both sides; rejects hadronic collisions. The loss of signal from nuclear breakup is moderate at low $p_T$.], [$epsilon_"BBC" = 0.826$ (@sec:bbc_coh)],
-    [BBC veto, both sides (incoherent)], [Rejects only two-sided activity, the signature of a hadronic collision. The either-side loss is too large and too uncertain at high $p_T$.], [$epsilon_"BBC" = 0.955$ (@sec:bbc_incoh)],
-    [Both tracks $N_"hits" >= 20$], [Already required of the tracks that form the vertex in the reconstruction (@sec:minuit_vertex); the analysis cut makes this explicit and equal in data and embedding.], [embedding],
-    [Unlike-sign pair], [Signal. There are 0 (coherent) and 9 (incoherent) like-sign pairs in the mass window; they are not subtracted separately, because the sideband subtraction removes all pairs that do not peak at the $phi.alt$ mass.], [--],
-    [$abs(y_(K K)) < 0.5$], [No coherent pair in the mass window beyond it; the acceptance for the soft kaons ends there (@sec:coh_pair). The same interval is used for the incoherent sample.], [embedding],
-    [$p_T^(K K) <= 0.1 thin "GeV"\/c$ (coherent)], [Contains the coherent peak; the incoherent contribution inside is below 2%.], [embedding; overlap (@sec:joint_overlap)],
-    [$0.3 < p_T^(K K) < 0.9 thin "GeV"\/c$ (incoherent)], [Lower limit: beyond the coherent diffractive structure (@sec:pt_regions). Upper limit: above it a growing fraction of kaon pairs cannot be told from electron pairs by $dif E slash dif x$ (@sec:incoh_electron).], [embedding; overlap],
+    [BBC veto, both sides (intermediate, incoherent)], [Rejects coincident activity and retains one-sided nuclear breakup.], [@sec:bbc_intermediate, @sec:bbc_incoh],
+    [Both tracks $N_"hits" >= 20$], [Matches the vertex finder in data and embedding (@sec:minuit_vertex).], [embedding],
+    [Unlike-sign pair], [The mass window contains 0, 0 and 9 LS pairs in order of increasing $p_T$. The sideband subtraction accounts for non-peaking background.], [--],
+    [$abs(y_(K K)) < 0.5$], [The acceptance for soft coherent kaons ends there (@sec:coh_pair). All three samples use the same interval.], [embedding],
+    [$p_T^(K K) <= 0.1 thin "GeV"\/c$ (coherent)], [Contains the coherent peak.], [embedding and overlap (@sec:joint_overlap)],
+    [$0.1 < p_T^(K K) <= 0.3 thin "GeV"\/c$ (intermediate)], [Both production mechanisms contribute to the measured sum.], [embedding],
+    [$0.3 < p_T^(K K) < 0.9 thin "GeV"\/c$ (incoherent)], [Above the coherent diffraction pattern and below the onset of large electron contamination (@sec:incoh_electron).], [embedding; overlap],
     [$chi^2_(K K) <= 15$ (coherent)], [Loose: at these momenta the kaon band is isolated.], [$epsilon_"PID" = 1.00_(-0.02)$ (@sec:pid_coh)],
-    [$chi^2_(K K) <= 10$, $chi^2_(pi pi) >= 15$ (incoherent)], [Contains the kaon population in the $(n sigma_(K,1), n sigma_(K,2))$ plane without reaching into the pion tails; the pion requirement removes no pair in the window.], [identification weight (@sec:pid_incoh)],
+    [$chi^2_(K K) <= 10$, $chi^2_(pi pi) >= 15$ (intermediate, incoherent)], [Contains the kaon population in the $(n sigma_(K,1), n sigma_(K,2))$ plane without reaching into the pion tails.], [identification weight (@sec:pid_incoh)],
     [$1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$], [About $plus.minus 5$ widths around the peak; counted against the pairs outside for the background.], [embedding (same window)],
     table.hline(),
   )),
-  caption: [Requirements of the coherent and incoherent selections, the reason for each, and where its efficiency enters the cross section.],
+  caption: [Selection requirements, their motivation and the efficiency corrections.],
 ) <tab:cand_reasons>
 
 == Requirements Considered and Not Adopted <sec:cand_alternatives>

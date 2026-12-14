@@ -58,14 +58,15 @@ $ "either-side veto:" & quad #raw("bbcEast") = 0 thick "and" thick #raw("bbcWest
 The either-side veto is the online UPC requirement applied offline: an event is rejected when either side fired.
 The both-sides veto rejects an event only when both sides fired.
 
-The coherent analysis uses the either-side veto and the incoherent analysis the both-sides veto.
+The coherent sample uses the either-side veto. The intermediate and incoherent samples use the both-sides veto.
 The reason is the origin of the BBC signals in photoproduction events, studied with $rho^0 -> pi^+ pi^-$ in @sec:bbc_incoh:
 - a BBC side fires when the nucleus on that side breaks up into many neutrons, independently of the other side and of the collision rate, so the signal comes from the event itself and not from a second collision;
 - this loss grows with the pair $p_T$: the either-side veto removes 17% of the $rho^0$ at $p_T < 0.1 thin "GeV"\/c$ and almost half at $0.9 thin "GeV"\/c$, while the both-sides veto removes 1 to 5%;
 - a hadronic collision fires both sides together, and no such excess over the product of the two single-side rates is seen.
 For the coherent sample the either-side loss is moderate and is measured precisely ($epsilon_"BBC" = 0.826 plus.minus 0.004$, @sec:bbc_coh).
 For the incoherent sample it would be a 35% correction known to 5% that cannot be measured in bins of $p_T$; the both-sides veto keeps the rejection of two-sided activity with a correction of 4.5% (@sec:bbc_incoh).
-One-sided forward activity is therefore accepted in the incoherent sample, and the incoherent cross section includes $phi.alt$ production accompanied by nucleon dissociation.
+The intermediate sample uses an efficiency measured in its own $p_T$ interval (@sec:bbc_intermediate).
+Both samples that accept one-sided activity include $phi.alt$ production accompanied by nucleon dissociation.
 
 == Event Multiplicity Selection
 

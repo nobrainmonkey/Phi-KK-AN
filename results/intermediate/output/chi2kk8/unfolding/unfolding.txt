@@ -1,0 +1,87 @@
+# Unfolding, intermediate, variation chi2kk8. D'Agostini, 1 iteration, feed-in correction applied.
+# MC correction only. Unfolded errors use data covariance at fixed response. BBB also includes efficiency statistics.
+# Sideband covariance from shared R before feed-in correction = 0.512234296
+
+Intermediate pT unfolding (Iter 1, Scan minimum response and prior), yields: sideband
+  pt bin 1 feed-in removed: 1.302%
+  pt bin 2 feed-in removed: 1.466%
+
+Bin   edges            Unfolded (Iter 1)           Bin-by-bin           Iter1/BBB   dN/dpt
+ 1  (0.1000000, 0.2000000]   635.127 +- 264.636 (41.7%)   635.127 +- 266.497    1.0000      6351.3 +- 2646.4
+ 2  (0.2000000, 0.3000000]   277.394 +- 91.034 (32.8%)   277.394 +- 99.377    1.0000      2773.9 +- 910.3
+Sum                   912.521 +- 294.692 (32.3%)   912.521              1.0000
+Refolding chi2 (2 bins) = 0.0000
+
+Correlation matrix (pt, Iter 1):
+  Bin 1:  +1.00  +0.18
+  Bin 2:  +0.18  +1.00
+
+Intermediate pT unfolding (Iter 1, Flat pT response and prior), yields: sideband
+  pt bin 1 feed-in removed: 1.343%
+  pt bin 2 feed-in removed: 1.434%
+
+Bin   edges            Unfolded (Iter 1)           Bin-by-bin           Iter1/BBB   dN/dpt
+ 1  (0.1000000, 0.2000000]   566.766 +- 236.640 (41.8%)   570.375 +- 239.306    0.9937      5667.7 +- 2366.4
+ 2  (0.2000000, 0.3000000]   276.972 +- 85.005 (30.7%)   248.984 +- 89.199    1.1124      2769.7 +- 850.1
+Sum                   843.738 +- 274.101 (32.5%)   819.359              1.0298
+Refolding chi2 (2 bins) = 0.1571
+
+Correlation matrix (pt, Iter 1):
+  Bin 1:  +1.00  +0.30
+  Bin 2:  +0.30  +1.00
+
+Intermediate pT unfolding (Iter 1, Combined response and prior), yields: sideband
+  pt bin 1 feed-in removed: 1.300%
+  pt bin 2 feed-in removed: 1.427%
+
+Bin   edges            Unfolded (Iter 1)           Bin-by-bin           Iter1/BBB   dN/dpt
+ 1  (0.1000000, 0.2000000]   587.273 +- 245.312 (41.8%)   589.754 +- 247.450    0.9958      5872.7 +- 2453.1
+ 2  (0.2000000, 0.3000000]   258.061 +- 81.780 (31.7%)   240.779 +- 86.259    1.0718      2580.6 +- 817.8
+Sum                   845.334 +- 276.122 (32.7%)   830.533              1.0178
+Refolding chi2 (2 bins) = 0.0649
+
+Correlation matrix (pt, Iter 1):
+  Bin 1:  +1.00  +0.23
+  Bin 2:  +0.23  +1.00
+
+Intermediate pT unfolding (Iter 1, Scan minimum response and prior), yields: binfit
+  pt bin 1 feed-in removed: 1.302%
+  pt bin 2 feed-in removed: 1.466%
+
+Bin   edges            Unfolded (Iter 1)           Bin-by-bin           Iter1/BBB   dN/dpt
+ 1  (0.1000000, 0.2000000]   571.985 +- 226.970 (39.7%)   571.235 +- 228.637    1.0013      5719.9 +- 2269.7
+ 2  (0.2000000, 0.3000000]   291.183 +- 86.381 (29.7%)   295.627 +- 95.000    0.9850      2911.8 +- 863.8
+Sum                   863.168 +- 252.205 (29.2%)   866.861              0.9957
+Refolding chi2 (2 bins) = 0.0045
+
+Correlation matrix (pt, Iter 1):
+  Bin 1:  +1.00  +0.12
+  Bin 2:  +0.12  +1.00
+
+Intermediate pT unfolding (Iter 1, Flat pT response and prior), yields: binfit
+  pt bin 1 feed-in removed: 1.343%
+  pt bin 2 feed-in removed: 1.434%
+
+Bin   edges            Unfolded (Iter 1)           Bin-by-bin           Iter1/BBB   dN/dpt
+ 1  (0.1000000, 0.2000000]   510.217 +- 202.977 (39.8%)   512.996 +- 205.308    0.9946      5102.2 +- 2029.8
+ 2  (0.2000000, 0.3000000]   286.902 +- 79.846 (27.8%)   265.350 +- 85.270    1.0812      2869.0 +- 798.5
+Sum                   797.119 +- 234.507 (29.4%)   778.346              1.0241
+Refolding chi2 (2 bins) = 0.1098
+
+Correlation matrix (pt, Iter 1):
+  Bin 1:  +1.00  +0.23
+  Bin 2:  +0.23  +1.00
+
+Intermediate pT unfolding (Iter 1, Combined response and prior), yields: binfit
+  pt bin 1 feed-in removed: 1.300%
+  pt bin 2 feed-in removed: 1.427%
+
+Bin   edges            Unfolded (Iter 1)           Bin-by-bin           Iter1/BBB   dN/dpt
+ 1  (0.1000000, 0.2000000]   528.633 +- 210.419 (39.8%)   530.426 +- 212.295    0.9966      5286.3 +- 2104.2
+ 2  (0.2000000, 0.3000000]   269.097 +- 77.243 (28.7%)   256.606 +- 82.460    1.0487      2691.0 +- 772.4
+Sum                   797.730 +- 236.172 (29.6%)   787.032              1.0136
+Refolding chi2 (2 bins) = 0.0399
+
+Correlation matrix (pt, Iter 1):
+  Bin 1:  +1.00  +0.17
+  Bin 2:  +0.17  +1.00

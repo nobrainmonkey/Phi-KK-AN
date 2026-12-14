@@ -26,6 +26,7 @@
 //   yield_figures_<s>.txt        the numbers on the plots and the checks against the chain
 //
 // Reads   ../../results/<s>/output/nominal/yield_2d/yield_2d.root   mass_all, R_<shape>, R_sigma, R_low, R_high, yield_2d_sub, proj_*
+//         ../../results/<s>/output/nominal/yield_2d/yield_2d.txt    number of accepted resamples
 //         ../../results/<s>/output/nominal/yield_1d/yield_1d.root   mass_pt<k>, mass_y<k>, yield_pt_fit, yield_y_fit
 //         ../../results/<s>/output/nominal/data_skim/skim.root      trees uls, ls: mass, w (for the bootstrap and the like-sign spectrum)
 //         ../../results/<s>/output/nominal/mc_efficiency/mc_efficiency.root   rc_mass (the signal template)
@@ -46,6 +47,8 @@
 #include <cmath>
 #include <cstdio>
 #include <fstream>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 // ---------------------------------------------------------------------------------------
@@ -122,11 +125,11 @@ const int nPar[nShapes] = {7, 6, 6, 6};
 const double startValues[nShapes][7] = {{15, 1.019, 0.004, phiWidth, 50, 1, 5}, {50, 1.019, 0.004, phiWidth, 5, 0, 0}, {50, 1.019, 0.004, phiWidth, 10, 1, 0}, {50, 1.019, 0.004, phiWidth, 1, 5, 0}};
 
 // The fit of all pairs with one shape, as in step 5. Returns the fitted function.
-TF1 *fitAllPairs(TH1D *hist, int shape, TString name)
+TF1 *fitAllPairs(TH1D *hist, int shape, TString name, double signalStart = 50.)
 {
     TF1 *f = new TF1(name, totalFunc[shape], fitMassMin, fitMassMax, nPar[shape]);
     for (int i = 0; i < nPar[shape]; i++) f->SetParameter(i, startValues[shape][i]);
-    f->SetParameter(0, 50);
+    f->SetParameter(0, signalStart);
     f->FixParameter(3, phiWidth);
     f->SetParLimits(1, 1.010, 1.030);
     f->SetParLimits(2, 0.0005, 0.02);
@@ -150,6 +153,7 @@ void yield_figures(TString sample = "coherent")
     ROOT::Math::MinimizerOptions::SetDefaultMaxFunctionCalls(10000000);
     ROOT::Math::MinimizerOptions::SetDefaultMaxIterations(10000000);
     bool coherent = sample == "coherent";
+    const double signalStart = coherent ? 50. : 200.; // steps 5 and 6, including every bootstrap fit
     TString sampleTitle = coherent ? "Coherent" : "Incoherent";
     TString sampleLine = sampleTitle + " #phi #rightarrow K^{+}K^{-} candidates";
     TString weightLine = "pileup-weighted ULS pairs";
@@ -211,7 +215,7 @@ void yield_figures(TString sample = "coherent")
     fprintf(out, "# %s: fits of all pairs repeated on the saved histogram; R against the value saved by step 5\n", sample.Data());
     for (int s = 0; s < nShapes; s++)
     {
-        fit[s] = fitAllPairs(massAll, s, Form("fit_%s", shapeName[s]));
+        fit[s] = fitAllPairs(massAll, s, Form("fit_%s", shapeName[s]), signalStart);
         background[s] = new TF1(Form("bkg_%s", shapeName[s]), bkgFunc[s], fitMassMin, fitMassMax, nPar[s] - 4);
         for (int i = 0; i < nPar[s] - 4; i++) background[s]->SetParameter(i, fit[s]->GetParameter(i + 4));
         R[s] = backgroundRatio(fit[s], s);
@@ -227,7 +231,7 @@ void yield_figures(TString sample = "coherent")
     {
         TF1 *f = new TF1("fit_covariance", totalFunc[0], fitMassMin, fitMassMax, nPar[0]);
         for (int i = 0; i < nPar[0]; i++) f->SetParameter(i, startValues[0][i]);
-        f->SetParameter(0, 50);
+        f->SetParameter(0, signalStart);
         f->FixParameter(3, phiWidth);
         f->SetParLimits(1, 1.010, 1.030);
         f->SetParLimits(2, 0.0005, 0.02);
@@ -438,7 +442,7 @@ void yield_figures(TString sample = "coherent")
             }
             TF1 f("f_resample", totalFunc[0], fitMassMin, fitMassMax, nPar[0]);
             for (int i = 0; i < nPar[0]; i++) f.SetParameter(i, startValues[0][i]);
-            f.SetParameter(0, 50);
+            f.SetParameter(0, signalStart);
             f.FixParameter(3, phiWidth);
             f.SetParLimits(1, 1.010, 1.030);
             f.SetParLimits(2, 0.0005, 0.02);
@@ -458,8 +462,19 @@ void yield_figures(TString sample = "coherent")
             sBootstrap.push_back(sumWindow - r * sumOutside);
         }
     }
+    // Check the retained count as well as the quantiles. A stale cache can
+    // agree with the rounded uncertainty even if different fits converged.
+    std::ifstream summary((chain + "yield_2d/yield_2d.txt").Data());
+    std::string line;
+    int trials = 0, failed = 0;
+    while (std::getline(summary, line))
+        if (std::sscanf(line.c_str(), "bootstrap of R: %d resamples, %d fits failed", &trials, &failed) == 2) break;
+    if (rBootstrap.empty() || int(rBootstrap.size()) != trials - failed)
+        throw std::runtime_error("Check step 5 and regenerate the bootstrap cache: retained fit count differs.");
     std::sort(rBootstrap.begin(), rBootstrap.end());
     double rLowHere = rBootstrap[int(0.1587 * rBootstrap.size())], rHighHere = rBootstrap[int(0.8413 * rBootstrap.size())];
+    if (std::abs(rLowHere - rLow) > 1e-6 || std::abs(rHighHere - rHigh) > 1e-6)
+        throw std::runtime_error("Check step 5 and regenerate the bootstrap cache: interval differs.");
     fprintf(out, "bootstrap of R: %d resamples kept; 68%% interval %.4f to %.4f (saved %.4f to %.4f); sigma_R = %.4f (saved %.4f)\n", int(rBootstrap.size()), rLowHere, rHighHere, rLow,
             rHigh, 0.5 * (rHighHere - rLowHere), sigmaR);
     if (std::abs(0.5 * (rHighHere - rLowHere) - sigmaR) > 2e-4) printf("yield_figures.C: WARNING, sigma_R of the bootstrap is %.4f here and %.4f in the chain\n", 0.5 * (rHighHere - rLowHere), sigmaR);
@@ -484,7 +499,7 @@ void yield_figures(TString sample = "coherent")
         nominal->SetLineWidth(3);
         nominal->Draw();
         TLegend *legend = noteLegend(0.55, 0.925 - 0.051 * 6, 0.93, 0.925);
-        legend->AddEntry(hist, "1000 bootstrap resamples", "l");
+        legend->AddEntry(hist, Form("%d of %d fits retained", int(rBootstrap.size()), trials), "l");
         legend->AddEntry(interval, Form("central 68%%: #sigma_{R} = %.3f", sigmaR), "f");
         legend->AddEntry(nominal, Form("nominal fit, R = %.3f", savedR[0]), "l");
         for (int s = 1; s < nShapes; s++)
@@ -670,8 +685,10 @@ void yield_figures(TString sample = "coherent")
         noteCutLine(windowLow, 0, 0.55 * top);
         noteCutLine(windowHigh, 0, 0.55 * top);
         TAxis *axis = fitYield[isPt ? 0 : 1]->GetXaxis();
-        TString binLine = isPt ? Form("%.3f #leq p_{T}^{KK} < %.3f GeV/c", axis->GetBinLowEdge(bin + 1), axis->GetBinUpEdge(bin + 1))
-                               : Form("%.2f #leq y_{KK} < %.2f", axis->GetBinLowEdge(bin + 1), axis->GetBinUpEdge(bin + 1));
+        // Step 4 removes y = -0.5 and incoherent pT = 0.3 before the half-open step 6 bins.
+        const char *lower = bin == 0 && (!isPt || !coherent) ? "<" : "#leq";
+        TString binLine = isPt ? Form("%.3f %s p_{T}^{KK} < %.3f GeV/c", axis->GetBinLowEdge(bin + 1), lower, axis->GetBinUpEdge(bin + 1))
+                               : Form("%.2f %s y_{KK} < %.2f", axis->GetBinLowEdge(bin + 1), lower, axis->GetBinUpEdge(bin + 1));
         noteLabel(sampleLine, binLine);
         TLegend *legend = noteLegend(0.62, 0.925 - 0.051 * 3, 0.93, 0.925);
         legend->AddEntry(hist, "data", "lep");
@@ -702,7 +719,7 @@ void yield_figures(TString sample = "coherent")
         int ndfVoigtian = ndf[0];
 
         signalTemplate = rcMass; // from here on Signal() is the template
-        TF1 *fitTemplate = fitAllPairs(massAll, 0, "fit_template");
+        TF1 *fitTemplate = fitAllPairs(massAll, 0, "fit_template", signalStart);
         double rTemplate = backgroundRatio(fitTemplate, 0);
         TH1D *expectedTemplate = (TH1D *)massAll->Clone("expected_template");
         expectedTemplate->Reset();

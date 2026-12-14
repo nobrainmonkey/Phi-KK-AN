@@ -1,10 +1,10 @@
-// Run from results/combined/, after the variations of both chains:   root -l -b -q joint_fit.C
+// Run from results/combined/, after the variations of all three chains:   root -l -b -q joint_fit.C
 //
-// COMBINED FIT of dsigma/dpT^2 of the coherent and the incoherent sample. This is the one place
-// where the two chains are used together. It gives
+// 13-point joint fit. The four coherent, two inclusive intermediate and
+// seven incoherent bins enter one fit of the sum of both components. It gives
 //   - the Woods-Saxon radius R and the incoherent slope, with statistical and systematic errors,
 //   - the 68% band of the fitted curve and of its coherent and incoherent parts,
-//   - the overlap of the two samples (used by <sample>/systematics.C).
+//   - the admixture in the two outer regions (used by <sample>/systematics.C).
 //
 //     total(t) = A_coh |F_WS(t; R, a)|^2 [1 - c exp(-t / (2 s^2))] + incoherent(t),          t = pT^2
 //
@@ -19,14 +19,14 @@
 // incoherent  shape 0 (exponential, nominal):  A_inc exp(-b t)
 //             shape 1 (dipole):                A_inc / (1 + t / Q0^2)^4
 //
-// The data are the NOMINAL cross sections of the two chains (coherent: unfolded, 3 iterations; incoherent:
-// bin by bin; whatever cuts.h of each chain sets) with their statistical errors, bins taken as independent. The range between
-// them (0.01 < pT^2 < 0.09) has no data: the fit skips that bin, and the curve there is an
-// extrapolation of the model. The fit compares the INTEGRAL of the function over each bin with the
-// data (option "I"), because the bins are wide.
+// The production fit averages the model over each pT^2 bin with ROOT option I.
+// The fit uses diagonal statistical errors only. The intermediate data use
+// one unfolding iteration with the frozen reference_11pt/ response prior.
+// No intermediate data were used to set that prior. The two outer regions
+// use three iterations and a bin-by-bin correction, respectively.
 //
-// 1. STATISTICAL BAND of the curve (as in ~/phi-kk-results/combined_t_sys, FitConfidence::choleskyBands,
-//    with two changes). The covariance matrix V of the 4 free parameters is factored, V = L L^T. 1000
+// 1. STATISTICAL BAND. The covariance of the four free parameters is factored
+//    as V = L L^T. A total of 1000
 //    parameter sets p + L z are drawn (z standard normal). The SAME sets are used at every pT^2, so
 //    every sampled curve is a curve of the model, and the bands of the total, the coherent and the
 //    incoherent part keep all correlations. At each pT^2 the band runs from the 16% to the 84%
@@ -39,8 +39,7 @@
 //    parameters. The error on R from c and s is quoted separately.
 //
 // 3. SYSTEMATIC ERRORS of R and of the incoherent slope: the fit is repeated for every variation of
-//    the chains, with that variation's cross sections (a cut that exists in both chains is varied in
-//    both). The rules are those of ../SYSTEMATICS.md, and every source is treated as it is for the
+//    the chains, with that variation's cross sections (common variations move the participating regions together). The rules are those of ../SYSTEMATICS.md, and every source is treated as it is for the
 //    cross sections (the same decisions, so R and b are consistent with them):
 //      Barlow test        Delta = p_var - p_nom, sigma_Delta^2 = |sigma_var^2 - sigma_nom^2|:
 //                         ratio <= 1 pass (nothing), > 2 fail (sqrt(Delta^2 - sigma_Delta^2)), between: GREY,
@@ -57,7 +56,7 @@
 //     in an incoherent bin: fraction = integral of the coherent part   / integral of the total
 //    The larger of the two shapes is used by <sample>/systematics.C, as a one-sided uncertainty.
 //
-// Reads   ../coherent/output/<variation>/cross_section/cross_section.root, ../incoherent/... : dsigma_dpt2_<method>
+// Reads   ../<sample>/output/<variation>/cross_section/cross_section.root : dsigma_dpt2_<method>
 //         ../coherent/output/nominal/pt_shape_rho/pt_shape_rho.root : rho_c, rho_c_err, rho_s
 // Writes, in output/
 //   joint_fit.txt       the fits, the data against the fits, c and s, every variation, the overlap
@@ -92,6 +91,10 @@
 #include <cmath>
 #include <cstdio>
 #include <vector>
+#include <stdexcept>
+#include <memory>
+#include <fstream>
+#include <iomanip>
 
 const double hbarc = 0.197327;  // GeV fm
 const double skinDepth = 0.535; // fm, fixed
@@ -174,36 +177,42 @@ TH1D *crossSectionPt2(TString sample, TString variation)
     return hist;
 }
 
-// One histogram in pT^2 with the coherent bins, an empty gap bin (value 0, error 0: skipped by the fit)
-// and the incoherent bins. firstBin, nSampleBins: where the bins of the two samples are (0-based).
-TH1D *combinedSpectrum(TString coherentVariation, TString incoherentVariation, TString name, int firstBin[2], int nSampleBins[2])
+// Stitch the measured densities without rebinning. firstBin holds zero-based offsets.
+TH1D *combinedSpectrum(TString coh, TString mid, TString inc, TString name, int firstBin[3], int nSampleBins[3])
 {
-    TH1D *part[2] = {crossSectionPt2("coherent", coherentVariation), crossSectionPt2("incoherent", incoherentVariation)};
-    double edges[30], value[30] = {0}, error[30] = {0};
-    int nFilled = 0;
-    for (int sample = 0; sample < 2; sample++)
+    const TString samples[]={"coherent","intermediate","incoherent"};
+    const TString variations[]={coh,mid,inc};
+    const int required[]={4,2,7};
+    std::vector<double> edges{0.}, values, errors;
+    for (int k=0;k<3;k++)
     {
-        firstBin[sample] = nFilled;
-        nSampleBins[sample] = part[sample]->GetNbinsX();
-        for (int bin = 1; bin <= part[sample]->GetNbinsX(); bin++)
+        const TString run=variations[k].BeginsWith("@") ? TString("nominal") : variations[k];
+        if (!gSystem->AccessPathName("../"+samples[k]+"/output/"+run+"/.incomplete"))
+            throw std::runtime_error("Incomplete run: "+samples[k]+"/"+run);
+        std::unique_ptr<TH1D> h(crossSectionPt2(samples[k],variations[k]));
+        firstBin[k]=values.size();
+        nSampleBins[k]=h->GetNbinsX();
+        if (nSampleBins[k]!=required[k]) throw std::runtime_error("Unexpected bin count: "+samples[k]);
+        for (int b=1;b<=nSampleBins[k];b++)
         {
-            edges[nFilled] = part[sample]->GetXaxis()->GetBinLowEdge(bin);
-            edges[nFilled + 1] = part[sample]->GetXaxis()->GetBinUpEdge(bin);
-            value[nFilled] = part[sample]->GetBinContent(bin);
-            error[nFilled] = part[sample]->GetBinError(bin);
-            nFilled++;
+            double lo=h->GetBinLowEdge(b), hi=h->GetXaxis()->GetBinUpEdge(b);
+            double value=h->GetBinContent(b), error=h->GetBinError(b);
+            if (std::abs(lo-edges.back())>1e-12 || !(hi>lo) || !std::isfinite(value) || !(error>0) || !std::isfinite(error))
+                throw std::runtime_error("Invalid fit bin: "+samples[k]+"/"+variations[k]);
+            edges.push_back(hi);
+            values.push_back(value);
+            errors.push_back(error);
         }
-        if (sample == 0) nFilled++; // the gap bin
     }
+    if (std::abs(edges[4]-.01)>1e-12 || std::abs(edges[5]-.04)>1e-12 ||
+        std::abs(edges[6]-.09)>1e-12 || std::abs(edges.back()-.81)>1e-12)
+        throw std::runtime_error("Check the pT boundaries and intermediate split");
     gROOT->cd();
-    TH1D *data = new TH1D(name, "", nFilled, edges);
-    for (int bin = 1; bin <= nFilled; bin++)
-    {
-        data->SetBinContent(bin, value[bin - 1]);
-        data->SetBinError(bin, error[bin - 1]);
+    auto data=new TH1D(name,";pair p_{T}^{2} [(GeV/c)^{2}];d#sigma/dp_{T}^{2} [mb/(GeV/c)^{2}]",values.size(),edges.data());
+    for(int j=0;j<int(values.size());j++){
+        data->SetBinContent(j+1,values[j]);
+        data->SetBinError(j+1,errors[j]);
     }
-    delete part[0];
-    delete part[1];
     return data;
 }
 
@@ -221,6 +230,8 @@ int fitSpectrum(TH1D *data, int shape, double c, double s, const double *start, 
     if (shape == 1) total.SetParLimits(5, 0.05, 20);
     // "I": integral of the function in each bin.  "R": function range.  "S": keep the result.  "N": do not store the function.
     TFitResultPtr result = data->Fit(&total, "I R S N Q");
+    if (!result.Get() || !result->IsValid() || int(result)!=0 || !std::isfinite(total.GetChisquare()))
+        throw std::runtime_error(Form("Fit failed for %s (shape %d, status %d)",data->GetName(),shape,int(result)));
     const int freeIndex[4] = {0, 1, 4, 5};
     for (int i = 0; i < 6; i++)
     {
@@ -247,12 +258,12 @@ void joint_fit()
     // ---------------------------------------------------------------------------------
     // Nominal data, and the low-pT suppression from coherent rho0 (step 12 of the coherent chain)
     // ---------------------------------------------------------------------------------
-    int firstBin[2], nSampleBins[2];
-    TH1D *data = combinedSpectrum("nominal", "nominal", "data", firstBin, nSampleBins);
+    int firstBin[3], nSampleBins[3];
+    TH1D *data = combinedSpectrum("nominal", "nominal", "nominal", "data", firstBin, nSampleBins);
     const int nBins = data->GetNbinsX();
     const double tMax = data->GetXaxis()->GetXmax();
     const double tCoherentMax = data->GetXaxis()->GetBinUpEdge(firstBin[0] + nSampleBins[0]);
-    const double tIncoherentMin = data->GetXaxis()->GetBinLowEdge(firstBin[1] + 1);
+    const double tIncoherentMin = data->GetXaxis()->GetBinLowEdge(firstBin[2] + 1);
 
     TFile *rhoFile = TFile::Open("../coherent/output/nominal/pt_shape_rho/pt_shape_rho.root");
     const double suppressionC = ((TParameter<double> *)rhoFile->Get("rho_c"))->GetVal();
@@ -263,6 +274,8 @@ void joint_fit()
     gROOT->cd();
 
     FILE *out = fopen(outDir + "joint_fit.txt", "w");
+    if (!out) throw std::runtime_error("Cannot open joint_fit.txt");
+    fprintf(out, "# 13 points (4 coherent, 2 inclusive intermediate, 7 incoherent). Diagonal statistical errors. Frozen 11-point MC prior.\n");
     fprintf(out, "# Combined fit of dsigma/dpT^2: A_coh |F_WS(R, a = %.3f fm)|^2 [1 - c exp(-pT^2/(2 s^2))] + incoherent\n", skinDepth);
     fprintf(out, "# R is the Woods-Saxon half-density radius. Low-pT suppression fixed to the coherent rho0 values: c = %.4f +- %.4f, s = %.2f +- %.2f MeV/c\n", suppressionC, sigmaC,
             1000 * suppressionS, 1000 * sigmaS);
@@ -292,9 +305,9 @@ void joint_fit()
         for (int bin = 1; bin <= nBins; bin++)
         {
             if (data->GetBinError(bin) <= 0) continue;
-            double low = std::max(data->GetXaxis()->GetBinLowEdge(bin), tMin), high = data->GetXaxis()->GetBinUpEdge(bin);
+            double low = data->GetXaxis()->GetBinLowEdge(bin), high = data->GetXaxis()->GetBinUpEdge(bin);
             double average = total.Integral(low, high) / (high - low);
-            fprintf(out, "%.5f - %.5f    %9.4f +- %8.4f    %9.4f          %+.2f\n", data->GetXaxis()->GetBinLowEdge(bin), high, data->GetBinContent(bin), data->GetBinError(bin), average,
+            fprintf(out, "%.6f - %.6f    %9.4f +- %8.4f    %9.4f          %+.2f\n", data->GetXaxis()->GetBinLowEdge(bin), high, data->GetBinContent(bin), data->GetBinError(bin), average,
                     (data->GetBinContent(bin) - average) / data->GetBinError(bin));
         }
     }
@@ -427,14 +440,13 @@ void joint_fit()
     // ---------------------------------------------------------------------------------
     // 3. Systematic errors of R and of the slope: the exponential fit for every variation
     // ---------------------------------------------------------------------------------
-    // source, treatment (0 Barlow, 1 full difference, 2 none: the decision made for the cross sections), and up to three
-    // variations as "coherent variation / incoherent variation"
+    // 0 Barlow, 1 full difference, 2 check only. Refit complete signed spectra.
     const int nSources = 16;
     const char *sourceName[nSources] = {"N_prim cut", "vertex r", "vertex z", "nhits", "chi2_KK", "chi2_pipi", "BBC veto", "mass window", "signal shape", "fit range",
                                         "yield method", "correction method", "background shape", "pileup window", "generated pT shape", "generated y shape"};
-    const int treatment[nSources] = {0, 1, 2, 0, 0, 0, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2};
+    const int treatment[nSources] = {2, 1, 2, 0, 0, 0, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2};
     const char *decision[nSources] = {
-        "Barlow test. For the cross sections this source is a 4.1% scale of both samples, which does not move R or b.",
+        "Shared 4.1% normalization. Dropping the cut is a diagnostic only. The common scale changes amplitudes only.",
         "Full difference of vr3, as for the coherent cross section. The shift comes mostly from the refitted sideband ratio and pileup map, not from the vertex resolution.",
         "Nothing assigned, as for the cross sections.",
         "Barlow test, as for the cross sections.",
@@ -443,29 +455,44 @@ void joint_fit()
         "Nothing assigned, as for the cross sections: the BBC treatments agree, what is left is in the error of eps_BBC (a scale).",
         "Full difference, the larger of mass_narrow and mass_wide.",
         "Full difference of signal_template.",
-        "Full difference, the larger of fitmax115 and fitmax110.",
+        "Full difference. fitmax115 in all samples, fitmax110 in the outer samples only.",
         "Full difference: 1-D bin fits against the sideband yield.",
-        "Full difference, the larger of the two alternatives to the nominal correction of each sample (coherent: 1-D and 2-D bin by bin; incoherent: unfolding and 2-D bin by bin).",
+        "Full difference. Switch 1-D correction for all regions, or use 2-D bin by bin in the two outer regions.",
         "Nothing assigned, as for the cross sections: the shape only enters through the sideband ratio, whose bootstrap uncertainty is in the statistical errors the fit uses.",
         "Full difference, the larger of the 1.5 and 2.5 sigma windows of the pileup weight.",
-        "Full difference, the largest of ptshape_phi (coherent) and ptshape_low, ptshape_high (incoherent).",
-        "Dropped, as for the cross sections (decision of 2026-12-03); the refit with the incoherent variation is still printed."};
-    const char *variationCoherent[nSources][3] = {{"no_nprim2", "", ""}, {"vr3", "", ""}, {"vz35", "vz100", ""}, {"nhits15", "nhits25", ""}, {"chi2kk10", "chi2kk20", ""},
-                                                  {"nominal", "nominal", ""}, {"no_bbc_veto", "bbc_both_sides", "nominal"}, {"mass_narrow", "mass_wide", ""}, {"signal_template", "", ""},
-                                                  {"fitmax115", "fitmax110", ""}, {"@yield", "", ""}, {"@correction", "@correction2d", ""}, {"bkg_power", "bkg_linear", "nominal"},
-                                                  {"pileup_window15", "pileup_window25", ""}, {"ptshape_phi", "nominal", "nominal"}, {"nominal", "", ""}};
-    const char *variationIncoherent[nSources][3] = {{"no_nprim2", "", ""}, {"vr3", "", ""}, {"vz35", "vz100", ""}, {"nhits15", "nhits25", ""}, {"chi2kk8", "chi2kk15", ""},
-                                                    {"chi2pipi10", "chi2pipi20", ""}, {"no_bbc_veto", "nominal", "bbc_either_side"}, {"mass_narrow", "mass_wide", ""},
-                                                    {"signal_template", "", ""}, {"fitmax115", "fitmax110", ""}, {"@yield", "", ""}, {"@correction", "@correction2d", ""},
-                                                    {"bkg_power", "bkg_linear", "bkg_sqrtlinear"}, {"pileup_window15", "pileup_window25", ""}, {"nominal", "ptshape_low", "ptshape_high"},
-                                                    {"yshape_data", "", ""}};
+        "Maximum of independent input shape tests: phi (coherent), dipole (intermediate), slope bounds (incoherent).",
+        "Rapidity reweighting is a diagnostic only."};
+    // Columns follow increasing pT. A common change is applied coherently.
+    // Separate prior models are tests of one source. Never feed this fit back into step 14.
+    struct Variation { TString coh,mid,inc; };
+    const std::vector<Variation> changes[nSources] = {
+        {{"no_nprim2","no_nprim2","no_nprim2"}},
+        {{"vr3","vr3","vr3"}},
+        {{"vz35","vz35","vz35"},{"vz100","vz100","vz100"}},
+        {{"nhits15","nhits15","nhits15"},{"nhits25","nhits25","nhits25"}},
+        {{"chi2kk10","chi2kk8","chi2kk8"},{"chi2kk20","chi2kk15","chi2kk15"}},
+        {{"nominal","chi2pipi10","chi2pipi10"},{"nominal","chi2pipi20","chi2pipi20"}},
+        {{"no_bbc_veto","no_bbc_veto","no_bbc_veto"},{"bbc_both_sides","nominal","nominal"},{"nominal","bbc_either_side","bbc_either_side"}},
+        {{"mass_narrow","mass_narrow","mass_narrow"},{"mass_wide","mass_wide","mass_wide"}},
+        {{"signal_template","signal_template","signal_template"}},
+        {{"fitmax115","fitmax115","fitmax115"},{"fitmax110","nominal","fitmax110"}},
+        {{"@yield","@yield","@yield"}},
+        {{"@correction","@correction","@correction"},{"@correction2d","nominal","@correction2d"}},
+        {{"bkg_power","bkg_power","bkg_power"},{"bkg_linear","bkg_linear","bkg_linear"},{"nominal","bkg_sqrtlinear","bkg_sqrtlinear"}},
+        {{"pileup_window15","pileup_window15","pileup_window15"},{"pileup_window25","pileup_window25","pileup_window25"}},
+        {{"ptshape_phi","nominal","nominal"},{"nominal","ptshape_dipole","nominal"},
+         {"nominal","nominal","ptshape_low"},{"nominal","nominal","ptshape_high"}},
+        {{"nominal","nominal","yshape_data"}}
+    };
     fprintf(out, "\n=== systematic errors of R and b: the exponential fit for every variation ===\n");
     fprintf(out, "nominal: R = %.3f +- %.3f fm, b = %.3f +- %.3f (GeV/c)^-2\n", par[0][1], err[0][1], par[0][5], err[0][5]);
-    fprintf(out, "%-19s %-42s | %-13s %7s %7s %-5s | %-13s %7s %7s %-5s\n", "source", "variation (coherent / incoherent)", "R [fm]", "Delta", "ratio", "test", "b", "Delta", "ratio", "test");
+    fprintf(out, "%-19s %-60s | %-13s %7s %7s %-5s | %-13s %7s %7s %s\n", "source", "variation (coherent / intermediate / incoherent)", "R [fm]", "Delta", "ratio", "test", "b", "Delta", "ratio", "test");
     int nVariationsTotal = 0;
     for (int k = 0; k < nSources; k++)
-        for (int v = 0; v < 3; v++)
-            if (TString(variationCoherent[k][v]) != "") nVariationsTotal++;
+        nVariationsTotal+=changes[k].size();
+    std::ofstream audit((outDir+"joint_fit_variations.tsv").Data());
+    audit<<std::setprecision(12)<<"source\tcoherent\tintermediate\tincoherent\tstatus\tchi2\tndf\tR\tR_stat\tdR\tR_contribution\tb\tb_stat\tdb\tb_contribution\n";
+    std::vector<TH1D*> variedSpectra;
     TH1D *variationR = new TH1D("variation_R", ";;R [fm]", nVariationsTotal + 1, 0, nVariationsTotal + 1);
     TH1D *variationSlope = new TH1D("variation_slope", ";;b [(GeV/c)^{-2}]", nVariationsTotal + 1, 0, nVariationsTotal + 1);
     variationR->SetBinContent(1, par[0][1]);
@@ -480,17 +507,21 @@ void joint_fit()
     {
         assignedR[k] = 0;
         assignedSlope[k] = 0;
-        for (int v = 0; v < 3; v++)
+        for (int v=0;v<int(changes[k].size());v++)
         {
-            TString coh = variationCoherent[k][v], inc = variationIncoherent[k][v];
-            if (coh == "") continue;
-            int fb[2], nb[2];
-            TH1D *varied = combinedSpectrum(coh, inc, Form("data_%d_%d", k, v), fb, nb);
+            auto change=changes[k][v];
+            TString coh=change.coh,mid=change.mid,inc=change.inc;
+            int fb[3], nb[3];
+            TH1D *varied = combinedSpectrum(coh, mid, inc, Form("variation_%02d",iVariation), fb, nb);
+            for(int j=1;j<=nBins+1;j++)
+                if(std::abs(varied->GetBinLowEdge(j)-data->GetBinLowEdge(j))>1e-12)
+                    throw std::runtime_error("Variation binning differs from nominal");
             double p[6], e[6], x2, cov[4][4];
             int n;
             int status = fitSpectrum(varied, 0, suppressionC, suppressionS, par[0], p, e, x2, n, cov);
             iVariation++;
-            TString label = coh + " / " + inc;
+            TString label = coh + " / " + mid + " / " + inc;
+            varied->SetTitle(label);
             variationR->SetBinContent(iVariation, p[1]);
             variationR->SetBinError(iVariation, e[1]);
             variationR->GetXaxis()->SetBinLabel(iVariation, label);
@@ -523,9 +554,13 @@ void joint_fit()
             }
             if (contribution[0] > assignedR[k]) assignedR[k] = contribution[0];
             if (contribution[1] > assignedSlope[k]) assignedSlope[k] = contribution[1];
-            fprintf(out, "%-19s %-42s | %5.2f +- %4.2f %+7.2f %7.2f %-5s | %5.2f +- %4.2f %+7.2f %7.2f %-5s%s\n", sourceName[k], label.Data(), p[1], e[1], delta[0], ratio[0], test[0], p[5], e[5],
+            fprintf(out, "%-19s %-60s | %5.2f +- %4.2f %+7.2f %7.2f %-5s | %5.2f +- %4.2f %+7.2f %7.2f %s%s\n", sourceName[k], label.Data(), p[1], e[1], delta[0], ratio[0], test[0], p[5], e[5],
                     delta[1], ratio[1], test[1], status != 0 ? "   (fit status not 0)" : "");
-            delete varied;
+            if(n!=nBins-4) throw std::runtime_error("Wrong number of fit points for "+label);
+            audit<<sourceName[k]<<"\t"<<coh<<"\t"<<mid<<"\t"<<inc<<"\t"<<status<<"\t"<<x2<<"\t"<<n
+                 <<"\t"<<p[1]<<"\t"<<e[1]<<"\t"<<delta[0]<<"\t"<<contribution[0]
+                 <<"\t"<<p[5]<<"\t"<<e[5]<<"\t"<<delta[1]<<"\t"<<contribution[1]<<"\n";
+            variedSpectra.push_back(varied);
         }
         sysR2 += assignedR[k] * assignedR[k];
         sysSlope2 += assignedSlope[k] * assignedSlope[k];
@@ -540,7 +575,7 @@ void joint_fit()
     fprintf(out, "%-19s %10.3f %10.3f   in quadrature\n", "TOTAL systematic", sysR, sysSlope);
     fprintf(out, "\nresult (exponential incoherent shape):\n");
     fprintf(out, "R = %.2f +- %.2f (stat) +- %.2f (syst) +- %.2f (c, s) fm     Woods-Saxon half-density radius, a = %.3f fm fixed\n", par[0][1], err[0][1], sysR, rFromCs, skinDepth);
-    fprintf(out, "b = %.2f +- %.2f (stat) +- %.2f (syst) +- %.2f (c, s) (GeV/c)^-2\n", par[0][5], err[0][5], sysSlope, slopeFromCs);
+    fprintf(out, "b = %.2f +- %.2f (stat) +- %.2f (syst) +- %.4f (c, s) (GeV/c)^-2\n", par[0][5], err[0][5], sysSlope, slopeFromCs);
     printf("R = %.2f +- %.2f (stat) +- %.2f (syst) +- %.2f (c, s) fm;  b = %.2f +- %.2f (stat) +- %.2f (syst) (GeV/c)^-2\n", par[0][1], err[0][1], sysR, rFromCs, par[0][5], err[0][5], sysSlope);
 
     // ---------------------------------------------------------------------------------
@@ -548,7 +583,7 @@ void joint_fit()
     // ---------------------------------------------------------------------------------
     double ptEdgesCoherent[20], ptEdgesIncoherent[20];
     for (int k = 0; k <= nSampleBins[0]; k++) ptEdgesCoherent[k] = std::sqrt(data->GetXaxis()->GetBinLowEdge(firstBin[0] + k + 1));
-    for (int k = 0; k <= nSampleBins[1]; k++) ptEdgesIncoherent[k] = std::sqrt(data->GetXaxis()->GetBinLowEdge(firstBin[1] + k + 1));
+    for (int k = 0; k <= nSampleBins[2]; k++) ptEdgesIncoherent[k] = std::sqrt(data->GetXaxis()->GetBinLowEdge(firstBin[2] + k + 1));
     TH1D *overlapCoherent[2], *overlapIncoherent[2];
     double overlapCoherentTotal[2], overlapIncoherentTotal[2];
     TF1 *totalFit[2], *coherentFit[2], *incoherentFit[2];
@@ -563,7 +598,7 @@ void joint_fit()
         incoherentFit[shape]->SetParameters(par[shape][4], par[shape][5]);
 
         overlapCoherent[shape] = new TH1D(Form("overlap_coherent_%s", shapeName[shape]), ";pair p_{T} [GeV/c];incoherent part / total", nSampleBins[0], ptEdgesCoherent);
-        overlapIncoherent[shape] = new TH1D(Form("overlap_incoherent_%s", shapeName[shape]), ";pair p_{T} [GeV/c];coherent part / total", nSampleBins[1], ptEdgesIncoherent);
+        overlapIncoherent[shape] = new TH1D(Form("overlap_incoherent_%s", shapeName[shape]), ";pair p_{T} [GeV/c];coherent part / total", nSampleBins[2], ptEdgesIncoherent);
         fprintf(out, "%s: incoherent part inside the coherent bins:", shapeName[shape]);
         for (int k = 0; k < nSampleBins[0]; k++)
         {
@@ -575,9 +610,9 @@ void joint_fit()
         overlapCoherentTotal[shape] = incoherentFit[shape]->Integral(tMin, tCoherentMax) / totalFit[shape]->Integral(tMin, tCoherentMax);
         fprintf(out, "; all coherent bins %.2f%%\n", 100 * overlapCoherentTotal[shape]);
         fprintf(out, "%s: coherent part inside the incoherent bins:", shapeName[shape]);
-        for (int k = 0; k < nSampleBins[1]; k++)
+        for (int k = 0; k < nSampleBins[2]; k++)
         {
-            double low = data->GetXaxis()->GetBinLowEdge(firstBin[1] + k + 1), high = data->GetXaxis()->GetBinUpEdge(firstBin[1] + k + 1);
+            double low = data->GetXaxis()->GetBinLowEdge(firstBin[2] + k + 1), high = data->GetXaxis()->GetBinUpEdge(firstBin[2] + k + 1);
             double fraction = coherentFit[shape]->Integral(low, high) / totalFit[shape]->Integral(low, high);
             overlapIncoherent[shape]->SetBinContent(k + 1, fraction);
             fprintf(out, " %.3f%%", 100 * fraction);
@@ -588,7 +623,7 @@ void joint_fit()
     TH1D *overlapCoherentMax = (TH1D *)overlapCoherent[0]->Clone("overlap_coherent");
     TH1D *overlapIncoherentMax = (TH1D *)overlapIncoherent[0]->Clone("overlap_incoherent");
     for (int k = 1; k <= nSampleBins[0]; k++) overlapCoherentMax->SetBinContent(k, std::max(overlapCoherent[0]->GetBinContent(k), overlapCoherent[1]->GetBinContent(k)));
-    for (int k = 1; k <= nSampleBins[1]; k++) overlapIncoherentMax->SetBinContent(k, std::max(overlapIncoherent[0]->GetBinContent(k), overlapIncoherent[1]->GetBinContent(k)));
+    for (int k = 1; k <= nSampleBins[2]; k++) overlapIncoherentMax->SetBinContent(k, std::max(overlapIncoherent[0]->GetBinContent(k), overlapIncoherent[1]->GetBinContent(k)));
     double coherentTotal = std::max(overlapCoherentTotal[0], overlapCoherentTotal[1]);
     double incoherentTotal = std::max(overlapIncoherentTotal[0], overlapIncoherentTotal[1]);
     fprintf(out, "used as the uncertainty (the larger of the two shapes): incoherent part in the coherent sample %.2f%%, coherent part in the incoherent sample %.3f%%\n", 100 * coherentTotal,
@@ -671,38 +706,44 @@ void joint_fit()
     canvas->Print(outDir + "joint_fit.png");
 
     // ---------------------------------------------------------------------------------
-    // Plot 2: linear scales, the coherent and the incoherent range, exponential shape
+    // Plot 2: linear scales, one panel per measured range, exponential shape
     // ---------------------------------------------------------------------------------
-    TCanvas *linear = new TCanvas("linear", "", 1500, 650);
-    linear->Divide(2, 1);
-    double xLow[2] = {0, tIncoherentMin - 0.02}, xHigh[2] = {tCoherentMax * 1.05, tMax + 0.02};
-    for (int pad = 0; pad < 2; pad++)
+    TCanvas *linear = new TCanvas("linear", "", 2040, 610);
+    linear->Divide(3, 1);
+    const char *regionTitle[]={"Coherent","Intermediate","Incoherent"};
+    for (int pad = 0; pad < 3; pad++)
     {
         linear->cd(pad + 1);
-        gPad->SetLeftMargin(0.14);
-        gPad->SetRightMargin(0.04);
-        gPad->SetTopMargin(0.05);
-        gPad->SetBottomMargin(0.13);
+        gPad->SetMargin(0.15,0.045,0.14,0.085);
         gPad->SetTicks(1, 1);
-        double top = 0;
-        for (int bin = firstBin[pad] + 1; bin <= firstBin[pad] + nSampleBins[pad]; bin++) top = std::max(top, data->GetBinContent(bin) + data->GetBinError(bin));
-        TH1F *frame = gPad->DrawFrame(xLow[pad], 0, xHigh[pad], 1.5 * top, ";pair p_{T}^{2} [(GeV/c)^{2}];d#sigma/dp_{T}^{2} [mb/(GeV/c)^{2}]");
-        frame->GetYaxis()->SetTitleOffset(1.35);
-        if (pad == 0) frame->GetXaxis()->SetNdivisions(506);
-        int other = pad == 0 ? 2 : 1; // the part of the other sample
-        band[0][other]->Draw("3 SAME");
-        band[0][0]->Draw("3 SAME");
-        band[0][other]->Draw("LX SAME");
-        band[0][0]->Draw("LX SAME");
-        points->Draw("P SAME");
-        TLegend *legend = new TLegend(0.42, 0.72, 0.93, 0.92);
-        legend->SetBorderSize(0);
-        legend->SetFillStyle(0);
-        legend->SetTextSize(0.034);
-        legend->AddEntry(points, pad == 0 ? "data, coherent bins" : "data, incoherent bins", "pe");
-        legend->AddEntry(band[0][0], "combined fit, 68% band", "lf");
-        legend->AddEntry(band[0][other], pad == 0 ? "its incoherent part" : "its coherent part", "lf");
-        legend->Draw();
+        const int start=firstBin[pad]+1, end=firstBin[pad]+nSampleBins[pad];
+        const double xmin=data->GetBinLowEdge(start), xmax=data->GetXaxis()->GetBinUpEdge(end);
+        double top=0;
+        auto p=new TGraphAsymmErrors();
+        for(int j=start;j<=end;j++){
+            top=std::max(top,data->GetBinContent(j)+data->GetBinError(j));
+            int i=j-start;
+            p->SetPoint(i,data->GetBinCenter(j),data->GetBinContent(j));
+            p->SetPointError(i,0,0,data->GetBinError(j),data->GetBinError(j));
+        }
+        p->SetMarkerStyle(20);p->SetMarkerSize(1.25);p->SetLineWidth(2);
+        TH1F *frame=gPad->DrawFrame(xmin,0,xmax,1.55*top,";pair p_{T}^{2} [(GeV/c)^{2}];d#sigma/dp_{T}^{2} [mb/(GeV/c)^{2}]");
+        frame->GetYaxis()->SetTitleOffset(1.55);
+        frame->GetXaxis()->SetNdivisions(pad==0?505:508);
+        TLegend *legend=new TLegend(0.45,0.67,0.94,0.90);
+        legend->SetBorderSize(0);legend->SetFillStyle(0);legend->SetTextSize(0.034);
+        legend->AddEntry(p,"data, statistical","pe");
+        legend->AddEntry(band[0][0],"combined fit, 68% band","lf");
+        for (int j=2;j>=1;j--){
+            if((pad==0 && j==1)||(pad==2 && j==2))continue;
+            band[0][j]->Draw("3 SAME");band[0][j]->Draw("LX SAME");
+            legend->AddEntry(band[0][j],j==1?"coherent part":"incoherent part","lf");
+        }
+        band[0][0]->Draw("3 SAME");band[0][0]->Draw("LX SAME");
+        p->Draw("P SAME");legend->Draw();
+        TLatex label;label.SetNDC();label.SetTextFont(42);label.SetTextSize(.042);
+        label.DrawLatex(.15,.946,Form("%s #phi #rightarrow K^{+}K^{-}, |y| < 0.5",regionTitle[pad]));
+        gPad->RedrawAxis();
     }
     linear->Print(outDir + "joint_fit_linear.pdf");
     linear->Print(outDir + "joint_fit_linear.png");
@@ -711,9 +752,22 @@ void joint_fit()
     // Save
     // ---------------------------------------------------------------------------------
     TFile *outFile = new TFile(outDir + "joint_fit.root", "RECREATE");
+    canvas->Write("joint_fit");linear->Write("joint_fit_linear");
     data->Write();
+    TParameter<int>("n_points",nBins).Write();
+    auto alternatives=outFile->mkdir("variations");
+    alternatives->cd();
+    for(auto h:variedSpectra) h->Write();
+    outFile->cd();
+    for(int k=0;k<nSources;k++){
+        TParameter<double>(Form("sys_R_%02d",k),assignedR[k]).Write();
+        TParameter<double>(Form("sys_b_%02d",k),assignedSlope[k]).Write();
+        TNamed(Form("source_%02d",k),sourceName[k]).Write();
+    }
+    TParameter<double>("sys_R_incoherent_form",modelR).Write();
     for (int shape = 0; shape < 2; shape++)
     {
+        TParameter<int>(Form("ndf_%s",shapeName[shape]),ndf[shape]).Write();
         overlapCoherent[shape]->Write();
         overlapIncoherent[shape]->Write();
         for (int k = 0; k < 4; k++) band[shape][k]->Write();

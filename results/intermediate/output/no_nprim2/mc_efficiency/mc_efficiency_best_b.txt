@@ -1,0 +1,6 @@
+# MC efficiency, intermediate, variation no_nprim2, Scan minimum
+PID weight pid_p on the selected pairs; PID efficiency alone = 0.9884
+
+pair pT [GeV/c]       rc / mc                   PID efficiency alone
+(0.1000000, 0.2000000]   0.0140442 +- 0.0001045      0.9875
+(0.2000000, 0.3000000]   0.0425015 +- 0.0001421      0.9890

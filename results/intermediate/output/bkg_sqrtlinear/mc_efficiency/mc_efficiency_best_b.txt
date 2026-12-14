@@ -1,0 +1,6 @@
+# MC efficiency, intermediate, variation bkg_sqrtlinear, Scan minimum
+PID weight pid_p on the selected pairs; PID efficiency alone = 0.9883
+
+pair pT [GeV/c]       rc / mc                   PID efficiency alone
+(0.1000000, 0.2000000]   0.0117566 +- 0.0000970      0.9875
+(0.2000000, 0.3000000]   0.0343627 +- 0.0001288      0.9890

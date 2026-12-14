@@ -1,0 +1,8 @@
+# Original coherent + incoherent phi fit, 2 pT dSigma/d(pT^2), unit area on [0,1] GeV/c
+A_coh_dipole 435.42271339438707
+R_dipole 7.204838734659452
+suppression_c 0.9137221556543087
+suppression_s 0.02052514203342292
+A_inc_dipole 1.6615637014477862
+slope_dipole 0.79118093651355481
+integral 1.000000000000

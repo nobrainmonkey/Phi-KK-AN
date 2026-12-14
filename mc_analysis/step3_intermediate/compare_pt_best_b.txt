@@ -1,0 +1,22 @@
+# Pair pT [GeV/c], bins (low,high]. Ratios and errors in fractions. MC statistics only.
+# mcrc/MC and rc/MC use all selected pairs. Migration conditions on selected pairs in truth y and Vz.
+
+split 0.200000000   Scan minimum, b = 16.7535
+pair pT                  mcrc/mc +- error       rc/mc +- error         rc/mcrc   selected from <=0.10   selected from >0.30
+(0.100000000, 0.200000000]  0.0095144 +- 0.0000706    0.0117263 +- 0.0000971    1.23247     0.0808626              0.0000824
+(0.200000000, 0.300000000]  0.0321880 +- 0.0001230    0.0341934 +- 0.0001287    1.06230     0.0019441              0.1428246
+generated pT              P(reco low | selected, gen)   P(reco high | selected, gen)
+0.000000000 - 0.100000000       0.9720243                       0.0279757
+0.100000000 - 0.200000000       0.9929398                       0.0070602
+0.200000000 - 0.300000000       0.0967821                       0.9032179
+0.300000000 - 1.000000000       0.0004666                       0.9995334
+
+split 0.223606798   Scan minimum, b = 14.5140
+pair pT                  mcrc/mc +- error       rc/mc +- error         rc/mcrc   selected from <=0.10   selected from >0.30
+(0.100000000, 0.223606798]  0.0108196 +- 0.0000670    0.0134325 +- 0.0000910    1.24149     0.0635190              0.0001473
+(0.223606798, 0.300000000]  0.0359072 +- 0.0001483    0.0374827 +- 0.0001469    1.04388     0.0002993              0.1874756
+generated pT              P(reco low | selected, gen)   P(reco high | selected, gen)
+0.000000000 - 0.100000000       0.9970882                       0.0029118
+0.100000000 - 0.223606798       0.9938652                       0.0061348
+0.223606798 - 0.300000000       0.1588403                       0.8411597
+0.300000000 - 1.000000000       0.0008839                       0.9991161

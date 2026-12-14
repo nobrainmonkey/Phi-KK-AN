@@ -3,16 +3,21 @@
 // SYSTEMATIC UNCERTAINTIES of the coherent cross sections. Every source, its value and the decision
 // behind it are in the table "sources" below and, in words, in ../SYSTEMATICS.md.
 //
-// A source is evaluated on the integrated cross section (sum of the pT bins of the nominal method:
-// sideband yield, bin-by-bin correction) and applied as the same relative uncertainty to every bin
-// of dsigma/dpT, dsigma/dpT^2 and dsigma/dy. The per-bin tests are too noisy to decide anything
-// bin by bin. There are two exceptions:
-//   - the overlap with the other sample (treatment 5), which the combined fit gives for every pT bin;
-//   - the generated pT shape, for the dsigma/dy bins. A y bin integrates over the whole pT range, across
-//     which the efficiency changes strongly, so it is more sensitive to the generated slope than a pT
-//     bin. For the dsigma/dy bins this source is evaluated on the cross section summed over the y bins
-//     (sigma_from_y of the cross-section step); for the integrated cross section and the pT bins it is
-//     evaluated on the sum of the pT bins like every other source.
+// Differential prescription (../PtSystematics.h):
+//   * Test nhits and chi2_KK in every pT and y bin. Use the full
+//     shifts in each bin for the mass window, signal shape, fit range,
+//     yield method, correction method and generated pT spectrum.
+//   * Take the largest eligible shift PER SOURCE in each bin. The 2-D
+//     correction tests the joint (pT,y) efficiency. It also treats migration
+//     differently, so its shift cannot be attributed to rapidity alone.
+//   * For overlap use the downward joint-fit contribution per pT bin and
+//     the sample-wide downward fraction for y.
+//     Apply the sample-level Nprim, vertex, BBC, pileup and branching-ratio
+//     terms across the spectrum. The one-sided step 15 PID bound is also
+//     common. It is separate from the chi2_KK cut test.
+//   * d sigma/dpT^2 takes the same fractions as d sigma/dpT.
+// For integrated sigma first sum the signed bin cross sections of a variation.
+// Fit parameters use refits of the varied spectra.
 //
 // Treatment of a source:
 //   0  Barlow test of its cut variations. Delta = x_var - x_nom, sigma_Delta^2 = |sigma_var^2 - sigma_nom^2|,
@@ -31,23 +36,24 @@
 //   5  overlap with the other sample, from ../combined/joint_fit.C, per pT bin; one-sided (the cross
 //      section can only be too high by it). For dsigma/dy the value of the whole sample is used.
 //
-// Tracking efficiency and luminosity are global and assigned by hand: they are NOT in the band;
-// set them at the top of the macro.
+// Tracking efficiency and luminosity are unassigned and excluded from the band.
 //
 // Reads   output/<variation>/cross_section/cross_section.root of nominal and of every variation,
 //         output/nominal/bbc_efficiency, vz_efficiency, pileup_uncertainty, ../combined/output/joint_fit.root
 // Writes, in output/systematics/
-//   systematics.txt                 every variation with its test, every source with its value and decision, the totals
+//   systematics.txt                 integrated tests, decisions, cross sections and per-bin assignments
+//   pt_assignments.txt, y_assignments.txt   signed shifts and binwise tests
+//   pt_summary.tsv, y_summary.tsv           cross sections and errors for the note
 //   systematics.root                dsigma_dpt, dsigma_dpt2, dsigma_dy (TH1D, statistical errors) and <name>_syst
 //                                   (TGraphAsymmErrors, systematic errors); for every source rel_up_<tag>_pt,
 //                                   rel_down_<tag>_pt, rel_up_<tag>_y, rel_down_<tag>_y; the totals rel_up_total_*, rel_down_total_*
-//   sources/<tag>.root              one file per source: the same four histograms, the integrated values (TParameter
-//                                   up, down, treatment), the decision (TNamed), and the cross sections of nominal
-//                                   and of every variation of that source
+//   sources/<tag>.root              one file per source: the same four histograms, integrated up/down and treatment,
+//                                   decision, pt_rule and y_rule metadata, nominal and varied spectra
 //   systematics_bands.pdf/.png      the cross sections with statistical bars and the systematic band;
 //                                   dsigma/dpT^2 in linear and in log scale
 //   systematics_sources.pdf/.png    every source on its own
 #include "TFile.h"
+#include "../PtSystematics.h"
 #include "TH1D.h"
 #include "TGraphAsymmErrors.h"
 #include "TParameter.h"
@@ -59,9 +65,10 @@
 #include "TSystem.h"
 #include "TString.h"
 #include <cmath>
+#include <vector>
 #include <cstdio>
 
-// Global uncertainties, assigned by hand (relative). They are printed but not drawn.
+// Placeholders only. Neither enters the systematic total.
 const double globalTracking = 0;   // TO BE SET
 const double globalLuminosity = 0; // TO BE SET
 
@@ -102,16 +109,16 @@ TH1D *crossSection(TString variation, TString observable)
         printf("systematics.C: variation %s has not been run\n", folder.Data());
         exit(1);
     }
-    TH1D *hist = (TH1D *)file->Get("dsigma_" + observable + "_" + method);
+    TH1D *hist = file->Get<TH1D>("dsigma_" + observable + "_" + method);
+    if (!hist) throw std::runtime_error("Missing " + observable + " for " + variation + " (" + method + ")");
     hist->SetDirectory(0);
     file->Close();
     return hist;
 }
 
 // sum of the pT bins [mb] and its error (bins in quadrature)
-void integrated(TString variation, double &sum, double &error)
+void integrated(const TH1D *hist, double &sum, double &error)
 {
-    TH1D *hist = crossSection(variation, "dpt");
     sum = 0;
     double variance = 0;
     for (int b = 1; b <= hist->GetNbinsX(); b++)
@@ -130,17 +137,18 @@ double readParameter(TString fileName, TString name)
     return value;
 }
 
-void systematics()
+void systematics(TString folder = "systematics")
 {
     readNominalMethod();
     gStyle->SetOptStat(0);
-    TString outDir = "output/systematics/";
+    TString outDir = "output/" + folder + "/";
     gSystem->mkdir(outDir + "sources", true);
     const char *sampleTitle = "Coherent";
 
     // ---------------------------------------------------------------------------------
     // The sources: name, tag (for histogram and file names), treatment (see the header),
-    // up to three variations, fixed value upwards and downwards, and the decision in words
+    // up to three variations, fixed values and integrated decisions. The pT and y rules
+    // are printed in parts 4 and 5 and stored in sources/<tag>.root.
     // ---------------------------------------------------------------------------------
     const int nSources = 20;
     const int kEpsBbc = 16, kEpsVz = 17; // rows whose value is read from the chain
@@ -160,21 +168,21 @@ void systematics()
     double fixedUp[nSources] = {0.041, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.005 / 0.491};
     double fixedDown[nSources] = {0.041, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.005 / 0.491};
     const char *reason[nSources] = {
-        "The cut loses events to random pileup tracks, the same in both samples. The incoherent sample measures the data-MC mismatch of that loss (it fails the Barlow test: 4.1%). The coherent shift of -14.7% rests on 2 pairs failing the cut where 7.5 are expected and is compatible with 4.1%. Same uncertainty for both samples; the central value is not changed.",
+        "The cut loses events to random pileup tracks, the same in both samples. The incoherent sample measures the data-MC mismatch of that loss (it fails the Barlow test: 4.1%). The coherent count of two failing pairs is consistent with that scale. Same uncertainty for both samples; the central value is not changed.",
         "Full difference of vr3, by decision. The Barlow test passes, but the shift has the same origin as in the incoherent sample, which fails it: R refitted and the pileup map rebuilt on the reduced sample (the vr distributions of data and MC agree).",
         "Nothing assigned. vz35 fails the formula only because its error shrinks with its value; the pairs it removes (3.7 where 2.2 are expected) are a 1 sigma change. vz100 passes.",
-        "Barlow test of nhits15 and nhits25.",
-        "Barlow test of chi2kk10 and chi2kk20.",
+        "Barlow test of nhits15 and nhits25. Test the integral and each pT and y bin separately because track acceptance depends on momentum.",
+        "Test chi2kk10 and chi2kk20 per bin and on the integral. The separate step 15 count sets the sample-wide upper uncertainty.",
         "Nothing assigned. The three BBC treatments (either side, both sides, no veto) agree within the test; what is left is covered by the error of eps_BBC.",
-        "Full difference, the larger of mass_narrow and mass_wide. Not a subset (pairs leaving the window become sideband pairs), so no Barlow test. It tests the window efficiency of the simulation.",
+        "Take the larger shift of mass_narrow and mass_wide in each bin and separately on the integral. Pairs move between signal and sideband, so the subset test does not apply.",
         "Full difference of signal_template: the reconstructed mass distribution of the simulation in place of the Voigtian, in the fit for R and in the bin fits.",
         "Full difference, the larger of fitmax115 and fitmax110: the same events with another fit range.",
         "Full difference: 1-D bin fits against the sideband yield, same events, both with the nominal correction.",
-        "Full difference, the larger of two alternatives to the nominal 1-D unfolding (3 iterations), same events: the 1-D bin by bin and the 2-D bin by bin.",
+        "Full difference, the larger of two alternatives to the nominal 1-D unfolding (3 iterations), same events: the 1-D bin by bin and the 2-D bin by bin. The 2-D alternative corrects the joint (pT,y) efficiency before projection.",
         "Nothing assigned. The shape only enters through R, and the bootstrap uncertainty of R is in the statistical error (step 5); bkg_power and bkg_linear are within it. The sqrt(q) shape is not used for coherent (efficiency turn-on at threshold, worse fit).",
         "Statistics of the pileup map (toy maps, bins independent) and the closure of its method, in quadrature (step 19).",
-        "Full difference of ptshape_phi: the slope fitted to the phi data (step 13) in place of the rho slope, in the pT weight of the MC. The dsigma/dy bins get the value evaluated on the y sum.",
-        "Dropped (decisions of 2026-12-01 and 2026-12-03). The MC is flat in rapidity; the fitted slope of the measured dsigma/dy, a = -1.24 +- 2.30, is compatible with flat, so a reweighting to it is not a known uncertainty. With the unfolding as nominal the rapidity weight does not enter the response of the pT spectrum at all.",
+        "Full difference of ptshape_phi: the slope fitted to the phi data (step 13) in place of the rho slope, in the pT weight of the MC. Evaluate the same variation in each pT and y bin.",
+        "No assignment. The MC is flat in rapidity; the fitted slope of the measured dsigma/dy, a = -1.24 +- 2.30, is compatible with flat, so a reweighting to it is not a known uncertainty. With the unfolding as nominal the rapidity weight does not enter the response of the pT spectrum at all.",
         "Incoherent production inside the coherent bins, from the combined fit (../combined/joint_fit.C), the larger of the exponential and the dipole form. One-sided: the coherent cross section can only be lower. No correction is applied.",
         "Error of the BBC veto efficiency from the Soding fits of rho0 (step 8).",
         "Largest difference among the four luminous-region fits (step 7).",
@@ -200,46 +208,50 @@ void systematics()
     const int nPt = hist[0]->GetNbinsX(), nY = hist[2]->GetNbinsX();
 
     FILE *out = fopen(outDir + "systematics.txt", "w");
+    if (!out) throw std::runtime_error("Cannot write systematics.txt");
+    FILE *ptLog = PtSystematics::openLog(outDir);
+    FILE *yLog = PtSystematics::openLog(outDir, true);
     double nominal, nominalError;
-    integrated("nominal", nominal, nominalError);
+    integrated(hist[0], nominal, nominalError);
     fprintf(out, "# Systematic uncertainties, %s phi -> K+K-. Rules: header of systematics.C and ../SYSTEMATICS.md.\n", sampleTitle);
     fprintf(out, "# nominal method: yield %s, correction %s\n", nominalYield.Data(), nominalCorrection.Data());
-    fprintf(out, "# nominal: %.4f +- %.4f mb (sum of the pT bins, bins in quadrature)\n\n", nominal, nominalError);
-    fprintf(out, "PART 1: every variation\n%-20s %-20s %9s %12s %7s %-6s\n", "source", "variation", "Delta", "sigma_Delta", "ratio", "test");
+    fprintf(out, "# Integrated cut tests: %.4f +- %.4f mb (bins in quadrature). The quoted statistical uncertainty in part 3 includes the common R term.\n\n", nominal, nominalError);
+    fprintf(out, "PART 1: integrated variation tests\n%-20s %-20s %9s %12s %7s %-6s\n", "source", "variation", "Delta", "sigma_Delta", "ratio", "test");
 
     // ---------------------------------------------------------------------------------
     // Every source: integrated value upwards and downwards, and the value in every bin
     // ---------------------------------------------------------------------------------
-    static double up[nSources], down[nSources];              // integrated, relative
-    static double upPt[nSources][10], downPt[nSources][10];  // per pT bin, relative
-    static double upY[nSources][10], downY[nSources][10];    // per y bin, relative
-    double ptShapeOnY = 0;                                   // generated pT shape, as applied to the dsigma/dy bins
+    double up[nSources] = {}, down[nSources] = {};              // integrated, relative
+    double upPt[nSources][10] = {}, downPt[nSources][10] = {};  // per pT bin, relative
+    double upY[nSources][10] = {}, downY[nSources][10] = {};    // per y bin, relative
+    if (nPt>10 || nY>10) throw std::runtime_error("Too many bins for the source tables");
     for (int k = 0; k < nSources; k++)
     {
         double assigned = 0;
+        const bool local = PtSystematics::perBin(sourceTag[k]);
+        std::vector<double> perBin(nPt, 0.), perY(nY, 0.);
         for (int v = 0; v < 3; v++)
         {
             TString variation = variations[k][v];
             if (variation == "") continue;
             double value, error;
-            integrated(variation, value, error);
+            TH1D *varied = crossSection(variation, "dpt");
+            integrated(varied, value, error);
+            if (local)
+            {
+                PtSystematics::accumulate(ptLog, sourceTag[k], variation, hist[0], varied, perBin.data());
+                TH1D *variedY = crossSection(variation, "dy");
+                PtSystematics::accumulate(yLog, sourceTag[k], variation, hist[2], variedY, perY.data());
+                delete variedY;
+            }
+            delete varied;
             double delta = value - nominal;
             double sigmaDelta = std::sqrt(std::abs(error * error - nominalError * nominalError));
             double ratio = sigmaDelta > 0 ? std::abs(delta) / sigmaDelta : 0;
             const char *test = "";
-            double contribution = 0;
-            if (treatment[k] == 0)
-            {
-                if (ratio <= 1) test = "pass";
-                else if (ratio > 2)
-                {
-                    test = "FAIL";
-                    contribution = std::sqrt(delta * delta - sigmaDelta * sigmaDelta) / nominal;
-                }
-                else test = "GREY";
-            }
-            if (treatment[k] == 1) contribution = std::abs(delta) / nominal;
-            if (contribution > assigned) assigned = contribution;
+            if (treatment[k] == 0) test = sigmaDelta == 0 ? "no-test" : ratio <= 1 ? "pass" : ratio > 2 ? "FAIL" : "GREY";
+            if (treatment[k] == 0 || treatment[k] == 1)
+                assigned = std::max(assigned, PtSystematics::contribution(delta, sigmaDelta, treatment[k] == 0) / nominal);
             TString shownName = variation.BeginsWith("@") ? TString("@") + methodOf(variation) : variation;
             // No sigma_Delta for the same events analysed another way, for a sample that is not a subset,
             // and for the background shapes (the same events with another R). Vertex r is a cut variation:
@@ -265,30 +277,13 @@ void systematics()
         if (treatment[k] == 4) up[k] = down[k] = 0;
         for (int b = 0; b < nPt; b++)
         {
-            upPt[k][b] = up[k];
-            downPt[k][b] = down[k];
+            upPt[k][b] = local ? perBin[b] : up[k];
+            downPt[k][b] = local ? perBin[b] : down[k];
         }
         for (int b = 0; b < nY; b++)
         {
-            upY[k][b] = up[k];
-            downY[k][b] = down[k];
-        }
-        // Generated pT shape: for the dsigma/dy bins the full difference is taken on the cross section
-        // summed over the y bins (see the header), the largest variation.
-        if (TString(sourceName[k]) == "generated pT shape")
-        {
-            double nominalFromY = readParameter("output/nominal/cross_section/cross_section.root", "sigma_from_y_" + methodOf("nominal"));
-            ptShapeOnY = 0;
-            for (int v = 0; v < 3; v++)
-            {
-                TString variation = variations[k][v];
-                if (variation == "") continue;
-                double valueFromY = readParameter("output/" + variation + "/cross_section/cross_section.root", "sigma_from_y_" + methodOf(variation));
-                double shift = (valueFromY - nominalFromY) / nominalFromY;
-                fprintf(out, "%-20s %-20s %+8.1f%%   on the sum of the y bins: used for the dsigma/dy bins\n", sourceName[k], variation.Data(), 100 * shift);
-                if (std::abs(shift) > ptShapeOnY) ptShapeOnY = std::abs(shift);
-            }
-            for (int b = 0; b < nY; b++) upY[k][b] = downY[k][b] = ptShapeOnY;
+            upY[k][b] = local ? perY[b] : up[k];
+            downY[k][b] = local ? perY[b] : down[k];
         }
         if (treatment[k] == 5) // overlap with the other sample: one-sided, per pT bin
         {
@@ -320,7 +315,9 @@ void systematics()
     // Totals: in quadrature, upwards and downwards
     // ---------------------------------------------------------------------------------
     double totalUp = 0, totalDown = 0, totalUpPt[10] = {0}, totalDownPt[10] = {0}, totalUpY[10] = {0}, totalDownY[10] = {0};
-    fprintf(out, "\nPART 2: every source\n%-20s %-13s %-9s %s\n", "source", "assigned", "treatment", "decision");
+    fclose(ptLog);
+    fclose(yLog);
+    fprintf(out, "\nPART 2: integrated assignments (see pt_assignments.txt and y_assignments.txt for differential tests)\n%-20s %-13s %-9s %s\n", "source", "assigned", "treatment", "decision");
     const char *treatmentName[6] = {"Barlow", "full", "fixed", "pileup", "none", "overlap"};
     for (int k = 0; k < nSources; k++)
     {
@@ -339,7 +336,6 @@ void systematics()
         if (up[k] == down[k]) fprintf(out, "%-20s %5.1f%%        %-9s %s\n", sourceName[k], 100 * up[k], treatmentName[treatment[k]], reason[k]);
         else fprintf(out, "%-20s +%.1f -%.1f%%   %-9s %s\n", sourceName[k], 100 * up[k], 100 * down[k], treatmentName[treatment[k]], reason[k]);
     }
-    fprintf(out, "%-20s %5.1f%%        %-9s %s\n", "  in dsigma/dy bins", 100 * ptShapeOnY, "full", "generated pT shape evaluated on the cross section summed over the y bins; replaces the value above in the dsigma/dy bins only.");
     totalUp = std::sqrt(totalUp);
     totalDown = std::sqrt(totalDown);
     for (int b = 0; b < nPt; b++)
@@ -358,7 +354,7 @@ void systematics()
     fprintf(out, "\nPART 3: totals\n");
     fprintf(out, "%-20s +%.1f -%.1f%%   in quadrature\n", "TOTAL systematic", 100 * totalUp, 100 * totalDown);
     fprintf(out, "%-20s %5.1f%%\n", "statistical", 100 * statError / nominal);
-    fprintf(out, "global, assigned by hand, NOT in the total: tracking efficiency %.1f%%, luminosity %.1f%%\n", 100 * globalTracking, 100 * globalLuminosity);
+    fprintf(out, "Global placeholders excluded from total: tracking efficiency %.1f%%, luminosity %.1f%%\n", 100 * globalTracking, 100 * globalLuminosity);
     fprintf(out, "\nresult: sigma = %.4f +- %.4f (stat) +%.4f -%.4f (syst) mb\n", nominal, statError, nominal * totalUp, nominal * totalDown);
     fprintf(out, "\nper bin, dsigma/dpT [mb/(GeV/c)]: value, statistical, systematic\n");
     for (int b = 1; b <= nPt; b++)
@@ -374,6 +370,8 @@ void systematics()
         fprintf(out, "  %6.2f to %5.2f   %9.4f +- %7.4f (stat) +%7.4f -%7.4f (syst)   [+%.1f -%.1f%%]\n", hist[2]->GetXaxis()->GetBinLowEdge(b), hist[2]->GetXaxis()->GetBinUpEdge(b),
                 hist[2]->GetBinContent(b), hist[2]->GetBinError(b), hist[2]->GetBinContent(b) * totalUpY[b - 1], hist[2]->GetBinContent(b) * totalDownY[b - 1], 100 * totalUpY[b - 1],
                 100 * totalDownY[b - 1]);
+    PtSystematics::writeSummary(out, outDir, false, hist, sourceTag, treatment, upPt, downPt, totalUpPt, totalDownPt);
+    PtSystematics::writeSummary(out, outDir, true, hist, sourceTag, treatment, upY, downY, totalUpY, totalDownY);
     fclose(out);
     printf("%s: sigma = %.4f +- %.4f (stat) +%.4f -%.4f (syst) mb;  systematic +%.1f -%.1f%%\n", sampleTitle, nominal, statError, nominal * totalUp, nominal * totalDown, 100 * totalUp,
            100 * totalDown);
@@ -436,6 +434,8 @@ void systematics()
         {
             TParameter<int>("treatment", treatment[k]).Write();
             TNamed("decision", reason[k]).Write();
+            TNamed("pt_rule", PtSystematics::rule(sourceTag[k],treatment[k])).Write();
+            TNamed("y_rule", PtSystematics::rule(sourceTag[k],treatment[k],true)).Write();
             TNamed("source", sourceName[k]).Write();
             for (int o = 0; o < 3; o++) hist[o]->Write(Form("dsigma_%s_nominal", observable[o]));
             for (int v = 0; v < 3; v++)
@@ -535,7 +535,7 @@ void systematics()
     TLatex text;
     text.SetNDC();
     text.SetTextSize(0.035);
-    text.DrawLatex(0.28, 0.92, Form("%s #phi: uncertainties by source", sampleTitle));
+    text.DrawLatex(0.28, 0.92, Form("%s #phi, integrated uncertainties", sampleTitle));
     cBars->Print(outDir + "systematics_sources.pdf");
     cBars->Print(outDir + "systematics_sources.png");
 

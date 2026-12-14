@@ -1,0 +1,51 @@
+# % differences in lower, upper bin. B is the independent odd sample.
+Response combined, test combined  iter 1   -2.6356   -1.07578
+Response combined, test best_b  iter 1   -11.8572   -4.68504
+Data, best_b / combined (matched MC)  iter 1   10.612   3.62079
+Data, combined response, prior swapped  iter 1   7.18716   11.1949
+Data, combined, no feed-in correction / default  iter 1   1.33596   1.43789
+Response combined, test combined  iter 2   -2.93089   -0.946916
+Response combined, test best_b  iter 2   -5.69752   -9.44389
+Data, best_b / combined (matched MC)  iter 2   3.19572   9.26407
+Data, combined response, prior swapped  iter 2   -1.26931   18.5594
+Data, combined, no feed-in correction / default  iter 2   1.32328   1.45435
+Response combined, test combined  iter 3   -3.0096   -0.912585
+Response combined, test best_b  iter 3   -4.31929   -10.5191
+Data, best_b / combined (matched MC)  iter 3   1.67791   10.6187
+Data, combined response, prior swapped  iter 3   -3.0266   20.3523
+Data, combined, no feed-in correction / default  iter 3   1.32121   1.45788
+Response combined, test combined  iter 4   -3.03063   -0.903412
+Response combined, test best_b  iter 4   -4.02699   -10.7476
+Data, best_b / combined (matched MC)  iter 4   1.36366   10.9091
+Data, combined response, prior swapped  iter 4   -3.4013   20.7481
+Data, combined, no feed-in correction / default  iter 4   1.32092   1.45852
+Response combined, test combined  iter 5   -3.03625   -0.90096
+Response combined, test best_b  iter 5   -3.9657   -10.7956
+Data, best_b / combined (matched MC)  iter 5   1.29842   10.9698
+Data, combined response, prior swapped  iter 5   -3.48198   20.8339
+Data, combined, no feed-in correction / default  iter 5   1.32089   1.45863
+Response best_b, test best_b  iter 1   -2.37325   -1.23056
+Response best_b, test combined  iter 1   7.97734   4.80759
+Data, combined / best_b (matched MC)  iter 1   -9.59388   -3.49427
+Data, best_b response, prior swapped  iter 1   -8.10555   -29.4373
+Data, best_b, no feed-in correction / default  iter 1   1.33762   1.48103
+Response best_b, test best_b  iter 2   -2.5399   -1.09831
+Response best_b, test combined  iter 2   -0.942672   8.84431
+Data, combined / best_b (matched MC)  iter 2   -3.09675   -8.4786
+Data, best_b response, prior swapped  iter 2   4.17565   -34.8834
+Data, best_b, no feed-in correction / default  iter 2   1.31728   1.4971
+Response best_b, test best_b  iter 3   -2.58243   -1.06457
+Response best_b, test combined  iter 3   -3.61807   10.0365
+Data, combined / best_b (matched MC)  iter 3   -1.65022   -9.59936
+Data, best_b response, prior swapped  iter 3   6.46056   -35.9503
+Data, best_b, no feed-in correction / default  iter 3   1.31211   1.50118
+Response best_b, test best_b  iter 4   -2.5933   -1.05595
+Response best_b, test combined  iter 4   -4.47881   10.4181
+Data, combined / best_b (matched MC)  iter 4   -1.34531   -9.83607
+Data, best_b response, prior swapped  iter 4   6.84966   -36.1334
+Data, best_b, no feed-in correction / default  iter 4   1.3108   1.50221
+Response best_b, test best_b  iter 5   -2.59608   -1.05374
+Response best_b, test combined  iter 5   -4.76195   10.5434
+Data, combined / best_b (matched MC)  iter 5   -1.28178   -9.88542
+Data, best_b response, prior swapped  iter 5   6.91493   -36.1642
+Data, best_b, no feed-in correction / default  iter 5   1.31046   1.50248

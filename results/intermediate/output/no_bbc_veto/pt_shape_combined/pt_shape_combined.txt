@@ -1,0 +1,8 @@
+# Original coherent + incoherent phi fit, 2 pT dSigma/d(pT^2), unit area on [0,1] GeV/c
+A_coh_exponential 436.8016750794867
+R_exponential 7.2043478630460323
+suppression_c 0.9137221556543087
+suppression_s 0.02052514203342292
+A_inc_exponential 1.3248722402667679
+slope_exponential 3.3951858646298723
+integral 1.000000000000

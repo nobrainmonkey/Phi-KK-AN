@@ -1,0 +1,37 @@
+# Response matrices, intermediate, variation chi2kk8, PID weight on selected pairs
+
+Intermediate pair pT, Combined response
+truth bin              generated     selected   efficiency            hResponseNorm, reco bins 1..2
+1 (0.0000000, 0.1000000]  18970126.26     1115.060   0.000059 +- 0.000004   0.000057 0.000002
+2 (0.1000000, 0.2000000]   1333193.51    12916.493   0.009688 +- 0.000071   0.009604 0.000084
+3 (0.2000000, 0.3000000]   1056946.71    35192.122   0.033296 +- 0.000126   0.002537 0.030759
+4 (0.3000000, 1.0000000]   5160554.78     8339.616   0.001616 +- 0.000013   0.000001 0.001615
+reco bin               selected (truth in acceptance)   all selected   feed-in fraction
+1 (0.1000000, 0.2000000]    16574.153                        16792.429    0.01300
+2 (0.2000000, 0.3000000]    40989.138                        41582.539    0.01427
+closure, largest |folded - direct| / direct: 5.5e-13 %
+Intermediate pair pT (Combined): diagonal migration = 0.991 0.924
+
+Intermediate pair pT, Flat pT response
+truth bin              generated     selected   efficiency            hResponseNorm, reco bins 1..2
+1 (0.0000000, 0.1000000]   2651531.50      426.510   0.000161 +- 0.000009   0.000159 0.000001
+2 (0.1000000, 0.2000000]   2654384.58    26370.420   0.009935 +- 0.000069   0.009823 0.000112
+3 (0.2000000, 0.3000000]   2648912.18    86946.020   0.032823 +- 0.000124   0.002869 0.029954
+4 (0.3000000, 1.0000000]  18556348.98    19697.078   0.001061 +- 0.000009   0.000001 0.001061
+reco bin               selected (truth in acceptance)   all selected   feed-in fraction
+1 (0.1000000, 0.2000000]    34105.338                        34569.644    0.01343
+2 (0.2000000, 0.3000000]    99334.689                       100779.634    0.01434
+closure, largest |folded - direct| / direct: 7.18e-13 %
+Intermediate pair pT (Flat pT): diagonal migration = 0.989 0.913
+
+Intermediate pair pT, Scan minimum response
+truth bin              generated     selected   efficiency            hResponseNorm, reco bins 1..2
+1 (0.0000000, 0.1000000]  23978187.65     1400.850   0.000058 +- 0.000004   0.000057 0.000002
+2 (0.1000000, 0.2000000]   1452669.61    13571.828   0.009343 +- 0.000070   0.009276 0.000066
+3 (0.2000000, 0.3000000]    634457.42    20045.324   0.031594 +- 0.000121   0.003043 0.028551
+4 (0.3000000, 1.0000000]    457743.50     3099.539   0.006771 +- 0.000054   0.000003 0.006768
+reco bin               selected (truth in acceptance)   all selected   feed-in fraction
+1 (0.1000000, 0.2000000]    16769.017                        16990.165    0.01302
+2 (0.2000000, 0.3000000]    21348.523                        21666.202    0.01466
+closure, largest |folded - direct| / direct: 1.02e-12 %
+Intermediate pair pT (Scan minimum): diagonal migration = 0.993 0.904

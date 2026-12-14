@@ -1,0 +1,15 @@
+Toys per case 10000, iterations 1, seed 42, fixed R 0.0742
+Fixed A response and feed-in, odd B inclusive reconstructed signal. Window and sideband weight pools come from ULS data.
+Bias and RMS use successful toys. Coverage counts failures as uncovered. Errors on coverage are toy counting statistics.
+
+pt  A=best_b, B=combined  valid 9818  negative 182  invalid 0
+Expected weighted signal 16.9630, expected raw window 24.8050, expected raw sideband 76.0000
+bin_low bin_high  target  mean  bias  toy_spread  rms_reported_error  pull_mean  pull_width  coverage_all(%)  coverage_err(pp)
+0.1000 0.2000  388.4281  423.6411  35.2130  209.0905  219.6006  0.0067  0.9795  67.9600  0.4666
+0.2000 0.3000  308.0416  335.1761  27.1345  95.3419  96.9139  0.1580  1.0064  66.6600  0.4714
+
+pt  A=best_b, B=best_b  valid 9978  negative 22  invalid 0
+Expected weighted signal 16.9630, expected raw window 24.9992, expected raw sideband 76.0000
+bin_low bin_high  target  mean  bias  toy_spread  rms_reported_error  pull_mean  pull_width  coverage_all(%)  coverage_err(pp)
+0.1000 0.2000  648.6415  635.7360  -12.9054  250.6816  252.7122  -0.2065  1.0689  66.8600  0.4707
+0.2000 0.3000  278.2066  273.7449  -4.4617  86.6264  87.8614  -0.1966  1.0694  68.2400  0.4655

@@ -1,0 +1,101 @@
+# Systematic uncertainties, Intermediate phi -> K+K-. Rules: header of systematics.C and ../SYSTEMATICS.md.
+# nominal method: yield sideband, correction unfolding
+# Integrated cut tests: 0.1476 +- 0.0444 mb (bins in quadrature). The quoted statistical uncertainty in part 3 includes the common R term.
+
+PART 1: integrated variation tests
+source               variation                Delta  sigma_Delta   ratio test
+N_prim cut           no_nprim2                -5.9%        14.7%    0.40 pass
+vertex r             vr3                      -4.5%        15.1%    0.30 pass
+vertex z             vz35                     -1.7%         8.3%    0.21 pass
+vertex z             vz100                    -1.6%         6.5%    0.25 pass
+nhits                nhits15                  -0.0%         0.8%    0.04 pass
+nhits                nhits25                 +11.7%        25.7%    0.45 pass
+chi2_KK              chi2kk8                  -0.4%         4.7%    0.09 pass
+chi2_KK              chi2kk15                 +0.8%         1.4%    0.58 pass
+chi2_pipi            chi2pipi10               +0.0%         0.0%    0.00 no-test
+chi2_pipi            chi2pipi20               +0.0%         0.0%    0.00 no-test
+BBC veto             no_bbc_veto              +5.2%         5.9%    0.87 pass
+BBC veto             bbc_either_side          -2.1%        12.7%    0.17 pass
+mass window          mass_narrow              -7.9%
+mass window          mass_wide                +1.3%
+signal shape         signal_template          -1.8%
+fit range            fitmax115                +2.2%
+fit range            fitmax110               +13.5%
+yield method         @binfit_unfolding        -5.9%
+correction method    @sideband_binbybin       -1.8%
+background shape     bkg_sqrtlinear           -6.8%
+background shape     bkg_power                -2.0%
+background shape     bkg_linear               +5.7%
+generated pT shape   ptshape_dipole           -0.1%
+generated pT shape   ptshape_flat             -0.2%
+generated pT shape   ptshape_best_b           +8.2%
+pileup window        pileup_window15          -0.3%
+pileup window        pileup_window25          +0.6%
+mass binning         massbins20               -1.0%
+mass binning         massbins30               -0.3%
+iterations           iter2                    +4.4%
+iterations           iter3                    +5.1%
+iterations           iter4                    +5.2%
+
+PART 2: integrated assignments (see pt_assignments.txt for differential tests)
+source               assigned      treatment decision
+N_prim cut             4.1%        fixed     Common 4.1% from incoherent phi for the loss to random tracks on other vertices.
+vertex r               0.0%        none      Integrated vr3 passes the cut test.
+vertex z               0.0%        none      Integrated vz35 and vz100 pass the cut test.
+nhits                  0.0%        Barlow    Test nhits15 and nhits25 for the integral and separately in each pT bin.
+chi2_KK                0.0%        Barlow    Test chi2kk8 and chi2kk15 with the corresponding PID map and pair weights.
+chi2_pipi              0.0%        Barlow    Test chi2pipi10 and chi2pipi20 with the corresponding PID map and pair weights.
+BBC veto               0.0%        none      Veto checks use matching efficiencies. The uncertainty of eps_BBC enters separately.
+mass window            7.9%        full      Larger shift of mass_narrow and mass_wide. Pairs move between window and sideband.
+signal shape           1.8%        full      Embedding mass template in the signal fit.
+fit range              2.2%        full      Use the 1.15 GeV endpoint. The 1.10 GeV fit is a stability check with a short sideband.
+yield method           5.9%        full      Bin fits in place of the common sideband subtraction with the same correction.
+correction method      1.8%        full      Compare one iteration of unfolding with the 1-D bin-by-bin correction.
+background shape       0.0%        none      The step 05 bootstrap uncertainty of the common sideband ratio enters the statistical error.
+pileup weight          2.7%        pileup    Step 20 map statistics and method closure in quadrature.
+generated pT shape     0.1%        full      Matched dipole response and prior from the frozen 11-point fit. Flat and scan minimum are checks.
+eps_BBC                2.8%        fixed     Relative uncertainty of the step 08 rho measurement for the nominal both-sides veto.
+eps_Vz                 0.1%        fixed     Relative uncertainty of the step 07 luminous-region fit.
+branching ratio        1.0%        fixed     Branching fraction 0.491 +- 0.005.
+pileup window          0.0%        none      Matching window checks only. Step 20 supplies the pileup uncertainty.
+mass binning           0.0%        none      Mass histogram binning checks only.
+iterations             0.0%        none      Two to four iterations are stability checks.
+
+PART 3: totals
+TOTAL systematic     +11.9 -11.9%   in quadrature
+statistical           32.1%
+Tracking and luminosity unassigned. The inclusive spectrum has no overlap uncertainty.
+
+result: sigma = 0.1476 +- 0.0473 (stat) +0.0175 -0.0175 (syst) mb
+
+per bin, dsigma/dpT [mb/(GeV/c)]: value, statistical, systematic
+   0.100 -  0.200      1.0307 +-  0.4212 (stat) + 0.1903 - 0.1903 (syst)   [+18.5 -18.5%]
+   0.200 -  0.300      0.4450 +-  0.1408 (stat) + 0.0534 - 0.0534 (syst)   [+12.0 -12.0%]
+
+per bin, dsigma/dpT^2 [mb/(GeV/c)^2]: value, statistical, systematic
+  0.0100 - 0.0400      3.4358 +-  1.4039 (stat) + 0.6342 - 0.6342 (syst)
+  0.0400 - 0.0900      0.8900 +-  0.2817 (stat) + 0.1068 - 0.1068 (syst)
+
+PART 4: relative pT and pT^2 uncertainties [%], +up/-down, in increasing bin order
+source                 pT rule               0.100- 0.200   0.200- 0.300
+nprim_cut              sample-wide         +4.100/-4.100 +4.100/-4.100
+vertex_r               no assignment       +0.000/-0.000 +0.000/-0.000
+vertex_z               no assignment       +0.000/-0.000 +0.000/-0.000
+nhits                  per-bin Barlow      +0.000/-0.000 +0.000/-0.000
+chi2_kk                per-bin Barlow      +0.000/-0.000 +0.000/-0.000
+chi2_pipi              per-bin Barlow      +0.000/-0.000 +0.000/-0.000
+bbc_veto               no assignment       +0.000/-0.000 +0.000/-0.000
+mass_window            per-bin full        +13.871/-13.871 +5.998/-5.998
+signal_shape           per-bin full        +1.898/-1.898 +1.425/-1.425
+fit_range              per-bin full        +2.379/-2.379 +1.868/-1.868
+yield_method           per-bin full        +10.257/-10.257 +4.329/-4.329
+correction_method      per-bin full        +0.432/-0.432 +6.954/-6.954
+background_shape       no assignment       +0.000/-0.000 +0.000/-0.000
+pileup_weight          sample-wide         +2.741/-2.741 +2.741/-2.741
+generated_pt_shape     per-bin full        +0.807/-0.807 +1.547/-1.547
+eps_bbc                sample-wide         +2.765/-2.765 +2.765/-2.765
+eps_vz                 sample-wide         +0.150/-0.150 +0.150/-0.150
+branching_ratio        sample-wide         +1.018/-1.018 +1.018/-1.018
+pileup_window          no assignment       +0.000/-0.000 +0.000/-0.000
+mass_binning           no assignment       +0.000/-0.000 +0.000/-0.000
+iterations             no assignment       +0.000/-0.000 +0.000/-0.000

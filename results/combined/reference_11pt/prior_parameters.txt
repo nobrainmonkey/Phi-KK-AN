@@ -1,0 +1,11 @@
+# Fit to 4 coherent and 7 incoherent points. Source keys in joint_fit.root.
+A_coh_exponential 436.8016750794867
+R_exponential 7.2043478630460323
+A_inc_exponential 1.3248722402667679
+slope_exponential 3.3951858646298723
+suppression_c 0.9137221556543087
+suppression_s 0.02052514203342292
+A_coh_dipole 435.42271339438707
+R_dipole 7.204838734659452
+A_inc_dipole 1.6615637014477862
+slope_dipole 0.79118093651355481

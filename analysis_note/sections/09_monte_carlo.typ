@@ -6,7 +6,7 @@ The section describes the generation and reconstruction of the embedded events (
 The last part, @sec:mc_summary, asks how far the embedding can be trusted and where it cannot, and @tab:mc_checks there collects the closure tests.
 
 Three weights are applied to an embedded $phi.alt$:
-$ w_"MC" = underbrace(w(r, R) thin w_(V_z)(z_"gen"), "event") times underbrace(w_(p_T)(p_T^"gen"), "generated " p_T " spectrum") times underbrace(w_"PID" (p_(K^+), p_(K^-)), "identification, incoherent only"). $ <eq:mc_weight>
+$ w_"MC" = underbrace(w(r, R) thin w_(V_z)(z_"gen"), "event") times underbrace(w_(p_T)(p_T^"gen"), "generated " p_T " spectrum") times underbrace(w_"PID" (p_(K^+), p_(K^-)), "identification"). $ <eq:mc_weight>
 The event weight and the spectrum weight are functions of generated quantities and are applied to the generated and to the selected pairs; the identification weight (@eq:pid_weight) is a function of the reconstructed kaon momenta and is applied to the selected pairs only.
 There is no weight in rapidity (@sec:mc_shape_y).
 
@@ -14,7 +14,7 @@ There is no weight in rapidity (@sec:mc_shape_y).
 
 The Monte Carlo events are generated and processed as follows.
 
-+ *Parent kinematics and mass.* A custom generator produces $phi.alt$ mesons uniform in transverse momentum, rapidity, and azimuth. The generation ranges are $p_T in [0, 0.15] thin "GeV"\/c$ for the coherent analysis and $p_T in [0, 1] thin "GeV"\/c$ for the incoherent analysis, both with $y in [-0.55, 0.55]$. The flat distributions provide coverage; the physical spectra are imposed by weights (@sec:mc_shapes). The generation ranges extend beyond the analysis ranges, so that pairs generated outside and reconstructed inside are simulated.
++ *Parent kinematics and mass.* A custom generator produces $phi.alt$ mesons uniform in transverse momentum, rapidity, and azimuth. The generation ranges are $p_T in [0, 0.15] thin "GeV"\/c$ for the coherent analysis and $p_T in [0, 1] thin "GeV"\/c$ for the intermediate and incoherent analyses, both sets with $y in [-0.55, 0.55]$. The flat distributions provide coverage; the physical spectra are imposed by weights (@sec:mc_shapes). The generation ranges extend beyond the analysis ranges, so that pairs generated outside and reconstructed inside are simulated.
 
   The $phi.alt$ mass is sampled from a truncated, fixed-width relativistic Breit–Wigner distribution,
   $
@@ -27,7 +27,7 @@ The Monte Carlo events are generated and processed as follows.
   Of the same distribution extended from $2 m_K$ to infinity, 3.2% lies above the limit.
   The efficiency is defined relative to the $phi.alt$ generated inside the range, and no correction is applied for the part outside: the cross sections refer to this truncated line shape (@sec:xsec).
 
-+ *Vertex.* The production vertex is sampled from a Gaussian centered at $(V_x, V_y, V_z) = (-0.33, -0.36, -5.45) thin "cm"$ with $sigma_(x,y) = 0.1 thin "cm"$. The longitudinal width, $sigma_z = 18.6 thin "cm"$, matches the narrow component of the di-pion luminous region (@sec:vz_pion). Additional samples with $sigma_z = 40 thin "cm"$ populate the tails of the $V_z$ distribution; for both analyses about 45% of the events are generated with $18.6 thin "cm"$ and 55% with $40 thin "cm"$.
++ *Vertex.* The production vertex is sampled from a Gaussian centered at $(V_x, V_y, V_z) = (-0.33, -0.36, -5.45) thin "cm"$ with $sigma_(x,y) = 0.1 thin "cm"$. The longitudinal width, $sigma_z = 18.6 thin "cm"$, matches the narrow component of the di-pion luminous region (@sec:vz_pion). Additional samples with $sigma_z = 40 thin "cm"$ populate the tails of the $V_z$ distribution; for both generated samples about 45% of the events are generated with $18.6 thin "cm"$ and 55% with $40 thin "cm"$.
 
 + *Decay.* Each $phi.alt$ is decayed into $K^+ K^-$ with
   $
@@ -52,16 +52,16 @@ Each consists of ten files, two produced at RCF and eight at OSC with the same g
     table.header([Set], [Generated $p_T$ [GeV/$c$]], [$sigma_z = 18.6 thin "cm"$], [$sigma_z = 40 thin "cm"$], [Selected pairs]),
     table.hline(),
     [Coherent], [0--0.15], [14.8 million], [17.8 million], [137 thousand],
-    [Incoherent], [0--1], [14.7 million], [17.6 million], [3.6 million],
+    [Wide range], [0--1], [14.7 million], [17.6 million], [3.6 million],
     table.hline(),
   ),
-  caption: [Generated $phi.alt$ of the two embedding sets for the two vertex widths, and the number of embedded pairs that pass the full selection of the analysis.],
+  caption: [Generated $phi.alt$ of the two embedding sets for the two vertex widths, and selected pairs for the coherent and incoherent analyses, respectively. Applying the intermediate selection to the same wide-range sample gives 123 thousand pairs.],
 ) <tab:mc_samples>
 
-The embedded pairs are selected with the requirements of the data (@sec:candidates): the two matched kaons on one vertex with unlike charges, $N_"prim" = 2$ in the event, the BBC veto evaluated on the zero-bias event (either side for the coherent and both sides for the incoherent selection, as in data), the vertex window and $V_r$, $N_"hits" >= 20$ for both tracks, the pair $p_T$ and rapidity ranges, and the mass window.
+The embedded pairs are selected with the requirements of the data (@sec:candidates): the two matched kaons on one vertex with unlike charges, $N_"prim" = 2$ in the event, the BBC veto evaluated on the zero-bias event (either side for the coherent and both sides for the intermediate and incoherent selections, as in data), the vertex window and $V_r$, $N_"hits" >= 20$ for both tracks, the pair $p_T$ and rapidity ranges, and the mass window.
 Two points of bookkeeping: the embedding tuple stores $N_"fit"$, which counts the vertex, so the requirement $N_"hits" = N_"fit" - 1 >= 20$ (@eq:nhits_cut) is applied as $N_"fit" >= 21$, and the figures of this section show $N_"fit"$; and $N_"prim"$ is the sum over all vertices of the event, as in data.
 No requirement is made on the simulated $dif E slash dif x$.
-For the incoherent sample the identification efficiency measured in data enters as the weight $w_"PID"$ on every selected pair (@eq:pid_weight); for the coherent sample it is a separate factor of the cross section (@sec:pid_eff).
+For the intermediate and incoherent samples the identification efficiency measured in data enters as the weight $w_"PID"$ on every selected pair (@eq:pid_weight); for the coherent sample it is a separate factor of the cross section (@sec:pid_eff).
 
 *Check of the tuple.*
 The generated decay angle is compared with $3\/4 thin (1 - cos^2 theta)$ for all pairs, for the lower and the upper half of the $p_T$ range, and for $abs(y)$ below and above 0.25 (@fig:mc_decay_coh, @fig:mc_decay_incoh show the first three).
@@ -362,7 +362,7 @@ $ b = 3.39 thin ("GeV"\/c)^(-2), quad 3.08 < b < 3.71 "at" chi^2_"min" + 1, $
 with $chi^2\/"ndf" = 1.6\/5$ (@fig:mc_incoh_scan, @fig:mc_incoh_check); the unweighted embedding gives $49.4\/6$.
 @fig:mc_gen_pt_incoh shows the generated spectrum with this weight.
 The bounds of this interval are the variations of the generated $p_T$ shape (@sec:syst_generated): all variations of the incoherent slope come from the $phi.alt$ data themselves.
-The value agrees with the slope of the combined fit of the cross sections, $b = 3.40 plus.minus 0.31 thin ("GeV"\/c)^(-2)$ (@eq:joint_result), which is a consistency check of the procedure: the efficiency-corrected spectrum has the slope with which the embedding was weighted.
+The slope of the corrected spectrum in the combined fit (@eq:joint_result) is consistent with the value used to weight the embedding.
 
 #table(
   columns: (1fr, 1fr),
@@ -373,6 +373,16 @@ The value agrees with the slope of the combined fit of the cross sections, $b = 
   [#figure(image("../../plots/mc/pt_shape_rho_incoherent.pdf", width: 100%), caption: [Pair $p_T$ of $rho^0$ up to $1 thin "GeV"\/c$ with $p_T thin e^(-b p_T^2)$ fitted in the incoherent range. Shown for reference; this slope is not used for the $phi.alt$.]) <fig:mc_rho_pt_incoh>],
   [#figure(image("../../plots/mc/generated_pt_incoherent.pdf", width: 100%), caption: [Generated pair $p_T$ of the incoherent embedding as generated and with the $p_T$ weight.]) <fig:mc_gen_pt_incoh>],
 )
+
+=== Intermediate: Combined $phi.alt$ Spectrum <sec:mc_shape_intermediate>
+
+Both production mechanisms contribute between $0.10$ and $0.30 thin "GeV"\/c$. To fix their relative weights without using the two yields being corrected, we fit the model of @eq:joint_model to the four coherent and seven incoherent points. Denote this reference spectrum in $t = p_T^2$ by $D_11(t)$. The embedding is generated uniformly in $p_T$, so its weight includes the Jacobian
+$ w_(p_T)(p_T) prop 2 p_T D_11(p_T^2). $ <eq:intermediate_weight>
+The reference uses the Woods–Saxon form factor with $R_"WS" = 7.204 thin "fm"$, the interference suppression of @sec:joint_model, and an exponential incoherent term with $b = 3.395 thin ("GeV"\/c)^(-2)$. We use the same weight for the response and the initial unfolding prior. The reference stays fixed when all 13 measured points enter the fit in @sec:joint_results.
+
+#figure(image("../../plots/intermediate/prior_pt.pdf", width: 65%), caption: [Generated $phi.alt$ spectrum used to correct the two intermediate bins. The coherent and incoherent contributions have the relative normalization of the 11-point reference fit. Their sum has unit integral over $0 < p_T <= 1 thin "GeV"\/c$. Only the measured intermediate interval is shown.]) <fig:mc_prior_intermediate>
+
+We repeat the correction with the dipole form of @eq:joint_incoh fitted to the same 11 points ($Q_0^2 = 0.791 thin ("GeV"\/c)^2$), rebuilding the response, the feed-in fractions and the prior together. This gives the shape uncertainty (@sec:syst_generated). After normalization to the observed signal, the folded reference spectrum gives $chi^2\/"ndf"=1.55\/1$, compared with $2.34\/1$ for flat $p_T$. A scan of the incoherent slope against the two intermediate yields has a minimum at $b = 16.75 thin ("GeV"\/c)^(-2)$. With a floating normalization, two bins leave no degrees of freedom to test that shape. We use the scan only as a check.
 
 === Rapidity <sec:mc_shape_y>
 
@@ -393,8 +403,7 @@ A variation that reweights the embedding to the fitted shapes was built. Since b
 The generated $p_T$ slope matters differently for the $p_T$ bins and for the $y$ bins.
 - A $p_T$ bin is narrow compared with the scale $1\/sqrt(b)$ of the spectrum, so its efficiency barely depends on $b$. For the incoherent sample the cross section summed over the $p_T$ bins changes by $minus.plus 0.3%$ between the bounds of the slope.
 - A $y$ bin integrates over the whole $p_T$ range, across which the incoherent efficiency rises by a factor of four, so its efficiency follows the assumed spectrum: the cross section summed over the $y$ bins changes by $minus.plus 2.8%$ between the bounds.
-The uncertainty of the generated $p_T$ shape is therefore evaluated separately for the two projections: for the incoherent sample 0.3% for the integrated cross section and the $p_T$ bins, and 2.8% for the $dif sigma \/ dif y$ bins.
-The same is done for the coherent sample, with the slope fitted to the $phi.alt$ data in place of the $rho^0$ slope: the two values are 0.0% and 0.6% (@tab:syst_ptshape).
+For coherent production we vary the $p_T$ shape using the slope fitted to the $phi.alt$ data in place of the $rho^0$ slope. @tab:syst_pt gives the binwise uncertainties for both samples.
 The coherent $p_T$ bins are unfolded, which removes most of their dependence on the prior (@sec:mc_iterations); the rapidity bins keep theirs, because no unfolding in $y$ can remove the dependence of a $y$ bin on the $p_T$ spectrum inside it.
 
 == Efficiency <sec:mc_eff>
@@ -404,10 +413,10 @@ $ epsilon_"bin" = (sum w_"MC" " of the selected pairs reconstructed in the bin")
 with the weights of @eq:mc_weight.
 The denominator contains the pairs generated with the vertex inside the $V_z$ window and, for a $p_T$ bin, with $abs(y^"gen") < 0.5$, or for a $y$ bin, within the $p_T$ range of the sample.
 The numerator uses reconstructed quantities, so $epsilon_"bin"$ contains the net migration between bins in addition to the efficiency; how the migration is treated in each sample is the subject of @sec:mc_correction.
-It includes the geometrical acceptance, the tracking of both kaons, the reconstruction of the two-track vertex, the $N_"prim" = 2$ requirement, the BBC veto on the zero-bias event, $N_"hits"$, the mass window, and for the incoherent sample the kaon identification through $w_"PID"$.
+It includes the geometrical acceptance, the tracking of both kaons, the reconstruction of the two-track vertex, the $N_"prim" = 2$ requirement, the BBC veto on the zero-bias event, $N_"hits"$, the mass window, and for the intermediate and incoherent samples the kaon identification through $w_"PID"$.
 It does not include the factors of @sec:efficiencies measured with data: $epsilon_(V_z)$, the fraction of the luminous region inside the vertex window; the BBC veto efficiency of the signal event itself; $f_(N_"prim")$, the ratio of data to embedding for the efficiency of the $N_"prim" = 2$ requirement (@sec:nprim); and the coherent identification efficiency.
 
-@tab:mc_cutflow shows how the efficiency is built up, @fig:mc_eff_coh to @fig:mc_eff2d_incoh show the efficiencies, and @tab:mc_eff lists them.
+@tab:mc_cutflow shows how the efficiency is built up, @fig:mc_eff_coh to @fig:mc_eff2d_incoh show the efficiencies, and @tab:mc_eff lists them for the coherent and incoherent samples. The intermediate efficiencies are given with the response in @sec:mc_intermediate_correction.
 
 #figure(
   kind: table,
@@ -485,7 +494,7 @@ Inside the visible region the assumed distribution is compatible with the data. 
 *Dependence on the generated spectrum.*
 The lines in @fig:mc_eff_coh to @fig:mc_eff_incoh_y show the efficiency against the generated quantity in fine bins.
 Where the efficiency varies within an analysis bin, the bin-by-bin value depends on how the pairs are distributed inside the bin, which is the reason for weighting the embedding to measured spectra.
-The variations of the weights within the uncertainties of the measured shapes change the integrated cross sections by 0.0% (coherent) and 0.3% (incoherent) (@sec:syst_generated); the rapidity bins are more sensitive, 0.6% and 2.8% (@sec:mc_shape_projections).
+The generated $p_T$ variations change the integrated cross sections by 0.0% (coherent) and 0.3% (incoherent) at the quoted precision. Their effects on the two projections are given in @tab:syst_pt.
 
 *Statistics.*
 With all weights the effective sample size of the generated pairs is $0.42 N$ (coherent) and $0.70 N$ (incoherent).
@@ -524,11 +533,7 @@ That the data follow it means that the measured rapidity dependence of the effic
 
 The efficiency of @sec:mc_eff says how many of the produced pairs are found.
 It does not say _where_ they are found: a pair generated in one bin of $p_T$ or $y$ can be reconstructed in another.
-This section describes how the yields are turned into numbers of produced $phi.alt$, why the two samples are treated differently, and the tests that led to these choices.
-The outcome, stated first:
-- the coherent yields are unfolded with the response matrix, with three iterations;
-- the incoherent yields are divided by the bin-by-bin efficiency;
-- for each sample the other method and a two-dimensional bin-by-bin correction are kept as cross-checks, and the larger difference is a systematic uncertainty.
+The coherent yields are unfolded with three iterations, the intermediate yields with one. We divide the incoherent yields by their bin-by-bin efficiencies. In each range the other one-dimensional method provides a systematic variation. The coherent and incoherent samples also allow a two-dimensional bin-by-bin correction. We take the largest absolute shift in each bin and evaluate the integral separately.
 
 === How Much the Bins Migrate <sec:mc_migration>
 
@@ -573,7 +578,7 @@ The outcome, stated first:
 The yield of a bin is divided by $epsilon_"bin"$ of @eq:mc_eff, the pairs reconstructed in the bin over the pairs generated in it.
 The migration is inside the ratio: pairs that migrate in are counted in the numerator.
 This is exact if the embedding has the true spectrum, because then the number that migrates in is the true one.
-It is the simplest correction, its uncertainties are uncorrelated between bins, and it is what the incoherent sample uses.
+This is the nominal correction for the incoherent sample. It does not mix the measured yields of different bins.
 Its weakness is that it _borrows_ the spectrum of the embedding: the contamination from the neighbours is taken from the simulation and not from the data.
 
 *Two-dimensional bin by bin.*
@@ -595,9 +600,9 @@ The uncertainties of the yields are propagated through every iteration with the 
 
 *Boundaries.*
 Pairs can also migrate across the edges of the measured range.
-The generated bins of the response are therefore the analysis bins plus outer bins: in $p_T$ one from the upper limit of the analysis to the end of the generated range, and for the incoherent sample also one from 0.2 to $0.3 thin "GeV"\/c$, below the lower limit; in $y$ one of 0.05 on each side.
+In $p_T$ each response includes a generated bin above the upper edge, extending to the generation limit. A lower bin covers $0$ to $0.10 thin "GeV"\/c$ for the intermediate sample and $0.20$ to $0.30 thin "GeV"\/c$ for the incoherent sample. The rapidity responses include a bin of width 0.05 on each side.
 The smearing across the edges is then part of the matrix, and the outer bins are left out when the result is reported.
-Pairs generated outside the acceptance of the _other_ variable and reconstructed inside, the feed-in, are 0.4 to 1.2% of the selected pairs in a bin; the data yields are multiplied by the fraction generated inside before the unfolding.
+Pairs generated outside the acceptance of the _other_ variable and reconstructed inside, the feed-in, account for 0.4 to 1.2% of selected pairs in the coherent and incoherent bins and 1.3 to 1.4% in the intermediate bins. We multiply the data yields by the fraction generated inside before unfolding.
 
 === The Three Corrections on the Coherent Data <sec:mc_compare>
 
@@ -767,7 +772,7 @@ In 24 of the 10000 $p_T$ toys a bin has a negative yield; these are not unfolded
 
 *How the correlations are used.*
 The uncertainty quoted for a bin is the diagonal one, which is the correct uncertainty of that bin, as the toys show.
-In the integrated cross section and in the combined fit the bins are treated as independent.
+In the integrated coherent cross section and in the combined fit the bins are treated as independent.
 For the sum this is a good approximation, because the positive and negative correlations nearly cancel: the unfolding moves pairs between bins and hardly changes their total. The uncertainty of the summed coherent yield is 803 with the full covariance matrix and 784 with the diagonal elements only, a difference of 2%.
 For the fit of @sec:joint_fit it is an approximation that is stated there.
 
@@ -802,7 +807,7 @@ The bin-by-bin correction is therefore kept for the incoherent sample: it gives 
 *What the stress tests show for the rapidity.*
 The incoherent stress tests reweight half B to the bounds of the slope fitted to the $phi.alt$ data, 3.08 and 3.71 (@fig:mc_3B_incoh_low to @fig:mc_3B_incoh_high_y).
 In $p_T$ the unfolded result stays within 1.3% of the truth.
-In rapidity the bins are off by $+1.7$ to $+2.4%$ (lower bound) and $-3.0$ to $-3.6%$ (upper bound), at any number of iterations, which is 2.6 to 2.9% either way around the offset of the closure test. On the data, unfolding with the response and prior of the two bounds moves the rapidity bins by the same amount in the opposite direction ($-2.7$ to $-2.9%$ and $+2.8$ to $+3.0%$), and the nominal correction moves the cross section summed over them by $minus.plus 2.8%$ (@tab:syst_ptshape).
+In rapidity the bins are off by $+1.7$ to $+2.4%$ (lower bound) and $-3.0$ to $-3.6%$ (upper bound), at any number of iterations, which is 2.6 to 2.9% either way around the offset of the closure test. On the data, unfolding with the response and prior of the two bounds moves the rapidity bins by the same amount in the opposite direction ($-2.7$ to $-2.9%$ and $+2.8$ to $+3.0%$). The nominal corrections give the binwise shifts in @tab:syst_pt.
 This is the dependence of a rapidity bin on the $p_T$ spectrum inside it, which is assigned as a systematic uncertainty of the $dif sigma \/ dif y$ bins (@sec:syst_generated); the test shows that it is a property of the projection and not of the correction method.
 
 As a deliberate sabotage, the same test was made with the slope of the incoherent $rho^0$, 3.84, which is known not to describe the $phi.alt$ (@sec:mc_shape_incoh).
@@ -810,9 +815,7 @@ It is expected not to close in rapidity, and it does not: $-4.1$ to $-4.6%$ in t
 It is shown to demonstrate that the test is sensitive to a wrong spectrum; it enters no number of the analysis.
 
 *One feature that is not understood.*
-The last rapidity bin of the two-dimensional cross-check is 10% below the other two corrections, and its other four bins are 1 to 4% above, while the sums over the bins agree (1491 against 1495 produced $phi.alt$).
-The cause has not been investigated.
-It has no weight in the result: the 2-D correction is a cross-check only, the systematic uncertainty of the correction method is evaluated on the integrated cross section, to which the 2-D correction contributes a difference of 0.0% (@tab:syst_method), and the nominal 1-D correction and the unfolding agree in this bin.
+In the last incoherent rapidity bin ($0.3 < y < 0.5$), the two-dimensional correction gives a cross section 10.46% below the nominal value. The one-dimensional unfolding agrees within 0.05%. We include the 10.46% difference in this bin (@tab:syst_pt). Its origin is unresolved.
 
 #table(
   columns: (1fr, 1fr),
@@ -834,25 +837,46 @@ It has no weight in the result: the 2-D correction is a cross-check only, the sy
   [#figure(image("../../plots/mc/correction_errors_pt_incoherent.pdf", width: 100%), caption: [Incoherent sample: relative statistical uncertainty of every $p_T$ bin for the three corrections.]) <fig:mc_errors_pt_incoh>],
 )
 
+=== Intermediate: Unfolding in $p_T$ <sec:mc_intermediate_correction>
+
+For the two reconstructed bins we keep four generated bins in @eq:response, with edges $0$, $0.10$, $0.20$, $0.30$ and $1.00 thin "GeV"\/c$. Of the selected pairs generated in the two measured bins, 99.1% and 92.4%, respectively, stay in their own bin. The reverse fractions depend on the spectrum. About 20% of the selected pairs reconstructed in the upper bin come from above $0.30 thin "GeV"\/c$ in the weighted embedding. The outer generated bins account for migration across both edges.
+
+#table(
+  columns: (1fr, 1fr),
+  stroke: none,
+  align: top,
+  [#figure(image("../../plots/intermediate/response_pt.pdf", width: 100%), caption: [Intermediate response $cal(R)_(i j)$ in percent, including the selection efficiency. Each row gives the probabilities for one generated interval to contribute to the two reconstructed bins.]) <fig:mc_response_intermediate>],
+  [#figure(image("../../plots/intermediate/efficiency_pt.pdf", width: 100%), caption: [Intermediate selection efficiency by generated bin ($sum_i cal(R)_(i j)$) and the ratio of reconstructed to generated pairs in the same bin (@eq:mc_eff). The markers are offset by $3 thin "MeV"\/c$ for clarity.]) <fig:mc_eff_intermediate>],
+)
+
+The efficiencies by generated bin are 0.974% and 3.349%. Including migration in the numerator of @eq:mc_eff gives 1.266% and 3.957% (@fig:mc_eff_intermediate). Before unfolding we remove 1.30% and 1.43% of the respective yields for feed-in from outside the generated rapidity or vertex acceptance. We apply one iteration of @eq:dagostini to the two sideband-subtracted yields and retain the two inner generated bins. This gives $593 plus.minus 242$ and $256 plus.minus 81$ pairs, compared with $596 plus.minus 244$ and $238 plus.minus 86$ for the bin-by-bin correction. We convert to $p_T^2$ only after the correction.
+
+#figure(image("../../plots/intermediate/unfolding_pt.pdf", width: 64%), caption: [Intermediate $dif N \/ dif p_T$ after the Monte Carlo correction alone. One iteration of unfolding and the bin-by-bin correction use the spectrum in @fig:mc_prior_intermediate. The uncertainties are statistical and the markers are offset by $3 thin "MeV"\/c$.]) <fig:mc_unfold_intermediate>
+
+The data covariance includes the common background ratio $R$ (@sec:yield_intermediate). We propagate it through the unfolding at fixed response. The resulting correlation coefficient is $+0.23$, which enters the uncertainty on the sum. We calculate the statistical covariance of the simulated response separately.
+
+*Choice of one iteration.* With only two measured bins, further iterations have little power to distinguish migration across the outer boundaries from a fluctuation in either yield. In a test with independent halves of the embedding, one iteration recovers the generated yields to $-2.3%$ and $-1.3%$. Iterations two through four do not improve this closure. As a stress test, changing the test spectrum to flat $p_T$ gives differences of $+0.6%$ and $-5.8%$ after one iteration.
+
+In 10 000 simulated experiments at the observed signal level, the response and the background ratio $R$ are fixed. The pull widths for the two bins are 1.01 and 1.05. The one-standard-deviation intervals cover the true yields in 67.7% and 67.4% of the experiments, counting the 182 experiments with a negative input yield as uncovered. This tests the counting uncertainty of the unfolding. The data result also includes the uncertainty of $R$.
+
 === Summary of the Correction <sec:mc_correction_summary>
 
-@tab:mc_correction puts the two samples side by side: what the migration is, which correction gives the result, what the cross-checks are, and what they change.
+@tab:mc_correction summarizes the choice of correction and the corresponding systematic variations.
 
 #figure(
   kind: table,
-  table(columns: (1.5fr, 1.6fr, 1.6fr), align: (left, left, left), stroke: none,
+  text(9pt, table(columns: (1.4fr, 1.5fr, 1.4fr, 1.5fr), align: left, stroke: none,
     table.hline(),
-    table.header([], [Coherent], [Incoherent]),
+    table.header([], [Coherent], [Intermediate], [Incoherent]),
     table.hline(),
-    [Pairs staying in their $p_T$ bin], [46 to 72%], [87 to 99%],
-    [Result], [unfolding, 3 iterations], [1-D bin by bin],
-    [Cross-checks], [1-D and 2-D bin by bin], [unfolding and 2-D bin by bin],
-    [Difference on $sigma$], [$-0.8%$, $-0.3%$], [$+0.1%$, $0.0%$],
-    [Assigned], [0.8%], [0.1%],
-    [Uncertainties between bins], [correlated; treated as independent], [uncorrelated],
+    [Staying in $p_T$ bin], [46 to 72%], [92 to 99%], [87 to 99%],
+    [Result], [unfolding, 3 iterations], [unfolding, 1 iteration], [1-D bin by bin],
+    [Cross-checks], [1-D and 2-D bin by bin], [1-D bin by bin], [unfolding and 2-D bin by bin],
+    [Difference on $sigma$], [$-0.8%$, $-0.3%$], [$-1.8%$], [$+0.1%$, $0.0%$],
+    [Assigned on $sigma$], [0.8%], [1.8%], [0.1%],
     table.hline(),
-  ),
-  caption: [Correction for efficiency and migration in the two samples.],
+  )),
+  caption: [Correction for efficiency and migration. The percentages in the last two rows refer to the integral of each range. The uncertainty of each differential point is evaluated separately.],
 ) <tab:mc_correction>
 
 == Why the Embedding Is Trusted, and Where It Is Not <sec:mc_summary>
@@ -867,15 +891,15 @@ The quantities that the simulation itself has to get right are therefore few: th
 Everything else is either taken from data (identification, BBC activity of the signal event, luminous region, rate of additional tracks) or imposed on the embedding from data (run and rate distribution, vertex distribution, $p_T$ spectrum).
 
 *How each part is tested.*
-- _The environment._ The $phi.alt$ is embedded into zero-bias events of the same runs, weighted to the rate distribution of the triggered data. After the full selection, the embedded pairs have the ZDC coincidence and singles rates of the data pairs (@fig:mc_zdc_selected to @fig:mc_zdc_west_incoh). The loss to the $N_"prim" = 2$ requirement, measured in the same way in both, is 12.7% (coherent) and 13.6% (incoherent) for the embedded $phi.alt$ and 14.1% for coherent $rho^0$ in data (@sec:nprim), and the difference is corrected by $f_(N_"prim")$. (The cut flow of @tab:mc_cutflow gives 12.5 and 13.4%: it is weighted and applies the requirement before the BBC veto and the vertex requirements, while @sec:nprim counts unweighted pairs that pass them.)
+- _The environment._ The $phi.alt$ is embedded into zero-bias events of the same runs, weighted to the rate distribution of the triggered data. After the full selection, the embedded pairs have the ZDC coincidence and singles rates of the data pairs (@fig:mc_zdc_selected to @fig:mc_zdc_west_incoh). The loss to the $N_"prim" = 2$ requirement, measured in the same way in both, is 12.7% (coherent), 13.1% (intermediate) and 13.6% (incoherent) for the embedded $phi.alt$ and 14.1% for coherent $rho^0$ in data (@sec:nprim), and the difference is corrected by $f_(N_"prim")$. (The cut flow of @tab:mc_cutflow gives 12.5 and 13.4%: it is weighted and applies the requirement before the BBC veto and the vertex requirements, while @sec:nprim counts unweighted pairs that pass them.)
 - _The vertex distribution._ The reconstructed $V_z$ of the selected pairs agrees with the data (@fig:mc_vz_selected_coh, @fig:mc_vz_selected_incoh), although the coherent efficiency changes by 40% across the window. The radial position $V_r$ agrees as well (@fig:mc_vr_coh, @fig:mc_vr_incoh).
 - _Kaons near threshold._ The reconstructed mass of the coherent pairs is displaced by two competing effects of several $"MeV"\/c^2$, the acceptance in generated mass and the energy loss; the embedding predicts a displacement to a mean of $1018.1 thin "MeV"\/c^2$, and fitted to the data the embedded shape moves by $0.8 thin "MeV"\/c^2$, within the statistical uncertainty of about $1 thin "MeV"\/c^2$ (@sec:mc_validation). The embedded mass shape describes the data spectra without additional smearing. The $p_T$ and $eta$ distributions of the kaons agree.
-- _The kinematic dependence of the efficiency._ The coherent efficiency differs by factors of 1.9 and 2.4 between the central and the two outer rapidity bins, and the incoherent efficiency by a factor of four across $p_T$. After the correction, $dif sigma \/ dif y$ is flat and symmetric within its uncertainties for both samples (@fig:xsec_dy), as expected for a symmetric collision over one unit of rapidity, and the incoherent $dif sigma \/ dif p_T^2$ is a single exponential over a factor of eight in cross section with $chi^2\/"ndf" = 1.9\/7$ in the combined fit (@sec:joint_results). Neither is guaranteed by the procedure: a wrong rapidity or momentum dependence of the efficiency would distort them.
+- _The kinematic dependence of the efficiency._ The coherent efficiency differs by factors of 1.9 and 2.4 between the central and the two outer rapidity bins, and the incoherent efficiency by a factor of four across $p_T$. After the correction, $dif sigma \/ dif y$ is flat and symmetric within its uncertainties for both samples (@fig:xsec_dy), as expected for a symmetric collision over one unit of rapidity, and the incoherent $dif sigma \/ dif p_T^2$ is a single exponential over a factor of eight in cross section in the combined fit (@sec:joint_results). Neither is guaranteed by the procedure: a wrong rapidity or momentum dependence of the efficiency would distort them.
 - _Stability of the corrected result._ Within the tests of @sec:systematics, the cross sections are stable when the selection is changed in ways that change the efficiency substantially: $N_"hits"$ from 15 to 25 (the coherent sample loses 40% of its pairs), the vertex window from $plus.minus 35$ to $plus.minus 100 thin "cm"$, the three treatments of the BBC veto, the mass window, and the three corrections for efficiency and migration (@sec:app_variations).
-- _The correction for migration._ The unfolding recovers the truth of an independent half of the embedding within 1.5%, loses its dependence on the prior within three iterations, and at the statistics of the data is unbiased within 1% with uncertainties of the right size (@sec:mc_correction).
+- _The correction for migration._ The coherent unfolding recovers the truth of an independent half of the embedding within 1.5%, loses its dependence on the prior within three iterations, and at the statistics of the data is unbiased within 1% with uncertainties of the right size (@sec:mc_correction).
 
 *Where it is known to be imperfect.*
-- The loss to the $N_"prim" = 2$ requirement. The $rho^0$ comparison above agrees to 0.5 to 1.4 percentage points and is corrected by $f_(N_"prim")$. But when the requirement is dropped, the incoherent $phi.alt$ data lose about four percentage points less than the correction expects, and the coherent data are compatible with that; 4.1% is assigned to both (@sec:syst_nprim).
+- The loss to the $N_"prim" = 2$ requirement. The $rho^0$ comparison above agrees to 0.5 to 1.4 percentage points and is corrected by $f_(N_"prim")$. But when the requirement is dropped, the incoherent $phi.alt$ data lose about four percentage points less than the correction expects, and the coherent data are compatible with that; 4.1% is assigned in each of the three regions (@sec:syst_nprim).
 - The mean number of hits differs by one to two hits between data and embedding, in opposite directions for the two samples; the requirement at 20 hits is insensitive to it (@sec:syst_nhits).
 - The $dif E slash dif x$ of the embedding is not used at all.
 
@@ -889,7 +913,7 @@ Everything else is either taken from data (identification, BBC activity of the s
 
 #figure(
   kind: table,
-  text(9.5pt, table(columns: (1.5fr, 2.3fr, 1.9fr), align: (left, left, left), stroke: none,
+  text(9.5pt, table(columns: (1.5fr, 2.3fr, 1.9fr), align: (left, left, left), stroke: none, inset: (x: 4pt, y: 2.8pt),
     table.hline(),
     table.header([Check], [Test], [Result]),
     table.hline(),
@@ -901,15 +925,16 @@ Everything else is either taken from data (identification, BBC activity of the s
     [Mass peak], [embedded shape fitted to the data with a free shift], [shift $+0.8^(+1.0)_(-1.1) thin "MeV"\/c^2$ (coherent), $+0.2 plus.minus 0.2 thin "MeV"\/c^2$ (incoherent)],
     [Mass shape], [embedded template fitted to the data spectrum], [as good as the Voigtian; no extra smearing],
     [Kaon kinematics], [$p_T$ and $eta$ of the kaons], [agree; coherent $eta$ $27.5\/18$],
-    [Track hits], [$N_"fit"$ of data and embedding], [means differ by 1.5 hits; $N_"hits"$ variations pass],
+    [Track hits], [$N_"fit"$ of data and embedding], [means differ by 1.5 hits; integrated $N_"hits"$ tests pass],
     [Radial vertex position], [$V_r$ of data and embedding without the requirement], [$3$ to $5 thin "cm"$: $17 plus.minus 6%$ against 15.9%, $6.1 plus.minus 1.3%$ against 5.3%],
     [Coherent $p_T$ shape], [scan of $b$ against the $phi.alt$ data], [$385^(+96)_(-86)$ against 411 from $rho^0$; unweighted disfavoured],
     [Incoherent $p_T$ shape], [scan of $b$ against the $phi.alt$ data; the $rho^0$ slope is not used], [$3.39 plus.minus 0.32$; $chi^2\/"ndf" = 1.6\/5$],
     [Reconstructed spectra], [weighted embedding against data in $p_T$ and $y$], [$chi^2\/"ndf" = 1.0\/3$, $2.4\/2$; $1.6\/6$, $0.7\/4$],
     [Refolding], [unfolded coherent result folded with the response], [reproduces the data yields; $chi^2 = 0.5$ for the four $p_T$ bins],
     [Unfolding, closure], [half B unfolded with the response of half A], [within 1.5% (coherent), 1.1% (incoherent)],
-    [Unfolding, prior], [stress test and prior check on data against the number of iterations], [prior dependence below 1% at three iterations],
-    [Unfolding, toys], [10000 toys at the statistics of the data], [bias within 1 to 2%; coverage 67 to 68%],
+    [Intermediate unfolding], [one iteration, split sample and 10 000 toys], [closure within 2.3%, coverage 67 to 68%],
+    [Coherent prior], [stress test and prior check on data against the number of iterations], [prior dependence below 1% at three iterations],
+    [Outer samples, toys], [10000 toys at the statistics of the data], [bias within 1 to 2%; coverage 67 to 68%],
     [Three corrections], [unfolding, 1-D and 2-D bin by bin], [integrated cross sections within 0.8% (coherent), 0.1% (incoherent)],
     [Corrected result], [selection variations that change the efficiency], [stable (@sec:app_variations)],
     table.hline(),

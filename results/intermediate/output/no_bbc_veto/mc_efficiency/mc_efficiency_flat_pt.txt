@@ -1,0 +1,6 @@
+# MC efficiency, intermediate, variation no_bbc_veto, Flat pT
+PID weight pid_p on the selected pairs; PID efficiency alone = 0.9886
+
+pair pT [GeV/c]       rc / mc                   PID efficiency alone
+(0.1000000, 0.2000000]   0.0130946 +- 0.0000796      0.9874
+(0.2000000, 0.3000000]   0.0382909 +- 0.0001349      0.9890

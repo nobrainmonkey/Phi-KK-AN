@@ -1,0 +1,5 @@
+# intermediate data skim, variation no_bbc_veto
+# |vz - (-5)| <= 45 cm, vr <= 5 cm, nhits >= 20, |y| < 0.5, 0.1 < pT <= 0.3 GeV/c, chi2_KK <= 10, chi2_pipi >= 15
+# fit range 0.987354 - 1.2 GeV/c^2, mass window 1 - 1.04 GeV/c^2
+uls pairs in the fit range: 106; in the mass window: 26 (20 with the track-pT flag), sum of w = 22.96
+ls  pairs in the fit range: 6; in the mass window: 0 (0 with the track-pT flag), sum of w = 0.00

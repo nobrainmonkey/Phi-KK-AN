@@ -1,11 +1,10 @@
 = Combined Fit of $dif sigma \/ dif p_T^2$ <sec:joint_fit>
 
-The $p_T^2$ spectra of the coherent and the incoherent samples are fitted together.
-The fit gives the size of the coherent source and the slope of the incoherent spectrum, and it gives the contamination of each sample by the other process, which is used as a systematic uncertainty (@sec:syst_overlap).
+We fit the sum of the coherent and incoherent components to all 13 measured points. The intermediate bins constrain the transition between the two components. The fitted fractions in the two outer regions enter their overlap uncertainties (@sec:syst_overlap).
 
 == Model <sec:joint_model>
 
-With $t = p_T^2$, the fitted function is
+Writing $t$ for the positive variable $p_T^2 approx abs(t_"physical")$, the fitted function is
 $ (dif sigma) / (dif t) = A_"coh" thin abs(F_"WS" (t; R_"WS", a))^2 thin [1 - c thin e^(-t \/ (2 s^2))] + (dif sigma_"incoh") / (dif t). $ <eq:joint_model>
 
 *Coherent part.*
@@ -18,17 +17,16 @@ $R_"WS"$ is the Woods-Saxon parameter and not an rms radius.
 The factor $1 - c thin e^(-t\/(2 s^2))$ describes the suppression of coherent production at very low $p_T$: either nucleus can be the photon source, and the two amplitudes interfere destructively.
 The four coherent bins cannot determine $c$ and $s$.
 They are fixed to the values measured with coherent $rho^0$ in the same data, $c = 0.914 plus.minus 0.007$ and $s = 20.5 thin "MeV"\/c$ (@sec:mc_shapes), which are also the values with which the coherent embedding is generated.
-Without this factor the form factor alone is too high in the first coherent bin ($p_T < 30 thin "MeV"\/c$) and too low in the next two; that fit gives $R_"WS" = 5.97 plus.minus 0.84 thin "fm"$ with $chi^2\/"ndf" = 4.7\/7$ and is not used.
+Setting $c=0$ gives $R_"WS" = 6.03 plus.minus 0.57 thin "fm"$ and $chi^2\/"ndf" = 5.55\/9$. The nominal fit retains the suppression measured with $rho^0$.
 
 *Incoherent part.*
 Two shapes are fitted,
 $ (dif sigma_"incoh") / (dif t) = A_"inc" thin e^(-b t) wide "(nominal)", wide (dif sigma_"incoh") / (dif t) = A_"inc" / (1 + t \/ Q_0^2)^4 wide "(dipole)". $ <eq:joint_incoh>
 
 *Fit.*
-The data are the eleven $dif sigma \/ dif p_T^2$ points of @tab:xsec_coh and @tab:xsec_incoh, the unfolded coherent and the bin-by-bin corrected incoherent spectrum, with their statistical uncertainties. The points are treated as independent: neither the correlations between the unfolded coherent bins (@sec:mc_unfolding) nor the part of the statistical uncertainty that is common to all bins of a sample through the sideband ratio (@sec:yield_sideband) is used.
-The common part is 5% of the coherent and 2.6% of the incoherent yield, small against the uncertainties of the bins.
-The bins are wide compared with the variation of the function, so the $chi^2$ compares each point with the integral of the function over the bin divided by the bin width.
-The range between the two samples, $0.01 < p_T^2 < 0.09 thin ("GeV"\/c)^2$, has no data; the curve there is the model.
+We use the four coherent bins (@tab:xsec_coh), two inclusive intermediate bins (@tab:xsec_mid) and seven incoherent bins (@tab:xsec_incoh). Each enters once. The $chi^2$ uses the diagonal statistical errors. This approximation neglects migration and shared sideband correlations, including the correlation of $+0.226$ between the two intermediate points. The spectrum used for the intermediate response and initial prior comes from the separate 11-point fit to the outer regions (@sec:mc_shape_intermediate). It stays fixed throughout the 13-point fit.
+
+The prediction in each bin is the integral of the model divided by the bin width. This matters near the first minimum of the coherent form factor. In the two intermediate bins the nominal predictions are 2.495 and 1.098 mb/(GeV/$c$)$""^2$. The data differ from these averages by $+0.67$ and $-0.74$ statistical standard deviations.
 The free parameters are $A_"coh"$, $R_"WS"$, $A_"inc"$, and $b$ (or $Q_0^2$).
 
 == Results <sec:joint_results>
@@ -39,11 +37,11 @@ The free parameters are $A_"coh"$, $R_"WS"$, $A_"inc"$, and $b$ (or $Q_0^2$).
     table.hline(),
     table.header([], [Exponential (nominal)], [Dipole]),
     table.hline(),
-    [$R_"WS"$ [fm]], [$7.20 plus.minus 0.80$], [$7.20 plus.minus 0.80$],
-    [Incoherent slope], [$b = 3.40 plus.minus 0.31 thin ("GeV"\/c)^(-2)$], [$Q_0^2 = 0.79 plus.minus 0.10 thin ("GeV"\/c)^2$],
-    [$A_"coh"$ [mb/(GeV/$c$)$""^2$]], [$437 plus.minus 106$], [$435 plus.minus 100$],
-    [$A_"inc"$ [mb/(GeV/$c$)$""^2$]], [$1.32 plus.minus 0.18$], [$1.66 plus.minus 0.28$],
-    [$chi^2\/"ndf"$], [$1.9\/7$], [$3.0\/7$],
+    [$R_"WS"$ [fm]], [$6.980 plus.minus 0.770$], [$7.025 plus.minus 0.736$],
+    [Incoherent slope], [$b = 3.33 plus.minus 0.29 thin ("GeV"\/c)^(-2)$], [$Q_0^2 = 0.84 plus.minus 0.10 thin ("GeV"\/c)^2$],
+    [$A_"coh"$ [mb/(GeV/$c$)$""^2$]], [$419 plus.minus 103$], [$421 plus.minus 100$],
+    [$A_"inc"$ [mb/(GeV/$c$)$""^2$]], [$1.28 plus.minus 0.16$], [$1.52 plus.minus 0.23$],
+    [$chi^2\/"ndf"$], [$3.01\/9$], [$4.81\/9$],
     table.hline(),
   ),
   caption: [Results of the combined fit for the two incoherent shapes. Uncertainties are statistical.],
@@ -51,13 +49,15 @@ The free parameters are $A_"coh"$, $R_"WS"$, $A_"inc"$, and $b$ (or $Q_0^2$).
 
 @tab:joint_fit lists the fitted parameters for the two incoherent shapes; @fig:joint_fit shows the fits and @fig:joint_fit_lin the nominal fit on linear scales.
 With the exponential incoherent shape,
-$ R_"WS" &= 7.20 plus.minus 0.80 "(stat)" plus.minus 0.64 "(syst)" plus.minus 0.08 thin (c, s) thin "fm", \
-  b &= 3.40 plus.minus 0.31 "(stat)" plus.minus 0.23 "(syst)" thin ("GeV"\/c)^(-2). $ <eq:joint_result>
-The coherent and incoherent parameters are almost uncorrelated; within each part the correlations are large ($A_"coh"$--$R_"WS"$: $+0.77$, $A_"inc"$--$b$: $+0.91$).
+$ R_"WS" &= 6.98 plus.minus 0.77 "(stat)" plus.minus 0.79 "(syst)" plus.minus 0.08 thin (c, s) thin "fm", \
+  b &= 3.33 plus.minus 0.29 "(stat)" plus.minus 0.24 "(syst)" thin ("GeV"\/c)^(-2). $ <eq:joint_result>
+The correlations are $+0.787$ between $A_"coh"$ and $R_"WS"$ and $+0.891$ between $A_"inc"$ and $b$. The cross-component correlations are below 0.06 in magnitude.
+
+*Reference fit.* The fit restricted to the eleven outer bins gives $R_"WS"=7.204 plus.minus 0.803 thin "fm"$ and $b=3.395 plus.minus 0.314 thin ("GeV"\/c)^(-2)$ with $chi^2\/"ndf"=1.87\/7$. Adding the two middle bins shifts the radius by $-0.224 thin "fm"$ and the slope by $-0.068 thin ("GeV"\/c)^(-2)$. The fits share eleven measurements, so their uncertainties are correlated.
 
 #figure(image("../../results/combined/output/joint_fit.pdf", width: 100%), caption: [Combined fit of $dif sigma \/ dif p_T^2$ with the exponential (left) and dipole (right) incoherent shape. The bands are the 68% intervals of the fit and of its coherent and incoherent parts (@sec:joint_band).]) <fig:joint_fit>
 
-#figure(image("../../results/combined/output/joint_fit_linear.pdf", width: 100%), caption: [Nominal combined fit on linear scales in the coherent (left) and incoherent (right) range, with the contribution of the other process.]) <fig:joint_fit_lin>
+#figure(image("../../results/combined/output/joint_fit_linear.pdf", width: 100%), caption: [Nominal combined fit on linear scales in the coherent, intermediate and incoherent ranges. The middle panel shows both components on a scale chosen to resolve the data. The fit uses bin averages.]) <fig:joint_fit_lin>
 
 == Uncertainty Band of the Curve <sec:joint_band>
 
@@ -66,13 +66,13 @@ The covariance matrix $V$ of the four free parameters is factored, $V = L L^T$ (
 The same parameter sets are used at every $p_T^2$.
 Every sampled curve is therefore a curve of the model, and the bands of the total, the coherent part, and the incoherent part keep all correlations.
 At each $p_T^2$ the band extends from the 16% to the 84% quantile of the sampled curves, so it can be asymmetric.
-At the data points the band is $-19$ to $-23%$ and $+13$ to $+22%$ in the first three coherent bins, $-44%$ and $+39%$ in the last one, and 5 to 13% in the incoherent bins.
+Near the two intermediate bin centers the band including $c$ and $s$ spans approximately $-38%$ to $+5%$ and $-16%$ to $+5%$ of the central curve. These are pointwise model intervals. The experimental error bars refer to bin averages.
 
 *Uncertainty of $c$ and $s$.*
 The two parameters are fixed in the fit but have their own uncertainty: $sigma_c = 0.007$ from the $rho^0$ fit and $sigma_s = 1 thin "MeV"\/c$, the amount by which $s$ moves with the range of the $rho^0$ fit.
 The fit is repeated at $c plus.minus sigma_c$ and $s plus.minus sigma_s$, which gives the dependence of every fitted parameter on $c$ and $s$.
-$R_"WS"$ moves by $0.01 thin "fm"$ with $c$ and by $0.08 thin "fm"$ with $s$; $b$ does not move.
-In the band every sampled parameter set also receives a random shift of $c$ and $s$ with the corresponding shift of the fitted parameters; this widens the band by less than 1% of the curve.
+$R_"WS"$ moves by $0.01 thin "fm"$ with $c$ and by $0.08 thin "fm"$ with $s$. The combined effect on $b$ is $0.0006 thin ("GeV"\/c)^(-2)$.
+In the band every sampled parameter set also receives a random shift of $c$ and $s$ with the corresponding shift of the fitted parameters.
 The $plus.minus 0.08 thin "fm"$ on $R_"WS"$ is quoted separately in @eq:joint_result.
 
 The band drawn in the figures is statistical, including $c$ and $s$.
@@ -80,12 +80,11 @@ The systematic uncertainty is quoted on $R_"WS"$ and $b$ and is not drawn.
 
 == Systematic Uncertainty of $R_"WS"$ and $b$ <sec:joint_syst>
 
-The fit is repeated for every variation of @sec:systematics with the cross sections of that variation; a quantity that is varied in both analyses is varied in both spectra together.
-The points are not shifted independently of each other: a systematic effect moves the whole spectrum of a variation, and the refit keeps this.
+We perform 31 refits of the exponential model. Each refit keeps all signed bin shifts of a variation together. Common changes act on all applicable regions. The $1.10 thin "GeV"\/c^2$ endpoint and the two-dimensional correction apply only to the outer regions. The $1.15 thin "GeV"\/c^2$ endpoint and the switch of one-dimensional correction apply to all three. We vary the input spectra of the three samples separately and retain the largest parameter shift for that source.
 
-Every source except the pileup weight is treated as for the cross sections (@sec:syst_sources), so that $R_"WS"$ and $b$ are consistent with them: the Barlow test where the cross sections use it, the full difference for the same-event variations and for $V_r$, and nothing for the sources to which nothing is assigned there ($V_z$, BBC veto, background shape).
-Uncertainties that scale a whole sample ($epsilon_"BBC"$, $epsilon_(V_z)$, kaon identification, branching ratio, luminosity, tracking, and the 4.1% of the $N_"prim"$ requirement) change the amplitudes but not $R_"WS"$ or $b$, and do not enter.
-The pileup weight enters through the variations of its matching window: its closure, a division of all weights by one number, is close to a common scale, and the statistics of the map are not propagated to the fit.
+We test the changes of the fitted parameters for the track and PID cuts with the Barlow rule of @sec:syst_rule. For the radial vertex requirement, method, mass-model and input-spectrum tests we take the full shift. For pileup we vary the matching window. The alternative incoherent functional form contributes to the radius only, since $b$ and $Q_0^2$ have different definitions.
+
+The common 4.1% $N_"prim"$ uncertainty changes the normalization. The diagnostic refit without the cut shifts $b$ by $+0.094 thin ("GeV"\/c)^(-2)$ (Barlow ratio 2.75). We retain the normalization assignment and assign no independent shape term from that test. The fitted amplitudes absorb a common scale. Sample-specific efficiency uncertainties enter the cross sections. We do not vary their relative scales independently in the parameter fit.
 The result is in @tab:joint_syst, and @fig:joint_variations and @fig:joint_variations_b show the fitted values of every variation.
 
 #figure(
@@ -94,46 +93,37 @@ The result is in @tab:joint_syst, and @fig:joint_variations and @fig:joint_varia
     table.hline(),
     table.header([Source], [$R_"WS"$ [fm]], [$b$ [(GeV/$c$)$""^(-2)$]], [Treatment]),
     table.hline(),
-    [$N_"prim" = 2$ requirement], [0], [0], [Barlow, passes],
-    [Vertex $V_r$], [0.57], [0.05], [full difference],
-    [Vertex $V_z$], [0], [0], [none, as for the cross sections],
-    [$N_"hits"$], [0], [0.19], [Barlow: $N_"hits" >= 25$ fails for $b$ (ratio 2.1)],
-    [$chi^2_(K K)$], [0], [0.10], [Barlow: the tighter requirement fails for $b$],
-    [$chi^2_(pi pi)$], [0], [0], [Barlow, passes],
-    [BBC veto], [0], [0], [none, as for the cross sections],
-    [Mass window], [0.22], [0.05], [full difference],
-    [Signal shape], [0.02], [0.01], [full difference],
-    [Fit range], [0.13], [0.01], [full difference],
-    [Yield method], [0.03], [0.05], [full difference],
-    [Correction method], [0.14], [0.00], [full difference, larger of 1-D and 2-D bin by bin (coherent)],
-    [Background shape], [0], [0], [none, as for the cross sections],
-    [Pileup window], [0.02], [0.00], [full difference ($1.5 sigma$, $2.5 sigma$)],
-    [Generated $p_T$ shape], [0.00], [0.01], [full difference],
-    [Generated $y$ shape], [0], [0], [dropped, as for the cross sections],
-    [Incoherent shape of the fit], [0.00], [--], [dipole against exponential],
+    [$N_"prim" = 2$], [0], [0], [common scale],
+    [Vertex $V_r$], [0.722], [0.073], [full difference],
+    [Vertex $V_z$], [0], [0], [diagnostic],
+    [$N_"hits"$], [0], [0.208], [Barlow],
+    [$chi^2_(K K)$], [0], [0.069], [Barlow],
+    [$chi^2_(pi pi)$], [0], [0], [Barlow],
+    [BBC veto], [0], [0], [efficiency uncertainty],
+    [Mass window], [0.217], [0.053], [full difference],
+    [Signal shape], [0.005], [0.004], [full difference],
+    [Fit range], [0.116], [0.012], [full difference],
+    [Yield method], [0.068], [0.049], [full difference],
+    [Correction method], [0.166], [0.025], [full difference],
+    [Background shape], [0], [0], [covered by $sigma_R$],
+    [Pileup window], [0.017], [0.003], [full difference],
+    [Generated $p_T$ shape], [0.005], [0.006], [largest shift],
+    [Generated $y$ shape], [0], [0], [diagnostic],
+    [Incoherent form], [0.045], [--], [dipole versus exponential],
     table.hline(stroke: 0.5pt),
-    [*Total*], [*0.64*], [*0.23*], [in quadrature],
+    [*Total*], [*0.785*], [*0.243*], [in quadrature],
     table.hline(),
   )),
   caption: [Systematic uncertainties of $R_"WS"$ and $b$ from refits of every variation.],
 ) <tab:joint_syst>
 
-Remarks on @tab:joint_syst.
-- The systematic uncertainty of $R_"WS"$ is dominated by $V_r <= 3 thin "cm"$ (0.57 of $0.64 thin "fm"$). The shift of this variation comes mostly from the refitted sideband ratio and the rebuilt pileup map and not from the vertex resolution (@sec:syst_vr), so it partly counts a statistical effect; it is kept, as for the cross sections. The test would fail for $R_"WS"$ as well (ratio 3.9); for $b$ the shift is 0.05 with a ratio of 1.9 and is also assigned in full.
-- For the sources with no assignment ($V_z$, BBC veto, background shape) the refits are still made. They are not assigned because nothing is assigned to these sources for the cross sections, not because of their size: the test formula would give 0.11 on $b$ for $V_z$ and 0.08 on $b$ for the BBC veto, and the full difference of the background shapes 0.09 on $R_"WS"$; with them $b$ would have 0.27 in place of 0.23 and $R_"WS"$ 0.65 in place of 0.64.
-- The tighter kaon requirement of the incoherent sample, $chi^2_(K K) <= 8$, moves $b$ by $-0.10$ with an almost unchanged fit uncertainty, which fails the test (ratio 8.2); it is assigned, as for the incoherent cross section. The coherent $chi^2_(K K) <= 10$ moves $R_"WS"$ by $-0.15 thin "fm"$ with a ratio of 1.2, between 1 and 2, and is not assigned, as for the coherent cross section, where it passes.
-- $N_"hits"$ is the one source whose outcome differs from the cross sections: the test passes for both cross sections but fails for $b$ with $N_"hits" >= 25$, just above the threshold, so 0.19 is assigned to $b$. It is the largest term of $b$.
-- The variation $N_"hits" >= 25$ moves $R_"WS"$ by $+0.88 thin "fm"$ with a ratio of 1.6, between 1 and 2, and is not assigned. It is the largest shift of all and comes from the coherent sample losing 40% of its pairs.
+The largest contribution to the radius comes from tightening $V_r$ to 3 cm. The pileup map and sideband ratio are recalibrated for that selection (@sec:syst_vr). The 25-hit variation changes $R_"WS"$ by $+1.07 thin "fm"$ with ratio 1.25. It gives the largest contribution to $b$ (ratio 2.28). The tighter kaon selection also contributes to $b$ (ratio 2.26).
 
-#table(
-  columns: (1fr, 1fr),
-  stroke: none,
-  align: top,
-  [#figure(image("../../plots/systematics/fit_variations_R.pdf", width: 100%), caption: [$R_"WS"$ of the combined fit repeated for every variation, with its fit uncertainty; the line and the band are the nominal value and its statistical uncertainty.]) <fig:joint_variations>],
-  [#figure(image("../../plots/systematics/fit_variations_b.pdf", width: 100%), caption: [Same as @fig:joint_variations for the incoherent slope $b$.]) <fig:joint_variations_b>],
-)
+#figure(image("../../plots/systematics/fit_variations_R.pdf", width: 81%), caption: [Radius from each refit. The line and band show the nominal value and statistical error. A single label applies to all three regions. Triplets follow increasing $p_T$, with a dash for the nominal selection.]) <fig:joint_variations>
 
-== Overlap of the Two Samples <sec:joint_overlap>
+#figure(image("../../plots/systematics/fit_variations_b.pdf", width: 81%), caption: [Same as @fig:joint_variations for the incoherent slope $b$.]) <fig:joint_variations_b>
+
+== Production Fractions in the Outer Regions <sec:joint_overlap>
 
 The fitted components give the fraction of each sample that belongs to the other process: in a coherent bin the integral of the incoherent part over the integral of the total, and in an incoherent bin the integral of the coherent part over the total (@tab:overlap).
 
@@ -143,10 +133,10 @@ The fitted components give the fraction of each sample that belongs to the other
     table.hline(),
     table.header([], [Exponential], [Dipole]),
     table.hline(),
-    [Incoherent part in the coherent sample], [1.29%], [1.60%],
-    [#h(1em) per coherent $p_T$ bin], [0.8, 0.6, 0.9, 3.0%], [1.0, 0.7, 1.1, 3.7%],
-    [Coherent part in the incoherent sample], [0.24%], [0.24%],
-    [#h(1em) first incoherent $p_T$ bin], [0.76%], [0.71%],
+    [Incoherent part in the coherent sample], [1.22%], [1.45%],
+    [#h(1em) per coherent $p_T$ bin], [0.81, 0.58, 0.84, 2.60%], [0.95, 0.69, 1.00, 3.11%],
+    [Coherent part in the incoherent sample], [0.220%], [0.226%],
+    [#h(1em) first incoherent $p_T$ bin], [0.669%], [0.668%],
     table.hline(),
   ),
   caption: [Contribution of the other process to each sample, from the combined fit.],
@@ -159,4 +149,4 @@ The larger of the two shapes is used as a one-sided systematic uncertainty per $
 - $c$ and $s$ are taken from $rho^0$ and are not measured with $phi.alt$.
 - The transverse momentum of the photon is not folded into the coherent shape, so $R_"WS"$ is an effective size of the source and not a direct measurement of the nuclear radius.
 - The diffuseness $a$ is fixed.
-- The region between the two samples is not measured.
+- The two intermediate bins integrate over the first minimum. Their widths limit sensitivity to its position and depth.

@@ -3,17 +3,18 @@
 // SYSTEMATIC UNCERTAINTIES of the two cross sections, drawn from the outputs of results/<sample>/systematics.C.
 // The rules and every decision are in results/SYSTEMATICS.md; this macro only draws.
 //
-//   sources_<sample>.pdf       the uncertainty assigned to every source (upward and downward), the total
+//   sources_<sample>.pdf       integrated assignments by source (upward and downward), the total
 //                              systematic uncertainty (sources in quadrature) and the statistical error
 //   uncertainty_pt_<sample>.pdf, uncertainty_y_<sample>.pdf
-//                              the statistical error and the total systematic uncertainty of every bin
+//                              use the same binwise prescription for pT and rapidity.
+//                              The pT and pT^2 distributions share the same relative errors.
 //   variations_<sample>.pdf    every variation of the chain: shift of the integrated cross section
 //                              Delta = sigma_var - sigma_nom in percent of the nominal. For a variation
 //                              that changes the sample (a cut) the bar is sigma_Delta, with
 //                              sigma_Delta^2 = |sigma_var^2 - sigma_nom^2|, and the marker shows the Barlow
 //                              test |Delta| / sigma_Delta: <= 1 pass, 1 - 2 grey zone, > 2 fail. For a
-//                              variation on the same events (method, fit range, shapes, mass window) there
-//                              is no bar: the full difference is used.
+//                              comparison without a subset test, show the signed shift alone.
+//                              Source decisions, including overrides, are in systematics.txt.
 //   systematics_numbers.txt    the numbers drawn
 //
 // Reads   ../../results/<sample>/output/systematics/systematics.root        rel_up_total_pt, ..., dsigma_dpt, dsigma_dy, stat, syst_up, syst_down
@@ -82,7 +83,7 @@ void draw_systematics()
             TH2F *frame = new TH2F(Form("frame_sources_%d", s), "", 10, -range, range, nRows, 0, nRows);
             noteAxis(frame->GetXaxis());
             noteAxis(frame->GetYaxis());
-            frame->GetXaxis()->SetTitle("Relative uncertainty of the cross section [%]");
+            frame->GetXaxis()->SetTitle("Uncertainty of the integrated cross section [%]");
             frame->GetXaxis()->SetTitleOffset(1.15);
             frame->GetXaxis()->SetNdivisions(510);
             for (int k = 0; k < nRows; k++)
@@ -135,7 +136,7 @@ void draw_systematics()
                 stat->SetBinError(b, 0);
                 up->SetBinError(b, 0);
                 down->SetBinError(b, 0);
-                top = std::max(top, stat->GetBinContent(b));
+                top = std::max({top, stat->GetBinContent(b), up->GetBinContent(b), down->GetBinContent(b)});
                 fprintf(numbers, "  %.1f / %.1f / %.1f", stat->GetBinContent(b), up->GetBinContent(b), down->GetBinContent(b));
             }
             fprintf(numbers, "\n");
@@ -188,13 +189,13 @@ void draw_systematics()
                 TString text = variation;
                 text.ReplaceAll("@", "");
                 text.ReplaceAll("_", " ");
-                if (strstr(line, "sum of the y bins")) text += " (y bins)"; // the same variation, its effect on dsigma/dy
                 strncpy(label[nRows], text.Data(), 63);
                 delta[nRows] = d;
                 hasTest[nRows] = nRead == 3;
                 sigmaDelta[nRows] = hasTest[nRows] ? sd : 0;
                 ratio[nRows] = hasTest[nRows] ? r : 0;
-                fprintf(numbers, "variation %-22s Delta %+6.1f%%  sigma_Delta %5.1f%%  ratio %.2f %s\n", label[nRows], d, sigmaDelta[nRows], ratio[nRows], hasTest[nRows] ? "" : "(same events)");
+                if (hasTest[nRows]) fprintf(numbers, "variation %-22s Delta %+6.1f%%  sigma_Delta %5.1f%%  ratio %.2f\n", label[nRows], d, sd, r);
+                else fprintf(numbers, "variation %-22s Delta %+6.1f%%  (no subset test)\n", label[nRows], d);
                 nRows++;
             }
             fclose(table);
@@ -245,7 +246,7 @@ void draw_systematics()
             legend->AddEntry(group[0], "Barlow ratio #leq 1", "lep");
             legend->AddEntry(group[1], "1 < ratio #leq 2", "lep");
             legend->AddEntry(group[2], "Ratio > 2", "lep");
-            legend->AddEntry(group[3], "Same events", "p");
+            legend->AddEntry(group[3], "No subset test", "p");
             legend->Draw();
             noteText(0.955, 0.985, sampleLine[s], 33);
             noteText(0.27, 0.985, "Au+Au, Run 19, #sqrt{s_{NN}} = 200 GeV", 13);

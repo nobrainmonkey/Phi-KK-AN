@@ -93,22 +93,15 @@ def sha256(path):
 
 def typst_figures():
     """Every figure of the compiled note: kind, number, page, label."""
-    query = os.path.join(NOTE_DIR, "_manifest_query.typ")
-    with open(query, "w") as f:
-        f.write(
-            "#show figure: it => {\n"
-            "  it\n"
-            "  context [#metadata((kind: repr(it.kind), page: here().page(),"
-            " number: counter(figure.where(kind: it.kind)).get().first(),"
-            ' label: if it.has("label") { str(it.label) } else { "" })) <figmeta>]\n'
-            "}\n"
-            '#include "/analysis_note/main.typ"\n'
-        )
-    try:
-        out = run(["typst", "query", "--root", "..", "_manifest_query.typ", "<figmeta>", "--field", "value"], NOTE_DIR)
-    finally:
-        os.remove(query)
-    return json.loads(out)
+    # Read anchors in main.typ itself. Adding metadata after each figure can
+    # change pagination and can place the marker on the following page.
+    expression = (
+        "query(figure).map(it => (kind: repr(it.kind), page: it.location().page(),"
+        " number: counter(figure.where(kind: it.kind)).at(it.location()).first(),"
+        ' label: if it.has("label") { str(it.label) } else { "" }))'
+    )
+    return json.loads(run(["typst", "eval", "--root", "..", "--in", "main.typ",
+                           "--format", "json", expression], NOTE_DIR))
 
 
 def section_files():
@@ -215,7 +208,9 @@ def main():
                     missing.append(image)
                 macro_full = os.path.join(REPO, macro) if macro else ""
                 state = "missing" if not exists else "ok"
-                if exists and macro and os.path.exists(macro_full) and os.path.getmtime(macro_full) > os.path.getmtime(full) + 1:
+                if exists and (not macro or not os.path.isfile(macro_full)):
+                    state = "missing producer"
+                elif exists and os.path.getmtime(macro_full) > os.path.getmtime(full) + 1:
                     state = "macro newer"
                 checks.append(
                     [
@@ -270,16 +265,18 @@ def main():
         "| Coverage | Count |",
         "|---|---:|",
         "| Numbered figures | %d |" % n_figures,
-        "| PDF panel files | %d |" % n_panels,
+        "| PDF panel placements | %d |" % n_panels,
+        "| Distinct panel PDFs | %d |" % len({r[0] for r in checks}),
         "| ROOT macros | %d |" % len(macros_used),
         "| Numbered tables | %d |" % len(tables),
-        "| Panel files missing | %d |" % len(missing),
-        "| Panel files older than their macro | %d |" % len([r for r in stale if r[3] == "macro newer"]),
+        "| Panel files missing | %d |" % len(set(missing)),
+        "| Missing producer paths | %d |" % len({r[0] for r in stale if r[3] == "missing producer"}),
+        "| Panel files older than their macro | %d |" % len({r[0] for r in stale if r[3] == "macro newer"}),
         "",
         "This manifest records where every figure comes from. It is built from the note sources and from the",
         "`FIGURES.md` tables in `plots/`; it does not rerun the macros. [OUTPUT_CHECKS.tsv](OUTPUT_CHECKS.tsv) has one",
-        "row per panel file with its SHA-256, its producer, and whether the producer was edited after the file was",
-        "written.",
+        "row per panel placement with its SHA-256, its producer, and whether the producer was edited after the file was",
+        "written. See [Figure audit](FIGURE_AUDIT.md) for the independent ROOT rebuild and rendering checks.",
         "",
         "Style: all figures use the look of `plots/events/PlotStyle.h` / `plots/NoteStyle.h`, except the final result",
         "plots of `results/combined/` (cross sections, combined fit, theory comparison), which keep their own.",
@@ -295,7 +292,7 @@ def main():
         print("MISSING panel files:")
         for path in missing:
             print("  " + path)
-    no_producer = sorted(set(row[0] for row in checks if not row[4]))
+    no_producer = sorted(set(row[0] for row in checks if not row[4] or row[3] == "missing producer"))
     if no_producer:
         print("no producer found for:")
         for path in no_producer:

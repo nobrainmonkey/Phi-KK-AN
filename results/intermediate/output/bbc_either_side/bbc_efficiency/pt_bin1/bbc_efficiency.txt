@@ -1,0 +1,19 @@
+# intermediate BBC veto efficiency from rho0 -> pi+ pi-, variation bbc_either_side
+# veto: either-side BBC veto
+# rho selection: P_pair_n_tof_matched>=1&&abs(P_kaon1_nsigma_pion)<3&&abs(P_kaon2_nsigma_pion)<3&&P_phi_pt>0.10000000000000001&&P_phi_pt<=0.20000000000000001&&abs(P_phi_rapidity)<0.5
+sample             chi2/ndf  M_rho [GeV]     G_rho [GeV]     B/A             C/A             G_w [MeV]       phi_w
+BBC_veto_pre       86.6/86   0.7958+-0.0122  0.2200+-0.0915  -1.656+-0.407  1.034+-0.652  53.6+-45.8  0.06+-0.30
+                   yield(all - f_p) = 7203 +- 458, rho BW = 4198 +- 1255
+BBC_veto_post      93.2/86   0.7871+-0.0129  0.2200+-0.0754  -1.467+-0.347  1.067+-0.620  58.3+-57.0  -0.15+-0.40
+                   yield(all - f_p) = 5388 +- 282, rho BW = 3501 +- 967
+BBC_veto_rejected  77.2/86   0.7903+-0.0157  0.2127+-0.0984  -1.650+-0.661  0.612+-0.290   4.0+- 5.2  0.94+-0.66
+                   yield(all - f_p) = 1680 +- 386, rho BW = 1078 +- 407
+
+BBC veto efficiency, pass / (pass + rejected):
+eps_bbc        = 0.762281 +- 0.042732   yield(all - f_p), NOMINAL
+eps_bbc_rho_bw = 0.764637 +- 0.084158   rho Breit-Wigner yield
+eps_bbc_count  = 0.741137 +- 0.006160   direct ULS - LS count, 0.6 < M < 1.2 GeV/c^2
+cross-check, pass / all: yield(all - f_p) 0.7480 | rho BW 0.8339 | count 0.7411; closure (pass + rejected) / all: 0.9813
+# BBC_veto_pre status 0, cov 3, chi2 probability 0.4616, at limits: Gamma_rho=0.22 M_omega=0.77
+# BBC_veto_post status 0, cov 3, chi2 probability 0.2805, at limits: Gamma_rho=0.22 M_omega=0.77
+# BBC_veto_rejected status 0, cov 3, chi2 probability 0.7404, at limits: none

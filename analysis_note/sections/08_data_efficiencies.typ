@@ -1,7 +1,7 @@
 = Corrections Measured with Data <sec:efficiencies>
 
-Four corrections are measured with data and are not taken from the embedding: the fraction of the luminous region inside the vertex window (@sec:vz_eff), the efficiency of the BBC veto (@sec:bbc_coh, @sec:bbc_incoh), the efficiency of the kaon identification (@sec:pid_eff), and the data-to-embedding factor of the two-primary-track requirement (@sec:nprim).
-All four use $rho^0 -> pi^+ pi^-$ or kaons from the same data; they are factors of @eq:xsec, except the identification efficiency of the incoherent sample, which enters as a weight in the embedding (@sec:pid_incoh).
+Four corrections are measured with data and are not taken from the embedding: the fraction of the luminous region inside the vertex window (@sec:vz_eff), the efficiency of the BBC veto (@sec:bbc_coh, @sec:bbc_incoh, @sec:bbc_intermediate), the efficiency of the kaon identification (@sec:pid_eff), and the data-to-embedding factor of the two-primary-track requirement (@sec:nprim).
+All four use $rho^0 -> pi^+ pi^-$ or kaons from the same data; they are factors of @eq:xsec, except the identification efficiencies in the intermediate and incoherent samples, which enter as weights in the embedding (@sec:pid_incoh).
 
 == Vertex Selection Efficiency <sec:vz_eff>
 The vertex selection efficiency is the fraction of well-reconstructed in-time vertices from the luminous region that lie inside the window $|V_z + 5 "cm"| <= 45 "cm"$. It is measured with two samples: all UPC-like events (@sec:vz_upclike), whose $V_z$ distribution has a broad background plateau, and a clean sample of coherent di-pion events (@sec:vz_pion). The di-pion sample measures the full in-time luminous region and gives the nominal value $epsilon_(V_z) = 0.960$ (@sec:vz_nominal).
@@ -163,7 +163,7 @@ In contrast to the UPC-like events, the wide Gaussian is the same in all four ca
 
 === Nominal Vertex Selection Efficiency <sec:vz_nominal>
 The UPC-like events constrain only the narrow Gaussian, whose fraction inside the window, $f_"narrow" = 0.976$–$0.982$, agrees with the di-pion value of $0.985$. The di-pion sample also measures the wide in-time component and gives $epsilon_(V_z) = 0.960$, which is used as the nominal value, with the spread of $0.001$ among its variations as the uncertainty.
-The incoherent chain repeats the measurement with the both-sides BBC veto of its event selection and finds 0.959, which it uses.
+The intermediate and incoherent chains repeat the measurement with the both-sides BBC veto and both obtain 0.959.
 
 == BBC Veto Efficiency in the Coherent Range <sec:bbc_coh>
 The either-side BBC veto (@eq:bbc_dsm_veto) rejects events with activity in the small BBC tiles on either side. Besides hadronic background, it also removes genuine UPC events that are accompanied by BBC activity from the breakup of the nuclei in the same collision (@sec:bbc_incoh). The corresponding efficiency is measured with coherently photoproduced $pi^+ pi^-$ pairs, as the ratio of the $rho^0$ yields with and without the veto.
@@ -302,7 +302,7 @@ The $phi.alt$ sample shows the same behaviour as the $rho^0$ in every $p_T$ bin 
     [Either-side veto, $epsilon = 0.826$ (coherent $rho^0$)], [261],
     table.hline(),
   ),
-  caption: [Incoherent $phi.alt$ yield divided by the veto efficiency, summed over the seven $p_T$ bins, for three treatments of the BBC. The uncertainties are statistical and from the efficiency. The last row applies the coherent efficiency to the incoherent sample and is about 22% low; it was the treatment before this study.],
+  caption: [Incoherent $phi.alt$ yield divided by the veto efficiency, summed over the seven $p_T$ bins, for three treatments of the BBC. The uncertainties are statistical and from the efficiency. The last row applies the coherent efficiency to the incoherent sample and gives a yield about 22% below the nominal value.],
 ) <tab:bbc_yields>
 
 === Efficiency of the Both-Sides Veto <sec:bbc_incoh_eff>
@@ -347,6 +347,26 @@ The $phi.alt$ yield is not exposed to it: the peak is narrow, the sideband subtr
 )
 #figure(image("../../plots/efficiency/bbc_rho_ls_fraction_vs_pt.pdf", width: 60%), caption: [Against the pair $p_T$, without a BBC veto: ratio of like-sign to unlike-sign pairs in the $rho^0$ window, and ratio of the ULS $-$ LS counts in $0.50 < M_(pi pi) < 0.60$ and $0.70 < M_(pi pi) < 0.85 thin "GeV"\/c^2$.]) <fig:bbc_rho_ls>
 
+== BBC Veto in the Intermediate Range <sec:bbc_intermediate>
+
+We determine the efficiency for $0.10 < p_T^(pi pi) <= 0.30 thin "GeV"\/c$ and $abs(y)<0.5$ with the same modified Söding fit as in @sec:bbc_incoh_eff. We require $abs(n sigma_pi)<3$ for both tracks and at least one TOF match, with no requirement on the number of fired TOF channels. We fit the ULS $-$ LS spectra of the disjoint passing and rejected samples over $0.60$--$1.20 thin "GeV"\/c^2$ (@fig:bbc_intermediate).
+After excluding the fitted remnant $f_p$ we obtain $Y_"pass"=11 718 plus.minus 811$ and $Y_"reject"=302 plus.minus 332$, giving
+$ epsilon_"BBC"^"int" = Y_"pass" / (Y_"pass"+Y_"reject") = 0.975 plus.minus 0.027. $
+
+#figure(
+  kind: image,
+  table(
+    columns: (1fr, 1fr), stroke: none, inset: 1pt,
+    image("../../plots/intermediate/bbc_pass.pdf", width: 100%),
+    image("../../plots/intermediate/bbc_fail.pdf", width: 100%),
+  ),
+  caption: [Intermediate $pi^+ pi^-$ mass spectra and modified Söding fits for pairs passing (left) and rejected by (right) the both-sides BBC veto.],
+) <fig:bbc_intermediate>
+
+The rejected yield is compatible with zero. The fitted $Gamma_rho$ reaches its upper bound of $220 thin "MeV"\/c^2$ in both fits, and the rejected spectrum also puts $Gamma_omega$ at its lower bound. We use the fits to estimate the veto efficiency only. The $rho^0$ Breit–Wigner yield gives $0.980 plus.minus 0.033$ and the direct ULS $-$ LS count gives $0.975 plus.minus 0.002$. The latter counts residual background as well as signal.
+
+Separate fits in the two $p_T$ bins give $0.953 plus.minus 0.097$ and $0.982 plus.minus 0.016$, consistent with a common efficiency. We use the full-interval value and its 2.76% relative uncertainty in both bins. The either-side veto gives $0.786 plus.minus 0.034$ and retains only 20 of the 25 $phi.alt$ mass-window pairs. With the respective BBC corrections the two cross sections agree within their uncertainties. The both-sides veto retains more signal with a smaller efficiency uncertainty.
+
 == Kaon Identification Efficiency <sec:pid_eff>
 
 The $dif E slash dif x$ of the embedding is not used.
@@ -354,8 +374,8 @@ The reason is the calibration of the simulated $dif E slash dif x$ at low moment
 In data the kaon band is displaced from its expectation by up to $1.6 sigma$ (@sec:nsigk_tof), and the identification efficiency depends on this displacement and on the tails of the response.
 An efficiency taken from the simulation would be as good as its description of both, which cannot be verified with the kaons of this analysis.
 Kaons identified by the TOF in the same runs have the response of the real detector by construction.
-The efficiency of the kaon identification is measured with data: in the $phi.alt$ sample itself for the coherent analysis, and with TOF-identified kaons for the incoherent analysis.
-The embedding efficiency of @sec:mc_eff therefore contains no identification requirement; for the incoherent analysis the measured efficiency is attached to every embedded pair as a weight.
+The efficiency of the kaon identification is measured with data: in the $phi.alt$ sample itself for the coherent analysis, and with TOF-identified kaons for the intermediate and incoherent samples.
+The embedding efficiency of @sec:mc_eff therefore contains no identification requirement; we apply the measured efficiency to selected embedded pairs in the intermediate and incoherent analyses.
 
 === Coherent Sample <sec:pid_coh>
 
@@ -386,7 +406,7 @@ The count in the $phi.alt$ sample itself is used because it needs no assumption 
   [#figure(image("../../plots/efficiency/pid_coherent_pool_y.pdf", width: 100%), caption: [Same as @fig:pid_coh_pool_pt against the pair rapidity.]) <fig:pid_coh_pool_y>],
 )
 
-=== Incoherent Sample: Map from TOF-Identified Kaons <sec:pid_incoh>
+=== Intermediate and Incoherent Samples: Map from TOF-Identified Kaons <sec:pid_incoh>
 
 At the momenta of the incoherent kaons the bands approach each other, and the efficiency of $chi^2_(K K) <= 10$ and $chi^2_(pi pi) >= 15$ is not one.
 It is measured with TOF-identified kaons, selected as in @sec:nsigk_tof but with the $m^2$ window extended to $0.28 thin "GeV"^2\/c^4$ and without the requirement on $n sigma_K$, so that they are independent of the TPC $dif E slash dif x$.
@@ -411,12 +431,12 @@ A kaon below $0.17 thin "GeV"\/c$ takes the first filled interval, $0.17$--$0.18
 Below $0.64 thin "GeV"\/c$, where 99% of the kaons of the selected embedded pairs are, the map is between 0.977 and 0.997, for example $P(0.35, 0.35) = 0.992 plus.minus 0.001$; above, it falls steeply.
 
 *Use in the embedding.*
-Every reconstructed pair of the incoherent embedding receives the weight
+Each reconstructed pair in these two samples receives the weight
 $ w_"PID" = P(p_(K^+), p_(K^-)) $ <eq:pid_weight>
 evaluated at the reconstructed momenta of its two kaons.
 The weight multiplies the event weight in the numerator of the efficiency (@sec:mc_eff) and in the response matrices, so the identification efficiency is applied pair by pair with the momentum distribution of the selected pairs, and is not a separate factor in @eq:xsec.
 The same weight is used when the generated $p_T$ spectrum of the embedding is fitted to the data (@sec:mc_shapes), because the data contain the identification requirement.
-The identification efficiency alone, the ratio of the efficiency with and without the weight, is 0.991 for the whole sample and falls from 0.991 to 0.989 between the first and the last $p_T$ bin (@fig:pid_eff_pt, @fig:pid_eff_y).
+The identification efficiency alone, the ratio of the efficiency with and without the weight, is 0.987 and 0.989 in the two intermediate bins. In the incoherent sample it is 0.991 overall and falls from 0.991 to 0.989 between the first and the last $p_T$ bin (@fig:pid_eff_pt, @fig:pid_eff_y).
 
 The map is rebuilt for every variation that changes the identification requirements or $N_"hits"$.
 Apart from the residual wrongly matched tracks above $0.5 thin "GeV"\/c$, it is taken as correct: the donors are kaons of the same runs, identified without the TPC.
@@ -452,13 +472,13 @@ The fraction of unlike-sign minus like-sign pairs in events with $N_"prim" eq.no
 $ ell_"data" = 0.1408 plus.minus 0.0012. $
 
 *Embedding.*
-The same fraction is counted for embedded $phi.alt$ with both kaons on a vertex with exactly two primary tracks: $ell_"emb" = 0.1269$ for the coherent and $0.1363$ for the incoherent embedding.
-Each embedded sample is counted with its own pair selection ($abs(y) < 0.5$ and $p_T <= 0.1$ or $0.3 < p_T < 0.9 thin "GeV"\/c$) and without event weights.
-The two embeddings differ by 0.9 points, all of it in the events with five or more additional primary tracks ($0.071$ against $0.080$; @fig:nprim_compare); its origin is not identified.
+We count the same fraction for embedded $phi.alt$ with both kaons on a vertex with exactly two primary tracks, applying the BBC veto, $abs(y)<0.5$ and the pair $p_T$ selection of the sample without event weights.
+In order of increasing $p_T$ range, $ell_"emb"$ is 0.1269, 0.1308 and 0.1363.
+The coherent and incoherent embeddings differ by 0.9 points, all of it in the events with five or more additional primary tracks ($0.071$ against $0.080$; @fig:nprim_compare); its origin is not identified.
 
 The embedding loses slightly less than the data, and the factors are
-$ f_(N_"prim")^"coh" = 0.984, wide f_(N_"prim")^"incoh" = 0.995. $
-They enter the denominator of @eq:xsec and raise the coherent cross section by 1.6% and the incoherent one by 0.5%.
+$ f_(N_"prim")^"coh" = 0.984, wide f_(N_"prim")^"int" = 0.989, wide f_(N_"prim")^"incoh" = 0.995. $
+They enter the denominator of @eq:xsec and raise the cross sections by 1.6%, 1.2% and 0.5%, respectively.
 In data 86% of the pairs are in events with no other primary track; the others have a few to several tens of additional primary tracks (@fig:nprim_extra).
 The embedding has the same structure: the fractions of pairs with no, one to four, and five or more additional primary tracks are 0.859, 0.061, and 0.080 in data, 0.873, 0.056, and 0.071 in the coherent embedding, and 0.864, 0.056, and 0.080 in the incoherent embedding (@fig:nprim_compare). The zero-bias events carry nearly the additional activity of the data, and the factor $f_(N_"prim")$ corrects the remainder.
 The additional vertices are displaced from the pair vertex over the whole length of the TPC, with an RMS of $112 thin "cm"$ where a second collision in the same crossing would give $28 thin "cm"$ (@fig:nprim_dz), and the events that fail have almost as few additional TOF hits as those that pass (@fig:nprim_tof).
@@ -472,8 +492,8 @@ For incoherent $rho^0$ it rises with the number of additional tracks, from 0.5 t
 These events are not exclusive, and by the definition of the measurement (@sec:event_selection) they are not signal; no correction is made for them.
 
 The factor corrects the central value.
-How well the whole correction for this requirement, the embedding loss times $f_(N_"prim")$, describes the data is a separate question, answered by the variation in which the requirement is dropped in data and embedding; it gives the systematic uncertainty of 4.1% for both samples (@sec:syst_nprim).
-For both analyses the data side of @eq:fnprim is the coherent $rho^0$ sample with the either-side BBC veto; this is exact for the coherent analysis and an approximation for the incoherent one (@sec:open_points).
+How well the whole correction for this requirement, the embedding loss times $f_(N_"prim")$, describes the data is a separate question, answered by the variation in which the requirement is dropped in data and embedding; we assign 4.1% to all three samples (@sec:syst_nprim).
+The coherent $rho^0$ control tuple already requires the either-side BBC veto. All three samples therefore use the same data efficiency, 0.8592. For the intermediate and incoherent samples only the embedding side of @eq:fnprim follows the both-sides veto (@sec:open_points).
 
 #figure(image("../../plots/efficiency/nprim_extra_primaries.pdf", width: 60%), caption: [Number of primary tracks in the event beyond the two of the pair, for coherent $rho^0$ pairs with a TOF-matched pion.]) <fig:nprim_extra>
 #table(

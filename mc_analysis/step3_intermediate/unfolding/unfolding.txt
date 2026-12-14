@@ -1,0 +1,41 @@
+# MC correction only. Step 5 sideband yields. Pair pT (low,high] GeV/c. Iterations = 1.
+# BBB errors include MC efficiency statistics. Unfolded errors use the data covariance at fixed response.
+# Shared background covariance before feed-in correction = 0.429972095
+
+combined    (response and prior matched unless noted)
+pT interval            raw S +- err       rc/mc     BBB +- err        unfolded +- err     unfolded/BBB   BBB dN/dpt +- err   unfolded dN/dpt +- err   swapped prior only +- err
+(0.1000000,0.2000000]  7.5379 +- 3.0931  0.0126536   595.71 +- 244.49   593.15 +- 242.37    0.99570       5957.13 +- 2444.87   5931.51 +- 2423.66     603.77 +- 247.00
+(0.2000000,0.3000000]  9.4251 +- 3.3861  0.0395594   238.25 +-  85.60   256.06 +-  81.04    1.07474       2382.52 +-  856.01   2560.59 +-  810.40     248.58 +- 75.91
+Unfolded sum 849.21 +- 272.36   correlation 0.22578   max refold residual in data errors 0.190981
+Iteration   lower +- error       upper +- error
+ 1       593.151 +- 242.366      256.059 +-  81.040
+ 2       642.846 +- 284.896      243.745 +-  84.404
+ 3       651.122 +- 290.828      241.684 +-  84.869
+ 4       652.415 +- 291.530      241.362 +-  84.900
+ 5       652.615 +- 291.604      241.312 +-  84.898
+ 6       652.646 +- 291.610      241.304 +-  84.896
+ 7       652.651 +- 291.610      241.303 +-  84.896
+ 8       652.651 +- 291.610      241.303 +-  84.896
+ 9       652.651 +- 291.610      241.303 +-  84.896
+10       652.651 +- 291.610      241.303 +-  84.896
+Other spectrum as pseudodata, bin 1, corrected/truth: BBB 1.033928  unfolded 1.035519
+Other spectrum as pseudodata, bin 2, corrected/truth: BBB 0.967063  unfolded 0.955980
+
+flat    (response and prior matched unless noted)
+pT interval            raw S +- err       rc/mc     BBB +- err        unfolded +- err     unfolded/BBB   BBB dN/dpt +- err   unfolded dN/dpt +- err   swapped prior only +- err
+(0.1000000,0.2000000]  7.5379 +- 3.0931  0.0130829   576.16 +- 236.45   572.46 +- 233.81    0.99357       5761.65 +- 2364.51   5724.60 +- 2338.09     513.06 +- 209.07
+(0.2000000,0.3000000]  9.4251 +- 3.3861  0.0382564   246.37 +-  88.52   275.04 +-  84.19    1.11640       2463.67 +-  885.16   2750.44 +-  841.86     274.52 +- 87.65
+Unfolded sum 847.50 +- 270.36   correlation 0.28805   max refold residual in data errors 0.295570
+Iteration   lower +- error       upper +- error
+ 1       572.460 +- 233.809      275.044 +-  84.186
+ 2       650.015 +- 292.354      256.140 +-  87.380
+ 3       665.687 +- 302.006      252.282 +-  87.922
+ 4       668.546 +- 303.263      251.577 +-  87.933
+ 5       669.059 +- 303.397      251.450 +-  87.917
+ 6       669.150 +- 303.405      251.428 +-  87.912
+ 7       669.166 +- 303.404      251.424 +-  87.910
+ 8       669.169 +- 303.403      251.423 +-  87.910
+ 9       669.170 +- 303.403      251.423 +-  87.910
+10       669.170 +- 303.403      251.423 +-  87.910
+Other spectrum as pseudodata, bin 1, corrected/truth: BBB 0.967185  unfolded 0.965546
+Other spectrum as pseudodata, bin 2, corrected/truth: BBB 1.034059  unfolded 1.050062

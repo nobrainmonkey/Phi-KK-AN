@@ -1,0 +1,9 @@
+# pT shape of the intermediate phi, variation signal_template
+data: fixed R = 0.07818004, k = 0.900, total signal = 16.69 pairs
+MC: 122643 selected pairs
+Combined b_inc = 3.39518586, chi2/ndf = 1.466476/1, flat chi2/ndf = 2.213537/1
+best_b = 16.6368964655, b_low = 5.7060536293, b_high = 28.4338455278, chi2 = 0.000000, ndf = 0
+
+pair pT [GeV/c]     data signal          rc at the best grid b (normalized to the data)
+(0.1000000, 0.2000000]      7.39 +-  3.02        7.40
+(0.2000000, 0.3000000]      9.30 +-  3.33        9.30

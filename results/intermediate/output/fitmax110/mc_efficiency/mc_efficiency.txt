@@ -1,0 +1,6 @@
+# MC efficiency, intermediate, variation fitmax110, Combined
+PID weight pid_p on the selected pairs; PID efficiency alone = 0.9885
+
+pair pT [GeV/c]       rc / mc                   PID efficiency alone
+(0.1000000, 0.2000000]   0.0126579 +- 0.0000941      0.9874
+(0.2000000, 0.3000000]   0.0395704 +- 0.0001404      0.9890

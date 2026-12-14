@@ -1,0 +1,9 @@
+# pT shape of the intermediate phi, variation massbins20
+data: fixed R = 0.07651957, k = 0.900, total signal = 16.81 pairs
+MC: 122643 selected pairs
+Combined b_inc = 3.39518586, chi2/ndf = 1.501597/1, flat chi2/ndf = 2.265105/1
+best_b = 16.6855154109, b_low = 5.8405132649, b_high = 28.3978566721, chi2 = 0.000000, ndf = 0
+
+pair pT [GeV/c]     data signal          rc at the best grid b (normalized to the data)
+(0.1000000, 0.2000000]      7.45 +-  3.02        7.46
+(0.2000000, 0.3000000]      9.35 +-  3.33        9.35

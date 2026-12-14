@@ -1,82 +1,116 @@
+#import "pt_tables.typ": coh-pt, mid-pt, inc-pt, coh-y, inc-y, breakdown
+
 = Systematic Uncertainties <sec:systematics>
 
-Most systematic uncertainties are obtained by repeating the complete analysis chain with one setting changed; the others are the uncertainties of measured factors (@sec:syst_eff), of the pileup weight (@sec:syst_pileup), and of the overlap of the two samples (@sec:syst_overlap).
+Most systematic uncertainties are obtained by repeating the complete analysis chain with one setting changed; the others are the uncertainties of measured factors (@sec:syst_eff), of the pileup weight (@sec:syst_pileup), and of the admixture of the two production mechanisms (@sec:syst_overlap).
 A variation redoes the data selection, the pileup weight, the yields, the embedding selection, the event weights, every efficiency, and the cross section, including every calibration that depends on the varied quantity (@tab:syst_regen).
 This section gives the rule applied to a variation (@sec:syst_rule), the result and the decision for each source (@sec:syst_sources), and the quantities that are fixed by decision (@sec:syst_fixed).
-The shift of every variation is listed in @sec:app_variations.
+The shifts of the integrated cross sections are listed in @sec:app_variations. @tab:syst_pt gives the differential contributions.
 
 == Statistical Uncertainty <sec:syst_stat>
 
-The statistical uncertainty of the cross sections has three parts:
+Three contributions enter the statistical uncertainty.
 - the pair counts, $sqrt(sum w^2 ("window") + R^2 sum w^2 ("outside"))$ for the yield $S = W_"win" - R W_"out"$;
 - the statistical uncertainty $sigma_R$ of the sideband ratio, from the bootstrap of @sec:yield_sideband, which adds $(W_"out" sigma_R)^2$ to the variance of every bin. $R$ is common to all bins, so this part is added linearly in the sum over the bins;
-- the statistics of the embedding in the bin-by-bin efficiency of the incoherent sample, which is negligible. The unfolded coherent result carries the uncertainties of the data only; the statistics of the response matrix are not included and are below 1%.
-The uncertainty of the background shape is therefore part of the statistical uncertainty and not a systematic source (@sec:syst_bkg).
+- the statistics of the embedding in the bin-by-bin efficiency of the incoherent sample, which is negligible. The coherent and intermediate unfolded spectra propagate the data errors at fixed response. The intermediate integral uses the full two-bin covariance including the shared sideband ratio.
+For the coherent unfolded sum the common contribution is estimated with the bin-by-bin efficiency. The background-shape checks are compared with $sigma_R$ in @sec:syst_bkg.
 
 == Rule for a Variation <sec:syst_rule>
 
-All tests are made on the integrated cross section, the sum over the $p_T$ bins with the nominal yield and correction of the sample (coherent: unfolded; incoherent: bin by bin), and the resulting relative uncertainty is applied to every bin.
-Tests in single bins are dominated by fluctuations: in the incoherent sample they give 9 to 18% per $p_T$ bin where the integral gives 7% (not shown).
-There are two exceptions: the overlap of the two samples, which the combined fit gives for every $p_T$ bin, and the generated $p_T$ shape, which is evaluated separately for the $p_T$ and the rapidity projections (@sec:syst_generated).
+We evaluate a source on the observable that it can change. The separation matters when events migrate between bins. A shift of opposite sign in neighbouring bins can largely cancel in the integrated cross section.
+
+*Transverse momentum.* For each variation $v$ we use the nominal and varied cross sections $x_i$ and $x_(i,v)$ in the same $p_T$ bin. We evaluate the track-quality and PID cuts, mass window, signal shape, fit range, yield method, correction method and generated $p_T$ shape separately in each bin. The kaon momenta, signal-to-background ratio and migration probabilities vary across the spectrum. Even a single change in the sideband ratio affects the bins differently because the subtracted yield changes by $-W_("out",i) Delta R$.
+The relative shifts are identical for $dif sigma \/ dif p_T$ and $dif sigma \/ dif p_T^2$ since the change of bin width cancels in the ratio.
+
+*Common factors.* We apply a single relative uncertainty within each sample for the event-level requirements, the vertex and BBC efficiencies, the pileup weight and the branching ratio. These assignments describe the event selection and normalization. A common assignment within a sample need not have the same size in the other sample. The coherent PID efficiency limit is also common, distinct from varying the PID cuts. The overlap contributes only downwards.
+
+*Rapidity.* We use the same rule as for $p_T$. The joint fit resolves overlap only in $p_T$, so each $y$ bin uses the overlap fraction of its sample.
+
+*Integrated cross section.* We first sum the cross sections of each variation over the $p_T$ bins, with bin widths included, then evaluate the shift of the sum. The integrated cut tests use the bin errors in quadrature. The statistical error quoted on the cross section includes the common $R$ contribution.
 
 *Cut variations.*
 When a cut is varied the sample changes, and part of the shift is statistical.
 With $Delta = sigma_"var" - sigma_"nom"$ and the uncertainty of the difference for a sample that is a subset of the other,
 $ sigma_Delta^2 = abs(sigma_"stat,var"^2 - sigma_"stat,nom"^2), $
-the ratio $abs(Delta) \/ sigma_Delta$ decides (Barlow test):
+we use the Barlow ratio $abs(Delta) \/ sigma_Delta$ as follows.
 - ratio $<= 1$: the variation passes and nothing is assigned;
 - ratio $> 2$: the variation fails and $sqrt(Delta^2 - sigma_Delta^2)$ is assigned;
 - between 1 and 2: an uncertainty is assigned only when something independent supports it, namely the other sample moving in the same way or a mechanism that is seen directly. These cases are decided individually and the decision is stated.
 
-The formula is not used where its assumption fails: when the events stay the same and only the correction changes (the $N_"prim"$ requirement), when the varied sample is not a subset (the mass window, where a pair leaving the window becomes a sideband pair), and when the two statistical errors are nearly equal, so that $sigma_Delta$ is the difference of two almost equal numbers.
-In the first and the third case the change in the number of pairs is compared with its expectation directly; for the mass window the full difference is assigned.
+For the track-quality and PID tests, $Delta=x_(i,v)-x_i$ and the two statistical errors are those of bin $i$. No grey-zone track variation receives an assignment. A vanishing $sigma_Delta$ gives no ratio. The event-level exceptions for $N_"prim"$ and $V_z$ are discussed in @sec:syst_nprim and @sec:syst_vz.
 
-*Same events analysed in another way.*
-For the fit range, the yield method, the correction method, the signal shape, and the generated spectra of the embedding, the events do not change.
-There is no statistical fluctuation between the two results to subtract, and the full difference $abs(Delta)$ is assigned.
+*Full differences.* We use $abs(Delta)$ for the signal shape, fit range, yield method, correction method and generated $p_T$ shape. The mass-window variation also takes the full difference because a pair can move between the signal and the sideband.
 
-A source with several variations takes the largest one.
-Sources are added in quadrature, separately upwards and downwards.
+For each source $s$, let $a_(i,v)$ denote the assigned absolute shift after the test. For the two-sided sources with variations we use
+$ u_(i,s) = max_(v in s) a_(i,v) / x_i . $
+We add distinct sources in quadrature, separately upwards and downwards. The envelope can select different variations in different bins. It describes the uncertainty of each point without specifying a covariance matrix. For the combined fit we keep the signed shifts of each complete spectrum together (@sec:joint_syst).
 
 == Sources <sec:syst_sources>
 
-@tab:syst_summary lists all sources.
-@fig:syst_sources_coh and @fig:syst_sources_incoh show them, @fig:syst_variations and @fig:syst_variations_incoh the shift of every variation with its $sigma_Delta$, and @fig:syst_unc_pt_coh to @fig:syst_unc_y_incoh the total against the statistical uncertainty in every bin.
+@tab:syst_summary lists the integrated assignments. @tab:syst_pt shows how the individual contributions enter the $p_T$, $p_T^2$ and $y$ bins.
+For the outer samples, @fig:syst_sources_coh and @fig:syst_sources_incoh show the integrated budgets, @fig:syst_variations and @fig:syst_variations_incoh the shift of every variation with its $sigma_Delta$, and @fig:syst_unc_pt_coh to @fig:syst_unc_y_incoh the total against the statistical uncertainty in every bin.
 
 #figure(
   kind: table,
-  text(9.5pt, table(columns: (1.7fr, 0.9fr, 0.9fr, 1.6fr), align: (left, right, right, left), stroke: none,
+  text(9pt, table(columns: (1.6fr, .88fr, 1.13fr, 1fr, 1.55fr), align: (left, right, right, right, left), stroke: none,
     table.hline(),
-    table.header([Source], [Coherent], [Incoherent], [Treatment]),
+    table.header([Source], [Coherent], [Intermediate], [Incoherent], [Treatment]),
     table.hline(),
-    [$N_"prim" = 2$ requirement], [4.1%], [4.1%], [Barlow (incoherent), same value for both],
-    [Vertex $V_r$], [2.8%], [3.9%], [full difference / Barlow],
-    [Vertex $V_z$], [0], [0], [none, by decision],
-    [$N_"hits"$], [0], [0], [Barlow, passes],
-    [$chi^2_(K K)$], [0], [2.4%], [Barlow],
-    [$chi^2_(pi pi)$], [--], [0], [Barlow, passes],
-    [BBC veto], [0], [0], [none, by decision],
-    [Mass window], [2.2%], [1.7%], [full difference],
-    [Signal shape], [1.3%], [0.8%], [full difference],
-    [Fit range], [1.6%], [0.3%], [full difference],
-    [Yield method], [3.3%], [1.7%], [full difference],
-    [Correction method], [0.8%], [0.1%], [full difference, larger of two alternatives],
-    [Background shape], [0], [0], [none: in the statistical uncertainty],
-    [Pileup weight], [3.1%], [2.7%], [toy maps and closure],
-    [Generated $p_T$ shape], [0.0% (0.6% in $dif sigma \/ dif y$)], [0.3% (2.8% in $dif sigma \/ dif y$)], [full difference, per projection],
-    [Generated $y$ shape], [0], [0], [dropped, by decision],
-    [Overlap of the two samples], [$-1.6%$], [$-0.24%$], [combined fit, one-sided],
-    [$epsilon_"BBC"$], [0.5%], [1.9%], [uncertainty of the measurement],
-    [$epsilon_(V_z)$], [0.1%], [0.1%], [uncertainty of the measurement],
-    [Kaon identification], [$+2.0%$], [--], [one-sided limit],
-    [Branching ratio], [1.0%], [1.0%], [PDG],
+    [$N_"prim"=2$], [4.1%], [4.1%], [4.1%], [common scale],
+    [Vertex $V_r$], [2.8%], [0], [3.9%], [@sec:syst_vr],
+    [Vertex $V_z$], [0], [0], [0], [@sec:syst_vz],
+    [$N_"hits"$], [0], [0], [0], [Barlow],
+    [$chi^2_(K K)$], [0], [0], [2.4%], [Barlow],
+    [$chi^2_(pi pi)$], [--], [0], [0], [unchanged],
+    [BBC veto], [0], [0], [0], [covered by $epsilon_"BBC"$],
+    [Mass window], [2.2%], [7.9%], [1.7%], [full difference],
+    [Signal shape], [1.3%], [1.8%], [0.8%], [full difference],
+    [Fit range], [1.6%], [2.2%], [0.3%], [full difference],
+    [Yield method], [3.3%], [5.9%], [1.7%], [full difference],
+    [Correction method], [0.8%], [1.8%], [0.1%], [full difference],
+    [Background shape], [0], [0], [0], [covered by $sigma_R$],
+    [Pileup weight], [3.1%], [2.7%], [2.7%], [map and closure],
+    [Generated $p_T$], [0.0%], [0.1%], [0.3%], [full difference],
+    [Generated $y$], [0], [--], [0], [unassigned],
+    [Overlap], [$-1.45%$], [--], [$-0.23%$], [one-sided],
+    [$epsilon_"BBC"$], [0.5%], [2.8%], [1.9%], [efficiency fit],
+    [$epsilon_(V_z)$], [0.1%], [0.1%], [0.1%], [vertex fits],
+    [Kaon efficiency], [$+2.0%$], [--], [--], [one-sided limit],
+    [Branching ratio], [1.0%], [1.0%], [1.0%], [PDG],
     table.hline(stroke: 0.5pt),
-    [*Total*], [$""^(+7.8)_(-7.7)$%], [$plus.minus 7.5$%], [in quadrature],
-    [Statistical], [16.7%], [6.9%], [],
+    [*Total*], [$""^(+7.8)_(-7.7)$%], [11.9%], [7.5%], [in quadrature],
+    [Statistical], [16.7%], [32.1%], [6.9%], [],
     table.hline(),
   )),
   caption: [Systematic uncertainties of the integrated cross sections. The global uncertainties of the tracking efficiency and of the luminosity are not included.],
 ) <tab:syst_summary>
+
+#figure(
+  kind: table,
+  text(9.3pt, table(
+    columns: 12, align: (left,) + (right,) * 11, stroke: none,
+    inset: (x: 3.2pt, y: 3.5pt),
+    table.hline(),
+    table.header([Bin], [Hits], [PID], [Window], [Signal], [Range], [Yield], [Corr.], [Prior], [Overlap], [Up], [Down]),
+    table.hline(),
+    table.cell(colspan: 12, align: left)[*Coherent*  $p_T$ [MeV/$c$]],
+    ..breakdown(coh-pt, "incoherent"),
+    table.hline(stroke: 0.5pt),
+    table.cell(colspan: 12, align: left)[*Intermediate*  $p_T$ [MeV/$c$]],
+    ..breakdown(mid-pt, none),
+    table.hline(stroke: 0.5pt),
+    table.cell(colspan: 12, align: left)[*Incoherent*  $p_T$ [MeV/$c$]],
+    ..breakdown(inc-pt, "coherent"),
+    table.hline(stroke: 0.5pt),
+    table.cell(colspan: 12, align: left)[*Coherent*  $y$],
+    ..breakdown(coh-y, "incoherent"),
+    table.hline(stroke: 0.5pt),
+    table.cell(colspan: 12, align: left)[*Incoherent*  $y$],
+    ..breakdown(inc-y, "coherent"),
+    table.hline(),
+  )),
+  caption: [Differential systematic uncertainties in percent. Hits and PID are cut tests. Window, Signal and Range refer to the mass window, signal shape and fit range. Yield and Corr. compare methods. Prior is the generated $p_T$ shape. Overlap contributes downwards. Up and Down include the common terms in @tab:syst_summary.],
+) <tab:syst_pt>
 
 #table(
   columns: (1fr, 1fr),
@@ -84,13 +118,21 @@ Sources are added in quadrature, separately upwards and downwards.
   align: top,
   [#figure(image("../../plots/systematics/sources_coherent.pdf", width: 100%), caption: [Coherent sample: relative uncertainty assigned to every source, the total systematic uncertainty, and the statistical uncertainty of the integrated cross section.]) <fig:syst_sources_coh>],
   [#figure(image("../../plots/systematics/sources_incoherent.pdf", width: 100%), caption: [Same as @fig:syst_sources_coh for the incoherent sample.]) <fig:syst_sources_incoh>],
-  [#figure(image("../../plots/systematics/variations_coherent.pdf", width: 100%), caption: [Coherent sample: shift of the integrated cross section for every variation. For cut variations the bar is $sigma_Delta$ and the marker shows the result of the test; variations of the same events have no bar.]) <fig:syst_variations>],
+  [#figure(image("../../plots/systematics/variations_coherent.pdf", width: 100%), caption: [Coherent sample: shift of the integrated cross section for every variation. Bars show $sigma_Delta$ and markers indicate the ratio where available. Open circles have no subset test. The decisions are given in the text.]) <fig:syst_variations>],
   [#figure(image("../../plots/systematics/variations_incoherent.pdf", width: 100%), caption: [Same as @fig:syst_variations for the incoherent sample.]) <fig:syst_variations_incoh>],
   [#figure(image("../../plots/systematics/uncertainty_pt_coherent.pdf", width: 100%), caption: [Coherent sample: relative statistical and total systematic uncertainty in every bin of $dif sigma \/ dif p_T$.]) <fig:syst_unc_pt_coh>],
   [#figure(image("../../plots/systematics/uncertainty_y_coherent.pdf", width: 100%), caption: [Same as @fig:syst_unc_pt_coh for $dif sigma \/ dif y$.]) <fig:syst_unc_y_coh>],
   [#figure(image("../../plots/systematics/uncertainty_pt_incoherent.pdf", width: 100%), caption: [Same as @fig:syst_unc_pt_coh for the incoherent sample.]) <fig:syst_unc_pt_incoh>],
   [#figure(image("../../plots/systematics/uncertainty_y_incoherent.pdf", width: 100%), caption: [Same as @fig:syst_unc_y_coh for the incoherent sample.]) <fig:syst_unc_y_incoh>],
 )
+
+=== Intermediate Range <sec:syst_mid>
+
+We use the same source definitions and tests as in the two outer ranges. The dominant shifts come from the mass window and the yield method. The narrow window moves the two points by $-13.87%$ and $+6.00%$, and replacing the sideband yield by the bin fits gives $-10.26%$ and $+4.33%$. Their partial cancellation in the integral explains why the lower bin has a larger relative uncertainty than the integrated result. The one-dimensional bin-by-bin correction shifts the points by $+0.43%$ and $-6.95%$ relative to unfolding. No two-dimensional correction is used in this region.
+
+We use the $1.15 thin "GeV"\/c^2$ upper endpoint for the fit-range uncertainty. At $1.10 thin "GeV"\/c^2$ the shorter sideband leaves only 707 successful bootstrap fits out of 1000, compared with 985 at 1.15. The shorter range is a stability check. For the generated spectrum we use the matched dipole response and initial prior (@sec:mc_shape_intermediate). The flat spectrum, the slope scan and iterations two through four are checks only (@tab:var_mid).
+
+The vertex and BBC selection tests pass. The BBC efficiency uncertainty is 2.76% and the pileup map and closure together give 2.74%. All three alternative background ratios lie within one bootstrap standard deviation of $R$. The intermediate result includes both production mechanisms, so no overlap term applies.
 
 === $N_"prim" = 2$ Requirement <sec:syst_nprim>
 
@@ -102,11 +144,10 @@ The correction, the embedding efficiency times $f_(N_"prim")$, expects this loss
 The $phi.alt$ data lose less: about 11% in the incoherent sample, and 2 of 56 pairs in the coherent mass window where 7.7 are expected.
 
 *Decision.*
-Tracks from other collisions cannot depend on whether the triggering event was coherent or incoherent, so the mismatch between data and correction must be the same in both samples.
-The incoherent sample measures it with eight times the pairs and fails the test: $sqrt(4.6^2 - 2.0^2) = 4.1%$.
+We treat the mismatch from random tracks as a common scale. The incoherent sample has eight times as many pairs and gives $sqrt(4.6^2 - 2.0^2) = 4.1%$.
 The coherent shift is compatible with this value: with a mismatch of four percentage points about five failing pairs are expected and two are seen, a $1.3 sigma$ difference.
-The test formula is not applied to the coherent sample, because its events barely change and only the correction does.
-The same 4.1% is assigned to both samples, and the central values are not changed.
+The coherent ratio is diagnostic only. Removing the cut adds just two pairs in the window while increasing the embedding efficiency by about 14%.
+We assign 4.1% as a common normalization uncertainty across all three spectra, with no additional uncertainty on $f_(N_"prim")$. Random tracks on other vertices have no expected correlation with the pair momentum. Splitting the incoherent embedding efficiency by $p_T$ while keeping the coherent $rho^0$ control efficiency common changes the corrected cross section by at most 0.36% in any bin. This tests the embedding dependence only.
 
 === Vertex $V_r$ <sec:syst_vr>
 
@@ -144,7 +185,7 @@ The full difference of 2.8% is nevertheless assigned, by decision: the shift has
 The interpretation is not a mismodelled vertex: the larger part is the movement of $R$ between two overlapping samples, which is statistical in nature and which the test formula does not account for, so the assigned values partly count the uncertainty of $R$ a second time.
 This is accepted.
 In every variation $R$ is refitted on the varied sample, because $R$ belongs to the sample it is fitted on; holding it at its nominal value was considered and would lower the incoherent shift to about 1.5%, but it would be a second rule to justify variation by variation (it is not appropriate where a cut changes the composition of the background, as for $N_"prim"$, the BBC veto, and the identification).
-The measurement is limited by statistics, not by systematic uncertainties, so the conservative treatment is kept.
+We assign the effect of the radial vertex selection as a common relative uncertainty within each sample.
 In all cut variations the refitted $R$ stays within about one $sigma_R$ of the nominal value.
 
 === Vertex $V_z$ <sec:syst_vz>
@@ -161,20 +202,21 @@ The incoherent $100 thin "cm"$ variation lies between 1 and 2 with nothing indep
 === Number of Hits <sec:syst_nhits>
 
 $N_"hits" >= 15$ and $>= 25$ replace $>= 20$, in data, in the embedding, in the $rho^0$ samples of the pileup map and of the $N_"prim"$ factor, and in the kaon sample of the identification map.
-All four variations pass: coherent $0.0%$ (0.07) and $+9.4%$ (0.59), incoherent $0.0%$ (0.18) and $+2.1%$ (0.73).
-Nothing is assigned.
+All four integrated tests in the outer regions pass. The shifts and ratios are $0.0%$ (0.07) and $+9.4%$ (0.59) for coherent production, and $0.0%$ (0.18) and $+2.1%$ (0.73) for incoherent production.
+The 25-hit cut in the last incoherent bin, $0.825$--$0.900 thin "GeV"\/c$, shifts the result by $-10.07%$ with $sigma_Delta = 3.85%$ of nominal. Its ratio of 2.62 gives a 9.31% contribution. No other differential hit-count test exceeds 2. In particular, the $+34.08%$ shift in the second coherent bin has a ratio of only 1.14.
 The $+9.4%$ of the coherent sample with 25 hits is a subsample of 23.1 of the 38.7 pairs.
 This variation also covers the difference in the number of hits between data and embedding seen in both samples (@sec:mc_validation).
 
 === Kaon Identification Requirements <sec:syst_pid>
 
 Coherent (nominal $chi^2_(K K) <= 15$): $chi^2_(K K) <= 10$ and $<= 20$ give $-0.4%$ (0.19) and $0.0%$ (0.03); both pass.
-Incoherent (nominal $chi^2_(K K) <= 10$, $chi^2_(pi pi) >= 15$): $chi^2_(K K) <= 8$ gives $-2.5%$ (2.92) and $<= 15$ gives $+0.6%$ (0.54); the tighter requirement fails and 2.4% is assigned.
+Incoherent (nominal $chi^2_(K K) <= 10$, $chi^2_(pi pi) >= 15$): $chi^2_(K K) <= 8$ gives $-2.5%$ (2.92) and $<= 15$ gives $+0.6%$ (0.54); the tighter requirement gives 2.4% on the integrated cross section.
 The pion rejection $chi^2_(pi pi) >= 10$ or $>= 20$ changes nothing, because no pair has $chi^2_(pi pi)$ between 10 and 20.
-For each incoherent variation the identification map, the pass probability of every embedded pair, and the efficiency are rebuilt.
+For each incoherent variation we rebuild the identification map, the pass probability of every embedded pair and the efficiency.
+The tighter kaon cut contributes 3.98% in the first incoherent $p_T$ bin and 2.03% in the third (ratios 2.04 and 3.95). The other bins and all coherent bins receive zero from the PID cut tests.
 
-The incoherent identification map itself is taken as correct: it is measured with TOF-identified kaons of the same runs (@sec:pid_incoh).
-For the coherent sample the identification efficiency is $1.00$ with a one-sided 68% lower limit of 0.98 from the count of pairs above the requirement (@sec:pid_coh), which gives $+2.0%$ on the cross section.
+The intermediate and incoherent identification maps are taken as correct: each is measured with TOF-identified kaons of the same runs (@sec:pid_incoh).
+For the coherent sample the identification efficiency is $1.00$ with a one-sided 68% lower limit of 0.98 from the count of pairs above the requirement (@sec:pid_coh), which gives $+2.0%$ on the cross section. The 54 passing pairs and zero pairs in the gap constrain the efficiency of the full coherent sample. The bound is common to all four bins.
 
 === BBC Veto <sec:syst_bbc>
 
@@ -183,16 +225,16 @@ Coherent (nominal: either side): no veto $-2.4%$ (0.42), both sides $-1.7%$ (0.3
 Incoherent (nominal: both sides): no veto $-2.3%$ (1.67), either side $+1.2%$ (0.26).
 
 *Decision: nothing is assigned.*
-The three treatments agree.
-What remains of the choice of veto is the uncertainty of its efficiency, which enters as $epsilon_"BBC"$ (0.5% and 1.9%); assigning both would count it twice.
+The integrated results agree within the cut tests. We use the BBC efficiency uncertainty as a common scale within each sample.
+Only the measured efficiency uncertainty enters (@tab:syst_summary).
 
 === Mass Window <sec:syst_mass>
 
 The window $1.00$--$1.04 thin "GeV"\/c^2$ is varied to $1.005$--$1.035$ and to $0.995$--$1.045 thin "GeV"\/c^2$.
-The shifts are $+2.2%$ and $-0.3%$ (coherent) and $+1.7%$ and $-1.1%$ (incoherent).
+In the outer samples the shifts are $+2.2%$ and $-0.3%$ (coherent) and $+1.7%$ and $-1.1%$ (incoherent).
 The embedding applies the same window to the reconstructed $phi.alt$, so the window efficiency is corrected; the variation tests whether the simulated peak shape is right.
 The varied sample is not a subset, so the full difference is assigned: 2.2% and 1.7%.
-The wide window reaches $4.3 thin "MeV"\/c^2$ beyond the upper end of the generated line shape (@sec:mc_generation), a band that holds 0.6% of it; this does not affect the assigned values, which come from the narrow window.
+The wide window reaches $4.3 thin "MeV"\/c^2$ beyond the generated line shape (@sec:mc_generation). That interval contains an estimated 0.6% of the line shape. We retain both windows in the envelope. The narrow window gives both integrated assignments. In the second coherent bin the wide window gives $+8.05%$ and the narrow window gives $-3.00%$, so the assignment is 8.05%.
 
 === Signal Shape <sec:syst_signal>
 
@@ -202,12 +244,12 @@ For the coherent sample the template describes the spectrum at least as well as 
 This source is kept next to the mass window: that one tests the window efficiency of the simulation, this one the model of the peak in the fit.
 
 A related effect is not corrected: signal outside the window but inside the fit range is subtracted with weight $R$ in the sideband yield, while the efficiency does not do the same.
-In the embedding this tail is 0.26% (coherent) and 1.8% (incoherent) of the signal in the window, so the effect is $R$ times that, 0.02% and 0.24%.
+In the embedding this tail amounts to 0.26%, 1.14% and 1.76% of the signal in the window in order of increasing pair $p_T$. Multiplication by the corresponding $R$ gives losses of 0.023%, 0.085% and 0.240%.
 
 === Fit Range <sec:syst_fitrange>
 
 The upper end of the mass fit is lowered from $1.2$ to $1.15$ and $1.10 thin "GeV"\/c^2$; $R$ is refitted and its bootstrap repeated.
-Full difference: 1.6% (coherent) and 0.3% (incoherent).
+The larger absolute shift gives 1.6% (coherent) and 0.3% (incoherent) on the integrals. Both endpoints enter the envelope for the two outer regions. The intermediate choice is given in @sec:syst_mid.
 
 === Yield Method and Correction Method <sec:syst_method>
 
@@ -217,7 +259,7 @@ Both sources compare analyses of the same events, and all alternatives are avail
 The fits in bins replace the sideband yield, with the nominal correction of the sample: $-3.3%$ (coherent) and $+1.7%$ (incoherent).
 
 *Correction method.*
-The nominal correction of each sample is compared with the two alternatives (@sec:mc_correction), and the larger difference is taken (@tab:syst_method).
+For the outer regions the nominal correction is compared with the two alternatives (@sec:mc_correction), and the larger difference is taken (@tab:syst_method).
 #figure(
   kind: table,
   table(columns: (1.6fr, 1.2fr, 1.2fr), align: (left, center, center), stroke: none,
@@ -235,13 +277,14 @@ The nominal correction of each sample is compared with the two alternatives (@se
   caption: [Shift of the integrated cross section when the nominal correction of the sample is replaced by an alternative.],
 ) <tab:syst_method>
 
-The full differences are assigned.
-For the coherent sample the three corrections agree within 1% on the integrated cross section although they treat the migration differently; in single $p_T$ bins they differ by up to 16%, well inside the statistical uncertainties (@sec:mc_compare).
+The two-dimensional correction divides the yield in each $(p_T,y)$ cell by its own efficiency before projection. It tests the dependence on the rapidity distribution within each $p_T$ bin. Since it also treats migration differently from unfolding, its full shift measures both effects.
+
+In the coherent $30$--$50 thin "MeV"\/c$ bin, the one-dimensional and two-dimensional bin-by-bin corrections shift the unfolded result by $-6.32%$ and $-16.16%$. We assign 16.16% for this source. The two-dimensional shifts in the adjacent bins are $+8.90%$ and $+10.55%$, so much of the change cancels in the integral. The correction method and the mass window dominate the total of $""^(+19.9)_(-19.8)%$ in this bin.
 
 === Background Shape <sec:syst_bkg>
 
 The background shape enters the yield only through $R$, and the uncertainty of $R$ is statistical (@sec:syst_stat).
-The alternative shapes are compared with $sigma_R$ in @tab:syst_bkg.
+The outer samples are shown in @tab:syst_bkg. In the intermediate region the nominal $R=0.0742 plus.minus 0.0193$ brackets the alternative values 0.0614, 0.0787 and 0.0895 within one standard deviation.
 
 #figure(
   kind: table,
@@ -272,9 +315,9 @@ For the incoherent sample the shape stays in use: there $a = 0.56$ (0.28 to 1.07
 The uncertainty of the pileup weight (@sec:pileup) has two parts.
 - *Statistics of the map.* 500 toy maps are generated with every $V_z$ bin moved independently within its error, and the yields are recomputed; the RMS is 1.25% (coherent) and 0.99% (incoherent).
 - *Closure of the method.* Pairs that must be in time give an in-time fraction of $c = 0.969 plus.minus 0.012$ in place of 1 (@sec:pileup_closure). The yields are recomputed with the weights divided by $c$; the change is 2.9% and 2.5%.
-In quadrature: 3.1% and 2.7%.
+In quadrature the two contributions give 3.1% and 2.7% in the outer samples. In the intermediate sample 1.15% and 2.49% give 2.74%. We use the sample-wide values in every bin because the weights describe the bunch crossing and vertex topology. The binwise closure plots in @sec:pileup are diagnostics of the same map.
 The closure is quoted as an uncertainty and is not applied as a correction.
-It does not depend on the matching window of the method (0.971, 0.969, 0.966 for 1.5, 2, and $2.5 sigma$), and the cross section moves by at most 0.5% between these windows (@tab:var_coh, @tab:var_incoh), so the window is not a separate source.
+It does not depend on the matching window of the method (0.971, 0.969, 0.966 for 1.5, 2, and $2.5 sigma$), and the cross section moves by at most 0.63% between these windows (@tab:var_coh, @tab:var_mid, @tab:var_incoh), so the window is not a separate source.
 
 === Generated Spectra of the Embedding <sec:syst_generated>
 
@@ -283,33 +326,13 @@ Coherent: the slope fitted to the $phi.alt$ data replaces the $rho^0$ slope in t
 Incoherent: the slope is moved to the lower and upper bound of its own fit to the $phi.alt$ data, 3.08 and $3.71 thin ("GeV"\/c)^(-2)$ (@sec:mc_shape_incoh).
 The $rho^0$ slope is not used for the incoherent sample in any form.
 
-A rapidity bin integrates over the whole $p_T$ range and is more sensitive to the slope than a $p_T$ bin.
-This source is therefore evaluated twice (@tab:syst_ptshape), as the full difference in both cases: on the cross section summed over the $p_T$ bins, for the integrated cross section and the $p_T$ bins, and on the cross section summed over the $y$ bins, for the $dif sigma \/ dif y$ bins.
+@tab:syst_pt gives the binwise contributions of the generated $p_T$ spectrum in both projections.
 
-#figure(
-  kind: table,
-  table(columns: (1.4fr, 1.2fr, 1.2fr), align: (left, center, center), stroke: none,
-    table.hline(),
-    table.header([], [Sum of the $p_T$ bins], [Sum of the $y$ bins]),
-    table.hline(),
-    [Coherent, $phi.alt$ slope], [$0.0%$], [$+0.6%$],
-    [Incoherent, lower bound], [$-0.3%$], [$-2.8%$],
-    [Incoherent, upper bound], [$+0.3%$], [$+2.8%$],
-    table.hline(stroke: 0.5pt),
-    [Assigned, coherent], [0.0%], [0.6%],
-    [Assigned, incoherent], [0.3%], [2.8%],
-    table.hline(),
-  ),
-  caption: [Shift of the cross section for the variations of the generated $p_T$ shape, evaluated on the two projections, and the assigned uncertainty: the first column for the integrated cross section and the $p_T$ bins, the second for the $dif sigma \/ dif y$ bins.],
-) <tab:syst_ptshape>
-
-With this, the total systematic uncertainty of the incoherent $dif sigma \/ dif y$ bins is 8.0%, against 7.5% for the integrated cross section and the $p_T$ bins; for the coherent sample the change is negligible.
-
-*Rapidity: no uncertainty is assigned.*
+*Generated rapidity shape.*
 The embedding is flat in $y$.
 A variation was built in which it is reweighted to $1 + a y^2$ with $a$ fitted to the measured $dif sigma \/ dif y$: $a = -1.24 plus.minus 2.30$ for the coherent and $0.74 plus.minus 0.98$ for the incoherent sample.
 Both slopes are compatible with zero, so the variation does not represent a known difference between data and simulation: it moves the result by whatever the central value of an unmeasured number happens to be ($+4.0%$ for the coherent cross section with the bin-by-bin correction, $-0.1%$ for the incoherent one).
-The source is dropped for both samples.
+We assign no uncertainty for the generated rapidity shape in either sample.
 For the coherent $dif sigma \/ dif y$ the unfolding removes the dependence on how the embedding distributes the pairs between the rapidity bins.
 The $p_T$ spectrum is integrated over rapidity and keeps the dependence; the variation was not propagated to the response matrix of the unfolding, so its size for the nominal coherent result is not evaluated, and the 4.0% of the bin-by-bin correction indicates it.
 If a prediction for $dif sigma \/ dif y$ is adopted, the embedding can be reweighted to it with the same variation.
@@ -319,11 +342,11 @@ If a prediction for $dif sigma \/ dif y$ is adopted, the embedding can be reweig
 The combined fit of @sec:joint_fit gives the incoherent contribution inside the coherent bins and the coherent contribution inside the incoherent bins (@tab:overlap).
 The larger of the two incoherent shapes of the fit is taken, per $p_T$ bin, as a one-sided uncertainty: the measured cross section can only be too high by it.
 No correction is applied.
-The values are $-1.6%$ for the coherent and $-0.24%$ for the incoherent integrated cross section.
+The values are $-1.45%$ for the coherent and $-0.23%$ for the incoherent integrated cross section.
 
 === Measured Efficiencies and Branching Ratio <sec:syst_eff>
 
-- $epsilon_"BBC"$: $0.826 plus.minus 0.004$ (coherent, 0.5%) and $0.955 plus.minus 0.018$ (incoherent, 1.9%), the uncertainties of the fits of @sec:bbc_coh and @sec:bbc_incoh.
+- $epsilon_"BBC"$: $0.826 plus.minus 0.004$ (coherent, 0.5%) and $0.955 plus.minus 0.018$ (incoherent, 1.9%), the uncertainties of the fits of @sec:bbc_coh and @sec:bbc_incoh. In the intermediate range we obtain $0.975 plus.minus 0.027$ (@sec:bbc_intermediate).
 - $epsilon_(V_z)$: $0.960 plus.minus 0.001$, the largest difference among the four fits of @sec:vz_pion. The incoherent chain repeats the measurement with its own event selection and finds 0.959.
 - Branching ratio: $0.491 plus.minus 0.005$ (PDG), 1.0%.
 
@@ -332,7 +355,7 @@ The values are $-1.6%$ for the coherent and $-0.24%$ for the incoherent integrat
 The following are not varied.
 - *Tracking efficiency and luminosity.* They are global uncertainties to be assigned from the standard STAR values; they are not included in @tab:syst_summary.
 - *Event weight of the embedding in run and ZDC rate.* It is the only weighting that reproduces the rate, fill, and run distributions of the data together (@sec:mc_event_weight); the alternatives fail the closure test and are not a meaningful variation.
-- *Incoherent identification map.* Taken as correct (TOF-identified kaons of the same runs).
+- *Intermediate and incoherent identification maps.* Taken as correct (TOF-identified kaons of the same runs).
 - *zdcmb trigger.* Assumed fully efficient for events with neutrons in both ZDCs (@sec:dataset); no uncertainty is assigned.
 - *Decay-angle distribution of the embedding.* Generated as $sin^2 theta$ about the beam axis; the alternative quantization axis is not evaluated here.
 
@@ -345,7 +368,7 @@ The following are not varied.
     [$V_z$ window], [data selection; embedding; pileup map over the new window; $epsilon_(V_z)$; $N_"prim"$ factor; vertex weight of the embedding],
     [$V_r$], [data selection; embedding (reconstructed vertex); pileup map and $rho^0$ shape ($rho^0$ reselected); $N_"prim"$ factor],
     [$N_"hits"$], [data selection; embedding; pileup map; $N_"prim"$ factor; kaon sample of the identification map],
-    [$chi^2_(K K)$, $chi^2_(pi pi)$], [data selection; incoherent: identification map, pass probability of every embedded pair, efficiency; coherent: identification efficiency recounted],
+    [$chi^2_(K K)$, $chi^2_(pi pi)$], [data selection; intermediate and incoherent: identification map, pass probability of every embedded pair, efficiency; coherent: identification efficiency recounted],
     [Mass window, fit range], [yields ($R$ refitted and its bootstrap repeated); window in the embedding],
     [BBC veto], [data selection; embedding; $rho^0$ samples of the calibrations; $epsilon_"BBC"$ of the chosen veto],
     [$N_"prim"$ requirement], [data selection; embedding; $f_(N_"prim") = 1$],

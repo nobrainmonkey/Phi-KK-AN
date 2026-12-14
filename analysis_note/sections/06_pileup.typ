@@ -33,9 +33,9 @@ The number of out-of-time pairs per in-time pair therefore scales with the lumin
 *The plan.*
 The $rho^0$ is the calibration sample: it is produced by the same process, recorded by the same trigger, has 700 (incoherent) to 4000 (coherent) times the statistics, and its pions do reach the TOF.
 The steps are: show that the pileup is there; build an in-time reference with the TOF and a tag of the triggered collision with the ZDC; extract the in-time fraction as a function of the vertex position; find which pairs can be out of time at all; and give every $phi.alt$ pair the probability that it is in time.
-Each analysis measures its own map of the in-time fraction with its own $rho^0$ sample.
+Each analysis measures the in-time fraction with a $rho^0$ control sample selected with its BBC veto. The intermediate and incoherent selections therefore give the same calibration map.
 These $rho^0$ pairs have the event selection of the $phi.alt$ analysis (BBC veto of the sample, $N_"prim" = 2$, $V_r <= 5 thin "cm"$, $N_"hits" >= 20$), $abs(n sigma_pi) < 3$, $0.6 < M_(pi pi) < 0.95 thin "GeV"\/c^2$, $abs(y) < 1$, and $p_T < 0.9 thin "GeV"\/c$; they are taken up to $abs(V_z) = 100 thin "cm"$, and the in-time fraction is counted inside the vertex window.
-The evidence of @sec:pileup_evidence uses one $rho^0$ sample for both analyses, with the either-side veto, $abs(V_z) <= 100 thin "cm"$, $p_T < 1 thin "GeV"\/c$, both tracks inside the TOF acceptance, and otherwise the same requirements.
+The evidence of @sec:pileup_evidence uses one $rho^0$ reference sample, with the either-side veto, $abs(V_z) <= 100 thin "cm"$, $p_T < 1 thin "GeV"\/c$, both tracks inside the TOF acceptance, and otherwise the same requirements.
 
 == Evidence <sec:pileup_evidence>
 
@@ -198,15 +198,14 @@ in $5 thin "cm"$ bins of $abs(V_z + 5 thin "cm")$ inside the vertex window, and 
 The embedding needs no change: it contains no out-of-time $phi.alt$, and the fraction of the in-time luminous region inside the vertex window, $epsilon_(V_z)$, is measured with in-time di-pions (@sec:vz_eff).
 
 *Why a weight per pair and not one factor.*
-The first idea was a single correction factor taken from the $rho^0$.
-It fails because the mixture of topologies is not the same.
-The two kaons of a $phi.alt$ leave nearly together, so 91% of the coherent and 77% of the incoherent $phi.alt$ pairs in the mass window are same-half pairs, against 62% of the $rho^0$ pairs.
+A single correction factor taken from all $rho^0$ pairs would depend on their mixture of topologies.
+The two kaons of a $phi.alt$ leave nearly together, so 91% of the coherent, 72% of the intermediate and 77% of the incoherent $phi.alt$ pairs in the mass window are same-half pairs, against 62% of the $rho^0$ pairs.
 A factor measured on all $rho^0$ pairs would under-correct the $phi.alt$.
 The mixture also changes with rapidity: at central rapidity the kaons often go into opposite halves and the pair is safe, while at $abs(y) > 0.3$ almost every pair is same-half.
 The weight of @eq:pileup_weight uses only what does transfer from the $rho^0$ to the $phi.alt$, the in-time fraction of a same-half pair at a given vertex position, and takes the topology and the vertex of each $phi.alt$ pair from the pair itself.
 
-@fig:pileup_weights_coh and @fig:pileup_weights_incoh show the weights of the $phi.alt$ pairs in the mass window: the mean is 0.82 for the coherent and 0.88 for the incoherent sample.
-@fig:pileup_meanw_coh_pt, @fig:pileup_meanw_coh_y, @fig:pileup_meanw_incoh_pt, and @fig:pileup_meanw_incoh_y show the mean weight in every analysis bin, that is, the size of the correction per bin.
+@fig:pileup_weights_coh and @fig:pileup_weights_incoh show the weights of the coherent and incoherent $phi.alt$ pairs in the mass window. The means are 0.82 and 0.88, respectively. In the intermediate sample, the 18 same-half pairs have a mean weight of 0.835. The other seven pairs have unit weight, giving 22.02 weighted pairs in the window.
+@fig:pileup_meanw_coh_pt, @fig:pileup_meanw_coh_y, @fig:pileup_meanw_incoh_pt, and @fig:pileup_meanw_incoh_y show the mean weight in the coherent and incoherent analysis bins.
 
 *A map without a kinematic axis, measured with pions.*
 Pileup is a property of the event: a TPC frame that holds, besides the triggered collision, a pair from another crossing.
@@ -214,7 +213,7 @@ The map is therefore taken to be the same for all pairs of a sample, whatever th
 It is measured with pions over $p_T < 0.9 thin "GeV"\/c$, where about two thirds of the same-half pairs in the vertex window have $p_T < 0.1 thin "GeV"\/c$.
 A split of these pairs is compatible with it: in the $rho^0$ sample of the incoherent analysis, the pair-weighted mean in-time fraction of same-half pairs in the window is $0.832 plus.minus 0.011$ for $p_T < 0.1 thin "GeV"\/c$ and $0.777 plus.minus 0.047$ for $0.3 < p_T < 0.9 thin "GeV"\/c$, each class with its own $f_"TOF"$, 1.1 standard deviations apart; the closure (@sec:pileup_closure) of the high-$p_T$ class is also lower, $0.94 plus.minus 0.05$ against $0.98 plus.minus 0.01$.
 No uncertainty is assigned for the kinematics.
-The maps of the two analyses, whose $rho^0$ samples differ in the BBC veto, agree (@fig:pileup_fraction_incoh); as both use all pairs up to $p_T = 0.9 thin "GeV"\/c$, this tests the veto, not the kinematics.
+The maps for the two BBC selections agree (@fig:pileup_fraction_incoh); as both use all pairs up to $p_T = 0.9 thin "GeV"\/c$, this tests the veto, not the kinematics.
 Whether a map measured with pions holds for kaons is tested with the $phi.alt$ candidates themselves in @sec:pileup_closure.
 
 *Alternatives that were considered.*
@@ -246,17 +245,17 @@ $ c = 0.969 plus.minus 0.012 thick "(coherent map)", wide c = 0.968 plus.minus 0
 $2.5$ and $2.6 sigma$ below one (@fig:pileup_fraction).
 We do not know whether this is a fluctuation or a small bias of the method, for example from a difference in the ZDC response between pairs with and without a TOF match.
 If the method reads low by the same factor for the same-half pairs, the true weights are $w \/ c$.
-The yields recomputed with $w \/ c$ change by 2.9% (coherent) and 2.5% (incoherent).
+The yields recomputed with $w \/ c$ change by 2.9% (coherent), 2.5% (intermediate) and 2.5% (incoherent).
 This is taken as an uncertainty and no correction is applied: correcting would mean trusting a $2.5 sigma$ to $2.6 sigma$ effect of unknown origin.
-The closure does not depend on the definition of "follows": $c = 0.971$, $0.969$, and $0.966$ for windows of $1.5$, $2$, and $2.5 sigma$ (@fig:pileup_windows), and the cross sections move by at most 0.5% between these windows.
+The closure does not depend on the definition of "follows": $c = 0.971$, $0.969$, and $0.966$ for windows of $1.5$, $2$, and $2.5 sigma$ (@fig:pileup_windows), and the integrated cross sections move by less than 0.7% between these windows and nominal.
 
-#figure(image("../../plots/pileup/pileup_closure_windows.pdf", width: 60%), caption: [Closure of the method, the mean in-time fraction of the pairs that must be in time, for matching windows of 1.5, 2, and $2.5 sigma$ and for both analyses.]) <fig:pileup_windows>
+#figure(image("../../plots/pileup/pileup_closure_windows.pdf", width: 60%), caption: [Closure of the method, the mean in-time fraction of the pairs that must be in time, for matching windows of 1.5, 2, and $2.5 sigma$ and for each BBC veto.]) <fig:pileup_windows>
 
 *Statistics of the map.*
 Each bin of the map has a statistical error from the $rho^0$ pairs it uses.
-500 toy maps are generated with every bin moved independently within its error, and the yields are recomputed with each (@fig:pileup_toys_coh, @fig:pileup_toys_incoh); the RMS is 1.25% (coherent) and 0.99% (incoherent) of the yield.
+500 toy maps are generated with every bin moved independently within its error, and the yields are recomputed with each (@fig:pileup_toys_coh, @fig:pileup_toys_incoh); the RMS is 1.25% (coherent), 1.16% (intermediate) and 0.99% (incoherent) of the yield.
 
-The two parts in quadrature give the pileup uncertainty of @sec:syst_pileup, 3.1% and 2.7% for the whole samples; @fig:pileup_unc_coh_pt, @fig:pileup_unc_coh_y, @fig:pileup_unc_incoh_pt, and @fig:pileup_unc_incoh_y show them per bin.
+Adding these terms in quadrature gives 3.1%, 2.7% and 2.7%, respectively (@sec:syst_pileup). These sample-wide values apply to every bin. @fig:pileup_unc_coh_pt, @fig:pileup_unc_coh_y, @fig:pileup_unc_incoh_pt and @fig:pileup_unc_incoh_y show the binwise checks.
 
 *Check with the $phi.alt$ candidates.*
 The map is measured with pions and applied to kaons.
@@ -264,8 +263,8 @@ If the weight is right, the $V_z$ distribution of the weighted, sideband-subtrac
 It is compared with the in-time luminous region of @sec:vz_pion, without the efficiency against $V_z$ folded in.
 The $phi.alt$ efficiency falls towards the edges of the vertex window (@fig:mc_eff_vz_coh), so in-time $phi.alt$ pairs are expected to be somewhat narrower than this reference, and the comparison is qualitative.
 @fig:pileup_phi_vz and @fig:pileup_phi_vz_incoh show the comparison with and without the weight: $chi^2\/"ndf" = 12.3\/8$ and $15.4\/8$ for the coherent, $6.3\/8$ and $6.6\/8$ for the incoherent sample.
-The weighted distributions are compatible with the luminous region.
-With the available pairs the check has little power, and it is not used as a number; it would have revealed a gross failure of the transfer from pions to kaons.
+These two weighted distributions are compatible with the luminous region.
+The intermediate sample gives $chi^2\/"ndf" = 25.1\/8$ with weights and $23.9\/8$ without them. The interval $-20 <= V_z < -10 thin "cm"$ contributes 18.2 to the weighted $chi^2$. Its sideband-subtracted yield is $-0.93 plus.minus 0.94$ pairs, compared with 3.09 expected from the normalized luminous region. The deficit is present with either weighting. With sparse counts and no efficiency folded into the reference, we use this comparison only as a diagnostic.
 
 #table(
   columns: (1fr, 1fr),
@@ -283,7 +282,7 @@ With the available pairs the check has little power, and it is not used as a num
 
 == Summary of the Correction
 
-- The out-of-time contribution is about 18% of the coherent and 12% of the incoherent pairs in the mass window.
+- The out-of-time contribution in the mass window is about 18% in the coherent sample and 12% in the intermediate and incoherent samples.
 - It is removed by a weight per pair: the in-time fraction of same-half $rho^0$ pairs at the vertex position of the pair, and one for the other topologies.
 - The in-time fraction is measured with the ZDC vertex, with the TOF-matched pairs as the in-time reference and a ZDC vertex from another event as the chance reference.
-- Its uncertainty is 3.1% (coherent) and 2.7% (incoherent), dominated by the closure of the method on pairs that must be in time.
+- Its uncertainty is 3.1% (coherent) and 2.7% (intermediate and incoherent), dominated by the closure of the method on pairs that must be in time.

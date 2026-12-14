@@ -1,0 +1,51 @@
+# % differences in lower, upper bin. B is the independent odd sample.
+Response combined, test combined  iter 1   -2.25696   -1.33927
+Response combined, test flat  iter 1   0.6268   -5.75794
+Data, flat / combined (matched MC)  iter 1   -3.48834   7.41435
+Data, combined response, prior swapped  iter 1   1.79022   -2.91992
+Data, combined, no feed-in correction / default  iter 1   1.31949   1.43374
+Response combined, test combined  iter 2   -2.42319   -1.28923
+Response combined, test flat  iter 2   -2.37437   -5.04829
+Data, flat / combined (matched MC)  iter 2   1.11522   5.08522
+Data, combined response, prior swapped  iter 2   7.39664   -5.58761
+Data, combined, no feed-in correction / default  iter 2   1.30813   1.44728
+Response combined, test combined  iter 3   -2.46041   -1.27802
+Response combined, test flat  iter 3   -3.10114   -4.87698
+Data, flat / combined (matched MC)  iter 3   2.23686   4.38503
+Data, combined response, prior swapped  iter 3   8.20449   -6.04485
+Data, combined, no feed-in correction / default  iter 3   1.30702   1.44927
+Response combined, test combined  iter 4   -2.46876   -1.27551
+Response combined, test flat  iter 4   -3.28183   -4.83443
+Data, flat / combined (matched MC)  iter 4   2.47258   4.23219
+Data, combined response, prior swapped  iter 4   8.30793   -6.10501
+Data, combined, no feed-in correction / default  iter 4   1.30696   1.44951
+Response combined, test combined  iter 5   -2.47064   -1.27495
+Response combined, test flat  iter 5   -3.32704   -4.82378
+Data, flat / combined (matched MC)  iter 5   2.51966   4.20136
+Data, combined response, prior swapped  iter 5   8.32059   -6.1124
+Data, combined, no feed-in correction / default  iter 5   1.30697   1.44954
+Response flat, test flat  iter 1   -3.26755   -1.50748
+Response flat, test combined  iter 1   -6.05226   3.51165
+Data, combined / flat (matched MC)  iter 1   3.61442   -6.90257
+Data, flat response, prior swapped  iter 1   -10.3758   -0.189985
+Data, flat, no feed-in correction / default  iter 1   1.36524   1.44219
+Response flat, test flat  iter 2   -3.675   -1.41358
+Response flat, test combined  iter 2   -3.26771   2.69197
+Data, combined / flat (matched MC)  iter 2   -1.10292   -4.83914
+Data, flat response, prior swapped  iter 2   -16.5521   3.58665
+Data, flat, no feed-in correction / default  iter 2   1.35566   1.45425
+Response flat, test flat  iter 3   -3.79219   -1.38659
+Response flat, test combined  iter 3   -2.52244   2.47185
+Data, combined / flat (matched MC)  iter 3   -2.18792   -4.20082
+Data, flat response, prior swapped  iter 3   -17.6548   4.45641
+Data, flat, no feed-in correction / default  iter 3   1.35479   1.45642
+Response flat, test flat  iter 4   -3.82602   -1.3788
+Response flat, test combined  iter 4   -2.32789   2.41434
+Data, combined / flat (matched MC)  iter 4   -2.41292   -4.06035
+Data, flat response, prior swapped  iter 4   -17.8467   4.61532
+Data, flat, no feed-in correction / default  iter 4   1.3548   1.45672
+Response flat, test flat  iter 5   -3.83579   -1.37655
+Response flat, test combined  iter 5   -2.27744   2.39942
+Data, combined / flat (matched MC)  iter 5   -2.45774   -4.03196
+Data, flat response, prior swapped  iter 5   -17.8799   4.64307
+Data, flat, no feed-in correction / default  iter 5   1.35483   1.45675

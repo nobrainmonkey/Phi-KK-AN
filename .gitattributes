@@ -1,0 +1,2 @@
+# Typst can place the first NUL beyond Git's text detection window.
+*.pdf binary

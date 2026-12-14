@@ -1,0 +1,6 @@
+# MC efficiency, intermediate, variation chi2kk8, Scan minimum
+PID weight pid_p on the selected pairs; PID efficiency alone = 0.9830
+
+pair pT [GeV/c]       rc / mc                   PID efficiency alone
+(0.1000000, 0.2000000]   0.0116958 +- 0.0000965      0.9826
+(0.2000000, 0.3000000]   0.0341492 +- 0.0001281      0.9833

@@ -1,0 +1,9 @@
+# pT shape of the intermediate phi, variation fitmax110
+data: fixed R = 0.15981177, k = 0.900, total signal = 18.68 pairs
+MC: 122643 selected pairs
+Combined b_inc = 3.39518586, chi2/ndf = 2.677240/1, flat chi2/ndf = 3.900039/1
+best_b = 18.9193264812, b_low = 9.2511086306, b_high = 29.7951534763, chi2 = 0.000000, ndf = 0
+
+pair pT [GeV/c]     data signal          rc at the best grid b (normalized to the data)
+(0.1000000, 0.2000000]      8.79 +-  3.02        8.78
+(0.2000000, 0.3000000]      9.89 +-  3.35        9.90

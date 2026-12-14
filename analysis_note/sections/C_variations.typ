@@ -3,7 +3,7 @@
 @tab:var_coh and @tab:var_incoh list, for every variation of the analysis, the shift $Delta$ of the integrated cross section relative to the nominal result, the uncertainty of the difference $sigma_Delta$ where the Barlow test applies, and the ratio $abs(Delta) \/ sigma_Delta$ (@sec:syst_rule).
 Variations without $sigma_Delta$ are analysed with the same events, or are not a subset of the nominal sample; for them the full difference is used, except for the background shapes, which are covered by the statistical uncertainty of $R$ (@sec:syst_bkg), and the matching window of the pileup weight, which is covered by the pileup uncertainty (@sec:syst_pileup).
 For the coherent $V_r$ variation the test passes and the full difference is assigned by decision (@sec:syst_vr).
-The decision taken for each source is given in @sec:syst_sources.
+The two outer-region tables apply to the integral. @tab:var_mid lists the signed shifts in both intermediate bins and their sum. @tab:syst_pt gives the binwise contributions and @sec:syst_sources explains the assignment of each source.
 
 #figure(
   kind: table,
@@ -34,11 +34,54 @@ The decision taken for each source is given in @sec:syst_sources.
     [Pileup weight], [matching window $1.5 sigma$], [$0.0%$], [], [],
     [], [matching window $2.5 sigma$], [$+0.2%$], [], [],
     [Generated $p_T$ shape], [slope from the $phi.alt$ data], [$0.0%$], [], [],
-    [], [the same, on the sum of the $y$ bins], [$+0.6%$], [], [],
     table.hline(),
   )),
   caption: [Coherent sample: shift of the integrated cross section for every variation. Nominal (unfolded, three iterations): $1.006 plus.minus 0.162 thin "mb"$ (bins in quadrature). The background-shape and pileup-window variations are shown for completeness; nothing is assigned for them.],
 ) <tab:var_coh>
+
+#figure(
+  kind: table,
+  text(9pt, table(columns: (1.65fr, .75fr, .75fr, .75fr, .65fr, .82fr), align: (left, right, right, right, right, left),
+    stroke: none, inset: (x: 3pt, y: 3pt),
+    table.hline(),
+    table.header([Variation], [All], [Low], [High], [Ratio], [Rule]),
+    table.hline(),
+    [No $N_"prim"$ cut], [$-5.92$], [$-16.00$], [$+17.42$], [0.40], [common],
+    [No BBC veto], [$+5.16$], [$+7.84$], [$-1.05$], [0.87], [test],
+    [Either-side veto], [$-2.10$], [$-5.50$], [$+5.77$], [0.17], [test],
+    [$V_z$, 35 cm], [$-1.72$], [$-1.71$], [$-1.73$], [0.21], [test],
+    [$V_z$, 100 cm], [$-1.62$], [$-2.44$], [$+0.27$], [0.25], [test],
+    [$V_r <= 3$ cm], [$-4.47$], [$-12.08$], [$+13.17$], [0.30], [test],
+    [$N_"hits" >= 15$], [$-0.03$], [$-0.00$], [$-0.10$], [0.04], [Barlow],
+    [$N_"hits" >= 25$], [$+11.67$], [$+10.60$], [$+14.14$], [0.45], [Barlow],
+    [$chi^2_(K K) <= 8$], [$-0.42$], [$-0.96$], [$+0.81$], [0.09], [Barlow],
+    [$chi^2_(K K) <= 15$], [$+0.80$], [$+1.10$], [$+0.10$], [0.58], [Barlow],
+    [$chi^2_(pi pi) >= 10$], [$+0.00$], [$+0.00$], [$+0.00$], [--], [Barlow],
+    [$chi^2_(pi pi) >= 20$], [$+0.00$], [$+0.00$], [$+0.00$], [--], [Barlow],
+    [Narrow window], [$-7.88$], [$-13.87$], [$+6.00$], [--], [full],
+    [Wide window], [$+1.33$], [$+4.40$], [$-5.79$], [--], [full],
+    [Fit to 1.15], [$+2.22$], [$+2.38$], [$+1.87$], [--], [full],
+    [Fit to 1.10], [$+13.53$], [$+16.52$], [$+6.60$], [--], [check],
+    [Signal template], [$-1.76$], [$-1.90$], [$-1.43$], [--], [full],
+    [$sqrt(q)(1+a q)$], [$-6.76$], [$-7.30$], [$-5.48$], [--], [check],
+    [$q^a$], [$-2.00$], [$-2.16$], [$-1.62$], [--], [check],
+    [Linear background], [$+5.69$], [$+6.15$], [$+4.62$], [--], [check],
+    [Pileup $1.5 sigma$], [$-0.27$], [$-0.30$], [$-0.20$], [--], [check],
+    [Pileup $2.5 sigma$], [$+0.63$], [$+0.56$], [$+0.77$], [--], [check],
+    [20 mass bins], [$-1.02$], [$-1.10$], [$-0.83$], [--], [check],
+    [30 mass bins], [$-0.29$], [$-0.31$], [$-0.24$], [--], [check],
+    [Dipole prior], [$-0.10$], [$-0.81$], [$+1.55$], [--], [full],
+    [Flat prior], [$-0.20$], [$-3.49$], [$+7.42$], [--], [check],
+    [Slope scan], [$+8.16$], [$+8.38$], [$+7.65$], [--], [check],
+    [2 iterations], [$+4.40$], [$+8.38$], [$-4.81$], [--], [check],
+    [3 iterations], [$+5.13$], [$+9.78$], [$-5.62$], [--], [check],
+    [4 iterations], [$+5.25$], [$+9.99$], [$-5.74$], [--], [check],
+    [Bin fits], [$-5.86$], [$-10.26$], [$+4.33$], [--], [full],
+    [1-D bin by bin], [$-1.80$], [$+0.43$], [$-6.95$], [--], [full],
+    table.hline(),
+  )),
+  caption: [Intermediate region. Signed shifts in percent for the integral and the low and high $p_T$ bins. Ratio denotes the integrated Barlow ratio. Cut assignments for hits and PID use binwise tests. The common term is 4.1%. Test and check rows contribute no separate uncertainty. The fit endpoints are in GeV/$c^2$.],
+) <tab:var_mid>
 
 #figure(
   kind: table,
@@ -73,8 +116,6 @@ The decision taken for each source is given in @sec:syst_sources.
     [], [matching window $2.5 sigma$], [$+0.5%$], [], [],
     [Generated $p_T$ shape], [$phi.alt$ slope at its lower bound], [$-0.3%$], [], [],
     [], [$phi.alt$ slope at its upper bound], [$+0.3%$], [], [],
-    [], [lower bound, on the sum of the $y$ bins], [$-2.8%$], [], [],
-    [], [upper bound, on the sum of the $y$ bins], [$+2.8%$], [], [],
     table.hline(),
   )),
   caption: [Incoherent sample: shift of the integrated cross section for every variation. Nominal (bin-by-bin correction): $0.263 plus.minus 0.017 thin "mb"$ (bins in quadrature). The background-shape and pileup-window variations are shown for completeness; nothing is assigned for them.],

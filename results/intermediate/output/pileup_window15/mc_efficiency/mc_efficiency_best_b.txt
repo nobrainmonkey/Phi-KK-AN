@@ -1,0 +1,6 @@
+# MC efficiency, intermediate, variation pileup_window15, Scan minimum
+PID weight pid_p on the selected pairs; PID efficiency alone = 0.9883
+
+pair pT [GeV/c]       rc / mc                   PID efficiency alone
+(0.1000000, 0.2000000]   0.0117315 +- 0.0000971      0.9875
+(0.2000000, 0.3000000]   0.0342119 +- 0.0001287      0.9890
