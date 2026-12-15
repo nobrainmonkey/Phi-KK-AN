@@ -1,63 +1,62 @@
 = Dataset and Trigger <sec:dataset>
 
-This analysis uses the Run-19 Au+Au dataset collected at $sqrt(s_(N N)) = 200  "GeV"$.
-Run-19 is the first Au+Au dataset collected after the full installation of the inner Time Projection Chamber (iTPC) upgrade.
-The improved inner-sector acceptance allows charged tracks to be reconstructed down to transverse momenta of approximately $p_T tilde.op 60 "MeV"\/c$.
-This is particularly important for this analysis because the decay kaons are soft.
-The $phi.alt$ carries very little momentum, especially in coherent production, and in the $phi.alt$ rest frame each kaon has a momentum
-$ p^* = sqrt((m_(phi.alt) / 2)^2 - m_K^2) approx 127  "MeV"\/c, $ <eq:kaon_momentum>
-so in the laboratory frame the kaon transverse momenta are of order $100  "MeV"\/c$.
+This measurement uses the Run-19 Au+Au collision dataset at $sqrt(s_(N N)) = 200 thin "GeV"$, reconstructed in the `MuDst` data format with STAR production library `SL23e`.
+Run 19 was the first Au+Au physics run after the full installation of the inner Time Projection Chamber (iTPC) upgrade, which increased the number of inner-sector pad rows from 13 to 40.
+The denser inner-sector sampling extends charged-particle tracking down to transverse momenta of $p_T tilde.op 60 thin "MeV"\/c$ and widens the pseudorapidity coverage to $abs(eta) lt.tilde 1.5$.
 
-The dataset used in this analysis has the following configuration:
-- Production library: `SL23e`;
-- Data format: `MuDst`.
+This low-momentum capability is essential for reconstructing $phi.alt -> K^+ K^-$ in UPCs.
+A photoproduced $phi.alt$ meson carries very small transverse momentum—typically tens of $"MeV"\/c$ in coherent production—and in the $phi.alt$ rest frame each daughter kaon has momentum
+$ p^* = sqrt((m_(phi.alt) / 2)^2 - m_K^2) approx 127 thin "MeV"\/c, $ <eq:kaon_momentum>
+where $m_(phi.alt) = 1019.461 thin "MeV"\/c^2$ and $m_K = 493.677 thin "MeV"\/c^2$.
+In the laboratory frame, most daughter kaons have transverse momenta near $100 thin "MeV"\/c$, right at the lower edge of TPC tracking acceptance.
 
-No dedicated UPC trigger was available for this dataset.
-Instead, events are selected from the Zero Degree Calorimeter (ZDC) minimum-bias (zdcmb) trigger sample.
+== Trigger Selection
 
-In UPCs of heavy nuclei, virtual photon exchanges can electromagnetically excite one or both nuclei, most commonly through the Giant Dipole Resonance (GDR).
-The excited nucleus subsequently de-excites through the emission of one or more forward neutrons, which remain close to beam rapidity and are detected by the ZDCs.
-The zdcmb trigger therefore provides a baseline sample of UPC events accompanied by mutual electromagnetic dissociation.
+No dedicated UPC vector-meson trigger was operated during this Run-19 dataset.
+Instead, we analyze events recorded with the Zero Degree Calorimeter minimum-bias trigger (`zdcmb`), summarized as follows:
+- *Offline trigger ID:* `700001`;
+- *Hardware condition:* East ZDC signal, West ZDC signal, and an East--West ZDC time-to-analog converter (TAC) timing coincidence, with *no* Time-of-Flight (TOF) multiplicity requirement and *no* BBC veto at trigger level;
+- *Recorded sample size:* $138.38$ million events (prescale factor equal to 1).
 
-The trigger configuration is summarized below:
-- Offline trigger ID: `700001`;
-- Trigger requirements: ZDC-East, ZDC-West, and ZDC TAC coincidence, with no minimum Time-of-Flight (TOF) requirement;
-- Number of recorded events: $138.38$ million.
+In heavy-ion UPCs, additional soft virtual photons exchanged during the encounter can excite both nuclei—most often through the Giant Dipole Resonance (GDR)—causing each excited nucleus to emit one or more neutrons along the beam direction.
+Because these forward neutrons travel near beam rapidity into the East and West ZDCs ($theta < 2 thin "mrad"$), the `zdcmb` coincidence trigger naturally records exclusive photoproduction events accompanied by mutual Coulomb dissociation ($X n X n$), alongside peripheral and central hadronic Au+Au collisions that are later removed offline.
+Crucially, because `zdcmb` places no condition on the TOF detector, it records coherent $phi.alt -> K^+ K^-$ decays whose soft daughter kaons curl up before reaching the TOF radius.
 
-The absence of a TOF requirement is essential for this analysis: as discussed above, the decay kaons are largely too soft to reach the TOF, so a trigger requiring TOF hits would remove most of the coherent signal.
+@fig:run19_zdcmb_rate shows the ZDC and BBC coincidence rates during data taking.
+The ZDC coincidence rate $R_"ZDC"$ spans $1.35$ to $6.6 thin "kHz"$, with 99.6% of events recorded between $1.5$ and $5.0 thin "kHz"$.
+This corresponds to clean, low-luminosity beam conditions: the mean interval between ZDC coincidences (which include both hadronic collisions and mutual electromagnetic dissociation) is $200$--$700 thin upright(mu)"s"$, several times longer than the $approx 40 thin upright(mu)"s"$ TPC drift window, so overlapping hadronic collisions in the same TPC readout frame are rare.
+Out-of-time *electromagnetic* pileup is nevertheless substantial: exclusive UPC pairs produced without mutual neutron emission occur at a much higher cross section than `zdcmb` triggers and require no neutron coincidence to leave tracks in the TPC during its $40 thin upright(mu)"s"$ drift window, contributing 12--18% of selected two-track vertices (@sec:pileup).
 
-The analyzed dataset was recorded with ZDC coincidence rates between $1.35$ and $6.6 "kHz"$, with 99.6% of the events between $1.5$ and $5.0 "kHz"$, as shown in @fig:run19_zdcmb_rate. This corresponds to a clean, low-luminosity running condition. At this rate, the mean time between ZDC coincidences, which include mutual electromagnetic dissociation besides hadronic collisions, is $200$–$700 thin upright(mu)"s"$, much longer than the TPC drift time of $~40 thin upright(mu)"s"$, so a second hadronic collision in the same event is rare.
-This does not make pileup negligible for this analysis: photoproduced pairs from other bunch crossings need no neutron coincidence, are far more frequent than the ZDC coincidence rate suggests, and make up 12 to 18% of the selected two-track vertices (@sec:pileup).
+#figure(image("../../plots/events/all_bbc_zdc_coin.pdf", width: 75%), caption: [ZDC and BBC coincidence rates for the Run-19 Au+Au `zdcmb` trigger sample.])<fig:run19_zdcmb_rate>
 
-#figure(image("../../plots/events/all_bbc_zdc_coin.pdf", width: 75%), caption: [ZDC and BBC coincidence rates for the Run-19 Au+Au zdcmb trigger.])<fig:run19_zdcmb_rate>
+No offline threshold is applied to the ZDC analog-to-digital converter (ADC) pulse heights, and we treat the `zdcmb` hardware trigger as 100% efficient for events with at least one neutron hitting each ZDC; no systematic uncertainty is assigned to this trigger definition (@sec:syst_fixed).
+Unattenuated ZDC signals that exceed the 12-bit ADC dynamic range are recorded in the overflow bin, producing the sharp spike at the upper edge of @fig:run19_zdcua.
 
-In the Run-19 trigger configuration, there is no cut on the ZDC ADC values, so no ZDC selection efficiency is applied in this analysis.
-The trigger is taken as fully efficient for events with at least one neutron in each ZDC; this is an assumption of the analysis and no uncertainty is assigned to it.
-The unattenuated ZDC ADC values that saturate the 12-bit ADC range are placed in the overflow bin, which appears as a spike at the right edge of the ZDC ADC distribution in @fig:run19_zdcua.
-#figure(image("../../plots/events/all_zdc_ua.pdf", width: 75%), caption: [ZDC unattenuated ADC values for the Run-19 Au+Au zdcmb trigger.])<fig:run19_zdcua>
-
-
+#figure(image("../../plots/events/all_zdc_ua.pdf", width: 75%), caption: [East and West ZDC unattenuated ADC distributions for the Run-19 Au+Au `zdcmb` trigger.])<fig:run19_zdcua>
 
 == Luminosity
 
-The integrated luminosity for the zdcmb trigger is obtained from the #link("https://www.star.bnl.gov/protected/common/common2019/trigger2019/lumiAu200GeV/")[STAR luminosity database for Run-19], where it is determined from the ZDC coincidence rate and the ZDC coincidence cross section. The corresponding net cross section, extracted as the slope of the live ZDC coincidences in each run, $chevron.l R_"ZDC" chevron.r times t_"run" times "livetime"$, versus the database luminosity, is $12.2 "b"$ (@fig:run19_lumi_vs_zdc_rate); here $t_"run"$ is the run duration. The number of recorded events versus the integrated luminosity for each run is shown in @fig:run19_lumi_vs_events and exhibits a strong linear correlation, indicating that the luminosity determination is consistent for all analyzed runs. The integrated luminosity for the zdcmb trigger before bad-run removal is $L_"int" = 13.2666 thin upright(mu)"b"^(-1)$, with a prescale factor of 1.
-The uncertainty of the luminosity is common to all results and is listed with the quantities that are not part of the systematic total (@sec:syst_fixed).
+Run-by-run integrated luminosities for the `zdcmb` trigger are taken from the #link("https://www.star.bnl.gov/protected/common/common2019/trigger2019/lumiAu200GeV/")[STAR Run-19 luminosity database], which derives luminosity from the ZDC scaler coincidence rate and the calibrated ZDC coincidence cross section.
+Plotting the live ZDC coincidences per run, $chevron.l R_"ZDC" chevron.r times t_"run" times "livetime"$ (where $t_"run"$ is the run duration), against the database luminosity yields a constant effective ZDC cross section of $12.2 thin "b"$ across runs and collision rates (@fig:run19_lumi_vs_zdc_rate).
+Similarly, the number of recorded `zdcmb` events scales linearly with the database luminosity from run to run (@fig:run19_lumi_vs_events), confirming consistent DAQ livetime and luminosity accounting throughout the dataset.
+
+Before bad-run rejection, the total integrated luminosity for trigger `700001` (with unit prescale) is $L_"int" = 13.2666 thin upright(mu)"b"^(-1)$.
+The overall luminosity normalization uncertainty is common to all reported cross sections and is noted separately from the internal systematic budget (@sec:syst_fixed).
 
 #figure(
   image("../../plots/events/zdc_rate_vs_lumi.pdf", width: 100%),
-  caption: [Live ZDC coincidences per run versus integrated luminosity (left), and their ratio, the implied ZDC cross section, versus the mean ZDC coincidence rate (right).],
+  caption: [Live ZDC coincidences per run versus database integrated luminosity (left), and their ratio—the implied ZDC coincidence cross section—versus the mean ZDC coincidence rate (right).],
 )<fig:run19_lumi_vs_zdc_rate>
 
 #figure(
   image("../../plots/events/lumi_vs_events.pdf", width: 100%),
-  caption: [Recorded events per run versus integrated luminosity (left), and events per unit luminosity for each run (right).],
+  caption: [Recorded `zdcmb` events per run versus integrated luminosity (left), and recorded events per unit luminosity across runs (right).],
 )<fig:run19_lumi_vs_events>
 
-== Bad Runs
+== Bad-Run Rejection
 
-Prior to applying event-level selections, runs with known detector-quality issues are removed from the analysis.
-#link("https://drupal.star.bnl.gov/STAR/pwg/common/bes-ii-run-qa/Run19-AuAu-200-GeV-COL")[The standard STAR BES-II Run QA bad-run list for Run-19 Au+Au collisions at $sqrt(s_(N N)) = 200  "GeV"$] is used to exclude periods with degraded TPC performance.
-@tab:bad_run_lumi lists the run-by-run integrated luminosities for the bad runs.
+Runs with degraded detector or TPC tracking performance are excluded using #link("https://drupal.star.bnl.gov/STAR/pwg/common/bes-ii-run-qa/Run19-AuAu-200-GeV-COL")[the standard STAR BES-II Run QA bad-run list for Run-19 $200 thin "GeV"$ Au+Au collisions].
+Five runs in our trigger sample appear on this bad-run list; their individual integrated luminosities are listed in @tab:bad_run_lumi.
 
 #figure(
   table(
@@ -76,8 +75,8 @@ Prior to applying event-level selections, runs with known detector-quality issue
     [Total], [0.590695],
     table.hline(),
   ),
-  caption: [Integrated luminosity associated with the BES-II QA bad runs removed from the Run-19 Au+Au dataset.],
+  caption: [Integrated luminosity of the five BES-II QA bad runs removed from the Run-19 Au+Au dataset.],
 ) <tab:bad_run_lumi>
 
-The nominal integrated trigger luminosity after bad-run removal for this analysis is
-$ L_"nominal" = 12.6759 thin upright(mu)"b"^(-1) $ <eq:lumi_nominal>
+Subtracting these five runs leaves 35 good physics runs with a nominal integrated luminosity of
+$ L_"nominal" = 12.6759 thin upright(mu)"b"^(-1). $ <eq:lumi_nominal>

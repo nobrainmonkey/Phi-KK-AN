@@ -2,25 +2,25 @@
 
 = Cross Sections <sec:xsec>
 
-== Definition
+== Definition and Normalization Factors
 
-The cross section in a bin of pair rapidity or pair transverse momentum is
+In each kinematic bin of pair transverse momentum $p_T$ or pair rapidity $y$, the integrated bin cross section is
 $ sigma_"bin" = N_"corr" / (epsilon_"PID" thin epsilon_(V_z) thin epsilon_"BBC" thin f_(N_"prim") thin L thin cal(B)), $ <eq:xsec>
-and the differential cross sections follow from the bin widths,
+from which the differential cross sections follow by dividing by the bin width:
 $ (dif sigma) / (dif y) = sigma_"bin" / (Delta y), wide (dif sigma) / (dif p_T) = sigma_"bin" / (Delta p_T), wide (dif sigma) / (dif p_T^2) = sigma_"bin" / (p_(T,"high")^2 - p_(T,"low")^2). $
-The $p_T$ spectra are for $abs(y) < 0.5$ and $dif sigma \/ dif y$ is integrated over the $p_T$ range of the sample.
-$N_"corr"$ is the number of $phi.alt -> K^+ K^-$ produced in the bin with the vertex inside the $V_z$ window: the yield $S$ of @sec:yields corrected for acceptance, efficiency, and migration between bins with the embedding (@sec:mc_correction).
-The $phi.alt$ is counted over its line shape from $2 m_K$ to $m_0 + 5 Gamma$, the range of the generated Breit–Wigner (@sec:mc_generation); the tail above is not corrected for, because its size depends on the form of the line shape far from the peak (3.2% for the fixed-width form of the generation).
-The factors are listed in @tab:xsec_factors.
-For the intermediate and incoherent samples the kaon-identification efficiency is applied pair by pair inside the embedding efficiency (@sec:pid_incoh), so it does not appear as a separate factor.
+All pair-$p_T$ and $p_T^2$ spectra cover mid-rapidity $abs(y) < 0.5$, while $dif sigma \/ dif y$ is integrated over each sample's fiducial $p_T$ interval ($p_T <= 0.10 thin "GeV"\/c$ for coherent and $0.30 < p_T < 0.90 thin "GeV"\/c$ for incoherent).
+
+Here $N_"corr"$ is the number of in-time $phi.alt -> K^+ K^-$ decays produced inside the bin within $abs(V_z + 5 thin "cm") <= 45 thin "cm"$, obtained by correcting the pileup-weighted sideband-subtracted signal yield $S$ (@sec:yields) for geometric acceptance, tracking and vertexing efficiency, and bin-to-bin migration via MC embedding (@sec:mc_correction).
+All global denominator factors in @eq:xsec are compiled in @tab:xsec_factors.
+In the intermediate and incoherent regions, momentum-dependent kaon PID survival probabilities ($w_"PID"$, @sec:pid_incoh) weight every reconstructed MC pair inside $N_"corr"$, so the external factor $epsilon_"PID"$ in @eq:xsec is set to $1$ there.
 
 #figure(
   kind: table,
   text(9.5pt, table(columns: (1.45fr, 1fr, 1.12fr, 1fr, 1.25fr), align: (left, center, center, center, left), stroke: none,
     table.hline(),
-    table.header([Factor], [Coherent], [Intermediate], [Incoherent], [Source]),
+    table.header([Factor], [Coherent], [Intermediate], [Incoherent], [Reference]),
     table.hline(),
-    [$epsilon_"PID"$], [1.000], [in $N_"corr"$], [in $N_"corr"$], [@sec:pid_eff],
+    [$epsilon_"PID"$], [1.000], [1 (via $w_"PID"$ in $N_"corr"$)], [1 (via $w_"PID"$ in $N_"corr"$)], [@sec:pid_eff],
     [$epsilon_(V_z)$], [0.960], [0.959], [0.959], [@sec:vz_nominal],
     [$epsilon_"BBC"$], [0.826], [0.975], [0.955], [@sec:bbc_coh, @sec:bbc_intermediate, @sec:bbc_incoh],
     [$f_(N_"prim")$], [0.984], [0.989], [0.995], [@sec:nprim],
@@ -28,43 +28,39 @@ For the intermediate and incoherent samples the kaon-identification efficiency i
     [$cal(B)(phi.alt -> K^+ K^-)$], [0.491], [0.491], [0.491], [PDG],
     table.hline(),
   )),
-  caption: [Factors of @eq:xsec. The coherent selection vetoes a signal on either BBC side. The other two selections veto a coincidence.],
+  caption: [Global normalization and data-driven efficiency factors entering @eq:xsec (coherent uses the either-side BBC veto; intermediate and incoherent use the both-sides BBC veto).],
 ) <tab:xsec_factors>
 
-The sample is the zdcmb trigger, which requires neutrons in both ZDCs.
-The results are therefore cross sections with mutual neutron emission; no correction to other breakup modes is made.
-The incoherent cross section includes $phi.alt$ production with nucleon dissociation (@sec:event_selection).
+Three physical scope conditions define the reported cross sections:
+- *Mutual neutron breakup ($X n X n$):* Because events are triggered by `zdcmb`, all cross sections require mutual forward neutron emission in both ZDCs without extrapolating to $0 n$ or $X n 0 n$ topologies.
+- *Exclusivity and nucleon dissociation:* Central exclusivity ($N_"prim" = 2$) excludes events with extra in-time charged tracks inside the TPC, while the both-sides BBC veto used for $p_T > 0.10 thin "GeV"\/c$ retains incoherent photoproduction accompanied by one-sided target nucleon dissociation (@sec:event_selection).
+- *Resonance mass interval:* Efficiencies are normalized to the generated relativistic Breit-Wigner line shape over $2 m_K <= m <= m_(phi.alt) + 5 Gamma_(phi.alt)$ without extrapolating to the model-dependent $approx 3.2%$ far off-shell tail above $m_(phi.alt) + 5 Gamma_(phi.alt)$ (@sec:mc_generation).
 
-*Which correction is used.*
-The correction follows the resolution and the binning of each sample (@sec:mc_correction).
-- _Coherent:_ the pair-$p_T$ resolution is comparable to the width of the bins, so that only 46 to 72% of the selected pairs are reconstructed in the bin in which they were generated. The yields are unfolded with the response matrix (three iterations), and the unfolded spectra are the result.
-- _Intermediate:_ we unfold the two pair-$p_T$ bins with one iteration, using the response and starting spectrum of @sec:mc_intermediate_correction. The corrected yields are $592.9 plus.minus 242.3$ and $256.0 plus.minus 81.0$ pairs. We divide by $Delta(p_T^2)=0.03$ and $0.05 thin ("GeV"\/c)^2$ for the squared-momentum projection.
-- _Incoherent:_ the bins are wide compared with the resolution (87 to 99% on the diagonal). Residual migration is small, and we divide the yields by the bin-by-bin efficiency.
-We use the sideband yields of @sec:yield_sideband. Fits in individual mass bins and the alternative one-dimensional correction test the extraction and correction methods. In the coherent and incoherent regions we also correct each $(y,p_T)$ cell before projection (@sec:syst_method).
+=== Summary of Migration and Covariance Treatment by Region
 
-Migration correlates the unfolded coherent bins. We quote the diagonal statistical errors and neglect the migration covariances in the sum and in @sec:joint_fit. The integrated sideband yield includes the common contribution from $R$ (@sec:syst_stat). For the intermediate integral the full two-bin statistical covariance gives a correlation coefficient of $+0.226$ and a statistical uncertainty of $0.0473 thin "mb"$.
+- *Coherent ($p_T <= 0.10 thin "GeV"\/c$):* Because detector $p_T$ resolution ($approx 12 thin "MeV"\/c$) is comparable to the $15$--$35 thin "MeV"\/c$ bin widths ($46$--$72%$ diagonal retention), sideband yields are unfolded with 3 D'Agostini iterations (@sec:mc_compare). Differential tables quote diagonal statistical errors; when summing $p_T$ bins to obtain $sigma_"coh"$, positive and negative migration covariances cancel within $2%$ and are neglected, whereas the 100%-correlated background-ratio uncertainty $sigma_R$ is added linearly across bins (@sec:syst_stat).
+- *Intermediate ($0.10 < p_T <= 0.30 thin "GeV"\/c$):* The two inclusive $p_T$ bins are unfolded with 1 D'Agostini iteration using the frozen 11-point reference response and prior (@sec:mc_intermediate_correction), giving $N_"corr" = 592.9 plus.minus 242.3$ and $256.0 plus.minus 81.0$ pairs before dividing by $Delta p_T = 0.10 thin "GeV"\/c$ or $Delta(p_T^2) = 0.03$ and $0.05 thin ("GeV"\/c)^2$. Propagating the full $2 times 2$ data covariance (including shared $sigma_R$) yields a $+0.226$ inter-bin statistical correlation that is included in $sigma_"int"$.
+- *Incoherent ($0.30 < p_T < 0.90 thin "GeV"\/c$):* With wide bins ($87$--$99%$ diagonal retention), sideband yields are divided directly by 1-D bin-by-bin efficiencies $epsilon_"bin"$, adding the shared $sigma_R$ error linearly in $sigma_"incoh"$.
 
-== Results
+== Integrated and Differential Cross Sections
 
-The integrated cross sections for $abs(y) < 0.5$ are
-$ sigma_"coh" (p_T <= 0.1 thin "GeV"\/c) &= 1.006 plus.minus 0.168 "(stat)" thin ""^(+0.078)_(-0.077) "(syst)" thin "mb", \
-  sigma_"mid" (0.1 < p_T <= 0.3 thin "GeV"\/c) &= 0.1476 plus.minus 0.0473 "(stat)" plus.minus 0.0175 "(syst)" thin "mb", \
-  sigma_"incoh" (0.3 < p_T < 0.9 thin "GeV"\/c) &= 0.263 plus.minus 0.018 "(stat)" plus.minus 0.020 "(syst)" thin "mb". $ <eq:xsec_result>
-The systematic uncertainties are those of @sec:systematics; the global uncertainties of the tracking efficiency and of the luminosity are not included.
-The $p_T$ and $y$ spectra use the same binwise prescription (@tab:syst_pt). Corresponding $p_T$ and $p_T^2$ bins have identical relative uncertainties.
-The statistical errors include the uncertainty of the sideband ratio $R$ measured separately in each sample (@sec:yield_sideband).
+Summing the differential $p_T$ bins across each region yields the mid-rapidity ($abs(y) < 0.5$) integrated cross sections:
+$ sigma_"coh" (p_T <= 0.10 thin "GeV"\/c) &= 1.006 plus.minus 0.168 "(stat)" thin ""^(+0.078)_(-0.077) "(syst)" thin "mb", \
+  sigma_"int" (0.10 < p_T <= 0.30 thin "GeV"\/c) &= 0.1476 plus.minus 0.0473 "(stat)" plus.minus 0.0175 "(syst)" thin "mb", \
+  sigma_"incoh" (0.30 < p_T < 0.90 thin "GeV"\/c) &= 0.263 plus.minus 0.018 "(stat)" plus.minus 0.020 "(syst)" thin "mb". $ <eq:xsec_result>
+(Integrating over the rapidity spectra $dif sigma \/ dif y$ instead of $dif sigma \/ dif p_T$ gives consistent totals of $1.016 thin "mb"$ in coherent and $0.264 thin "mb"$ in incoherent, differing slightly only because 1-D corrections treat the two projections differently.)
+Quoted systematic uncertainties include all internal analysis and branching-ratio sources from @sec:systematics; global STAR tracking-efficiency and luminosity scale uncertainties are excluded (@sec:syst_fixed).
 
-@fig:xsec_dpt and @fig:xsec_dy show $dif sigma \/ dif p_T$ and $dif sigma \/ dif y$, and @fig:xsec_dpt2_lin and @fig:xsec_dpt2_log show $dif sigma \/ dif p_T^2$ on linear and logarithmic scales with the combined fit of @sec:joint_fit.
-The values are listed in @tab:xsec_coh, @tab:xsec_mid and @tab:xsec_incoh. The intermediate points measure the sum of the two production mechanisms. No separate rapidity spectrum is extracted in that interval.
-The integrated cross section is the sum of the $p_T$ bins; for the coherent and incoherent samples the sum of the $y$ bins gives $1.016 thin "mb"$ and $0.264 thin "mb"$, the difference being the different treatment of the same pairs in the two projections.
+@fig:xsec_dpt and @fig:xsec_dy display the differential spectra $dif sigma \/ dif p_T$ and $dif sigma \/ dif y$, while @fig:xsec_dpt2_lin and @fig:xsec_dpt2_log present $dif sigma \/ dif p_T^2$ on linear and logarithmic scales overlaid with the 13-point combined fit (@sec:joint_fit).
+Numerical values for all bins are tabulated in @tab:xsec_coh, @tab:xsec_mid, and @tab:xsec_incoh (corresponding $p_T$ and $p_T^2$ bins share identical relative statistical and systematic uncertainties).
 
-#figure(image("../../results/combined/output/final_dpt.pdf", width: 100%), caption: [$dif sigma \/ dif p_T$ in the coherent, intermediate and incoherent regions, from left to right. Bars are statistical and boxes systematic uncertainties.]) <fig:xsec_dpt>
+#figure(image("../../results/combined/output/final_dpt.pdf", width: 100%), caption: [Differential cross sections $dif sigma \/ dif p_T$ at $abs(y) < 0.5$ in the coherent, intermediate (inclusive coherent + incoherent), and incoherent regions (left to right). Vertical bars denote statistical uncertainties and boxes denote systematic uncertainties.]) <fig:xsec_dpt>
 
-#figure(image("../../results/combined/output/final_dy.pdf", width: 100%), caption: [$dif sigma \/ dif y$ of coherent (left) and incoherent (right) $phi.alt$ photoproduction. Bars are statistical and boxes systematic uncertainties.]) <fig:xsec_dy>
+#figure(image("../../results/combined/output/final_dy.pdf", width: 100%), caption: [Differential cross sections $dif sigma \/ dif y$ for coherent ($p_T <= 0.10 thin "GeV"\/c$, left) and incoherent ($0.30 < p_T < 0.90 thin "GeV"\/c$, right) $phi.alt$ photoproduction.]) <fig:xsec_dy>
 
-#figure(image("../../results/combined/output/final_dpt2_linear.pdf", width: 100%), caption: [$dif sigma \/ dif p_T^2$ on linear scales with the combined fit of @sec:joint_fit and its 68% band.]) <fig:xsec_dpt2_lin>
+#figure(image("../../results/combined/output/final_dpt2_linear.pdf", width: 100%), caption: [Differential cross sections $dif sigma \/ dif p_T^2$ on linear vertical scales across the three $p_T$ regions overlaid with the 13-point combined fit (@sec:joint_fit) and its 68% statistical band.]) <fig:xsec_dpt2_lin>
 
-#figure(image("../../results/combined/output/final_dpt2_log.pdf", width: 75%), caption: [$dif sigma \/ dif p_T^2$ of all three regions on logarithmic scales, with the combined fit, its coherent and incoherent parts, and their 68% bands.]) <fig:xsec_dpt2_log>
+#figure(image("../../results/combined/output/final_dpt2_log.pdf", width: 75%), caption: [Differential cross section $dif sigma \/ dif p_T^2$ across all 13 bins on a logarithmic scale, showing the combined fit, decomposed coherent and incoherent contributions, and 68% statistical bands.]) <fig:xsec_dpt2_log>
 
 #figure(
   kind: table,
@@ -79,7 +75,7 @@ The integrated cross section is the sum of the $p_T$ bins; for the coherent and 
     ..y-rows(coh-y),
     table.hline(),
   )),
-  caption: [Coherent differential cross sections (unfolded, three iterations) for $abs(y) < 0.5$ ($p_T$ spectra) and $p_T <= 0.1 thin "GeV"\/c$ ($dif sigma \/ dif y$). The first uncertainty is statistical and the second systematic.],
+  caption: [Coherent differential cross sections (3-iteration unfolding) for $abs(y) < 0.5$ ($p_T$ and $p_T^2$ spectra) and $p_T <= 0.10 thin "GeV"\/c$ ($dif sigma \/ dif y$). Uncertainties are statistical and systematic, respectively.],
 ) <tab:xsec_coh>
 
 #figure(
@@ -91,7 +87,7 @@ The integrated cross section is the sum of the $p_T$ bins; for the coherent and 
     ..pt-rows(mid-pt, 4, 4),
     table.hline(),
   )),
-  caption: [Inclusive intermediate cross sections for $abs(y)<0.5$. The upper edge of each $p_T$ bin is included. The uncertainties are statistical and systematic, respectively.],
+  caption: [Inclusive intermediate differential cross sections (1-iteration unfolding, coherent + incoherent sum) for $abs(y) < 0.5$ in $(0.10, 0.20]$ and $(0.20, 0.30] thin "GeV"\/c$. Uncertainties are statistical and systematic, respectively.],
 ) <tab:xsec_mid>
 
 #figure(
@@ -107,5 +103,5 @@ The integrated cross section is the sum of the $p_T$ bins; for the coherent and 
     ..y-rows(inc-y),
     table.hline(),
   )),
-  caption: [Incoherent differential cross sections (bin-by-bin correction) for $abs(y) < 0.5$ ($p_T$ spectra) and $0.3 < p_T < 0.9 thin "GeV"\/c$ ($dif sigma \/ dif y$). The first uncertainty is statistical and the second systematic.],
+  caption: [Incoherent differential cross sections (1-D bin-by-bin correction) for $abs(y) < 0.5$ ($p_T$ and $p_T^2$ spectra) and $0.30 < p_T < 0.90 thin "GeV"\/c$ ($dif sigma \/ dif y$). Uncertainties are statistical and systematic, respectively.],
 ) <tab:xsec_incoh>

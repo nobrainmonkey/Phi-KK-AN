@@ -1,55 +1,63 @@
 = Signal Extraction <sec:yields>
 
-The yield is the number of in-time $phi.alt -> K^+ K^-$ pairs in the mass window $1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$ after subtraction of the non-resonant background.
-Every pair enters with its pileup weight $w$ (@eq:pileup_weight); sums of weights are written $W$.
-The analysis bins are
-- coherent: four bins of $p_T$ with edges $0, 30, 50, 65, 100 thin "MeV"\/c$ and three bins of $y$ with edges $-0.5, -0.25, 0.25, 0.5$;
-- intermediate: two bins of $p_T$ with edges $100, 200, 300 thin "MeV"\/c$ and a single interval $abs(y)<0.5$;
-- incoherent: seven bins of $p_T$ with edges $0.3, 0.425, 0.525, 0.6, 0.675, 0.75, 0.825, 0.9 thin "GeV"\/c$ and five bins of $y$ of width 0.2.
+In each kinematic bin, the raw signal yield $S$ is defined as the number of in-time $phi.alt -> K^+ K^-$ decays inside the signal mass window $1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$ after subtracting the non-resonant continuum background.
+Every candidate pair enters with its per-pair pileup weight $w$ (@eq:pileup_weight), and we write $W$ for sums of pileup weights ($W_"win" = sum_(i in "win") w_i$ inside the signal window and $W_"out" = sum_(i in "out") w_i$ outside the window within the fit range $2 m_K < M_(K K) < 1.20 thin "GeV"\/c^2$).
 
-Within the selections of @eq:pt_regions, the coherent and incoherent histograms use $[p_(T,"low"),p_(T,"high"))$. The intermediate bins include the upper edge as specified in @sec:intermediate_selection. The coherent selection includes $p_T=0.10 thin "GeV"\/c$ while its last histogram bin excludes that exact value. No pair in the data or embedding lies exactly at $0.10$, $0.20$ or $0.30 thin "GeV"\/c$.
+== Kinematic Binning
 
-Two methods are used.
-The nominal yields come from a sideband subtraction with one background ratio for the whole sample (@sec:yield_sideband).
-The alternative is a mass fit in each bin (@sec:yield_binfit); the difference enters the systematic uncertainty as the yield method.
-No like-sign subtraction is made: the like-sign pairs are spread over the mass range without a peak, part of the continuum that the sideband subtraction removes, and the mass window contains no like-sign pair in the coherent or intermediate sample and nine (2% of the unlike-sign pairs) in the incoherent sample (@fig:yield_ls_coh, @fig:yield_ls_incoh).
+Differential yields are extracted across 13 contiguous $p_T$ bins at $abs(y) < 0.5$, plus rapidity bins in the coherent and incoherent regions:
+- *Coherent ($p_T <= 0.10 thin "GeV"\/c$):* four $p_T$ bins with edges $0, 0.030, 0.050, 0.065, 0.100 thin "GeV"\/c$ (equivalently $0, 30, 50, 65, 100 thin "MeV"\/c$), and three $y$ bins with edges $-0.50, -0.25, 0.25, 0.50$.
+- *Intermediate ($0.10 < p_T <= 0.30 thin "GeV"\/c$):* two $p_T$ bins, $(0.10, 0.20]$ and $(0.20, 0.30] thin "GeV"\/c$, integrated over $abs(y) < 0.5$ (no separate $y$ binning due to sample size).
+- *Incoherent ($0.30 < p_T < 0.90 thin "GeV"\/c$):* seven $p_T$ bins with edges $0.300, 0.425, 0.525, 0.600, 0.675, 0.750, 0.825, 0.900 thin "GeV"\/c$, and five $y$ bins of width $0.20$ spanning $[-0.50, 0.50)$.
+(Standard ROOT histograms in the coherent and incoherent chains use half-open intervals $[p_(T,"low"), p_(T,"high"))$, while the intermediate chain uses $(p_(T,"low"), p_(T,"high")]$; in practice, zero candidates in data or embedding lie on the exact floating-point boundary values $0.10$, $0.20$, or $0.30 thin "GeV"\/c$.)
+
+== Extraction Strategy: Global Sideband Ratio vs. Per-Bin Fits
+
+We extract yields using two complementary methods on the exact same weighted ULS events:
++ *Nominal method — 2-D cell sideband subtraction with a global ratio $R$ (@sec:yield_sideband):* We fit the integrated $M_(K K)$ spectrum of each region once (@sec:yield_fit) to determine the ratio $R = B_"win" \/ B_"out"$ of background inside the signal window to background in the outer mass sideband, then compute $S = W_"win" - R thin W_"out"$ in every $(y, p_T)$ cell and sum over the orthogonal axis.
++ *Systematic cross-check — 1-D invariant-mass fits per bin (@sec:yield_binfit):* We fit the mass spectrum in each 1-D $p_T$ or $y$ bin directly with signal peak parameters and background shape fixed to the region-integrated fit, leaving only signal and background normalizations free. The difference between the two methods defines the yield-method systematic uncertainty (@sec:syst_method).
+
+Why choose global sideband subtraction as nominal rather than per-bin mass fits?
+With only $7$--$18$ signal pairs per coherent or intermediate bin, an unconstrained fit in a single bin cannot determine the background shape; even with the shape fixed to the integrated spectrum, a bin fit simply estimates the background normalization from the handful of sideband pairs in that bin.
+Global sideband subtraction makes that identical uniform-shape assumption transparently while avoiding likelihood minimization pathologies in nearly empty histograms, guaranteeing that differential yields sum *identically* to the integrated yield, and working cleanly inside two-dimensional $(y, p_T)$ cells where fits cannot converge.
+
+Like-sign pairs are *not* subtracted prior to fitting: the LS distributions are smooth and featureless across mass, with 0, 0, and 9 raw LS pairs inside the coherent, intermediate, and incoherent signal windows (@fig:yield_ls_coh, @fig:yield_ls_incoh), and all smooth continuum backgrounds in the ULS spectrum are removed directly by $R thin W_"out"$.
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/yields/yield_mass_ls_coherent.pdf", width: 100%), caption: [Unlike-sign and like-sign mass spectra of the coherent candidates (pileup weighted).]) <fig:yield_ls_coh>],
-  [#figure(image("../../plots/yields/yield_mass_ls_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_ls_coh for the incoherent candidates.]) <fig:yield_ls_incoh>],
+  [#figure(image("../../plots/yields/yield_mass_ls_coherent.pdf", width: 100%), caption: [Pileup-weighted ULS and LS invariant-mass spectra of coherent candidates.]) <fig:yield_ls_coh>],
+  [#figure(image("../../plots/yields/yield_mass_ls_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_ls_coh for incoherent candidates.]) <fig:yield_ls_incoh>],
 )
 
-*Why the sideband subtraction is nominal.*
-With 7.5 to 17.5 signal pairs per coherent bin such a fit determines nothing about the background: its shape has to be fixed from the fit of all pairs, and what remains free is one normalization, constrained by the handful of pairs outside the window in that bin.
-The sideband subtraction makes the same assumption explicitly, that the background has one shape in the whole sample, and has three practical advantages: it needs no minimization in sparsely populated histograms, its yields add up exactly to the total, and it works in the $(y, p_T)$ cells, where a fit is impossible.
-The fits in bins are kept as the alternative method.
+== Integrated Invariant-Mass Fits <sec:yield_fit>
 
-== Mass Fit of All Pairs <sec:yield_fit>
+For each $p_T$ region, we fit the pileup-weighted ULS invariant-mass spectrum across $2 m_K < M_(K K) < 1.20 thin "GeV"\/c^2$ (using 40 equal bins for the coherent and intermediate samples and 140 bins for the incoherent sample) with a signal-plus-background model:
+$ f(M_(K K)) = N_"sig" thin V(M_(K K) - M_(phi.alt); sigma, Gamma_(phi.alt)) + B(q), wide q = M_(K K) - 2 m_K. $ <eq:mass_model>
+Here $V$ is a unit-area Voigtian profile—the convolution of a relativistic Breit-Wigner of fixed natural width $Gamma_(phi.alt) = 4.249 thin "MeV"\/c^2$ with a Gaussian detector resolution of width $sigma$—and the free signal parameters are the total signal integral $N_"sig"$, peak position $M_(phi.alt)$, and resolution $sigma$.
+Because entries carry non-unit pileup weights $w$, we perform a weighted binned maximum-likelihood fit with $f(M_(K K))$ integrated across each mass bin.
+Goodness of fit is reported via the Baker--Cousins likelihood-ratio statistic, $chi^2 = 2 sum_k [f_k - n_k + n_k ln(n_k \/ f_k)]$ summed over all bins (including empty bins, where $n_k ln(n_k\/f_k) -> 0$), with degrees of freedom equal to the number of mass bins minus free parameters.
 
-The weighted mass spectrum of all selected pairs is fitted from the $K K$ threshold, $2 m_K$, to $1.2 thin "GeV"\/c^2$, in 40 mass bins for the coherent and intermediate samples and 140 for the incoherent sample, with
-$ f(M) = N_"sig" thin V(M - M_phi.alt; sigma, Gamma) + B(q), wide q = M - 2 m_K. $ <eq:mass_model>
-$V$ is a Voigtian of unit area, a Breit-Wigner of width $Gamma$ convolved with a Gaussian of width $sigma$; $Gamma$ is fixed to $4.249 thin "MeV"\/c^2$, and $N_"sig"$, $M_phi.alt$, and $sigma$ are free.
-The fit is a binned likelihood fit adapted to weighted entries, with the model integrated over each bin.
-The quoted $chi^2$ is the likelihood ratio of Baker and Cousins, $2 sum [f - n + n ln(n \/ f)]$ over all bins of the fit range including the empty ones, with $n$ the weighted content and $f$ the model in a bin; the number of degrees of freedom is the number of bins minus the number of free parameters.
-Four background shapes are considered,
+To test sensitivity to the continuum shape as a function of mass above threshold $q = M_(K K) - 2 m_K$, we evaluate four parameterizations:
 $ B(q) = B_0 thin q^a e^(-b q) wide "(nominal)", wide B_0 thin q^a, wide B_0 (1 + a q), wide B_0 sqrt(q) thin (1 + a q). $ <eq:bkg_shapes>
-The first is nominal in all three samples.
-The last, which fixes the rise at threshold to the two-kaon phase space, is tested in the intermediate and incoherent samples: coherent kaons near threshold are too soft to be reconstructed, so the measured background rises more slowly than $sqrt(q)$, and the $sqrt(q)$ fit of the coherent spectrum is worse than the nominal one (@tab:yield_fits, @sec:syst_bkg).
+The empirical threshold-times-exponential form $B_0 thin q^a e^(-b q)$ serves as nominal across all three regions.
+The fourth form, $B_0 sqrt(q) (1 + a q)$, fixes the threshold turn-on to bare $S$-wave two-kaon phase space ($sqrt(q)$).
+That phase-space form is physically valid in the intermediate and incoherent regions, where kaons near threshold already carry sufficient parent boost to reconstruct in the TPC; in the coherent region, however, near-threshold daughters at $p_T <= 0.10 thin "GeV"\/c$ fall below the TPC tracking threshold, suppressing the reconstructed turn-on to $q^a$ with $a approx 1.9$ and degrading the $sqrt(q)$ fit (@tab:yield_fits, @sec:syst_bkg).
 
-@fig:yield_fit_coh and @fig:yield_fit_incoh show the nominal fits, @fig:yield_shapes_coh and @fig:yield_shapes_incoh the background of the four shapes against the pairs outside the window, and @tab:yield_fits the results for all shapes.
-The fitted peak position is $1018.1 thin "MeV"\/c^2$ for the coherent sample, $1.5 thin "MeV"\/c^2$ below the incoherent one, as expected from the energy loss of the slow kaons (@sec:mc_validation), and the fitted resolution is $4.4$ against $1.8 thin "MeV"\/c^2$.
+@fig:yield_fit_coh and @fig:yield_fit_incoh display the nominal fits in the coherent and incoherent regions, @fig:yield_shapes_coh and @fig:yield_shapes_incoh compare the four background curves against the sideband data, and @tab:yield_fits lists the numerical fit results.
+(The intermediate-region fit is presented in @sec:yield_intermediate.)
+Notably, the fitted coherent peak sits at $M_(phi.alt) = 1018.1 thin "MeV"\/c^2$ with resolution $sigma = 4.4 thin "MeV"\/c^2$—shifted $1.5 thin "MeV"\/c^2$ below the incoherent peak ($1019.6 thin "MeV"\/c^2$, $sigma = 1.8 thin "MeV"\/c^2$).
+As verified with MC embedding in @sec:mc_validation, this downward shift and broader width arise naturally from $dif E slash dif x$ energy loss of very slow coherent kaons in the beam pipe and inner TPC material.
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/yields/yield_mass_fit_coherent.pdf", width: 100%), caption: [Pileup-weighted mass spectrum of the coherent candidates with the nominal fit, its signal and background parts, and the mass window (dashed).]) <fig:yield_fit_coh>],
-  [#figure(image("../../plots/yields/yield_mass_fit_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_fit_coh for the incoherent candidates.]) <fig:yield_fit_incoh>],
-  [#figure(image("../../plots/yields/yield_mass_shapes_coherent.pdf", width: 100%), caption: [Coherent spectrum outside the mass window, the pairs that constrain the background, with the background part of the fits with the four shapes. The band marks the mass window, where $R$ needs the background.]) <fig:yield_shapes_coh>],
-  [#figure(image("../../plots/yields/yield_mass_shapes_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_shapes_coh for the incoherent candidates.]) <fig:yield_shapes_incoh>],
+  [#figure(image("../../plots/yields/yield_mass_fit_coherent.pdf", width: 100%), caption: [Pileup-weighted coherent $M_(K K)$ spectrum with nominal Voigtian-plus-$q^a e^(-b q)$ fit; vertical dashed lines mark the $1.00$--$1.04 thin "GeV"\/c^2$ signal window.]) <fig:yield_fit_coh>],
+  [#figure(image("../../plots/yields/yield_mass_fit_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_fit_coh for the incoherent sample.]) <fig:yield_fit_incoh>],
+  [#figure(image("../../plots/yields/yield_mass_shapes_coherent.pdf", width: 100%), caption: [Zoom on the coherent background outside the signal window (shaded band) comparing the four background parameterizations of @eq:bkg_shapes.]) <fig:yield_shapes_coh>],
+  [#figure(image("../../plots/yields/yield_mass_shapes_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_shapes_coh for the incoherent sample.]) <fig:yield_shapes_incoh>],
 )
 
 #figure(
@@ -58,152 +66,153 @@ The fitted peak position is $1018.1 thin "MeV"\/c^2$ for the coherent sample, $1
     table.hline(),
     table.header(
       [], table.cell(colspan: 3, align: center)[Coherent], table.cell(colspan: 3, align: center)[Incoherent],
-      [Background shape], [$chi^2\/"ndf"$], [$S_"win"^"fit"$], [$R$], [$chi^2\/"ndf"$], [$S_"win"^"fit"$], [$R$],
+      [Background model], [$chi^2\/"ndf"$], [$S_"win"^"fit"$], [$R$], [$chi^2\/"ndf"$], [$S_"win"^"fit"$], [$R$],
     ),
     table.hline(),
-    [$q^a e^(-b q)$ (nominal)], [39.7/34], [$37.5 plus.minus 12.5$], [0.0870], [118.7/134], [$324.3 plus.minus 18.9$], [0.1364],
-    [$q^a$], [43.3/35], [$36.2 plus.minus 6.5$], [0.1178], [119.0/135], [$322.9 plus.minus 18.8$], [0.1403],
+    [$B_0 thin q^a e^(-b q)$ (nominal)], [39.7/34], [$37.5 plus.minus 12.5$], [0.0870], [118.7/134], [$324.3 plus.minus 18.9$], [0.1364],
+    [$B_0 thin q^a$], [43.3/35], [$36.2 plus.minus 6.5$], [0.1178], [119.0/135], [$322.9 plus.minus 18.8$], [0.1403],
     [$B_0 (1 + a q)$], [46.1/35], [$37.7 plus.minus 12.5$], [0.0976], [121.7/135], [$323.7 plus.minus 18.6$], [0.1350],
-    [$sqrt(q) thin (1 + a q)$], [42.8/35], [$34.4 plus.minus 6.5$], [0.1498], [118.7/135], [$323.3 plus.minus 18.4$], [0.1392],
+    [$B_0 sqrt(q) thin (1 + a q)$], [42.8/35], [$34.4 plus.minus 6.5$], [0.1498], [118.7/135], [$323.3 plus.minus 18.4$], [0.1392],
     table.hline(),
   )),
-  caption: [Fits of the weighted mass spectrum of all selected pairs for the four background shapes: $chi^2$, the fitted signal in the mass window $S_"win"^"fit"$ (the Voigtian of the fit integrated over the window, with the error from the fit covariance), and the sideband ratio $R$ (@eq:R). For the coherent sample the errors of $S_"win"^"fit"$ with the nominal and the linear shape are twice as large as with the others: their background parameters are nearly degenerate (correlations between 0.998 and 1.000 in absolute value), and the signal is correlated with them (0.86 to 0.87). These errors are not used.],
+  caption: [Integrated weighted mass-fit results in the coherent and incoherent regions across the four background models: Baker--Cousins $chi^2\/"ndf"$, Voigtian signal integral inside $1.00$--$1.04 thin "GeV"\/c^2$ ($S_"win"^"fit"$), and sideband-to-window background ratio $R$ (@eq:R). (In the coherent sample, near-collinearity among free background parameters inflates the linear-covariance error on $S_"win"^"fit"$ to $plus.minus 12.5$ for two models; these fit-matrix errors are never used downstream, as uncertainties come from @eq:S_err via bootstrap.)],
 ) <tab:yield_fits>
 
-== Sideband Subtraction <sec:yield_sideband>
+== Sideband Background Subtraction and Bootstrap Uncertainty <sec:yield_sideband>
 
-The $(y, p_T)$ cells contain too few pairs for a fit.
-The background in the window is therefore estimated from the pairs outside the window with one ratio taken from the fit of all pairs,
+From the nominal integrated mass fit of each region, we compute the global background ratio
 $ R = B_"win" / B_"out", $ <eq:R>
-where $B_"win"$ is the integral of the fitted background inside the mass window and $B_"out"$ its integral outside the window and inside the fit range.
-In every cell,
-$ S = W_"win" - R thin W_"out", $ <eq:S>
-with $W_"win"$ and $W_"out"$ the sums of the pileup weights of the pairs inside and outside the window.
-The yields in bins of $p_T$ and of $y$ are the sums of the cells over the other variable.
-The method assumes that the background has the same mass shape in all cells of a sample.
-$R$ is the number of background pairs expected inside the window for each pair found outside it: about one in eleven for the coherent sample, one in thirteen for the intermediate sample and one in seven for the incoherent sample.
-The mass window is also applied to the embedded pairs, so the efficiency contains the signal lost outside it.
-Embedded signal in the sidebands amounts to 0.26%, 1.14% and 1.76% of the signal in the window for the coherent, intermediate and incoherent samples, respectively. Subtracting this contribution with weight $R$ lowers the yields by 0.023%, 0.085% and 0.240%. We apply no correction for this effect (@sec:syst_signal).
+where $B_"win" = integral_(1.00)^(1.04) B(q) dif M_(K K)$ is the fitted background inside the signal window and $B_"out" = (integral_(2 m_K)^(1.00) + integral_(1.04)^(1.20)) B(q) dif M_(K K)$ is the fitted background in the sidebands outside the window.
+Intuitively, $R$ gives the expected number of background pairs under the $phi.alt$ peak per observed sideband pair: roughly $1\/11$ in the coherent region ($R = 0.0870$), $1\/13$ in the intermediate region ($R = 0.0742$), and $1\/7$ in the incoherent region ($R = 0.1364$).
 
-*Uncertainty of $R$.*
-The covariance matrix of the fit does not give a usable uncertainty of $R$: the background parameters are poorly constrained (61 weighted pairs outside the window in the coherent sample), and linear propagation gives an uncertainty of about 0.2 on $R = 0.087$, more than twice its value.
-The uncertainty is obtained by bootstrap.
-The pairs are resampled 1000 times, each pair entering a resample a Poisson-distributed number of times with mean one; the fit is repeated on each resample (993 of the coherent, all 1000 intermediate and 999 of the incoherent fits converge); and $sigma_R$ is half of the interval that contains the central 68% of the $R$ values (@fig:yield_bootstrap, @fig:yield_bootstrap_incoh, @tab:R).
-The reason is visible in @tab:yield_fits: the alternative shapes move $R$ between 0.087 and 0.118 for the coherent sample with almost the same $chi^2$ (0.150 for the $sqrt(q)$ shape, which is not used).
-The data do not distinguish between these shapes, so the spread between them is a statistical effect, and treating it as a separate systematic uncertainty on top of an underestimated statistical one would misrepresent it.
-The bootstrap asks the question directly: how much would $R$ change if the same experiment were repeated?
-Each resample is a possible outcome of the experiment, refitted with the nominal shape with all its parameters free, so the freedom of the shape is included.
-The resulting distribution of $R$ is close to a Gaussian (@fig:yield_bootstrap, @fig:yield_bootstrap_incoh).
+In every $(y, p_T)$ cell (and in any 1-D projection formed by summing cells), the background-subtracted in-time signal yield is
+$ S = W_"win" - R thin W_"out". $ <eq:S>
+Because the exact same mass window $1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$ is required on reconstructed MC embedding pairs (@sec:mc_eff), signal Breit-Wigner tails leaking outside $1.00$--$1.04 thin "GeV"\/c^2$ are automatically corrected in the efficiency.
+(A tiny second-order effect—genuine $phi.alt$ tail pairs landing in $W_"out"$ and being multiplied by $-R$ in @eq:S—lowers $S$ by just $0.023%$, $0.085%$, and $0.240%$ in the coherent, intermediate, and incoherent samples, respectively, based on embedded tail fractions of $0.26%$, $1.14%$, and $1.76%$; this negligible bias requires no correction, @sec:syst_signal.)
+
+=== Evaluating $sigma_R$ via Poisson Bootstrap
+
+Linear error propagation from the Minuit covariance matrix fails for $R$ in low-count samples: with only $W_"out" approx 61$ weighted sideband pairs in the coherent region, strong parameter correlations ($abs(rho) > 0.998$ between $B_0$, $a$, and $b$) make linear Taylor expansion yield $sigma_R approx 0.20$—more than double $R$ itself.
+Instead, we evaluate $sigma_R$ non-parametrically by *Poisson bootstrap resampling*:
++ Generate 1,000 pseudo-experiments from the selected candidate list by drawing each candidate a $"Poisson"(mu = 1)$ number of times with its pileup weight $w$.
++ Refit the full mass spectrum of each resample with the nominal model (@eq:mass_model) with all parameters free (993/1,000 coherent, 1,000/1,000 intermediate, and 999/1,000 incoherent fits converge) and record $R$.
++ Define $sigma_R$ as half the width of the central 68% quantile interval of the bootstrap $R$ distribution (@fig:yield_bootstrap, @fig:yield_bootstrap_incoh, @tab:R).
+
+Because every bootstrap trial refits the free shape exponents $(a, b)$ to a statistically fluctuated sideband, $sigma_R$ naturally captures the statistical indeterminacy of the background curvature.
+Indeed, across all three regions, every physically applicable alternative background shape in @eq:bkg_shapes yields an $R$ value well within $plus.minus 1 sigma_R$ of the nominal $R$ (@tab:yield_fits, @sec:syst_bkg), confirming that the spread among functional forms is purely statistical rather than an independent systematic bias.
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/yields/yield_bootstrap_R_coherent.pdf", width: 100%), caption: [$R$ of the nominal fit on 1000 bootstrap resamples of the coherent pairs, with the central 68% interval (band), the nominal value, and the values of the other shapes.]) <fig:yield_bootstrap>],
-  [#figure(image("../../plots/yields/yield_bootstrap_R_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_bootstrap for the incoherent pairs.]) <fig:yield_bootstrap_incoh>],
+  [#figure(image("../../plots/yields/yield_bootstrap_R_coherent.pdf", width: 100%), caption: [Bootstrap distribution of $R$ across 1,000 resamples of the coherent sample, showing the central 68% interval (shaded band), the nominal $R$, and the alternative background models.]) <fig:yield_bootstrap>],
+  [#figure(image("../../plots/yields/yield_bootstrap_R_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_bootstrap for the incoherent sample.]) <fig:yield_bootstrap_incoh>],
 )
 
 #figure(
   kind: table,
   table(columns: (1.2fr, 1fr, 1.3fr, 1fr, 1.6fr), align: (left, center, center, center, center), stroke: none,
     table.hline(),
-    table.header([], [$R$], [68% interval], [$sigma_R$], [$W_"out" sigma_R$]),
+    table.header([Region], [Nominal $R$], [68% bootstrap interval], [$sigma_R$], [Total $W_"out" sigma_R$ vs. $S$]),
     table.hline(),
     [Coherent], [0.0870], [0.052--0.117], [0.033], [2.0 of 38.7 pairs],
     [Intermediate], [0.0742], [0.053--0.091], [0.019], [1.3 of 17.0 pairs],
     [Incoherent], [0.1364], [0.103--0.157], [0.027], [8.3 of 319.9 pairs],
     table.hline(),
   ),
-  caption: [Sideband ratio and its bootstrap uncertainty.],
+  caption: [Nominal sideband background ratio $R$ and its Poisson bootstrap statistical uncertainty $sigma_R$ in each $p_T$ region.],
 ) <tab:R>
 
-The statistical uncertainty of a yield is
-$ sigma_S^2 = sum_"win" w^2 + R^2 sum_"out" w^2 + (W_"out" sigma_R)^2. $ <eq:S_err>
-The last term is common to all bins, because all bins use the same $R$; in the sum over the bins it is added linearly.
-With this term the uncertainty of the background shape is part of the statistical uncertainty: the alternative shapes in use lie within $1 sigma_R$ of the nominal $R$ (@tab:syst_bkg).
-The distribution of the yield over the bootstrap resamples is also close to a Gaussian (@fig:yield_bootstrap_S, @fig:yield_bootstrap_S_incoh): its spread is 6.4 pairs for the coherent and 20.5 for the incoherent sample, against the 6.5 and 19.9 of @eq:S_err, which is therefore a faithful description of the statistical uncertainty.
+=== Statistical Variance and Coherent/Incoherent Yields
 
-#table(
-  columns: (1fr, 1fr),
-  stroke: none,
-  align: top,
-  [#figure(image("../../plots/yields/yield_bootstrap_S_coherent.pdf", width: 100%), caption: [Coherent yield $S$ of each bootstrap resample, with a Gaussian of the same mean and width.]) <fig:yield_bootstrap_S>],
-  [#figure(image("../../plots/yields/yield_bootstrap_S_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_bootstrap_S for the incoherent sample.]) <fig:yield_bootstrap_S_incoh>],
-)
+In any bin or cell, the statistical variance of $S = W_"win" - R thin W_"out"$ combines the independent weighted Poisson fluctuations inside and outside the mass window with the uncertainty on $R$:
+$ sigma_S^2 = sum_(i in "win") w_i^2 + R^2 sum_(i in "out") w_i^2 + (W_"out" sigma_R)^2. $ <eq:S_err>
+Because *all* bins within a region share the exact same global value of $R$, the third term $(W_"out" sigma_R)^2$ is 100% positively correlated across bins; when summing differential bins to form an integrated yield or cross section, this $sigma_R$ component adds *linearly* ($sum_b W_("out",b) sigma_R$) rather than in quadrature (@sec:syst_stat).
 
-@fig:yield_cells and @fig:yield_cells_incoh show the yields in the cells, and @fig:yield_proj, @fig:yield_proj_y, @fig:yield_proj_incoh, and @fig:yield_proj_incoh_y their projections.
-The total yields in the two outer regions are
+@fig:yield_bootstrap_S and @fig:yield_bootstrap_S_incoh verify @eq:S_err directly: across the 1,000 bootstrap trials, the total yield $S$ follows a near-Gaussian distribution with width $6.4$ pairs (coherent) and $20.5$ pairs (incoherent), matching the analytic formula values of $6.5$ and $19.9$ pairs.
+@fig:yield_cells through @fig:yield_proj_incoh_y display the 2-D $(y, p_T)$ cell yields and their 1-D projections in the coherent and incoherent regions.
+Summing over all cells gives the total in-time, background-subtracted signal yields
 $ S_"coh" = 38.7 plus.minus 6.5, wide S_"incoh" = 319.9 plus.minus 19.9, $
-from 54 and 412 unlike-sign pairs in the mass window.
+extracted from 54 and 412 raw mass-window ULS candidates, respectively.
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/yields/yield_cells_coherent.pdf", width: 100%), caption: [Coherent yield $S = W_"win" - R W_"out"$ in the cells of pair rapidity and pair $p_T$.]) <fig:yield_cells>],
-  [#figure(image("../../plots/yields/yield_cells_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_cells for the incoherent sample.]) <fig:yield_cells_incoh>],
-  [#figure(image("../../plots/yields/yield_pt_coherent.pdf", width: 100%), caption: [Coherent pairs per $p_T$ bin: weighted pairs in the window $W_"win"$, sideband yield $S$ (nominal), and yield of the fits in bins.]) <fig:yield_proj>],
-  [#figure(image("../../plots/yields/yield_y_coherent.pdf", width: 100%), caption: [Same as @fig:yield_proj in bins of $y$.]) <fig:yield_proj_y>],
-  [#figure(image("../../plots/yields/yield_pt_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_proj for the incoherent sample.]) <fig:yield_proj_incoh>],
-  [#figure(image("../../plots/yields/yield_y_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_proj_y for the incoherent sample.]) <fig:yield_proj_incoh_y>],
+  [#figure(image("../../plots/yields/yield_bootstrap_S_coherent.pdf", width: 100%), caption: [Bootstrap distribution of the total coherent signal yield $S_"coh"$ overlaid with a Gaussian of identical mean and RMS.]) <fig:yield_bootstrap_S>],
+  [#figure(image("../../plots/yields/yield_bootstrap_S_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_bootstrap_S for the total incoherent signal yield $S_"incoh"$.]) <fig:yield_bootstrap_S_incoh>],
 )
 
-== Intermediate Signal <sec:yield_intermediate>
+#table(
+  columns: (1fr, 1fr),
+  stroke: none,
+  align: top,
+  [#figure(image("../../plots/yields/yield_cells_coherent.pdf", width: 100%), caption: [Coherent sideband-subtracted signal yield $S$ across the $3 times 4$ $(y, p_T)$ cells.]) <fig:yield_cells>],
+  [#figure(image("../../plots/yields/yield_cells_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_cells across the $5 times 7$ incoherent $(y, p_T)$ cells.]) <fig:yield_cells_incoh>],
+  [#figure(image("../../plots/yields/yield_pt_coherent.pdf", width: 100%), caption: [Coherent yield per $p_T$ bin: unsubtracted weighted window sum $W_"win"$, nominal sideband-subtracted yield $S$, and 1-D bin-fit yield $S_"win"^"fit"$.]) <fig:yield_proj>],
+  [#figure(image("../../plots/yields/yield_y_coherent.pdf", width: 100%), caption: [Same as @fig:yield_proj projected onto coherent rapidity $y$ bins.]) <fig:yield_proj_y>],
+  [#figure(image("../../plots/yields/yield_pt_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_proj across the seven incoherent $p_T$ bins.]) <fig:yield_proj_incoh>],
+  [#figure(image("../../plots/yields/yield_y_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_proj_y across the five incoherent rapidity $y$ bins.]) <fig:yield_proj_incoh_y>],
+)
 
-The intermediate sample has 90.21 weighted pairs in the fit range. The fit to @eq:mass_model gives $M_phi.alt = 1016.82 thin "MeV"\/c^2$ and $sigma = 3.97 thin "MeV"\/c^2$, with $chi^2\/"ndf" = 23.7\/34$ (@fig:yield_fit_intermediate). The background integrals are 5.01 in the mass window and 67.50 outside it. Their ratio $R = 0.0742 plus.minus 0.0193$ is common to both $p_T$ bins. The three alternative backgrounds give $R$ between 0.0614 and 0.0895, within the bootstrap uncertainty.
+== Intermediate-Region Signal Yields <sec:yield_intermediate>
 
-#figure(image("../../plots/intermediate/mass_all.pdf", width: 63%), caption: [Weighted unlike-sign $K^+ K^-$ mass spectrum in $0.10 < p_T <= 0.30 thin "GeV"\/c$ with the nominal fit. Dashed lines delimit the mass window.]) <fig:yield_fit_intermediate>
+In the intermediate region ($0.10 < p_T <= 0.30 thin "GeV"\/c$), the 101 selected ULS pairs correspond to $90.21$ pileup-weighted pairs across $2 m_K < M_(K K) < 1.20 thin "GeV"\/c^2$ ($22.02$ inside the signal window and $68.19$ in the sideband).
+Fitting @eq:mass_model to the full intermediate spectrum (@fig:yield_fit_intermediate) gives $M_(phi.alt) = 1016.82 thin "MeV"\/c^2$ and $sigma = 3.97 thin "MeV"\/c^2$ with $chi^2\/"ndf" = 23.7\/34$.
+The fitted background integrals ($B_"win" = 5.01$, $B_"out" = 67.50$) yield a shared sideband ratio of $R = 0.0742 plus.minus 0.0193$ (where the three alternative background models span $R = 0.0614$ to $0.0895$, all within $plus.minus 1 sigma_R$).
+
+@tab:yield_intermediate lists the resulting raw counts, weighted sums, nominal sideband-subtracted yields $S$, and alternative 1-D bin-fit yields $S_"win"^"fit"$ in both intermediate $p_T$ bins and in the combined interval ($S_"int" = 16.96 plus.minus 4.68$).
+At fixed $R$, the counting statistical error on $S_"int"$ is $4.49$ pairs, while $W_"out" sigma_R = 1.31$ pairs adds in quadrature to give $4.68$.
+Between the two bins, the shared $R$ induces an off-diagonal statistical covariance $"Cov"(S_1, S_2) = W_("out",1) W_("out",2) sigma_R^2 = 0.430 thin "pairs"^2$, which we propagate analytically through the 1-iteration unfolding matrix (@sec:mc_intermediate_correction).
+
+#figure(image("../../plots/intermediate/mass_all.pdf", width: 63%), caption: [Pileup-weighted ULS $M_(K K)$ spectrum in the intermediate region ($0.10 < p_T <= 0.30 thin "GeV"\/c$) with the nominal fit; vertical dashed lines delimit $1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$.]) <fig:yield_fit_intermediate>
 
 #figure(
   kind: table,
   text(9.5pt, table(columns: (1.5fr, 0.8fr, 0.8fr, 0.8fr, 1.3fr, 1.3fr), align: (left, right, right, right, right, right), stroke: none,
     table.hline(),
-    table.header([$p_T$ [GeV/$c$]], [$N_"win"$], [$W_"win"$], [$W_"out"$], [$S$], [$S_"win"^"fit"$]),
+    table.header([Pair $p_T$ [GeV/$c$]], [$N_"win"$], [$W_"win"$], [$W_"out"$], [$S$ (nominal)], [$S_"win"^"fit"$]),
     table.hline(),
-    [$(0.10,0.20]$], [12], [10.22], [36.15], [$7.54 plus.minus 3.09$], [$6.76 plus.minus 2.68$],
-    [$(0.20,0.30]$], [13], [11.80], [32.04], [$9.43 plus.minus 3.39$], [$10.06 plus.minus 3.24$],
+    [$(0.10, 0.20]$], [12], [10.22], [36.15], [$7.54 plus.minus 3.09$], [$6.76 plus.minus 2.68$],
+    [$(0.20, 0.30]$], [13], [11.80], [32.04], [$9.43 plus.minus 3.39$], [$10.06 plus.minus 3.24$],
     table.hline(stroke: 0.5pt),
-    [Full interval], [25], [22.02], [68.19], [$16.96 plus.minus 4.68$], [$16.86 plus.minus 4.81$],
+    [Full interval $(0.10, 0.30]$], [25], [22.02], [68.19], [$16.96 plus.minus 4.68$], [$16.86 plus.minus 4.81$],
     table.hline(),
   )),
-  caption: [Intermediate yields before efficiency correction. The last column uses the fits of @sec:app_intermediate_fits in the two bins and the fit of @fig:yield_fit_intermediate for the full interval.],
+  caption: [Intermediate-region raw window counts $N_"win"$, pileup-weighted sums $W_"win"$ and $W_"out"$, nominal sideband-subtracted yields $S$, and alternative mass-fit yields $S_"win"^"fit"$ (@sec:app_intermediate_fits, @fig:yield_fit_intermediate) prior to efficiency correction.],
 ) <tab:yield_intermediate>
 
-The sideband yield in @tab:yield_intermediate has a statistical uncertainty of 4.49 pairs at fixed $R$. The uncertainty on $R$ contributes another 1.31 pairs to the total in quadrature. It induces a covariance $W_("out",1) W_("out",2) sigma_R^2 = 0.430$ pairs squared between the two yields. We propagate this term through the unfolding (@sec:mc_intermediate_correction).
+== Alternative Yield Extraction: 1-D Mass Fits per Bin <sec:yield_binfit>
 
-== Fits in Bins <sec:yield_binfit>
+As a systematic cross-check on @eq:S, we fit the weighted invariant-mass histogram of every individual 1-D $p_T$ bin and $y$ bin with @eq:mass_model.
+In each bin fit, $M_(phi.alt)$, $sigma$, and the background shape exponents $(a, b)$ are fixed to the region-integrated values, leaving only the signal integral $N_"sig"$ and background scale $B_0$ free.
+Integrating the fitted Voigtian across the signal window gives the bin-fit yield:
+$ S_"win"^"fit" = N_"sig" integral_(1.00)^(1.04) V(M_(K K) - M_(phi.alt); sigma, Gamma_(phi.alt)) dif M_(K K). $
 
-As an alternative, the weighted mass spectrum of every $p_T$ bin and every $y$ bin is fitted with @eq:mass_model.
-$M_phi.alt$, $sigma$, and the shape parameters of the background are fixed to the values of the fit of all pairs, and only $N_"sig"$ and $B_0$ are free.
-The yield is the fitted signal inside the mass window,
-$ S_"win"^"fit" = N_"sig" integral_(1.00)^(1.04) V(M - M_phi.alt; sigma, Gamma) dif M. $
-The fits assume that the peak position, the resolution, and the background shape do not depend on $p_T$ or $y$ within a sample, and that signal and background add without interference.
-
-@fig:yield_proj, @fig:yield_proj_y, @fig:yield_proj_incoh, and @fig:yield_proj_incoh_y compare the two methods, and @fig:yield_binfit_coh and @fig:yield_binfit_incoh show two of the fits.
-The two methods use the same pairs and agree within the statistical uncertainty in each bin. The fitted yields sum to 37.5, 16.8 and 324.8 over the $p_T$ bins in order of increasing pair momentum. The sums over $y$ are 37.4 (coherent) and 324.6 (incoherent).
-The integrated cross sections differ by $-3.3%$ (coherent), $-5.9%$ (intermediate) and $+1.7%$ (incoherent), which sets the yield-method uncertainty of each integral. We also compare the two yields in each $p_T$ bin (@sec:syst_method).
+Representative bin fits are displayed in @fig:yield_binfit_coh and @fig:yield_binfit_incoh, and the complete set of 21 bin fits is compiled in @sec:app_fits.
+Across all bins (@fig:yield_proj to @fig:yield_proj_incoh_y, @tab:yield_intermediate), the 1-D fit yields agree well with the nominal sideband yields: summing $S_"win"^"fit"$ across $p_T$ bins gives $37.5$ (coherent), $16.8$ (intermediate), and $324.8$ (incoherent), while summing across $y$ bins gives $37.4$ (coherent) and $324.6$ (incoherent).
+Propagating $S_"win"^"fit"$ through the nominal efficiency/unfolding chain shifts the integrated cross sections by $-3.3%$ (coherent), $-5.9%$ (intermediate), and $+1.7%$ (incoherent), which—together with the corresponding per-bin shifts—define the yield-method systematic uncertainty (@sec:syst_method).
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/yields/yield_binfit_coherent_pt1.pdf", width: 100%), caption: [Fit of one coherent bin, $30 <= p_T < 50 thin "MeV"\/c$, with the peak position, the resolution, and the background shape fixed to the fit of all pairs.]) <fig:yield_binfit_coh>],
-  [#figure(image("../../plots/yields/yield_binfit_incoherent_pt3.pdf", width: 100%), caption: [Same as @fig:yield_binfit_coh for one incoherent bin, $0.600 <= p_T < 0.675 thin "GeV"\/c$.]) <fig:yield_binfit_incoh>],
+  [#figure(image("../../plots/yields/yield_binfit_coherent_pt1.pdf", width: 100%), caption: [1-D mass fit in coherent bin $0.030 <= p_T < 0.050 thin "GeV"\/c$ with peak position, resolution, and background shape fixed to the integrated coherent fit.]) <fig:yield_binfit_coh>],
+  [#figure(image("../../plots/yields/yield_binfit_incoherent_pt3.pdf", width: 100%), caption: [Same as @fig:yield_binfit_coh for incoherent bin $0.600 <= p_T < 0.675 thin "GeV"\/c$.]) <fig:yield_binfit_incoh>],
 )
 
-The fits of all bins are shown in @sec:app_fits.
+== Alternative Signal Line Shape from MC Embedding <sec:yield_template>
 
-== Signal Shape from the Embedding <sec:yield_template>
+Because slow coherent kaons experience asymmetric energy-loss tails and momentum-dependent threshold acceptance, the reconstructed mass peak of embedded coherent $phi.alt$ decays is slightly skewed relative to a symmetric Voigtian (@sec:mc_validation).
+To test sensitivity to the analytical Voigtian signal model, we replace $V(M_(K K) - M_(phi.alt); sigma, Gamma_(phi.alt))$ in @eq:mass_model with a fixed histogram template built from the reconstructed $M_(K K)$ distribution of weighted MC embedding events, allowing only the signal normalization and an overall peak shift to float alongside the free background (@fig:yield_template_coh, @fig:yield_template_incoh).
 
-The reconstructed mass distribution of the embedded $phi.alt$ is not a Voigtian for the coherent sample (@sec:mc_validation).
-As a variation, it replaces the Voigtian in @eq:mass_model as a fixed template with only the yield and the peak position free; the background is fitted as before (@fig:yield_template_coh, @fig:yield_template_incoh).
-The template describes the coherent spectrum at least as well as the Voigtian ($chi^2\/"ndf" = 34.9\/35$ against $39.7\/34$; incoherent $119.0\/135$ against $118.7\/134$).
-The template changes the sideband yields through $R$. The integrated cross sections shift by $+1.3%$ (coherent), $-1.8%$ (intermediate) and $-0.8%$ (incoherent). The signal-shape test also uses the corresponding shift in each $p_T$ bin (@sec:syst_signal).
+The MC template describes the data at least as well as the Voigtian ($chi^2\/"ndf" = 34.9\/35$ vs. $39.7\/34$ in coherent; $23.8\/35$ vs. $23.7\/34$ in intermediate; $119.0\/135$ vs. $118.7\/134$ in incoherent).
+Updating the background ratio $R$ from the template fit shifts the integrated cross sections by $+1.3%$ (coherent), $-1.8%$ (intermediate), and $-0.8%$ (incoherent); these shifts (and their bin-by-bin counterparts) are assigned as the signal-shape systematic uncertainty (@sec:syst_signal).
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/yields/yield_template_fit_coherent.pdf", width: 100%), caption: [Peak region of the coherent mass spectrum fitted with the Voigtian and with the reconstructed mass distribution of the embedding as the signal shape.]) <fig:yield_template_coh>],
-  [#figure(image("../../plots/yields/yield_template_fit_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_template_coh for the incoherent sample.]) <fig:yield_template_incoh>],
+  [#figure(image("../../plots/yields/yield_template_fit_coherent.pdf", width: 100%), caption: [Peak region of the coherent mass spectrum comparing the nominal Voigtian fit against the MC embedding line-shape template fit.]) <fig:yield_template_coh>],
+  [#figure(image("../../plots/yields/yield_template_fit_incoherent.pdf", width: 100%), caption: [Same as @fig:yield_template_coh for the incoherent mass spectrum.]) <fig:yield_template_incoh>],
 )

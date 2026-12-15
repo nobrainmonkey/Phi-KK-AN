@@ -1,67 +1,49 @@
 = Introduction
 
-In this analysis, we measure coherent and incoherent $phi.alt$ meson photoproduction in ultra-peripheral Au+Au collisions (UPCs) at $sqrt(s_(N N)) = 200 thin "GeV"$ with the STAR detector.
-The $phi.alt$ mesons are reconstructed through the charged-kaon decay channel, $phi.alt -> K^+ K^-$.
-The data were recorded with the ZDC minimum-bias trigger, so all results are cross sections accompanied by mutual neutron emission of the two nuclei.
+This note documents the measurement of coherent and incoherent $phi.alt$ meson photoproduction in ultra-peripheral Au+Au collisions (UPCs) at $sqrt(s_(N N)) = 200 thin "GeV"$ recorded by the STAR experiment during the 2019 RHIC run (Run 19).
+In a UPC, the two gold nuclei pass each other at an impact parameter larger than the sum of their nuclear radii, so strong hadronic interactions between them are suppressed and interactions proceed through the intense electromagnetic fields of the relativistic ions.
+A quasi-real virtual photon emitted by one nucleus fluctuates into a quark--antiquark dipole and scatters elastically off the target via color-singlet Pomeron exchange, emerging as a real $phi.alt(1020)$ vector meson that we reconstruct in its charged-kaon decay channel, $phi.alt -> K^+ K^-$.
 
-We measure the pair $p_T$ and $p_T^2$ spectra for $abs(y) < 0.5$ in three adjacent intervals.
-The coherent peak occupies $p_T <= 0.10 thin "GeV"\/c$ and the incoherent sample covers $0.30 < p_T < 0.90 thin "GeV"\/c$.
-Between them we measure the sum of the two processes in two bins, $0.10 < p_T <= 0.20$ and $0.20 < p_T <= 0.30 thin "GeV"\/c$.
-We report the integral in each region and the rapidity spectra of the coherent and incoherent samples.
-In each bin the cross section is
-$ sigma = N_"corr" / (epsilon_"PID" thin epsilon_(V_z) thin epsilon_"BBC" thin f_(N_"prim") thin L thin cal(B)), $ <eq:xsec_intro>
-where $N_"corr"$ is the background-subtracted yield of in-time pairs, that is, pairs from the triggered bunch crossing, corrected for acceptance, reconstruction, and selection efficiency with embedding.
-The $epsilon$ factors are efficiencies measured with data: of the kaon identification, of the vertex window, and of the BBC veto.
-$f_(N_"prim")$ is not an efficiency but a ratio of data to embedding: it corrects the loss from the two-primary-track requirement that the embedding already contains to the loss seen in data.
-For the intermediate and incoherent samples we apply the momentum-dependent identification efficiency as a weight inside $N_"corr"$.
-$L$ is the integrated luminosity and $cal(B)$ the branching ratio of $phi.alt -> K^+ K^-$.
-The note follows the order in which these ingredients are obtained.
+Because the dataset was recorded with the Zero Degree Calorimeter (ZDC) minimum-bias coincidence trigger, both outgoing nuclei are required to emit at least one forward neutron from additional soft photon exchanges ($X n X n$ mutual Coulomb dissociation).
+All cross sections reported here therefore correspond to $phi.alt$ photoproduction accompanied by mutual neutron emission, without extrapolating to zero-neutron breakup channels.
 
-*Data.*
-@sec:dataset describes the dataset, the trigger, and the luminosity.
-@sec:event_selection gives the event selection and @sec:tracks the track-quality requirement and the kaon identification.
-@sec:candidates defines the three candidate samples and explains the selection choices.
-@sec:pileup describes the correction for out-of-time pileup, and @sec:yields the extraction of the yields.
+Depending on the transverse momentum transferred from the target, photoproduction falls into two physical regimes:
+- *Coherent photoproduction*, in which the photon--dipole state scatters coherently off the entire gold nucleus. Because the nuclear radius $R_"Au" approx 7 thin "fm"$ limits the momentum transfer to $p_T lt.tilde planck c \/ R_"Au" approx 30$--$60 thin "MeV"\/c$, coherent events form a sharp peak at very low pair transverse momentum.
+- *Incoherent photoproduction*, in which the dipole resolves and scatters off an individual nucleon inside the target nucleus, typically breaking up the target and producing a much broader $p_T$ distribution controlled by the nucleon size.
 
-*Corrections.*
-@sec:efficiencies presents the corrections measured with data: the vertex window, the BBC veto, the kaon identification, and the two-primary-track requirement.
-@sec:mc describes the embedding, its event weights and generated spectra, its validation against data, and the resulting efficiency and unfolding.
+We measure the differential cross sections $dif sigma \/ dif p_T$ and $dif sigma \/ dif p_T^2$ at mid-rapidity ($abs(y) < 0.5$) across three contiguous intervals of reconstructed pair transverse momentum $p_T$:
+- the *coherent region*, $p_T <= 0.10 thin "GeV"\/c$ (four $p_T$ bins), dominated by coherent production;
+- the *intermediate region*, $0.10 < p_T <= 0.30 thin "GeV"\/c$ (two $p_T$ bins), covering the transition from the coherent diffractive minimum to incoherent dominance, where we report the inclusive sum of both processes; and
+- the *incoherent region*, $0.30 < p_T < 0.90 thin "GeV"\/c$ (seven $p_T$ bins), dominated by incoherent production.
+We also report the integrated cross section in each $p_T$ interval ($sigma_"coh"$, $sigma_"int"$, and $sigma_"incoh"$) and the rapidity distributions $dif sigma \/ dif y$ over $abs(y) < 0.5$ in the coherent and incoherent regions.
 
-*Results.*
-@sec:xsec gives the cross sections, @sec:systematics the systematic uncertainties and the decision taken for each source, @sec:joint_fit the combined fit of the 13 $dif sigma \/ dif p_T^2$ points, and @sec:theory the comparison with the bSat model.
-@sec:summary summarizes the results and the open points.
+In each kinematic bin, the cross section is computed as
+$ sigma_"bin" = N_"corr" / (epsilon_"PID" thin epsilon_(V_z) thin epsilon_"BBC" thin f_(N_"prim") thin L thin cal(B)), $ <eq:xsec_intro>
+where the ingredients are defined as follows:
+- $N_"corr"$ is the background-subtracted yield of *in-time* $phi.alt -> K^+ K^-$ decays (pairs originating from the triggered bunch crossing rather than out-of-time collisions drifting through the Time Projection Chamber), corrected for geometric acceptance, track and vertex reconstruction efficiency, and bin-to-bin migration using Monte Carlo (MC) signal events embedded into real zero-bias data.
+- $epsilon_"PID"$ is the kaon particle-identification (PID) efficiency measured in data. In the coherent region it enters as an explicit factor ($epsilon_"PID" = 1.00_(-0.02)$); in the intermediate and incoherent regions, momentum-dependent pair PID efficiencies measured from Time-of-Flight (TOF) kaons are applied as per-pair weights inside the MC correction for $N_"corr"$, so the external factor $epsilon_"PID"$ in @eq:xsec_intro is set to unity there.
+- $epsilon_(V_z)$ is the fraction of in-time collisions occurring inside the longitudinal vertex window $abs(V_z + 5 thin "cm") <= 45 thin "cm"$, measured from in-time coherent $pi^+ pi^-$ data.
+- $epsilon_"BBC"$ is the signal efficiency of the Beam-Beam Counter (BBC) forward rapidity-gap veto, measured in data from $rho^0 -> pi^+ pi^-$ events in the corresponding $p_T$ interval because forward nuclear breakup fragments can fire the BBCs.
+- $f_(N_"prim")$ is a data-to-embedding scale factor for the exclusivity requirement of having exactly two primary tracks in the entire event ($N_"prim" = 2$). Because the zero-bias embedding already models most of the random loss from overlapping out-of-time tracks, $f_(N_"prim")$ corrects only the small residual difference between data and embedding.
+- $L = 12.6759 thin upright(mu)"b"^(-1)$ is the integrated luminosity of the good-run ZDC minimum-bias sample, and $cal(B) = 0.491$ is the $phi.alt -> K^+ K^-$ branching ratio.
 
-Track distributions of the coherent and incoherent candidates are collected in @sec:app_tracks, the mass fits in the analysis bins in @sec:app_fits, and the variation results in @sec:app_variations.
+== Organization of the Note
+
+The sections follow the analysis chain from raw data to final cross sections and fits:
+- *Data selection and raw yields:* @sec:dataset describes the Run-19 dataset, trigger, bad-run rejection, and luminosity. @sec:event_selection defines the vertex, BBC veto, and multiplicity cuts. @sec:tracks presents primary-vertex track reconstruction, TPC specific energy-loss ($dif E slash dif x$) PID, and the $n sigma_K$ shift calibration. @sec:candidates defines the coherent, incoherent, and intermediate candidate selections and cutflows. @sec:pileup explains the statistical correction for out-of-time TPC pileup, and @sec:yields describes the invariant-mass fits and sideband background subtraction.
+- *Efficiency and acceptance corrections:* @sec:efficiencies presents the four data-driven corrections ($epsilon_(V_z)$, $epsilon_"BBC"$, $epsilon_"PID"$, and $f_(N_"prim")$). @sec:mc documents the zero-bias MC embedding, event and kinematic reweighting, data-to-MC validation, and the efficiency and unfolding procedures.
+- *Results and interpretation:* @sec:xsec presents the integrated and differential cross sections. @sec:systematics details the statistical and systematic uncertainty prescriptions and budgets. @sec:joint_fit performs a combined 13-point fit to $dif sigma \/ dif p_T^2$ across all three regions to extract the effective nuclear Woods-Saxon radius and incoherent slope, and @sec:theory compares the spectra with dipole-model (bSat) predictions. @sec:summary summarizes the findings and remaining open items.
+- *Appendices:* @sec:app_tracks collects single-track QA distributions of selected candidates, @sec:app_fits shows the invariant-mass fits in every differential bin, and @sec:app_variations tabulates all systematic variation shifts.
+
+Throughout the note, $p_T$, $y$, and $M_(K K)$ denote the transverse momentum, rapidity, and invariant mass of the $K^+ K^-$ pair unless explicitly subscripted or labeled as single-track quantities ($p$, track $p_T$, and $eta$) or control di-pion quantities ($p_T^(pi pi)$, $y_(pi pi)$, and $M_(pi pi)$).
 
 == Strategy of the Analysis <sec:strategy>
 
-Several features of this measurement differ from earlier STAR UPC vector-meson analyses, and they determine the structure of the analysis.
+Measuring $phi.alt -> K^+ K^-$ in UPCs poses several experimental challenges that do not arise in standard STAR analyses of $rho^0 -> pi^+ pi^-$ or $J\/psi -> e^+ e^-$. These features dictate our analysis design:
 
-*Soft kaons, no TOF.*
-The $phi.alt$ mass is only $32 thin "MeV"\/c^2$ above the two-kaon threshold, so the decay kaons of a $phi.alt$ at rest have $p approx 127 thin "MeV"\/c$.
-They are reconstructed only because of the inner TPC upgrade, they do not reach the TOF, and a UPC trigger with a TOF requirement would not record them.
-The analysis therefore uses the ZDC minimum-bias trigger and makes no TOF requirement anywhere in the $phi.alt$ selection.
-
-*Out-of-time pileup has to be removed statistically.*
-Without a TOF requirement nothing ties a two-track vertex to the triggered bunch crossing. The estimated fractions from other crossings in the mass window are 18% in the coherent sample and 12% in each of the other two samples.
-They cannot be rejected pair by pair.
-Each pair receives the probability that it is in time, measured with $rho^0$ as a function of the vertex position and the track topology (@sec:pileup), and all yields are sums of these weights.
-The same consideration fixes the vertex window, which is centered on the luminous region.
-
-*Low statistics and a background that cannot be fitted per bin.*
-The coherent and intermediate samples have about 39 and 17 signal pairs, respectively.
-The background under the peak is taken from the pairs outside the mass window with one ratio for the whole sample, and the uncertainty of this ratio is obtained by bootstrap and carried as a statistical uncertainty (@sec:yields).
-Requirements that would remove the pairs outside the window are not applied.
-
-*Efficiencies from data wherever the simulation is not trusted.*
-The embedding is used for what it describes well: acceptance, tracking, and vertex reconstruction in the environment of real events.
-The $dif E slash dif x$ response, the BBC activity of the signal event, the rate of additional tracks from other collisions, and the vertex distribution are taken from data (@sec:efficiencies).
-The embedding is weighted to the run, rate, and vertex distributions of the data and to $p_T$ spectra measured in data (@sec:mc).
-
-*The BBC veto depends on pair momentum.*
-The BBC signals in photoproduction events come from the breakup of the nuclei and grow with the momentum transfer.
-A veto on either side gives a moderate, well-measured correction for the coherent sample. At higher $p_T$ we veto coincident activity on both sides, retaining one-sided breakup events (@sec:bbc_incoh, @sec:bbc_intermediate).
-
-*Consistent selections.*
-Each sample has a chain of macros that reads the cuts and method choices from one file.
-A systematic variation repeats the calibrations that depend on the varied quantity (@sec:systematics).
+- *Very soft decay kaons prevent any TOF requirement.* The $phi.alt$ mass ($1019.5 thin "MeV"\/c^2$) lies only $32 thin "MeV"\/c^2$ above the $2 m_K$ threshold ($987.4 thin "MeV"\/c^2$), so each kaon carries just $p^* approx 127 thin "MeV"\/c$ in the $phi.alt$ rest frame. Reconstructing such low-momentum kaons became possible only after the Run-19 inner TPC (iTPC) upgrade lowered the tracking threshold to $approx 60 thin "MeV"\/c$. Most coherent kaons curl up in the magnetic field or decay before reaching the TOF barrel at $r = 2.1 thin "m"$. Consequently, we use the ZDC minimum-bias trigger rather than a TOF-based UPC trigger, and we impose no TOF hit requirement anywhere in the $phi.alt$ selection.
+- *Out-of-time pileup must be subtracted statistically with per-pair weights.* Because the TPC drifts over $approx 40 thin upright(mu)"s"$ (roughly 375 RHIC bunch crossings), an exclusive pair photoproduced in an earlier or later bunch crossing is recorded alongside the ZDC-triggered event at an apparent vertex position shifted along $z$. Without a fast TOF hit, individual in-time and out-of-time kaon pairs cannot be separated event by event; out-of-time pairs make up about 18% of mass-window candidates in the coherent region and 12% in the intermediate and incoherent regions. Using high-statistics $rho^0 -> pi^+ pi^-$ events where both fast clocks (TOF and ZDC timing) are available, we measure the probability that a pair is in time as a function of vertex position and TPC drift-half topology (@sec:pileup) and weight every $phi.alt$ candidate accordingly.
+- *Sparse counts require global sideband background subtraction with bootstrap errors.* After selection, the coherent and intermediate signal yields are about 39 and 17 pairs, respectively. Dividing these samples into $(y, p_T)$ cells leaves too few background pairs per cell to constrain free background fits. Instead, we fit the full invariant-mass spectrum of each sample once to determine the ratio $R = B_"win" \/ B_"out"$ of background inside the signal window ($1.00 < M_(K K) < 1.04 thin "GeV"\/c^2$) to background in the outer mass sideband, subtract $R thin W_"out"$ in every cell, and evaluate the statistical uncertainty $sigma_R$ via Poisson bootstrap resampling (@sec:yields). Selection cuts that would wipe out the mass sideband without improving the signal window (such as an upper cut on single-track $p_T$) are deliberately avoided.
+- *Simulation is restricted to geometry and tracking; detector responses come from data.* We rely on zero-bias MC embedding for geometric acceptance, near-threshold kaon tracking, vertexing, and momentum migration (@sec:mc), after reweighting the embedding to match the run-by-run ZDC rate, luminous-region $V_z$ profile, and pair $p_T$ shape observed in data. Quantities that simulation does not model reliably—low-momentum TPC $dif E slash dif x$ shifts and tails, forward BBC activity from nuclear breakup, and the exact out-of-time extra-track rate—are calibrated directly from Run-19 control data (@sec:efficiencies).
+- *The BBC veto is adapted to nuclear breakup across $p_T$.* Forward nuclear breakup increases with momentum transfer. At $p_T <= 0.10 thin "GeV"\/c$, vetoing activity in *either* BBC side rejects hadronic backgrounds while losing only 17.4% of signal ($epsilon_"BBC"^"coh" = 0.826 plus.minus 0.004$). Above $0.10 thin "GeV"\/c$, an either-side veto would discard 35--50% of genuine incoherent photoproduction due to one-sided target dissociation; we therefore veto only coincident activity on *both* BBC sides simultaneously, keeping the signal loss below 5% (@sec:bbc_incoh, @sec:bbc_intermediate).
+- *End-to-end recalibration under systematic variations.* Each $p_T$ region is processed by a self-contained analysis pipeline controlled from a single configuration header (`cuts.h`). Whenever a cut or parameter is varied for a systematic test, every downstream data calibration and MC weight that depends on that cut is automatically regenerated (@sec:systematics).

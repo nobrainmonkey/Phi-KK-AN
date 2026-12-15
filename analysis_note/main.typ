@@ -45,12 +45,6 @@
 #outline(depth: 2)
 #pagebreak()
 
-// Stray line from the original .tex: it sat above \section{Introduction},
-// after a lone "S". Kept here as a comment (not typeset) in case it is
-// meant for a later section.
-//
-//   uls_data->Draw("uls_phi_mass>>h(20,1,1.2)","uls_phi_pt<0.1 && abs(uls_kaon1_nsigma_kaon-1.6)<3 && abs(uls_kaon2_nsigma_kaon-1.6)<3 && uls_pair_BBC_Veto_East==0 && uls_pair_BBC_Veto_West==0 && abs(uls_phi_rapidity)<0.25")
-
 // ---- Sections --------------------------------------------------------------
 // Data
 #include "sections/01_introduction.typ"

@@ -1,83 +1,67 @@
 = Event Selection <sec:event_selection>
 
-UPCs are characterized by large impact parameters, which strongly suppress direct hadronic interactions between the two nuclei.
-In photon-induced vector-meson production, the exchanged photon is colorless and the interaction with the target proceeds through a color-singlet exchange.
-Consequently, no color connection is established between the two beam nuclei, suppressing particle production between the centrally produced vector meson and the outgoing nuclear remnants.
-This gives rise to large rapidity gaps on either side of the produced $phi.alt$ meson.
+In photoproduction, both the incoming virtual photon and the Pomeron-like exchange with the target carry no net color charge.
+Unlike hadronic Au+Au collisions—which create color strings stretched between the colliding nuclei and fill the detector with hundreds of particles—photoproduction leaves large forward rapidity gaps on one or both sides of the centrally produced $phi.alt$ meson.
+Because the `zdcmb` trigger records all mutual-neutron events including hadronic collisions, we isolate exclusive $phi.alt -> K^+ K^-$ photoproduction offline through three event-level requirements:
+- a fiducial primary-vertex window around the beam interaction region,
+- a forward rapidity-gap veto using the Beam-Beam Counters (BBCs), and
+- an exclusivity requirement of exactly two reconstructed primary tracks in the entire TPC event.
 
-We exploit this topology to suppress hadronic Au+Au backgrounds.
-The rapidity-gap requirement is implemented through a veto on forward charged-particle activity in the Beam-Beam Counters (BBCs), while the exclusive nature of the final state is further selected using low central-event multiplicity requirements.
+== Primary-Vertex Selection
 
-== Vertex Selection
+The reconstructed primary vertex locates the collision inside STAR.
+Restricting events to the central interaction zone keeps the pair within well-understood TPC geometric acceptance and removes secondary interactions in outer detector structures as well as distant out-of-time pileup vertices.
 
-The reconstructed primary vertex is used to identify the collision location and to ensure that selected events originate within the nominal STAR interaction region.
-Since the geometrical acceptance and tracking performance of the TPC depend on the vertex position, particularly along the beam direction, events reconstructed far from the detector center may exhibit reduced or non-uniform tracking efficiency.
-Vertex-quality requirements are therefore applied to define a well-controlled collision region and to suppress poorly reconstructed or non-collision vertices before the remaining event-level selections are imposed.
-
-For this analysis, we require the reconstructed event vertex to satisfy
+We require the pair's primary vertex $(V_x, V_y, V_z)$ to satisfy
 $ abs(V_z + 5 thin "cm") <= 45 thin "cm", wide V_r <= 5 thin "cm", $ <eq:vz_cut>
-where $V_r = sqrt(V_x^2 + V_y^2)$ is the transverse vertex position.
-The $V_z$ window, $-50 <= V_z <= 40 thin "cm"$, is centered on the luminous region rather than on the TPC center.
-The longitudinal collision point is set by the relative timing of the two beams and does not coincide with the central membrane at $z = 0$: the $V_z$ fits of @sec:vz_upclike and @sec:vz_pion place the center of the luminous region at $mu approx -5.4 thin "cm"$, on the east side.
-Writing the requirement as $abs(V_z + 5 thin "cm")$ makes it symmetric about the collision point, so in-time vertices are lost equally in both tails.
-The distance from the luminous center is also what sets the out-of-time pileup: pairs from other bunch crossings within the TPC drift time are reconstructed at shifted $V_z$, and their share grows with $abs(V_z + 5 thin "cm")$ until it dominates the two-track sample outside the window (@sec:pileup).
-The radial requirement restricts the vertex to the beam region.
-The integrated luminosity is determined using the ZDC-based luminosity measurement, whose longitudinal acceptance is not restricted in the same way.
-The $V_z$ window therefore introduces a fiducial acceptance: the fraction of in-time vertices inside the window is measured in @sec:vz_nominal, and the $V_z$-dependent vertex reconstruction and tracking efficiency inside it is evaluated with embedding.
+where $V_r = sqrt(V_x^2 + V_y^2)$ is the radial distance from the detector axis.
+Two features motivate this window:
+- *Centering on the luminous region rather than $z = 0$.* The longitudinal collision profile is set by RHIC beam timing rather than the TPC central membrane at $z = 0$. Fits to in-time UPC events place the center of the luminous diamond at $V_z approx -5.4 thin "cm"$ on the east side (@sec:vz_upclike, @sec:vz_pion). Centering the $plus.minus 45 thin "cm"$ window at $V_z = -5 thin "cm"$ (spanning $-50 <= V_z <= 40 thin "cm"$) cuts symmetrically into both tails of the true collision profile and matches the symmetry axis of out-of-time pileup, whose fraction grows rapidly with $abs(V_z + 5 thin "cm")$ and dominates outside this range (@sec:pileup).
+- *Radial confinement and fiducial efficiency.* The cut $V_r <= 5 thin "cm"$ removes pathological vertices pushed to the $10 thin "cm"$ outer boundary of the vertex finder (@sec:vz_upclike). Because the ZDC luminosity measurement integrates over the full longitudinal collision diamond without a $V_z$ cut, imposing @eq:vz_cut removes the outer tails of genuine in-time collisions. We measure the fraction of the in-time luminous region contained inside $-50 <= V_z <= 40 thin "cm"$ directly from data as $epsilon_(V_z)$ (@sec:vz_nominal), while the $V_z$-dependent tracking and vertex-finding efficiency *within* that window is accounted for by MC embedding (@sec:mc).
 
-== BBC Veto
+== BBC Forward Veto
 
-The BBCs are forward scintillator detectors located on the east and west sides of STAR, approximately $3.7 thin "m"$ from the interaction point.
-The small (inner) BBC tiles are available in this dataset and cover the pseudorapidity range $3.3 < abs(eta) < 5.0$.
-The BBCs are therefore sensitive to charged-particle production in the forward region.
-In this analysis, BBC activity is used as a veto to select the large rapidity gaps characteristic of UPC events and to suppress backgrounds from hadronic Au+Au collisions.
+The Beam-Beam Counters are annular scintillator arrays mounted on the east and west faces of STAR at $z approx plus.minus 3.7 thin "m"$ from the nominal interaction point.
+In Run 19, the inner (small) BBC tiles are active and span $3.3 < abs(eta) < 5.0$, detecting forward charged particles between the TPC acceptance ($abs(eta) lt.tilde 1.5$) and the ZDC beam-rapidity region.
 
-In past STAR UPC triggers, the BBC-veto online trigger was utilized for rapidity gap enforcement with the small BBC tiles.
-For each of the 16 PMTs that read the 18 small tiles of a given side, a BBC hit was defined by:
+In previous STAR UPC triggers, an online BBC rapidity-gap veto was enforced using the 16 photomultiplier tubes (PMTs) reading out the 18 small tiles on each side.
+An individual PMT registers a valid in-time hit when its pulse height and timing satisfy
 $ "ADC"_"PMT" > 20 $ <eq:bbc_adc>
-together with the timing requirement
+and
 $ 100 <= "TDC"_"PMT" <= 2300. $ <eq:bbc_tdc>
-The qualifying PMT ADC signals (those with a BBC hit) were summed separately in the East and West,
+Summing the ADC values of all qualifying PMTs separately on the East and West sides,
 $ S_"East" equiv sum_(e in "hits") "ADC"_e, quad S_"West" equiv sum_(w in "hits") "ADC"_w, $ <eq:bbc_adc_sum>
-and the UPC-Main online veto threshold was 50 ADC channels on each side,
+the standard STAR UPC-Main online veto required both sums to stay at or below 50 ADC counts:
 $ S_"East" <= 50 quad and quad S_"West" <= 50. $ <eq:bbc_adc_sum_cut>
 
-The zdcmb trigger used in this analysis does not require this veto, but the BBC conditions are still evaluated at Level 0 and recorded with every event.
-The online BBC veto decision is obtained directly from the Level-0 trigger information stored in `StTriggerData`.
-For the Run-19 trigger configuration, the East and West BBC conditions correspond to global DSM bits 17 and 18, respectively.
-Since `lastDSM(1)` contains global trigger bits 16--31, these correspond to bits 1 and 2 of the returned 16-bit word.
-The quantities are extracted as
+Although the `zdcmb` trigger does not apply this veto online, the Level-0 trigger electronics still evaluate both thresholds on every event and store the result in `StTriggerData`.
+In the Run-19 trigger cabling, the East and West small-tile activity flags occupy global Data Storage and Manipulation (DSM) bits 17 and 18.
+Because the 16-bit word `lastDSM(1)` holds global DSM bits 16--31, we read the two flags from bits 1 and 2 of `lastDSM(1)`:
 $ #raw("bbcEast") = (#raw("lastDSM(1)") ">>" 1) thick \& thick 1,
   wide
   #raw("bbcWest") = (#raw("lastDSM(1)") ">>" 2) thick \& thick 1. $ <eq:bbc_dsm_bits>
-A value of one indicates that the corresponding BBC activity condition fired, i.e. that the small-tile BBC signal exceeded the online veto threshold on that side.
+Here a bit value of `1` means that the small-tile ADC sum on that side exceeded 50 counts ($S > 50$).
 
-Two vetoes are built from these bits:
+From these two bits we define two offline veto modes:
 $ "either-side veto:" & quad #raw("bbcEast") = 0 thick "and" thick #raw("bbcWest") = 0, \
   "both-sides veto:" & quad "not" (#raw("bbcEast") = 1 thick "and" thick #raw("bbcWest") = 1). $ <eq:bbc_dsm_veto>
-The either-side veto is the online UPC requirement applied offline: an event is rejected when either side fired.
-The both-sides veto rejects an event only when both sides fired.
+The *either-side veto* reproduces the traditional online UPC rapidity-gap condition, rejecting an event whenever East *or* West fires.
+The *both-sides veto* rejects an event only when East *and* West fire simultaneously, thereby retaining events with one-sided forward activity.
 
-The coherent sample uses the either-side veto. The intermediate and incoherent samples use the both-sides veto.
-The reason is the origin of the BBC signals in photoproduction events, studied with $rho^0 -> pi^+ pi^-$ in @sec:bbc_incoh:
-- a BBC side fires when the nucleus on that side breaks up into many neutrons, independently of the other side and of the collision rate, so the signal comes from the event itself and not from a second collision;
-- this loss grows with the pair $p_T$: the either-side veto removes 17% of the $rho^0$ at $p_T < 0.1 thin "GeV"\/c$ and almost half at $0.9 thin "GeV"\/c$, while the both-sides veto removes 1 to 5%;
-- a hadronic collision fires both sides together, and no such excess over the product of the two single-side rates is seen.
-For the coherent sample the either-side loss is moderate and is measured precisely ($epsilon_"BBC" = 0.826 plus.minus 0.004$, @sec:bbc_coh).
-For the incoherent sample it would be a 35% correction known to 5% that cannot be measured in bins of $p_T$; the both-sides veto keeps the rejection of two-sided activity with a correction of 4.5% (@sec:bbc_incoh).
-The intermediate sample uses an efficiency measured in its own $p_T$ interval (@sec:bbc_intermediate).
-Both samples that accept one-sided activity include $phi.alt$ production accompanied by nucleon dissociation.
+We apply the *either-side veto* to the coherent sample ($p_T <= 0.10 thin "GeV"\/c$) and the *both-sides veto* to the intermediate ($0.10 < p_T <= 0.30 thin "GeV"\/c$) and incoherent ($0.30 < p_T < 0.90 thin "GeV"\/c$) samples.
+A dedicated study using $rho^0 -> pi^+ pi^-$ events (@sec:bbc_incoh) motivates this split:
+- *Forward nuclear breakup fires one BBC side.* In a genuine photoproduction event, electromagnetic or incoherent target breakup into multiple nucleons/fragments often deposits charged fragments into the BBC on the breakup side. This firing probability is independent of the ZDC collision rate (ruling out random pileup) and independent between East and West.
+- *Breakup activity grows steeply with pair $p_T$.* An either-side veto removes only 17.4% of coherent $rho^0$ events below $0.10 thin "GeV"\/c$, where $epsilon_"BBC"^"coh" = 0.826 plus.minus 0.004$ is measured precisely (@sec:bbc_coh). Across $0.30 < p_T < 0.90 thin "GeV"\/c$, however, incoherent target breakup causes the either-side veto to discard 35--48% of signal events, requiring a large $p_T$-dependent correction that cannot be fitted reliably bin by bin.
+- *Hadronic collisions fire both BBCs together.* Hadronic Au+Au collisions produce particles on both sides simultaneously, whereas in incoherent photoproduction both BBCs fire in coincidence only $(3.8$--$4.5)%$ of the time (consistent with the product of independent East and West breakup probabilities). Switching to the both-sides veto above $0.10 thin "GeV"\/c$ still suppresses two-sided hadronic backgrounds while keeping the signal efficiency high: $epsilon_"BBC"^"int" = 0.975 plus.minus 0.027$ (@sec:bbc_intermediate) and $epsilon_"BBC"^"incoh" = 0.955 plus.minus 0.018$ (@sec:bbc_incoh_eff). Because one-sided forward activity is retained, the intermediate and incoherent cross sections include incoherent photoproduction accompanied by nucleon dissociation.
 
 == Event Multiplicity Selection
 
-To select events consistent with the exclusive two-track final state of $phi.alt -> K^+ K^-$, an event-multiplicity requirement is applied in addition to the BBC veto.
-The corresponding selections are:
+To isolate exclusive $phi.alt -> K^+ K^-$ decays in the central barrel, we impose two primary-track multiplicity cuts:
+- *Vertex multiplicity:* The reconstructed primary vertex of the candidate pair must have exactly two associated primary tracks (the two kaon candidates themselves).
+- *Total event multiplicity:* The entire event must contain no other primary tracks on any additional reconstructed vertex, $N_"prim" = 2$, where $N_"prim"$ sums all primary tracks across every vertex found in the event prior to any track-quality cuts.
 
-- The vertex of the pair must have exactly two primary tracks, the two tracks of the pair.
-- The event must contain exactly two primary tracks in total, $N_"prim" = 2$, where $N_"prim"$ counts the primary tracks of all reconstructed vertices of the event, not only those of the pair vertex, with no quality requirement on the tracks.
+Requiring $N_"prim" = 2$ across the whole event is much stricter than requiring a two-track vertex alone: because out-of-time collisions during the $40 thin upright(mu)"s"$ TPC drift window frequently reconstruct as separate vertices elsewhere along $z$, roughly three quarters of two-track vertices passing the BBC veto sit in events with $N_"prim" > 2$ (@tab:coh_cutflow).
 
-These requirements select events with a single two-track primary vertex and suppress events containing additional charged-particle activity, as expected from hadronic interactions or pileup.
-The second requirement is much stronger than the first: an event with a two-track vertex often has further vertices, and only a quarter of the pairs that pass the BBC veto are in an event with no other primary track (@tab:coh_cutflow).
-
-The requirement on the whole event defines the measured process as exclusive in the TPC: a $phi.alt$ produced together with other charged particles in the acceptance is not part of the signal.
-Good events are also lost when an unrelated collision adds primary tracks; this random loss is corrected (@sec:nprim).
+Physically, the $N_"prim" = 2$ requirement serves two roles that are treated differently in the corrections:
+- First, it *defines* the measurement as exclusive inside the TPC acceptance: inelastic events that produce additional in-time charged tracks alongside the $phi.alt$ in the central barrel are excluded by definition.
+- Second, it accidentally rejects genuine exclusive $phi.alt$ events whenever an unrelated out-of-time collision adds primary tracks to the same TPC readout frame. Most of this random pileup loss (~13--14%) is automatically simulated by embedding MC $phi.alt$ decays into real zero-bias TPC frames, and the small residual difference between data and zero-bias embedding is corrected by the scale factor $f_(N_"prim")$ (@sec:nprim).

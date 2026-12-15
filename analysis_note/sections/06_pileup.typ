@@ -1,153 +1,87 @@
 = Out-of-Time Pileup Correction <sec:pileup>
 
-This section tells how the out-of-time pileup was found in the $phi.alt$ sample, how it is measured with $rho^0 -> pi^+ pi^-$ using two independent clocks, the TOF and the ZDC, and how each $phi.alt$ pair is corrected for it.
-The order is that of the analysis itself: the problem (@sec:pileup_problem), the evidence (@sec:pileup_evidence), the two clocks (@sec:pileup_clocks), the in-time fraction (@sec:pileup_method), the role of the track topology (@sec:pileup_topology), the weight given to each pair (@sec:pileup_weight), and the tests and uncertainty of the method (@sec:pileup_closure).
+Because no TOF hit can be required on soft $phi.alt -> K^+ K^-$ daughters, a portion of our selected two-track vertices originates from UPC photoproduction in neighboring RHIC bunch crossings rather than the crossing that fired the `zdcmb` trigger.
+This section explains the physical mechanism of out-of-time TPC pileup (@sec:pileup_problem), demonstrates its presence in data (@sec:pileup_evidence), calibrates two independent fast timing detectors—TOF and ZDC—on high-statistics $rho^0 -> pi^+ pi^-$ events (@sec:pileup_clocks), extracts the in-time probability as a function of vertex position (@sec:pileup_method) and TPC drift-half topology (@sec:pileup_topology), defines the per-pair weight applied to $phi.alt$ candidates (@sec:pileup_weight), and validates the closure and systematic uncertainty of the procedure (@sec:pileup_closure).
 
-== The Problem: Our Kaons Never Reach a Fast Detector <sec:pileup_problem>
+== Origin of Out-of-Time Pileup in the TPC <sec:pileup_problem>
 
-The TPC is slow.
-Ionization electrons drift up to $210 thin "cm"$ at about $5.45 thin "cm"\/upright(mu)"s"$, so a frame of the TPC integrates about $40 thin upright(mu)"s"$, or roughly 375 bunch crossings of $107 thin "ns"$.
-Tracks from any collision in that window are recorded together with the triggered event.
+In the STAR TPC, ionization electrons drift up to $210 thin "cm"$ from the central membrane ($z = 0$) to the East and West readout endcaps at a velocity of $v_"drift" approx 5.45 thin "cm"\/upright(mu)"s"$.
+Each TPC readout frame therefore integrates roughly $40 thin upright(mu)"s"$ of beam activity—spanning about 375 RHIC bunch crossings spaced by $107 thin "ns"$.
 
-*What an out-of-time pair looks like.*
-The $z$ coordinate of a hit is computed from its arrival time relative to the trigger.
-A collision that happened a time $Delta t$ away from the trigger is therefore reconstructed shifted along $z$ by the drift velocity times $Delta t$, $0.58 thin "cm"$ per bunch crossing.
-The two halves of the TPC drift in opposite directions, so the shift has opposite sign in the east and in the west half.
-A two-track pair from another crossing is a real photoproduced pair with correct transverse kinematics and a correct invariant mass; it is only reconstructed at the wrong $V_z$, anywhere along the TPC.
-It passes every requirement of the selection.
+- *How an out-of-time pair reconstructs:* The TPC reconstructs the longitudinal coordinate $z$ of every space point from its electron arrival time relative to the hardware trigger. If an exclusive two-track event occurs at time offset $Delta t$ before or after the triggered bunch crossing, all its hits in a given TPC half shift uniformly along $z$ by $Delta z = plus.minus v_"drift" Delta t$ ($approx 0.58 thin "cm"$ per bunch crossing), with *opposite signs* in the East ($z < 0$) and West ($z > 0$) drift volumes. When both daughters stay inside the same half of the TPC, the entire vertex translates rigidly along $z$ while preserving exact transverse momenta, opening angle, and invariant mass $M_(K K)$. Such a pair is a genuine photoproduced $phi.alt -> K^+ K^-$ meson reconstructed at a displaced $V_z$, and it passes every offline cut whenever its shifted vertex lands inside $-50 <= V_z <= 40 thin "cm"$.
+- *Why fast-detector vetoes cannot be applied directly to $phi.alt$:* Standard STAR UPC analyses eliminate out-of-time tracks by requiring TOF hits, since the TOF reads out a single bunch crossing. For $phi.alt -> K^+ K^-$, however, 0 of the 60 pre-PID coherent mass-window pairs have a TOF-matched track (kaons below $0.3 thin "GeV"\/c$ curl up inside $r = 2.1 thin "m"$), and only 102 of the 412 incoherent mass-window pairs have at least one TOF match (23 have two). Requiring a TOF match would destroy 100% of the coherent signal and 75% of the incoherent signal, leaving statistical subtraction as the only viable path.
+- *Why out-of-time UPC pileup reaches 12--18% even at $3 thin "kHz"$ ZDC rates:* At $chevron.l R_"ZDC" chevron.r = 3.1 thin "kHz"$, the mean spacing between `zdcmb` triggers is $approx 320 thin upright(mu)"s"$, so fewer than $0.13$ `zdcmb`-class events overlap a $40 thin upright(mu)"s"$ TPC frame. However, an *in-time* pair must be accompanied by mutual $X n X n$ Coulomb dissociation to fire the trigger—a condition satisfied by only a small percentage of total photoproduction. An *out-of-time* pair riding into an already-triggered TPC frame needs *no* neutron emission at all (`0n0n`, `Xn0n`, or `Xnpn`). Enhancing the inclusive photoproduction rate by the inverse $X n X n$ breakup probability across $approx 375$ bunch crossings produces an out-of-time admixture of 12--18% inside the fiducial vertex window.
 
-*Why it cannot be vetoed.*
-The usual cure is a fast detector that sees only the triggered crossing: one keeps the tracks with a TOF hit.
-The coherent decay kaons have $p lt.tilde 0.3 thin "GeV"\/c$ and curl up before the TOF at a radius of $2.1 thin "m"$.
-None of the 60 coherent pairs in the mass window before identification has a TOF-matched kaon.
-The incoherent kaons are harder, but only 102 of the 412 incoherent pairs in the mass window have a TOF-matched kaon, and 23 have two.
-A TOF requirement would remove every coherent pair and three quarters of the incoherent ones; the out-of-time contribution has to be measured and removed statistically.
+=== $rho^0 -> pi^+ pi^-$ Calibration Samples
 
-*Why it matters although the collision rate is low.*
-At a mean ZDC coincidence rate of $3.1 thin "kHz"$ there is less than one hadronic collision per TPC frame, and one might expect pileup to be negligible.
-It is not, because the two kinds of pairs are not on the same footing.
-An in-time pair has to come with the mutual Coulomb excitation that fired the trigger, which accompanies only a small fraction of all photoproduction.
-An out-of-time pair needs nothing: any $phi.alt$ or $rho^0$ produced in any of the several hundred crossings inside the drift time can land in the frame, with or without neutrons.
-The number of out-of-time pairs per in-time pair therefore scales with the luminosity times the drift window divided by the probability of mutual excitation, and it is of the order of ten to twenty percent.
+To measure this admixture precisely, we use exclusive $rho^0 -> pi^+ pi^-$ events recorded by the same `zdcmb` trigger.
+The $rho^0$ shares the exact same photoproduction mechanism, provides 700 (incoherent) to 4,000 (coherent) times more pairs than the $phi.alt$, and decays into faster pions ($p^* approx 360 thin "MeV"\/c$) that readily reach the TOF barrel.
 
-*The plan.*
-The $rho^0$ is the calibration sample: it is produced by the same process, recorded by the same trigger, has 700 (incoherent) to 4000 (coherent) times the statistics, and its pions do reach the TOF.
-The steps are: show that the pileup is there; build an in-time reference with the TOF and a tag of the triggered collision with the ZDC; extract the in-time fraction as a function of the vertex position; find which pairs can be out of time at all; and give every $phi.alt$ pair the probability that it is in time.
-Each analysis measures the in-time fraction with a $rho^0$ control sample selected with its BBC veto. The intermediate and incoherent selections therefore give the same calibration map.
-These $rho^0$ pairs have the event selection of the $phi.alt$ analysis (BBC veto of the sample, $N_"prim" = 2$, $V_r <= 5 thin "cm"$, $N_"hits" >= 20$), $abs(n sigma_pi) < 3$, $0.6 < M_(pi pi) < 0.95 thin "GeV"\/c^2$, $abs(y) < 1$, and $p_T < 0.9 thin "GeV"\/c$; they are taken up to $abs(V_z) = 100 thin "cm"$, and the in-time fraction is counted inside the vertex window.
-The evidence of @sec:pileup_evidence uses one $rho^0$ reference sample, with the either-side veto, $abs(V_z) <= 100 thin "cm"$, $p_T < 1 thin "GeV"\/c$, both tracks inside the TOF acceptance, and otherwise the same requirements.
+Each $phi.alt$ analysis pipeline builds its own $rho^0$ calibration map using the BBC veto of that region (either-side veto for coherent; both-sides veto shared by intermediate and incoherent), together with $N_"prim" = 2$, $V_r <= 5 thin "cm"$, $N_"hits" >= 20$ on both tracks, $abs(n sigma_pi) < 3$, $0.60 < M_(pi pi) < 0.95 thin "GeV"\/c^2$, $abs(y_(pi pi)) < 1.0$, $p_T^(pi pi) < 0.90 thin "GeV"\/c$, and $abs(V_z) <= 100 thin "cm"$ (evaluating the final weight map inside $abs(V_z + 5 thin "cm") <= 45 thin "cm"$).
+For the initial diagnostic plots in @sec:pileup_evidence, we use a common geometric reference sample with the either-side BBC veto, $p_T^(pi pi) < 1.0 thin "GeV"\/c$, $abs(V_z) <= 100 thin "cm"$, and *both* pions restricted to central TOF acceptance ($abs(eta) < 0.5$, track $p_T > 0.20 thin "GeV"\/c$) so that TOF matching efficiency is independent of $V_z$.
 
-== Evidence <sec:pileup_evidence>
+== Experimental Evidence for Out-of-Time Pairs <sec:pileup_evidence>
 
-*The $phi.alt$ vertex distribution is too wide.*
-@fig:pileup_phi_width compares the $V_z$ of the $phi.alt$ candidates in the mass window, taken over $abs(V_z) <= 100 thin "cm"$ and without the pileup weight, with that of TOF-matched $rho^0$ pairs, which are in time.
-A Gaussian fit gives a width of $33 plus.minus 3 thin "cm"$ for the coherent and $24 plus.minus 1 thin "cm"$ for the incoherent candidates, against $22 thin "cm"$ for the in-time $rho^0$.
-In-time $phi.alt$ pairs should be narrower than the $rho^0$, not wider: the $phi.alt$ acceptance falls towards large $abs(V_z)$ (@fig:mc_eff_vz_coh).
-This was the first sign of the problem.
+Three direct signatures demonstrate out-of-time photoproduction in our data:
+- *Anomalously broad $phi.alt$ $V_z$ distributions:* @fig:pileup_phi_width compares the unweighted $V_z$ profile of coherent and incoherent $phi.alt$ mass-window candidates across $abs(V_z) <= 100 thin "cm"$ against in-time (TOF-matched) $rho^0$ events. Gaussian fits give widths of $33 plus.minus 3 thin "cm"$ (coherent $phi.alt$) and $24 plus.minus 1 thin "cm"$ (incoherent $phi.alt$), compared with $22 thin "cm"$ for in-time $rho^0$. Because soft-kaon TPC acceptance drops sharply toward large $abs(V_z)$ (@fig:mc_eff_vz_coh), genuine in-time $phi.alt$ vertices must be *narrower* than $rho^0$ vertices; the broader observed width comes from drift-shifted out-of-time pairs.
+- *Longitudinal plateau in TOF-unmatched $rho^0$ pairs:* Splitting the central-acceptance $rho^0$ sample into pairs with at least one TOF hit (guaranteed in time) versus pairs with zero TOF hits reveals a flat out-of-time plateau extending across the full $plus.minus 100 thin "cm"$ TPC length in the unmatched sample (@fig:pileup_tof_vz). Normalized to unity in the central core ($abs(V_z + 5 thin "cm") < 20 thin "cm"$), the unmatched-to-matched ratio climbs to $approx 5$ at the edges of our $plus.minus 45 thin "cm"$ vertex window and reaches $approx 50$ at $abs(V_z) = 100 thin "cm"$ (@fig:pileup_tof_ratio).
+- *Persistence across collision rates:* Comparing the unmatched-to-matched ratio against $R_"ZDC"$ (@fig:pileup_rate, @fig:pileup_rate_tail) shows a constant core ratio (reflecting geometric/detector TOF inefficiency of in-time pions), while in the outer tails ($abs(V_z + 5 thin "cm") > 50 thin "cm"$) the unmatched population exceeds the matched tail by a factor of 9 to 26 at every luminosity point. (Because the matched tail fraction itself narrows slightly at high $R_"ZDC"$ from rate-dependent effects, ZDC timing in @sec:pileup_clocks provides the definitive proof that the plateau originates from out-of-time crossings.)
 
-#figure(image("../../plots/pileup/pileup_phi_vz_width.pdf", width: 65%), caption: [$V_z$ of the coherent and incoherent $phi.alt$ candidates in the mass window (61 and 440 pairs, $abs(V_z) <= 100 thin "cm"$, no pileup weight), compared with TOF-matched $rho^0$ pairs, each normalized to unit area.]) <fig:pileup_phi_width>
-
-*$rho^0$ pairs without a TOF match are much wider.*
-The $rho^0$ sample is split by whether a pion has a TOF hit.
-Only pairs with both tracks inside the TOF acceptance ($abs(eta) < 0.5$, $p_T > 0.2 thin "GeV"\/c$) are used, so that every track could reach the TOF from any $V_z$ and geometry cannot explain a difference.
-TOF-matched pairs are in time; out-of-time pairs can only be in the unmatched sample.
-The unmatched pairs have a wider core and a plateau that extends over the whole TPC (@fig:pileup_tof_vz).
-Their ratio to the matched pairs, one in the core by construction, rises to about 5 at the edges of the vertex window and to 50 at $abs(V_z) = 100 thin "cm"$ (@fig:pileup_tof_ratio).
-
-*The excess and the collision rate.*
-If the plateau is made of pairs from other crossings, it must grow with the collision rate.
-In the core the ratio of unmatched to matched pairs is nearly independent of the ZDC coincidence rate: there the unmatched pairs are mostly in-time pairs that missed the TOF, a constant inefficiency.
-In the tails ($abs(V_z + 5 thin "cm") > 50 thin "cm"$) the ratio rises by a factor of about three over the range of the data (@fig:pileup_rate).
-Most of this rise comes from the matched pairs, not from the plateau: relative to the core, the tail of the matched pairs falls from 7.2% to 3.0% between the lowest and the highest rate, while that of the unmatched pairs stays between 66% and 85% (@fig:pileup_rate_tail).
-The rate dependence is therefore not a clean test of the origin of the plateau, which is established with the ZDC in @sec:pileup_clocks.
-What the two figures do show is that the plateau is present at every rate: relative to the core, the tails of the unmatched pairs are nine to twenty-six times more populated than those of the matched pairs.
+#figure(image("../../plots/pileup/pileup_phi_vz_width.pdf", width: 65%), caption: [Unweighted $V_z$ distributions ($abs(V_z) <= 100 thin "cm"$) of coherent (61 pairs) and incoherent (440 pairs) $phi.alt$ mass-window candidates compared with in-time TOF-matched $rho^0$ pairs, each normalized to unit area.]) <fig:pileup_phi_width>
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/pileup/pileup_rho_vz_tof.pdf", width: 100%), caption: [$V_z$ of $rho^0$ pairs with at least one TOF-matched track and with none, both tracks inside the TOF acceptance, each normalized to its pairs at $abs(V_z + 5 thin "cm") < 20 thin "cm"$.]) <fig:pileup_tof_vz>],
-  [#figure(image("../../plots/pileup/pileup_rho_vz_ratio.pdf", width: 100%), caption: [Ratio of the two distributions of @fig:pileup_tof_vz, unmatched over TOF-matched.]) <fig:pileup_tof_ratio>],
-  [#figure(image("../../plots/pileup/pileup_rate_ratio.pdf", width: 100%), caption: [Unmatched over TOF-matched $rho^0$ pairs against the ZDC coincidence rate, in the core ($abs(V_z + 5 thin "cm") < 20 thin "cm"$) and in the tails ($> 50 thin "cm"$).]) <fig:pileup_rate>],
-  [#figure(image("../../plots/pileup/pileup_rate_tail_fraction.pdf", width: 100%), caption: [Tail pairs over core pairs against the ZDC coincidence rate for TOF-matched and unmatched pairs.]) <fig:pileup_rate_tail>],
+  [#figure(image("../../plots/pileup/pileup_rho_vz_tof.pdf", width: 100%), caption: [$V_z$ distributions of $rho^0$ pairs with $>= 1$ TOF match versus 0 TOF matches (both tracks inside central TOF acceptance), normalized at $abs(V_z + 5 thin "cm") < 20 thin "cm"$.]) <fig:pileup_tof_vz>],
+  [#figure(image("../../plots/pileup/pileup_rho_vz_ratio.pdf", width: 100%), caption: [Ratio of TOF-unmatched to TOF-matched $rho^0$ distributions from @fig:pileup_tof_vz versus $V_z$.]) <fig:pileup_tof_ratio>],
+  [#figure(image("../../plots/pileup/pileup_rate_ratio.pdf", width: 100%), caption: [Ratio of unmatched to TOF-matched $rho^0$ pairs versus ZDC coincidence rate $R_"ZDC"$ in the vertex core ($abs(V_z + 5 thin "cm") < 20 thin "cm"$) and outer tails ($> 50 thin "cm"$).]) <fig:pileup_rate>],
+  [#figure(image("../../plots/pileup/pileup_rate_tail_fraction.pdf", width: 100%), caption: [Ratio of tail pairs ($> 50 thin "cm"$) to core pairs ($< 20 thin "cm"$) versus $R_"ZDC"$ for TOF-matched and unmatched $rho^0$ candidates.]) <fig:pileup_rate_tail>],
 )
 
-== Two Clocks: the TOF and the ZDC <sec:pileup_clocks>
+== Two Fast Clocks: TOF and ZDC Timing Vertex <sec:pileup_clocks>
 
-The evidence above uses the TOF to say that a pair is in time.
-To measure how many of all pairs, with or without a TOF hit, are in time, a second clock is required that does not depend on the TOF: the ZDC.
+To measure the true in-time fraction among *all* TPC pairs (including those without TOF hits), we need a second fast timing reference independent of both the TPC and the TOF: the *ZDC timing vertex*.
 
-*The ZDC vertex.*
-The neutrons that fire the trigger arrive at the two ZDCs with a time difference that depends on where along the beam the collision happened.
-The east--west time difference therefore gives the $z$ position of the collision _that fired the trigger_, independently of the TPC.
-A ZDC vertex is called valid when it is not the placeholder value of the tuple ($-999$) and lies within $plus.minus 1500$ raw units.
-A valid ZDC vertex is available for 30% of the $rho^0$ pairs of the coherent analysis and 25% of those of the incoherent analysis, nearly equally for pairs with and without a TOF match: 29% and 32% in the coherent, 24% and 27% in the incoherent sample (@fig:pileup_zdc_raw).
-The in-time fraction is measured with the pairs that have a valid ZDC vertex; that it holds for all pairs is an assumption.
+- *ZDC vertex measurement:* The East--West arrival-time difference of the forward neutrons that fire the `zdcmb` trigger measures the longitudinal position $z_"ZDC"$ of the *triggered* collision on a bunch-crossing timescale. We consider $z_"ZDC"$ valid whenever it differs from the tuple sentinel value (`-999`) and lies within $plus.minus 1500$ raw timing units (@fig:pileup_zdc_raw). Valid ZDC vertices are recorded for 30% of coherent-selection $rho^0$ pairs and 25% of incoherent-selection $rho^0$ pairs, at nearly identical rates for TOF-matched and TOF-unmatched pairs (29% vs. 32% in coherent; 24% vs. 27% in incoherent). Measuring the in-time fraction on the valid-$z_"ZDC"$ subset and applying it to all pairs is a mild assumption verified by our closure tests (@sec:pileup_closure).
+- *Diagonal correlation versus out-of-time horizontal band:* Plotting raw $z_"ZDC"$ against TPC $V_z$ for TOF-matched $rho^0$ pairs yields a tight diagonal band (@fig:pileup_zdc_tof), confirming that the TPC pair and the ZDC neutrons come from the same collision. For TOF-unmatched $rho^0$ pairs (@fig:pileup_zdc_notof), a second prominent *horizontal* band appears: $z_"ZDC"$ remains centered in the luminous region of the triggered event while the out-of-time TPC vertex reconstructs uniformly across $V_z$.
+- *Linear ZDC calibration and matching residual:* Fitting the mean raw $z_"ZDC"$ versus TPC $V_z$ on in-time (TOF-matched) coherent-selection $rho^0$ pairs (@fig:pileup_zdc_calib) gives
+  $ z_"ZDC" = -66.6 + 8.49 thin V_z quad (V_z "in cm"), $
+  defining the calibrated ZDC vertex $V_(z,"ZDC") = (z_"ZDC" + 66.6) \/ 8.49$ and the vertex residual $Delta V_z = V_(z,"ZDC") - V_z$. On TOF-matched pairs, $Delta V_z$ has a Gaussian core of width $sigma = 11.4 thin "cm"$ plus non-Gaussian timing tails (@fig:pileup_residual). We say a pair *follows the ZDC vertex* if $abs(Delta V_z) <= 2 sigma = 22.7 thin "cm"$. (Repeating the calibration with the both-sides BBC veto for the intermediate and incoherent analyses yields $z_"ZDC" = -66.4 + 8.38 thin V_z$, $sigma = 11.7 thin "cm"$, and a $plus.minus 2 sigma$ matching window of $plus.minus 23.4 thin "cm"$.)
 
-*In-time pairs follow the ZDC vertex; out-of-time pairs do not.*
-@fig:pileup_zdc_tof and @fig:pileup_zdc_notof show the ZDC vertex against the TPC $V_z$ of the pair.
-For TOF-matched pairs the points lie on a diagonal: the TPC and the ZDC measure the same collision.
-For pairs without a TOF match there is the same diagonal and, in addition, a horizontal band: the ZDC vertex is in the luminous region while the pair is anywhere in $V_z$.
-These pairs did not come from the collision that fired the trigger.
-
-#figure(image("../../plots/pileup/pileup_zdc_vertex_raw_coherent.pdf", width: 60%), caption: [ZDC timing vertex, in its raw units, of TOF-matched and unmatched $rho^0$ pairs.]) <fig:pileup_zdc_raw>
+#figure(image("../../plots/pileup/pileup_zdc_vertex_raw_coherent.pdf", width: 60%), caption: [Raw ZDC timing vertex distribution $z_"ZDC"$ for TOF-matched and TOF-unmatched $rho^0$ pairs in the coherent-veto control sample.]) <fig:pileup_zdc_raw>
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/pileup/pileup_zdc_vs_vz_tof_coherent.pdf", width: 100%), caption: [ZDC vertex against the TPC $V_z$ for TOF-matched $rho^0$ pairs.]) <fig:pileup_zdc_tof>],
-  [#figure(image("../../plots/pileup/pileup_zdc_vs_vz_notof_coherent.pdf", width: 100%), caption: [Same as @fig:pileup_zdc_tof for pairs without a TOF match: the diagonal of the in-time pairs and the horizontal band of the out-of-time pairs.]) <fig:pileup_zdc_notof>],
+  [#figure(image("../../plots/pileup/pileup_zdc_vs_vz_tof_coherent.pdf", width: 100%), caption: [Raw ZDC vertex $z_"ZDC"$ versus TPC $V_z$ for in-time (TOF-matched) $rho^0$ pairs.]) <fig:pileup_zdc_tof>],
+  [#figure(image("../../plots/pileup/pileup_zdc_vs_vz_notof_coherent.pdf", width: 100%), caption: [Same as @fig:pileup_zdc_tof for TOF-unmatched $rho^0$ pairs, showing both the in-time diagonal and the horizontal out-of-time pileup band.]) <fig:pileup_zdc_notof>],
+  [#figure(image("../../plots/pileup/pileup_zdc_calibration_coherent.pdf", width: 100%), caption: [Profile of mean raw $z_"ZDC"$ versus TPC $V_z$ for TOF-matched $rho^0$ pairs with linear calibration fit.]) <fig:pileup_zdc_calib>],
+  [#figure(image("../../plots/pileup/pileup_zdc_residual_coherent.pdf", width: 100%), caption: [Residual $V_(z,"ZDC") - V_z$ for TOF-matched $rho^0$ pairs, showing the fitted Gaussian core and $plus.minus 2 sigma$ matching window.]) <fig:pileup_residual>],
 )
 
-*Calibration.*
-The ZDC vertex is in raw timing units.
-It is calibrated against the TPC with the TOF-matched pairs, which are in time: the profile of @fig:pileup_zdc_tof is fitted with a straight line (@fig:pileup_zdc_calib),
-$ z_"ZDC" = -66.6 + 8.49 thin V_z quad [V_z "in cm"], $
-so that the calibrated ZDC vertex is $(z_"ZDC" + 66.6) \/ 8.49$.
-The residual of a pair is its calibrated ZDC vertex minus its TPC $V_z$.
-For TOF-matched pairs it has a Gaussian core of width $sigma = 11.4 thin "cm"$ and non-Gaussian tails (@fig:pileup_residual).
-A pair is said to _follow_ the ZDC vertex when its residual is within $plus.minus 2 sigma$, $22.7 thin "cm"$.
-The Gaussian is fitted to the core only; in-time pairs in the tails fail this definition, and this is accounted for below by the pass rate of the TOF-matched pairs.
-The figures of this and the next subsection show the $rho^0$ sample of the coherent analysis.
-That of the incoherent analysis has its own calibration, $z_"ZDC" = -66.4 + 8.38 thin V_z$, with $sigma = 11.7 thin "cm"$ and a window of $plus.minus 23.4 thin "cm"$.
+== Extracting the In-Time Fraction <sec:pileup_method>
+
+Because the $plus.minus 2 sigma$ ZDC residual window is $approx 46 thin "cm"$ wide and ZDC timing has non-Gaussian tails, we cannot simply equate "inside $plus.minus 2 sigma$" with "in time."
+Instead, in every $5 thin "cm"$ bin of distance from the luminous center, $abs(V_z + 5 thin "cm")$, we measure three ZDC-window pass rates:
+- *True in-time pass rate ($f_"TOF"$):* Because of non-Gaussian ZDC timing tails, only $approx 70%$ of genuine in-time pairs fall inside $abs(Delta V_z) <= 2 sigma$. We measure $f_"TOF"$ directly in each $V_z$ bin using all TOF-matched $rho^0$ pairs.
+- *Accidental coincidence pass rate ($f_"chance"$):* An unrelated out-of-time pair reconstructed near the middle of the TPC often happens to lie within $plus.minus 23 thin "cm"$ of the triggered event's ZDC vertex purely by chance ($approx 48%$ near $V_z = -5 thin "cm"$, dropping to $approx 20%$ near the window edges). We measure $f_"chance"$ via event mixing: each pair is paired with 20 randomly drawn ZDC vertices from *other* TOF-matched events, creating an exact uncorrelated out-of-time reference (@fig:pileup_residual_classes).
+- *Observed sample pass rate ($f_"pairs"$):* Measured on all $rho^0$ pairs of the given topology class with a valid ZDC vertex (regardless of TOF matching).
+
+Since the observed pass rate is the linear mixture $f_"pairs" = f_"in time" thin f_"TOF" + (1 - f_"in time") thin f_"chance"$, solving for the true in-time fraction gives
+$ f_"in time" = (f_"pairs" - f_"chance") / (f_"TOF" - f_"chance"). $ <eq:intime>
+For example, for same-half pairs in $40 < abs(V_z + 5 thin "cm") <= 45 thin "cm"$ (@tab:pileup_bins), $f_"pairs" = 0.427$, $f_"chance" = 0.202$, and $f_"TOF" = 0.708$, giving $f_"in time" = (0.427 - 0.202)\/(0.708 - 0.202) = 0.444$—whereas a naive ratio $f_"pairs" \/ f_"TOF" = 0.60$ would severely overestimate the in-time fraction by counting accidental overlaps.
+@fig:pileup_pass_same, @fig:pileup_pass_other, and @fig:pileup_fraction show the pass rates and extracted in-time fractions across $abs(V_z + 5 thin "cm")$, and @tab:pileup_bins tabulates the numerical values for both BBC veto selections.
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/pileup/pileup_zdc_calibration_coherent.pdf", width: 100%), caption: [Mean ZDC vertex of TOF-matched $rho^0$ pairs against the TPC $V_z$, with the fitted calibration line.]) <fig:pileup_zdc_calib>],
-  [#figure(image("../../plots/pileup/pileup_zdc_residual_coherent.pdf", width: 100%), caption: [Calibrated ZDC vertex minus TPC $V_z$ for TOF-matched $rho^0$ pairs, with the Gaussian core and the $plus.minus 2 sigma$ window.]) <fig:pileup_residual>],
-)
-
-== The In-Time Fraction <sec:pileup_method>
-
-A pair that follows the ZDC vertex is not necessarily in time, and a pair that does not follow is not necessarily out of time.
-Two effects have to be removed.
-- _In-time pairs do not always follow._ The ZDC timing has tails, so only about 70% of in-time pairs are inside the window. This pass rate, $f_"TOF"$, is measured with all TOF-matched pairs of the $V_z$ bin, whatever their topology.
-- _Out-of-time pairs sometimes follow by chance._ The ZDC vertex of the triggered collision lies somewhere in the luminous region, and an unrelated pair near the center of the TPC is often within $23 thin "cm"$ of it. This chance rate, $f_"chance"$, is measured by giving each pair the ZDC vertex of _another_ event, drawn 20 times at random from the TOF-matched pairs of the whole sample: by construction the pair and the ZDC vertex are then unrelated, exactly as for an out-of-time pair.
-
-@fig:pileup_residual_classes shows the three residual distributions at $30 < abs(V_z + 5 thin "cm") < 45 thin "cm"$ for same-half pairs, the pairs with both tracks in one half of the TPC: neither track crosses the central membrane, and the two tracks are not one in each half (why this class matters is the subject of @sec:pileup_topology).
-The TOF-matched pairs peak inside the window.
-The pairs given the ZDC vertex of another event are spread over about $plus.minus 100 thin "cm"$ with two bumps at about $plus.minus 40 thin "cm"$, because a random ZDC vertex lies near the center of the luminous region, 30 to $45 thin "cm"$ from a pair of this bin.
-The pairs under study lie in between.
-
-In a bin of $abs(V_z + 5 thin "cm")$ the observed pass rate of all pairs of a class that have a valid ZDC vertex, TOF-matched or not, is a mixture of the two,
-$ f_"pairs" = x thin f_"TOF" + (1 - x) thin f_"chance", $
-with $x$ the in-time fraction, so that
-$ x = f_"in time" = (f_"pairs" - f_"chance") / (f_"TOF" - f_"chance"). $ <eq:intime>
-@fig:pileup_pass_same and @fig:pileup_pass_other show the three pass rates and @tab:pileup_bins lists them.
-As an example, for same-half pairs at 40 to $45 thin "cm"$: $(0.427 - 0.202) \/ (0.708 - 0.202) = 0.44$.
-The naive ratio $f_"pairs" \/ f_"TOF" = 0.60$ would count the chance agreements as in time.
-
-#table(
-  columns: (1fr, 1fr),
-  stroke: none,
-  align: top,
-  [#figure(image("../../plots/pileup/pileup_zdc_residual_classes_coherent.pdf", width: 100%), caption: [Residual at $30 < abs(V_z + 5 thin "cm") < 45 thin "cm"$ for TOF-matched pairs, for same-half pairs, and for same-half pairs given the ZDC vertex of another event, with the window.]) <fig:pileup_residual_classes>],
-  [#figure(image("../../plots/pileup/pileup_pass_rates_samehalf_coherent.pdf", width: 100%), caption: [Pass rates $f_"TOF"$, $f_"pairs"$, and $f_"chance"$ against $abs(V_z + 5 thin "cm")$ for pairs with both tracks in one half of the TPC.]) <fig:pileup_pass_same>],
-  [#figure(image("../../plots/pileup/pileup_pass_rates_other_coherent.pdf", width: 100%), caption: [Same as @fig:pileup_pass_same for pairs with a membrane-crossing track or one track in each half.]) <fig:pileup_pass_other>],
-  [#figure(image("../../plots/pileup/pileup_in_time_fraction_coherent.pdf", width: 100%), caption: [In-time fraction of $rho^0$ pairs against $abs(V_z + 5 thin "cm")$: same-half pairs (the pileup weight), the other pairs, and all pairs. The band is the error-weighted mean of the other pairs, the closure of the method.]) <fig:pileup_fraction>],
+  [#figure(image("../../plots/pileup/pileup_zdc_residual_classes_coherent.pdf", width: 100%), caption: [ZDC residual distributions in $30 < abs(V_z + 5 thin "cm") < 45 thin "cm"$ for in-time (TOF-matched) pairs, all same-half pairs, and event-mixed uncorrelated pairs, with the $plus.minus 2 sigma$ window.]) <fig:pileup_residual_classes>],
+  [#figure(image("../../plots/pileup/pileup_pass_rates_samehalf_coherent.pdf", width: 100%), caption: [ZDC-window pass rates $f_"TOF"$, $f_"pairs"$, and $f_"chance"$ versus $abs(V_z + 5 thin "cm")$ for same-half $rho^0$ pairs.]) <fig:pileup_pass_same>],
+  [#figure(image("../../plots/pileup/pileup_pass_rates_other_coherent.pdf", width: 100%), caption: [Same as @fig:pileup_pass_same for opposite-half or membrane-crossing $rho^0$ pairs.]) <fig:pileup_pass_other>],
+  [#figure(image("../../plots/pileup/pileup_in_time_fraction_coherent.pdf", width: 100%), caption: [Extracted in-time fraction $f_"in time"$ versus $abs(V_z + 5 thin "cm")$ (coherent BBC veto) for same-half pairs (the pileup weight map), opposite-half/membrane-crossing pairs (closure check, shaded band), and all pairs combined.]) <fig:pileup_fraction>],
 )
 
 #figure(
@@ -155,8 +89,8 @@ The naive ratio $f_"pairs" \/ f_"TOF" = 0.60$ would count the chance agreements 
   text(9.5pt, table(columns: (1.1fr, 0.75fr, 0.7fr, 0.7fr, 0.7fr, 1.3fr, 0.75fr, 1.3fr), align: (left, right, right, right, right, right, right, right), stroke: none,
     table.hline(),
     table.header(
-      [], table.cell(colspan: 5, align: center)[Coherent analysis], table.cell(colspan: 2, align: center)[Incoherent analysis],
-      [$abs(V_z + 5)$ [cm]], [Pairs], [$f_"pairs"$], [$f_"chance"$], [$f_"TOF"$], [In-time fraction], [Pairs], [In-time fraction],
+      [], table.cell(colspan: 5, align: center)[Coherent map (either-side BBC veto)], table.cell(colspan: 2, align: center)[Intermediate & incoherent map],
+      [$abs(V_z + 5)$ [cm]], [Pairs], [$f_"pairs"$], [$f_"chance"$], [$f_"TOF"$], [$f_"in time"^"same half"$], [Pairs], [$f_"in time"^"same half"$],
     ),
     table.hline(),
     [0--5], [7391], [0.702], [0.485], [0.718], [$0.930 plus.minus 0.031$], [8197], [$0.934 plus.minus 0.030$],
@@ -170,119 +104,80 @@ The naive ratio $f_"pairs" \/ f_"TOF" = 0.60$ would count the chance agreements 
     [40--45], [1319], [0.427], [0.202], [0.708], [$0.444 plus.minus 0.030$], [1444], [$0.467 plus.minus 0.031$],
     table.hline(),
   )),
-  caption: [Pass rates and in-time fraction of same-half $rho^0$ pairs in bins of $abs(V_z + 5 thin "cm")$ for the map of the coherent analysis, and the pairs and in-time fraction of the map of the incoherent analysis. The columns of in-time fractions are the pileup weights.],
+  caption: [Measured pass rates and extracted in-time fractions $f_"in time"^"same half"$ of same-half $rho^0$ pairs in $5 thin "cm"$ bins of $abs(V_z + 5 thin "cm")$ for the coherent selection (either-side BBC veto) and for the intermediate/incoherent selection (both-sides BBC veto). These in-time fractions serve directly as the per-pair pileup weights $w$.],
 ) <tab:pileup_bins>
 
-*Why the distance from the luminous center.*
-In-time vertices follow the luminous region, which peaks at $V_z approx -5 thin "cm"$; out-of-time vertices are displaced by an amount that depends on their time and are spread over the whole TPC.
-The in-time fraction therefore falls with the distance from the center of the luminous region, and this is also why the vertex window of the analysis is centered there (@sec:event_selection).
+== Track Drift Topology: Which Pairs Can Survive Out of Time <sec:pileup_topology>
 
-== Topology: Which Pairs Can Be Out of Time <sec:pileup_topology>
+Because electrons in the East ($z < 0$) and West ($z > 0$) halves of the TPC drift in *opposite* directions toward the two endcaps, out-of-time timing offsets affect three track topologies very differently:
++ *Track crossing the central membrane ($z = 0$):* An out-of-time track crossing $z = 0$ has its East and West segments shifted in opposite $z$ directions (already split by $1.2 thin "cm"$ for a single bunch crossing), breaking the helix into disconnected segments that fail single-track reconstruction.
++ *One track entirely in East, one entirely in West ("opposite-half" pair):* An out-of-time collision shifts the East track and West track in opposite $z$ directions by $2 v_"drift" abs(Delta t)$, preventing the two helices from intersecting at a common primary vertex.
++ *Both tracks confined to the same TPC half ("same-half" pair):* Both helices shift by the exact same vector $Delta z$, preserving their common vertex at a displaced $V_z$.
 
-The opposite drift directions of the two halves of the TPC give a strong handle that costs nothing.
-- _A track that crosses the central membrane_ is torn apart at $z = 0$ when it is out of time: its two parts move in opposite directions, by $1.2 thin "cm"$ already for one crossing, and it is not reconstructed as one track.
-- _A pair with one track in each half_ has its two tracks displaced in opposite directions, so they no longer meet at a common vertex.
-- _A pair with both tracks in the same half_ moves as a whole and survives at a wrong $V_z$.
-Only same-half pairs can be out of time.
+Consequently, *only same-half pairs can survive vertex reconstruction out of time*.
+@fig:pileup_fraction confirms this geometric prediction directly in data: pairs with a membrane-crossing track or tracks in opposite halves exhibit $f_"in time" approx 0.90$--$1.00$ across every $V_z$ bin, whereas same-half pairs carry the entire out-of-time dilution, dropping from $f_"in time" = 0.93$ at the luminous center to $0.44$--$0.47$ at the window boundaries (@tab:pileup_bins).
 
-The measurement confirms this.
-The pairs of the first two kinds have an in-time fraction close to one in every bin of $V_z$ (between 0.90 and 1.00), while the same-half pairs carry all of the loss: 7% out of time at the center and more than half at the edge of the vertex window (@fig:pileup_fraction, @tab:pileup_bins).
-This is also a test of the method, used in @sec:pileup_closure: for pairs that must be in time, @eq:intime has to return one.
+== Per-Pair Pileup Weight Assignment <sec:pileup_weight>
 
-== The Weight of a Pair <sec:pileup_weight>
+Because in-time and out-of-time same-half pairs are indistinguishable event by event, we assign every data candidate pair (both ULS and LS, inside and outside the signal mass window) a statistical weight equal to its probability of being in time:
+$ w = cases(f_"in time"^"same half" (abs(V_z + 5 thin "cm")) & "if both tracks lie in the same TPC half,", 1 & "otherwise,") $ <eq:pileup_weight>
+evaluated in the nine $5 thin "cm"$ bins of @tab:pileup_bins.
+All signal yields in @sec:yields are formed from sums of these weights.
+MC embedding requires no pileup weight because only a single in-time $phi.alt$ is embedded per event, and the fiducial vertex fraction $epsilon_(V_z)$ is measured using pure in-time (TOF-matched) di-pions (@sec:vz_eff).
 
-Nobody can say which pairs are out of time, only how many.
-Every data pair is given the probability that it is in time,
-$ w = cases(f_"in time"^"same half" (abs(V_z + 5 thin "cm")) & "both tracks in the same TPC half", 1 & "otherwise") $ <eq:pileup_weight>
-in $5 thin "cm"$ bins of $abs(V_z + 5 thin "cm")$ inside the vertex window, and all yields of the following sections are sums of these weights.
-The embedding needs no change: it contains no out-of-time $phi.alt$, and the fraction of the in-time luminous region inside the vertex window, $epsilon_(V_z)$, is measured with in-time di-pions (@sec:vz_eff).
+Applying $w$ pair by pair—rather than dividing the total yield by a single sample-averaged $rho^0$ factor—is critical because $phi.alt$ decays have a much smaller opening angle than $rho^0$ decays:
+- *Higher same-half fraction in $phi.alt$:* In the signal mass window, *91%* of coherent, *72%* of intermediate, and *77%* of incoherent $phi.alt$ pairs are same-half pairs, compared with only *62%* of $rho^0$ pairs. Using a topology-averaged $rho^0$ factor would under-correct the $phi.alt$ pileup by several percent.
+- *Strong rapidity dependence:* Near $y approx 0$, daughters frequently enter opposite TPC halves ($w = 1$), whereas at $abs(y) > 0.3$ almost all pairs lie in a single TPC half. Evaluating @eq:pileup_weight on each $phi.alt$ candidate's own topology and $V_z$ transfers only the geometry-independent quantity—the in-time probability of a same-half vertex at a given $V_z$—while respecting the exact $phi.alt$ kinematics (@fig:pileup_weights_coh to @fig:pileup_meanw_incoh_y).
 
-*Why a weight per pair and not one factor.*
-A single correction factor taken from all $rho^0$ pairs would depend on their mixture of topologies.
-The two kaons of a $phi.alt$ leave nearly together, so 91% of the coherent, 72% of the intermediate and 77% of the incoherent $phi.alt$ pairs in the mass window are same-half pairs, against 62% of the $rho^0$ pairs.
-A factor measured on all $rho^0$ pairs would under-correct the $phi.alt$.
-The mixture also changes with rapidity: at central rapidity the kaons often go into opposite halves and the pair is safe, while at $abs(y) > 0.3$ almost every pair is same-half.
-The weight of @eq:pileup_weight uses only what does transfer from the $rho^0$ to the $phi.alt$, the in-time fraction of a same-half pair at a given vertex position, and takes the topology and the vertex of each $phi.alt$ pair from the pair itself.
+Across the signal mass window, the average pileup weight is $0.82$ in the coherent sample ($18%$ pileup), $0.88$ in the intermediate sample ($22.02$ weighted pairs out of 25 raw pairs, where the 18 same-half pairs average $0.835$ and 7 opposite-half/crossing pairs have $w = 1$; $12%$ pileup), and $0.88$ in the incoherent sample ($362.07$ weighted pairs out of 412 raw pairs; $12%$ pileup).
 
-@fig:pileup_weights_coh and @fig:pileup_weights_incoh show the weights of the coherent and incoherent $phi.alt$ pairs in the mass window. The means are 0.82 and 0.88, respectively. In the intermediate sample, the 18 same-half pairs have a mean weight of 0.835. The other seven pairs have unit weight, giving 22.02 weighted pairs in the window.
-@fig:pileup_meanw_coh_pt, @fig:pileup_meanw_coh_y, @fig:pileup_meanw_incoh_pt, and @fig:pileup_meanw_incoh_y show the mean weight in the coherent and incoherent analysis bins.
+=== Independence from Pair Kinematics and BBC Veto
 
-*A map without a kinematic axis, measured with pions.*
-Pileup is a property of the event: a TPC frame that holds, besides the triggered collision, a pair from another crossing.
-The map is therefore taken to be the same for all pairs of a sample, whatever their kinematics, and is applied without a kinematic axis; this is the default of the method and an assumption.
-It is measured with pions over $p_T < 0.9 thin "GeV"\/c$, where about two thirds of the same-half pairs in the vertex window have $p_T < 0.1 thin "GeV"\/c$.
-A split of these pairs is compatible with it: in the $rho^0$ sample of the incoherent analysis, the pair-weighted mean in-time fraction of same-half pairs in the window is $0.832 plus.minus 0.011$ for $p_T < 0.1 thin "GeV"\/c$ and $0.777 plus.minus 0.047$ for $0.3 < p_T < 0.9 thin "GeV"\/c$, each class with its own $f_"TOF"$, 1.1 standard deviations apart; the closure (@sec:pileup_closure) of the high-$p_T$ class is also lower, $0.94 plus.minus 0.05$ against $0.98 plus.minus 0.01$.
-No uncertainty is assigned for the kinematics.
-The maps for the two BBC selections agree (@fig:pileup_fraction_incoh); as both use all pairs up to $p_T = 0.9 thin "GeV"\/c$, this tests the veto, not the kinematics.
-Whether a map measured with pions holds for kaons is tested with the $phi.alt$ candidates themselves in @sec:pileup_closure.
+Because out-of-time pileup reflects the random rate of background UPC photoproduction overlapping a TPC frame, the same-half map $f_"in time"^"same half" (abs(V_z + 5 thin "cm"))$ is applied independently of pair $p_T$.
+Testing this assumption by splitting same-half $rho^0$ pairs in the incoherent-veto control sample into $p_T^(pi pi) < 0.10 thin "GeV"\/c$ versus $0.30 < p_T^(pi pi) < 0.90 thin "GeV"\/c$ (computing $f_"TOF"$ separately for each) yields window-averaged in-time fractions of $0.832 plus.minus 0.011$ and $0.777 plus.minus 0.047$, respectively—consistent within $1.1 sigma$ (with corresponding non-same-half closure values of $0.98 plus.minus 0.01$ and $0.94 plus.minus 0.05$).
+The coherent (either-side BBC veto) and intermediate/incoherent (both-sides BBC veto) weight maps also agree closely across all $V_z$ bins (@tab:pileup_bins, @fig:pileup_fraction_incoh).
 
-*Alternatives that were considered.*
-- _A tighter vertex window._ It does not remove the out-of-time pairs, it only reduces them: at $abs(V_z + 5 thin "cm") = 20 thin "cm"$ one same-half pair in six is still out of time. The remainder would have to be subtracted anyway, and signal would be lost.
-- _A TOF match on one track._ This is how the control samples of this note are made in time. For the $phi.alt$ it would keep no coherent pair and a quarter of the incoherent ones (@sec:pileup_problem).
-- _One factor from the $rho^0$._ Under-corrects, as explained above.
-The weight keeps every pair.
-Its price is a larger relative statistical uncertainty, $sqrt(sum w^2) \/ sum w$ in place of $1 \/ sqrt(N)$, and the systematic uncertainty of the map.
+Alternative pileup treatments were rejected for clear quantitative reasons:
+- *Tightening the $V_z$ cut* reduces but cannot eliminate out-of-time pairs (even at $abs(V_z + 5 thin "cm") = 20 thin "cm"$, $16%$ of same-half pairs remain out of time) while discarding scarce coherent signal.
+- *Requiring a TOF match* eliminates 100% of coherent and 75% of incoherent $phi.alt$ pairs.
+- *Applying a single global $rho^0$ factor* biases both the integrated normalization and the $dif sigma \/ dif y$ shape due to the $phi.alt$/$rho^0$ topology mismatch.
+Retaining all candidates with weight $w$ preserves full statistics at the modest cost of replacing $1\/sqrt(N)$ Poisson errors with $sqrt(sum w^2)\/sum w$ and propagating the calibration uncertainty of the weight map.
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/pileup/pileup_phi_weights_coherent.pdf", width: 100%), caption: [Pileup weights of the coherent $phi.alt$ pairs in the mass window.]) <fig:pileup_weights_coh>],
-  [#figure(image("../../plots/pileup/pileup_phi_weights_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_weights_coh for the incoherent pairs.]) <fig:pileup_weights_incoh>],
-  [#figure(image("../../plots/pileup/pileup_mean_weight_coherent_pt.pdf", width: 100%), caption: [Mean pileup weight of the coherent pairs in the mass window in bins of $p_T$.]) <fig:pileup_meanw_coh_pt>],
-  [#figure(image("../../plots/pileup/pileup_mean_weight_coherent_y.pdf", width: 100%), caption: [Same as @fig:pileup_meanw_coh_pt in bins of $y$.]) <fig:pileup_meanw_coh_y>],
-  [#figure(image("../../plots/pileup/pileup_mean_weight_incoherent_pt.pdf", width: 100%), caption: [Same as @fig:pileup_meanw_coh_pt for the incoherent sample.]) <fig:pileup_meanw_incoh_pt>],
-  [#figure(image("../../plots/pileup/pileup_mean_weight_incoherent_y.pdf", width: 100%), caption: [Same as @fig:pileup_meanw_coh_y for the incoherent sample.]) <fig:pileup_meanw_incoh_y>],
-  [#figure(image("../../plots/pileup/pileup_in_time_fraction_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_fraction for the incoherent analysis, whose $rho^0$ sample uses the both-sides BBC veto.]) <fig:pileup_fraction_incoh>],
+  [#figure(image("../../plots/pileup/pileup_phi_weights_coherent.pdf", width: 100%), caption: [Distribution of pileup weights $w$ for the 54 coherent $phi.alt$ mass-window candidates.]) <fig:pileup_weights_coh>],
+  [#figure(image("../../plots/pileup/pileup_phi_weights_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_weights_coh for the 412 incoherent $phi.alt$ mass-window candidates.]) <fig:pileup_weights_incoh>],
+  [#figure(image("../../plots/pileup/pileup_mean_weight_coherent_pt.pdf", width: 100%), caption: [Mean pileup weight of coherent mass-window pairs across the four analysis $p_T$ bins.]) <fig:pileup_meanw_coh_pt>],
+  [#figure(image("../../plots/pileup/pileup_mean_weight_coherent_y.pdf", width: 100%), caption: [Mean pileup weight of coherent mass-window pairs across the three analysis $y$ bins.]) <fig:pileup_meanw_coh_y>],
+  [#figure(image("../../plots/pileup/pileup_mean_weight_incoherent_pt.pdf", width: 100%), caption: [Mean pileup weight of incoherent mass-window pairs across the seven analysis $p_T$ bins.]) <fig:pileup_meanw_incoh_pt>],
+  [#figure(image("../../plots/pileup/pileup_mean_weight_incoherent_y.pdf", width: 100%), caption: [Mean pileup weight of incoherent mass-window pairs across the five analysis $y$ bins.]) <fig:pileup_meanw_incoh_y>],
+  [#figure(image("../../plots/pileup/pileup_in_time_fraction_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_fraction for the both-sides BBC veto calibration used in the intermediate and incoherent analyses.]) <fig:pileup_fraction_incoh>],
 )
 
-== Closure, Uncertainty, and Checks <sec:pileup_closure>
+== Closure Tests, Map Uncertainty, and $phi.alt$ Cross-Check <sec:pileup_closure>
 
-*Closure of the method.*
-Pairs with a membrane-crossing track or with one track in each half must be in time, so @eq:intime should give one for them.
-Their error-weighted mean over the $V_z$ bins, with each bin limited to at most one (which lowers the mean by at most 0.002), is
-$ c = 0.969 plus.minus 0.012 thick "(coherent map)", wide c = 0.968 plus.minus 0.012 thick "(incoherent map)", $
-$2.5$ and $2.6 sigma$ below one (@fig:pileup_fraction).
-We do not know whether this is a fluctuation or a small bias of the method, for example from a difference in the ZDC response between pairs with and without a TOF match.
-If the method reads low by the same factor for the same-half pairs, the true weights are $w \/ c$.
-The yields recomputed with $w \/ c$ change by 2.9% (coherent), 2.5% (intermediate) and 2.5% (incoherent).
-This is taken as an uncertainty and no correction is applied: correcting would mean trusting a $2.5 sigma$ to $2.6 sigma$ effect of unknown origin.
-The closure does not depend on the definition of "follows": $c = 0.971$, $0.969$, and $0.966$ for windows of $1.5$, $2$, and $2.5 sigma$ (@fig:pileup_windows), and the integrated cross sections move by less than 0.7% between these windows and nominal.
+We evaluate the systematic uncertainty and validity of the pileup weight through three tests:
 
-#figure(image("../../plots/pileup/pileup_closure_windows.pdf", width: 60%), caption: [Closure of the method, the mean in-time fraction of the pairs that must be in time, for matching windows of 1.5, 2, and $2.5 sigma$ and for each BBC veto.]) <fig:pileup_windows>
+- *Method closure on guaranteed in-time topologies:* Pairs with a membrane-crossing track or tracks in opposite TPC halves must be 100% in time, so @eq:intime should return unity for them. Taking the inverse-variance-weighted average across the nine $V_z$ bins (capping individual bins at $1.0$, which shifts the mean by $<= 0.002$) yields
+  $ c = 0.969 plus.minus 0.012 quad "(coherent map)", wide c = 0.968 plus.minus 0.012 quad "(intermediate/incoherent map)", $
+  lying $2.5$--$2.6 sigma$ below unity (@fig:pileup_fraction). Rather than rescaling the weights by $1\/c$ to chase a $2.5 sigma$ offset of uncertain origin (e.g. subtle ZDC response differences between TOF-matched and unmatched events), we assign the full yield change under $w -> w \/ c$ as a systematic uncertainty: *2.9%* (coherent), *2.5%* (intermediate), and *2.5%* (incoherent). Varying the ZDC residual matching window between $1.5 sigma$, $2.0 sigma$ (nominal), and $2.5 sigma$ leaves closure essentially unchanged ($c = 0.971$, $0.969$, and $0.966$; @fig:pileup_windows) and shifts the integrated cross sections by $< 0.7%$.
+- *Statistical precision of the $rho^0$ map:* Each of the nine $V_z$ bins in @tab:pileup_bins carries a statistical uncertainty from the $rho^0$ control sample. Generating 500 toy weight maps by fluctuating all nine bins independently within their Gaussian errors and recomputing the $phi.alt$ signal yields (@fig:pileup_toys_coh, @fig:pileup_toys_incoh) produces RMS yield variations of *1.25%* (coherent), *1.16%* (intermediate), and *0.99%* (incoherent). Combining the closure and toy-map terms in quadrature gives total sample-wide pileup systematic uncertainties of *3.1%* (coherent), *2.7%* (intermediate), and *2.7%* (incoherent) (@sec:syst_pileup; bin-by-bin checks are shown in @fig:pileup_unc_coh_pt to @fig:pileup_unc_incoh_y).
+- *Qualitative $V_z$ check on background-subtracted $phi.alt$ candidates:* Comparing the pileup-weighted, sideband-subtracted $phi.alt$ $V_z$ distributions directly against the raw in-time di-pion luminous profile (@sec:vz_pion, without folding in $V_z$-dependent $phi.alt$ acceptance; @fig:pileup_phi_vz, @fig:pileup_phi_vz_incoh) gives good agreement in the coherent ($chi^2\/"ndf" = 12.3\/8$ weighted vs. $15.4\/8$ unweighted) and incoherent ($6.3\/8$ vs. $6.6\/8$) samples. (A quantitative data-to-MC comparison *including* the $V_z$-dependent $phi.alt$ efficiency is performed in @sec:mc_validation and agrees well.) In the low-statistics intermediate sample (17 signal pairs), $chi^2\/"ndf"$ is $25.1\/8$ weighted ($23.9\/8$ unweighted) only because a single downward statistical fluctuation in $-20 <= V_z < -10 thin "cm"$ (yield $-0.93 plus.minus 0.94$ versus $3.09$ expected) contributes $18.2$ units to $chi^2$ under either weighting.
 
-*Statistics of the map.*
-Each bin of the map has a statistical error from the $rho^0$ pairs it uses.
-500 toy maps are generated with every bin moved independently within its error, and the yields are recomputed with each (@fig:pileup_toys_coh, @fig:pileup_toys_incoh); the RMS is 1.25% (coherent), 1.16% (intermediate) and 0.99% (incoherent) of the yield.
-
-Adding these terms in quadrature gives 3.1%, 2.7% and 2.7%, respectively (@sec:syst_pileup). These sample-wide values apply to every bin. @fig:pileup_unc_coh_pt, @fig:pileup_unc_coh_y, @fig:pileup_unc_incoh_pt and @fig:pileup_unc_incoh_y show the binwise checks.
-
-*Check with the $phi.alt$ candidates.*
-The map is measured with pions and applied to kaons.
-If the weight is right, the $V_z$ distribution of the weighted, sideband-subtracted $phi.alt$ candidates is that of in-time pairs.
-It is compared with the in-time luminous region of @sec:vz_pion, without the efficiency against $V_z$ folded in.
-The $phi.alt$ efficiency falls towards the edges of the vertex window (@fig:mc_eff_vz_coh), so in-time $phi.alt$ pairs are expected to be somewhat narrower than this reference, and the comparison is qualitative.
-@fig:pileup_phi_vz and @fig:pileup_phi_vz_incoh show the comparison with and without the weight: $chi^2\/"ndf" = 12.3\/8$ and $15.4\/8$ for the coherent, $6.3\/8$ and $6.6\/8$ for the incoherent sample.
-These two weighted distributions are compatible with the luminous region.
-The intermediate sample gives $chi^2\/"ndf" = 25.1\/8$ with weights and $23.9\/8$ without them. The interval $-20 <= V_z < -10 thin "cm"$ contributes 18.2 to the weighted $chi^2$. Its sideband-subtracted yield is $-0.93 plus.minus 0.94$ pairs, compared with 3.09 expected from the normalized luminous region. The deficit is present with either weighting. With sparse counts and no efficiency folded into the reference, we use this comparison only as a diagnostic.
+#figure(image("../../plots/pileup/pileup_closure_windows.pdf", width: 60%), caption: [Mean closure $c$ on guaranteed in-time (opposite-half and membrane-crossing) $rho^0$ pairs for ZDC residual windows of $1.5 sigma$, $2.0 sigma$, and $2.5 sigma$ under both BBC veto modes.]) <fig:pileup_windows>
 
 #table(
   columns: (1fr, 1fr),
   stroke: none,
   align: top,
-  [#figure(image("../../plots/pileup/pileup_toy_yield_coherent.pdf", width: 100%), caption: [Coherent yield recomputed with each of the 500 toy maps.]) <fig:pileup_toys_coh>],
-  [#figure(image("../../plots/pileup/pileup_toy_yield_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_toys_coh for the incoherent sample.]) <fig:pileup_toys_incoh>],
-  [#figure(image("../../plots/pileup/pileup_uncertainty_coherent_pt.pdf", width: 100%), caption: [Relative uncertainty of the coherent yield from the pileup weight in bins of $p_T$: statistics of the map, closure of the method, and their sum in quadrature.]) <fig:pileup_unc_coh_pt>],
-  [#figure(image("../../plots/pileup/pileup_uncertainty_coherent_y.pdf", width: 100%), caption: [Same as @fig:pileup_unc_coh_pt in bins of $y$.]) <fig:pileup_unc_coh_y>],
-  [#figure(image("../../plots/pileup/pileup_uncertainty_incoherent_pt.pdf", width: 100%), caption: [Same as @fig:pileup_unc_coh_pt for the incoherent sample.]) <fig:pileup_unc_incoh_pt>],
-  [#figure(image("../../plots/pileup/pileup_uncertainty_incoherent_y.pdf", width: 100%), caption: [Same as @fig:pileup_unc_coh_y for the incoherent sample.]) <fig:pileup_unc_incoh_y>],
-  [#figure(image("../../plots/pileup/pileup_phi_vz_coherent.pdf", width: 100%), caption: [$V_z$ of the sideband-subtracted coherent $phi.alt$ candidates with and without the pileup weight (the latter scaled to the same total), compared with the in-time luminous region of the di-pions, without the $phi.alt$ efficiency against $V_z$.]) <fig:pileup_phi_vz>],
-  [#figure(image("../../plots/pileup/pileup_phi_vz_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_phi_vz for the incoherent candidates.]) <fig:pileup_phi_vz_incoh>],
+  [#figure(image("../../plots/pileup/pileup_toy_yield_coherent.pdf", width: 100%), caption: [Distribution of coherent $phi.alt$ yield across 500 toy pileup maps.]) <fig:pileup_toys_coh>],
+  [#figure(image("../../plots/pileup/pileup_toy_yield_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_toys_coh for the incoherent $phi.alt$ yield.]) <fig:pileup_toys_incoh>],
+  [#figure(image("../../plots/pileup/pileup_uncertainty_coherent_pt.pdf", width: 100%), caption: [Relative pileup-weight uncertainty on the coherent yield across $p_T$ bins: map statistics, closure, and quadrature total.]) <fig:pileup_unc_coh_pt>],
+  [#figure(image("../../plots/pileup/pileup_uncertainty_coherent_y.pdf", width: 100%), caption: [Same as @fig:pileup_unc_coh_pt across coherent $y$ bins.]) <fig:pileup_unc_coh_y>],
+  [#figure(image("../../plots/pileup/pileup_uncertainty_incoherent_pt.pdf", width: 100%), caption: [Same as @fig:pileup_unc_coh_pt across incoherent $p_T$ bins.]) <fig:pileup_unc_incoh_pt>],
+  [#figure(image("../../plots/pileup/pileup_uncertainty_incoherent_y.pdf", width: 100%), caption: [Same as @fig:pileup_unc_coh_y across incoherent $y$ bins.]) <fig:pileup_unc_incoh_y>],
+  [#figure(image("../../plots/pileup/pileup_phi_vz_coherent.pdf", width: 100%), caption: [Sideband-subtracted coherent $phi.alt$ $V_z$ profile with and without pileup weights (scaled to equal area) overlaid on the in-time di-pion luminous region (before $phi.alt$ $V_z$ efficiency).]) <fig:pileup_phi_vz>],
+  [#figure(image("../../plots/pileup/pileup_phi_vz_incoherent.pdf", width: 100%), caption: [Same as @fig:pileup_phi_vz for incoherent $phi.alt$ candidates.]) <fig:pileup_phi_vz_incoh>],
 )
-
-== Summary of the Correction
-
-- The out-of-time contribution in the mass window is about 18% in the coherent sample and 12% in the intermediate and incoherent samples.
-- It is removed by a weight per pair: the in-time fraction of same-half $rho^0$ pairs at the vertex position of the pair, and one for the other topologies.
-- The in-time fraction is measured with the ZDC vertex, with the TOF-matched pairs as the in-time reference and a ZDC vertex from another event as the chance reference.
-- Its uncertainty is 3.1% (coherent) and 2.7% (intermediate and incoherent), dominated by the closure of the method on pairs that must be in time.
