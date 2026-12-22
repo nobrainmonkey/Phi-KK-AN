@@ -32,7 +32,7 @@ In the intermediate and incoherent regions, momentum-dependent kaon PID survival
 ) <tab:xsec_factors>
 
 Three physical scope conditions define the reported cross sections:
-- *Mutual neutron breakup ($X n X n$):* Because events are triggered by `zdcmb`, all cross sections require mutual forward neutron emission in both ZDCs without extrapolating to $0 n$ or $X n 0 n$ topologies.
+- *Mutual neutron breakup ($X n X n$):* Because events are triggered by `zdcmb`, all cross sections require mutual forward neutron emission in both ZDCs without extrapolating to $0 n$ or $X n 0 n$ topologies. @sec:final_xnxn explains what this condition contains in coherent and incoherent production.
 - *Exclusivity and nucleon dissociation:* Central exclusivity ($N_"prim" = 2$) excludes events with extra in-time charged tracks inside the TPC, while the both-sides BBC veto used for $p_T > 0.10 thin "GeV"\/c$ retains incoherent photoproduction accompanied by one-sided target nucleon dissociation (@sec:event_selection).
 - *Resonance mass interval:* Efficiencies are normalized to the generated relativistic Breit-Wigner line shape over $2 m_K <= m <= m_(phi.alt) + 5 Gamma_(phi.alt)$ without extrapolating to the model-dependent $approx 3.2%$ far off-shell tail above $m_(phi.alt) + 5 Gamma_(phi.alt)$ (@sec:mc_generation).
 

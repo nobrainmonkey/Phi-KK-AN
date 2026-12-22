@@ -19,7 +19,7 @@ Instead, we analyze events recorded with the Zero Degree Calorimeter minimum-bia
 - *Recorded sample size:* $138.38$ million events (prescale factor equal to 1).
 
 In heavy-ion UPCs, additional soft virtual photons exchanged during the encounter can excite both nuclei—most often through the Giant Dipole Resonance (GDR)—causing each excited nucleus to emit one or more neutrons along the beam direction.
-Because these forward neutrons travel near beam rapidity into the East and West ZDCs ($theta < 2 thin "mrad"$), the `zdcmb` coincidence trigger naturally records exclusive photoproduction events accompanied by mutual Coulomb dissociation ($X n X n$), alongside peripheral and central hadronic Au+Au collisions that are later removed offline.
+Because these forward neutrons travel near beam rapidity into the East and West ZDCs ($theta < 2 thin "mrad"$), the `zdcmb` coincidence trigger naturally records exclusive photoproduction events accompanied by mutual Coulomb dissociation ($X n X n$), alongside peripheral and central hadronic Au+Au collisions that are later removed offline. In incoherent production the struck nucleus also breaks up and emits neutrons by itself (@sec:final_xnxn).
 Crucially, because `zdcmb` places no condition on the TOF detector, it records coherent $phi.alt -> K^+ K^-$ decays whose soft daughter kaons curl up before reaching the TOF radius.
 
 @fig:run19_zdcmb_rate shows the ZDC and BBC coincidence rates during data taking.

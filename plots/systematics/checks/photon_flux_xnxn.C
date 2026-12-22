@@ -1,7 +1,7 @@
 // Check (read-only): photon flux n(k+) + n(k-) for phi at mid-rapidity from the flux tables of
 // ~/photon-flux-UPCs (OUTSIDE the repository): breakup mode 2 (mutual neutron emission, XnXn) gives the factor
 // applied to the incoherent bSat curve, averaged over |y| < 0.5 (5.83, the constant of results/combined/final_plots.C)
-// and at y = 0 (5.92) (sec:theory); breakup mode 5 is printed for comparison, with the P(b) tables.
+// and at y = 0 (5.92) (sec:final_xnxn); breakup mode 5 is printed for comparison, with the P(b) tables.
 // Copied from scratch macro xsec/dump_flux.C of session 3f2a7a4b. Writes nothing.
 // Run from this folder:   root -l -b -q photon_flux_xnxn.C+
 #include "TFile.h"

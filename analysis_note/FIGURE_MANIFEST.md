@@ -1,6 +1,6 @@
 # Analysis note figure manifest
 
-STAR Run 19, Au+Au at 200 GeV · generated 21 December 2026 by `make_manifest.py`
+STAR Run 19, Au+Au at 200 GeV · generated 22 December 2026 by `make_manifest.py`
 
 Look up a figure by its number or Typst label. Each row links to the page of the compiled note, the
 declaration in the section file, the ROOT macro that writes the figure, and the PDF files included.
@@ -8,10 +8,10 @@ For a figure with several panels the links follow the printed order.
 
 | Coverage | Count |
 |---|---:|
-| Numbered figures | 331 |
-| PDF panel placements | 362 |
-| Distinct panel PDFs | 360 |
-| ROOT macros | 35 |
+| Numbered figures | 333 |
+| PDF panel placements | 364 |
+| Distinct panel PDFs | 362 |
+| ROOT macros | 39 |
 | Numbered tables | 45 |
 | Panel files missing | 0 |
 | Missing producer paths | 0 |
@@ -23,7 +23,7 @@ row per panel placement with its SHA-256, its producer, and whether the producer
 written. See [Figure audit](FIGURE_AUDIT.md) for the independent ROOT rebuild and rendering checks.
 
 Style: all figures use the look of `plots/events/PlotStyle.h` / `plots/NoteStyle.h`, except the final result
-plots of `results/combined/` (cross sections, combined fit, theory comparison), which keep their own.
+plots of `results/combined/` (cross sections, combined fit) and `plots/final/` (publication), which keep their own.
 
 ## Dataset and Trigger
 
@@ -31,10 +31,10 @@ Figure declarations are in [02_dataset_and_trigger.typ](sections/02_dataset_and_
 
 | Figure | Page | Typst label | ROOT macro | PDF panels in reading order |
 |---:|---:|---|---|---|
-| 1 | [p. 8](main.pdf#page=8) | [fig:run19_zdcmb_rate](sections/02_dataset_and_trigger.typ#L30) | [event_quantities.C](../plots/events/event_quantities.C) | [all_bbc_zdc_coin.pdf](../plots/events/all_bbc_zdc_coin.pdf) |
+| 1 | [p. 9](main.pdf#page=9) | [fig:run19_zdcmb_rate](sections/02_dataset_and_trigger.typ#L30) | [event_quantities.C](../plots/events/event_quantities.C) | [all_bbc_zdc_coin.pdf](../plots/events/all_bbc_zdc_coin.pdf) |
 | 2 | [p. 9](main.pdf#page=9) | [fig:run19_zdcua](sections/02_dataset_and_trigger.typ#L35) | [event_quantities.C](../plots/events/event_quantities.C) | [all_zdc_ua.pdf](../plots/events/all_zdc_ua.pdf) |
 | 3 | [p. 10](main.pdf#page=10) | [fig:run19_lumi_vs_zdc_rate](sections/02_dataset_and_trigger.typ#L49) | [lumi_vs_events.C](../plots/events/lumi_vs_events.C) | [zdc_rate_vs_lumi.pdf](../plots/events/zdc_rate_vs_lumi.pdf) |
-| 4 | [p. 10](main.pdf#page=10) | [fig:run19_lumi_vs_events](sections/02_dataset_and_trigger.typ#L54) | [lumi_vs_events.C](../plots/events/lumi_vs_events.C) | [lumi_vs_events.pdf](../plots/events/lumi_vs_events.pdf) |
+| 4 | [p. 11](main.pdf#page=11) | [fig:run19_lumi_vs_events](sections/02_dataset_and_trigger.typ#L54) | [lumi_vs_events.C](../plots/events/lumi_vs_events.C) | [lumi_vs_events.pdf](../plots/events/lumi_vs_events.pdf) |
 
 ## Track Selection and Particle Identification
 
@@ -393,14 +393,16 @@ Figure declarations are in [12_combined_fit.typ](sections/12_combined_fit.typ).
 | 297 | [p. 157](main.pdf#page=157) | [fig:joint_variations](sections/12_combined_fit.typ#L96) | [draw_fit_variations.C](../plots/systematics/draw_fit_variations.C) | [fit_variations_R.pdf](../plots/systematics/fit_variations_R.pdf) |
 | 298 | [p. 157](main.pdf#page=157) | [fig:joint_variations_b](sections/12_combined_fit.typ#L98) | [draw_fit_variations.C](../plots/systematics/draw_fit_variations.C) | [fit_variations_b.pdf](../plots/systematics/fit_variations_b.pdf) |
 
-## Comparison with the bSat Dipole Model
+## Final Figures
 
-Figure declarations are in [13_theory.typ](sections/13_theory.typ).
+Figure declarations are in [13_final_figures.typ](sections/13_final_figures.typ).
 
 | Figure | Page | Typst label | ROOT macro | PDF panels in reading order |
 |---:|---:|---|---|---|
-| 299 | [p. 160](main.pdf#page=160) | [fig:theory_log](sections/13_theory.typ#L15) | [final_plots.C](../results/combined/final_plots.C) | [final_dpt2_log_theory.pdf](../results/combined/output/final_dpt2_log_theory.pdf) |
-| 300 | [p. 160](main.pdf#page=160) | [fig:theory_lin](sections/13_theory.typ#L17) | [final_plots.C](../results/combined/final_plots.C) | [final_dpt2_linear_theory.pdf](../results/combined/output/final_dpt2_linear_theory.pdf) |
+| 299 | [p. 160](main.pdf#page=160) | [fig:final_mass](sections/13_final_figures.typ#L34) | [fig1_mass.C](../plots/final/fig1_mass.C) | [fig1_mass.pdf](../plots/final/fig1_mass.pdf) |
+| 300 | [p. 160](main.pdf#page=160) | [fig:final_spectrum](sections/13_final_figures.typ#L35) | [fig2_spectrum.C](../plots/final/fig2_spectrum.C) | [fig2_spectrum.pdf](../plots/final/fig2_spectrum.pdf) |
+| 301 | [p. 161](main.pdf#page=161) | [fig:final_incoherent](sections/13_final_figures.typ#L38) | [fig3_incoherent.C](../plots/final/fig3_incoherent.C) | [fig3_incoherent.pdf](../plots/final/fig3_incoherent.pdf) |
+| 302 | [p. 161](main.pdf#page=161) | [fig:final_suppression](sections/13_final_figures.typ#L40) | [fig4_suppression.C](../plots/final/fig4_suppression.C) | [fig4_suppression.pdf](../plots/final/fig4_suppression.pdf) |
 
 ## Single-Track Distributions of Selected Candidates
 
@@ -408,32 +410,32 @@ Figure declarations are in [A_candidate_tracks.typ](sections/A_candidate_tracks.
 
 | Figure | Page | Typst label | ROOT macro | PDF panels in reading order |
 |---:|---:|---|---|---|
-| 301 | [p. 162](main.pdf#page=162) | [fig:coh_track_pt](sections/A_candidate_tracks.typ#L12) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_pt.pdf](../plots/signal/coherent/track_pt.pdf) |
-| 302 | [p. 162](main.pdf#page=162) | [fig:coh_track_p](sections/A_candidate_tracks.typ#L13) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_p.pdf](../plots/signal/coherent/track_p.pdf) |
-| 303 | [p. 163](main.pdf#page=163) | [fig:coh_track_eta](sections/A_candidate_tracks.typ#L14) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_eta.pdf](../plots/signal/coherent/track_eta.pdf) |
-| 304 | [p. 163](main.pdf#page=163) | [fig:coh_track_phi](sections/A_candidate_tracks.typ#L15) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_phi.pdf](../plots/signal/coherent/track_phi.pdf) |
-| 305 | [p. 163](main.pdf#page=163) | [fig:coh_track_nhits](sections/A_candidate_tracks.typ#L16) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nhits.pdf](../plots/signal/coherent/track_nhits.pdf) |
-| 306 | [p. 163](main.pdf#page=163) | [fig:coh_track_nhitsdedx](sections/A_candidate_tracks.typ#L17) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nhitsdedx.pdf](../plots/signal/coherent/track_nhitsdedx.pdf) |
-| 307 | [p. 163](main.pdf#page=163) | [fig:coh_track_dca](sections/A_candidate_tracks.typ#L18) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_dca.pdf](../plots/signal/coherent/track_dca.pdf) |
-| 308 | [p. 163](main.pdf#page=163) | [fig:coh_track_nsigpi](sections/A_candidate_tracks.typ#L19) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_pion.pdf](../plots/signal/coherent/track_nsigma_pion.pdf) |
-| 309 | [p. 164](main.pdf#page=164) | [fig:coh_track_nsigk](sections/A_candidate_tracks.typ#L20) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_kaon.pdf](../plots/signal/coherent/track_nsigma_kaon.pdf) |
-| 310 | [p. 164](main.pdf#page=164) | [fig:coh_track_nsigk_corr](sections/A_candidate_tracks.typ#L21) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_kaon_corrected.pdf](../plots/signal/coherent/track_nsigma_kaon_corrected.pdf) |
-| 311 | [p. 164](main.pdf#page=164) | [fig:coh_track_nsige](sections/A_candidate_tracks.typ#L22) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_electron.pdf](../plots/signal/coherent/track_nsigma_electron.pdf) |
-| 312 | [p. 164](main.pdf#page=164) | [fig:coh_track_nsigp](sections/A_candidate_tracks.typ#L23) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_proton.pdf](../plots/signal/coherent/track_nsigma_proton.pdf) |
-| 313 | [p. 165](main.pdf#page=165) | [fig:coh_track_dedx](sections/A_candidate_tracks.typ#L26) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_p_dedx.pdf](../plots/signal/coherent/track_p_dedx.pdf) |
-| 314 | [p. 165](main.pdf#page=165) | [fig:incoh_track_pt](sections/A_candidate_tracks.typ#L34) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_pt.pdf](../plots/signal/incoherent/track_pt.pdf) |
-| 315 | [p. 165](main.pdf#page=165) | [fig:incoh_track_p](sections/A_candidate_tracks.typ#L35) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_p.pdf](../plots/signal/incoherent/track_p.pdf) |
-| 316 | [p. 166](main.pdf#page=166) | [fig:incoh_track_eta](sections/A_candidate_tracks.typ#L36) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_eta.pdf](../plots/signal/incoherent/track_eta.pdf) |
-| 317 | [p. 166](main.pdf#page=166) | [fig:incoh_track_phi](sections/A_candidate_tracks.typ#L37) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_phi.pdf](../plots/signal/incoherent/track_phi.pdf) |
-| 318 | [p. 166](main.pdf#page=166) | [fig:incoh_track_nhits](sections/A_candidate_tracks.typ#L38) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nhits.pdf](../plots/signal/incoherent/track_nhits.pdf) |
-| 319 | [p. 166](main.pdf#page=166) | [fig:incoh_track_nhitsdedx](sections/A_candidate_tracks.typ#L39) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nhitsdedx.pdf](../plots/signal/incoherent/track_nhitsdedx.pdf) |
-| 320 | [p. 166](main.pdf#page=166) | [fig:incoh_track_dca](sections/A_candidate_tracks.typ#L40) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_dca.pdf](../plots/signal/incoherent/track_dca.pdf) |
-| 321 | [p. 166](main.pdf#page=166) | [fig:incoh_track_nsigpi](sections/A_candidate_tracks.typ#L41) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_pion.pdf](../plots/signal/incoherent/track_nsigma_pion.pdf) |
-| 322 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nsigk](sections/A_candidate_tracks.typ#L42) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_kaon.pdf](../plots/signal/incoherent/track_nsigma_kaon.pdf) |
-| 323 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nsigk_corr](sections/A_candidate_tracks.typ#L43) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_kaon_corrected.pdf](../plots/signal/incoherent/track_nsigma_kaon_corrected.pdf) |
-| 324 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nsige](sections/A_candidate_tracks.typ#L44) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_electron.pdf](../plots/signal/incoherent/track_nsigma_electron.pdf) |
-| 325 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nsigp](sections/A_candidate_tracks.typ#L45) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_proton.pdf](../plots/signal/incoherent/track_nsigma_proton.pdf) |
-| 326 | [p. 168](main.pdf#page=168) | [fig:incoh_track_dedx](sections/A_candidate_tracks.typ#L48) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_p_dedx.pdf](../plots/signal/incoherent/track_p_dedx.pdf) |
+| 303 | [p. 164](main.pdf#page=164) | [fig:coh_track_pt](sections/A_candidate_tracks.typ#L12) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_pt.pdf](../plots/signal/coherent/track_pt.pdf) |
+| 304 | [p. 164](main.pdf#page=164) | [fig:coh_track_p](sections/A_candidate_tracks.typ#L13) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_p.pdf](../plots/signal/coherent/track_p.pdf) |
+| 305 | [p. 164](main.pdf#page=164) | [fig:coh_track_eta](sections/A_candidate_tracks.typ#L14) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_eta.pdf](../plots/signal/coherent/track_eta.pdf) |
+| 306 | [p. 164](main.pdf#page=164) | [fig:coh_track_phi](sections/A_candidate_tracks.typ#L15) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_phi.pdf](../plots/signal/coherent/track_phi.pdf) |
+| 307 | [p. 164](main.pdf#page=164) | [fig:coh_track_nhits](sections/A_candidate_tracks.typ#L16) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nhits.pdf](../plots/signal/coherent/track_nhits.pdf) |
+| 308 | [p. 164](main.pdf#page=164) | [fig:coh_track_nhitsdedx](sections/A_candidate_tracks.typ#L17) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nhitsdedx.pdf](../plots/signal/coherent/track_nhitsdedx.pdf) |
+| 309 | [p. 165](main.pdf#page=165) | [fig:coh_track_dca](sections/A_candidate_tracks.typ#L18) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_dca.pdf](../plots/signal/coherent/track_dca.pdf) |
+| 310 | [p. 165](main.pdf#page=165) | [fig:coh_track_nsigpi](sections/A_candidate_tracks.typ#L19) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_pion.pdf](../plots/signal/coherent/track_nsigma_pion.pdf) |
+| 311 | [p. 165](main.pdf#page=165) | [fig:coh_track_nsigk](sections/A_candidate_tracks.typ#L20) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_kaon.pdf](../plots/signal/coherent/track_nsigma_kaon.pdf) |
+| 312 | [p. 165](main.pdf#page=165) | [fig:coh_track_nsigk_corr](sections/A_candidate_tracks.typ#L21) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_kaon_corrected.pdf](../plots/signal/coherent/track_nsigma_kaon_corrected.pdf) |
+| 313 | [p. 165](main.pdf#page=165) | [fig:coh_track_nsige](sections/A_candidate_tracks.typ#L22) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_electron.pdf](../plots/signal/coherent/track_nsigma_electron.pdf) |
+| 314 | [p. 165](main.pdf#page=165) | [fig:coh_track_nsigp](sections/A_candidate_tracks.typ#L23) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_nsigma_proton.pdf](../plots/signal/coherent/track_nsigma_proton.pdf) |
+| 315 | [p. 166](main.pdf#page=166) | [fig:coh_track_dedx](sections/A_candidate_tracks.typ#L26) | [coherent_yield.C](../plots/signal/coherent_yield.C) | [track_p_dedx.pdf](../plots/signal/coherent/track_p_dedx.pdf) |
+| 316 | [p. 166](main.pdf#page=166) | [fig:incoh_track_pt](sections/A_candidate_tracks.typ#L34) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_pt.pdf](../plots/signal/incoherent/track_pt.pdf) |
+| 317 | [p. 166](main.pdf#page=166) | [fig:incoh_track_p](sections/A_candidate_tracks.typ#L35) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_p.pdf](../plots/signal/incoherent/track_p.pdf) |
+| 318 | [p. 167](main.pdf#page=167) | [fig:incoh_track_eta](sections/A_candidate_tracks.typ#L36) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_eta.pdf](../plots/signal/incoherent/track_eta.pdf) |
+| 319 | [p. 167](main.pdf#page=167) | [fig:incoh_track_phi](sections/A_candidate_tracks.typ#L37) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_phi.pdf](../plots/signal/incoherent/track_phi.pdf) |
+| 320 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nhits](sections/A_candidate_tracks.typ#L38) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nhits.pdf](../plots/signal/incoherent/track_nhits.pdf) |
+| 321 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nhitsdedx](sections/A_candidate_tracks.typ#L39) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nhitsdedx.pdf](../plots/signal/incoherent/track_nhitsdedx.pdf) |
+| 322 | [p. 167](main.pdf#page=167) | [fig:incoh_track_dca](sections/A_candidate_tracks.typ#L40) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_dca.pdf](../plots/signal/incoherent/track_dca.pdf) |
+| 323 | [p. 167](main.pdf#page=167) | [fig:incoh_track_nsigpi](sections/A_candidate_tracks.typ#L41) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_pion.pdf](../plots/signal/incoherent/track_nsigma_pion.pdf) |
+| 324 | [p. 168](main.pdf#page=168) | [fig:incoh_track_nsigk](sections/A_candidate_tracks.typ#L42) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_kaon.pdf](../plots/signal/incoherent/track_nsigma_kaon.pdf) |
+| 325 | [p. 168](main.pdf#page=168) | [fig:incoh_track_nsigk_corr](sections/A_candidate_tracks.typ#L43) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_kaon_corrected.pdf](../plots/signal/incoherent/track_nsigma_kaon_corrected.pdf) |
+| 326 | [p. 168](main.pdf#page=168) | [fig:incoh_track_nsige](sections/A_candidate_tracks.typ#L44) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_electron.pdf](../plots/signal/incoherent/track_nsigma_electron.pdf) |
+| 327 | [p. 168](main.pdf#page=168) | [fig:incoh_track_nsigp](sections/A_candidate_tracks.typ#L45) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_nsigma_proton.pdf](../plots/signal/incoherent/track_nsigma_proton.pdf) |
+| 328 | [p. 169](main.pdf#page=169) | [fig:incoh_track_dedx](sections/A_candidate_tracks.typ#L48) | [incoherent_yield.C](../plots/signal/incoherent/incoherent_yield.C) | [track_p_dedx.pdf](../plots/signal/incoherent/track_p_dedx.pdf) |
 
 ## Invariant-Mass Fits in Differential Analysis Bins
 
@@ -441,11 +443,11 @@ Figure declarations are in [B_mass_fits.typ](sections/B_mass_fits.typ).
 
 | Figure | Page | Typst label | ROOT macro | PDF panels in reading order |
 |---:|---:|---|---|---|
-| 327 | [p. 169](main.pdf#page=169) | [fig:app_binfit_coh_pt](sections/B_mass_fits.typ#L21) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_coherent_pt0.pdf](../plots/yields/yield_binfit_coherent_pt0.pdf) · [yield_binfit_coherent_pt1.pdf](../plots/yields/yield_binfit_coherent_pt1.pdf) · [yield_binfit_coherent_pt2.pdf](../plots/yields/yield_binfit_coherent_pt2.pdf) · [yield_binfit_coherent_pt3.pdf](../plots/yields/yield_binfit_coherent_pt3.pdf) |
-| 328 | [p. 170](main.pdf#page=170) | [fig:app_binfit_coh_y](sections/B_mass_fits.typ#L34) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_coherent_y0.pdf](../plots/yields/yield_binfit_coherent_y0.pdf) · [yield_binfit_coherent_y1.pdf](../plots/yields/yield_binfit_coherent_y1.pdf) · [yield_binfit_coherent_y2.pdf](../plots/yields/yield_binfit_coherent_y2.pdf) |
-| 329 | [p. 170](main.pdf#page=170) | [fig:app_binfit_intermediate_pt](sections/B_mass_fits.typ#L48) | [draw_intermediate.C](../plots/intermediate/draw_intermediate.C) | [mass_low.pdf](../plots/intermediate/mass_low.pdf) · [mass_high.pdf](../plots/intermediate/mass_high.pdf) |
-| 330 | [p. 172](main.pdf#page=172) | [fig:app_binfit_incoh_pt](sections/B_mass_fits.typ#L67) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_incoherent_pt0.pdf](../plots/yields/yield_binfit_incoherent_pt0.pdf) · [yield_binfit_incoherent_pt1.pdf](../plots/yields/yield_binfit_incoherent_pt1.pdf) · [yield_binfit_incoherent_pt2.pdf](../plots/yields/yield_binfit_incoherent_pt2.pdf) · [yield_binfit_incoherent_pt3.pdf](../plots/yields/yield_binfit_incoherent_pt3.pdf) · [yield_binfit_incoherent_pt4.pdf](../plots/yields/yield_binfit_incoherent_pt4.pdf) · [yield_binfit_incoherent_pt5.pdf](../plots/yields/yield_binfit_incoherent_pt5.pdf) · [yield_binfit_incoherent_pt6.pdf](../plots/yields/yield_binfit_incoherent_pt6.pdf) |
-| 331 | [p. 173](main.pdf#page=173) | [fig:app_binfit_incoh_y](sections/B_mass_fits.typ#L82) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_incoherent_y0.pdf](../plots/yields/yield_binfit_incoherent_y0.pdf) · [yield_binfit_incoherent_y1.pdf](../plots/yields/yield_binfit_incoherent_y1.pdf) · [yield_binfit_incoherent_y2.pdf](../plots/yields/yield_binfit_incoherent_y2.pdf) · [yield_binfit_incoherent_y3.pdf](../plots/yields/yield_binfit_incoherent_y3.pdf) · [yield_binfit_incoherent_y4.pdf](../plots/yields/yield_binfit_incoherent_y4.pdf) |
+| 329 | [p. 170](main.pdf#page=170) | [fig:app_binfit_coh_pt](sections/B_mass_fits.typ#L21) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_coherent_pt0.pdf](../plots/yields/yield_binfit_coherent_pt0.pdf) · [yield_binfit_coherent_pt1.pdf](../plots/yields/yield_binfit_coherent_pt1.pdf) · [yield_binfit_coherent_pt2.pdf](../plots/yields/yield_binfit_coherent_pt2.pdf) · [yield_binfit_coherent_pt3.pdf](../plots/yields/yield_binfit_coherent_pt3.pdf) |
+| 330 | [p. 171](main.pdf#page=171) | [fig:app_binfit_coh_y](sections/B_mass_fits.typ#L34) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_coherent_y0.pdf](../plots/yields/yield_binfit_coherent_y0.pdf) · [yield_binfit_coherent_y1.pdf](../plots/yields/yield_binfit_coherent_y1.pdf) · [yield_binfit_coherent_y2.pdf](../plots/yields/yield_binfit_coherent_y2.pdf) |
+| 331 | [p. 171](main.pdf#page=171) | [fig:app_binfit_intermediate_pt](sections/B_mass_fits.typ#L48) | [draw_intermediate.C](../plots/intermediate/draw_intermediate.C) | [mass_low.pdf](../plots/intermediate/mass_low.pdf) · [mass_high.pdf](../plots/intermediate/mass_high.pdf) |
+| 332 | [p. 173](main.pdf#page=173) | [fig:app_binfit_incoh_pt](sections/B_mass_fits.typ#L67) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_incoherent_pt0.pdf](../plots/yields/yield_binfit_incoherent_pt0.pdf) · [yield_binfit_incoherent_pt1.pdf](../plots/yields/yield_binfit_incoherent_pt1.pdf) · [yield_binfit_incoherent_pt2.pdf](../plots/yields/yield_binfit_incoherent_pt2.pdf) · [yield_binfit_incoherent_pt3.pdf](../plots/yields/yield_binfit_incoherent_pt3.pdf) · [yield_binfit_incoherent_pt4.pdf](../plots/yields/yield_binfit_incoherent_pt4.pdf) · [yield_binfit_incoherent_pt5.pdf](../plots/yields/yield_binfit_incoherent_pt5.pdf) · [yield_binfit_incoherent_pt6.pdf](../plots/yields/yield_binfit_incoherent_pt6.pdf) |
+| 333 | [p. 174](main.pdf#page=174) | [fig:app_binfit_incoh_y](sections/B_mass_fits.typ#L82) | [yield_figures.C](../plots/yields/yield_figures.C) | [yield_binfit_incoherent_y0.pdf](../plots/yields/yield_binfit_incoherent_y0.pdf) · [yield_binfit_incoherent_y1.pdf](../plots/yields/yield_binfit_incoherent_y1.pdf) · [yield_binfit_incoherent_y2.pdf](../plots/yields/yield_binfit_incoherent_y2.pdf) · [yield_binfit_incoherent_y3.pdf](../plots/yields/yield_binfit_incoherent_y3.pdf) · [yield_binfit_incoherent_y4.pdf](../plots/yields/yield_binfit_incoherent_y4.pdf) |
 
 ## Numbered tables
 
@@ -493,9 +495,9 @@ Figure declarations are in [B_mass_fits.typ](sections/B_mass_fits.typ).
 | 40 | [p. 153](main.pdf#page=153) | tab:joint_fit |
 | 41 | [p. 156](main.pdf#page=156) | tab:joint_syst |
 | 42 | [p. 158](main.pdf#page=158) | tab:overlap |
-| 43 | [p. 174](main.pdf#page=174) | tab:var_coh |
-| 44 | [p. 175](main.pdf#page=175) | tab:var_mid |
-| 45 | [p. 176](main.pdf#page=176) | tab:var_incoh |
+| 43 | [p. 175](main.pdf#page=175) | tab:var_coh |
+| 44 | [p. 176](main.pdf#page=176) | tab:var_mid |
+| 45 | [p. 177](main.pdf#page=177) | tab:var_incoh |
 
 ## Plot macros not used by the note
 
@@ -520,6 +522,8 @@ These macros in `plots/` write no figure of the current note (superseded studies
 - [plots/events/pile_up/weights/closure/phi_vz_closure.C](../plots/events/pile_up/weights/closure/phi_vz_closure.C)
 - [plots/events/pile_up/weights/closure/phi_y_closure.C](../plots/events/pile_up/weights/closure/phi_y_closure.C)
 - [plots/events/pile_up/weights/pileup_weight.C](../plots/events/pile_up/weights/pileup_weight.C)
+- [plots/final/make_theory/make_theory.C](../plots/final/make_theory/make_theory.C)
+- [plots/final/make_theory/sartre/wave.C](../plots/final/make_theory/sartre/wave.C)
 - [plots/mc/checks/coherent_eff_asymmetry.C](../plots/mc/checks/coherent_eff_asymmetry.C)
 - [plots/mc/checks/coherent_eff_asymmetry_fine.C](../plots/mc/checks/coherent_eff_asymmetry_fine.C)
 - [plots/mc/checks/generated_ranges.C](../plots/mc/checks/generated_ranges.C)

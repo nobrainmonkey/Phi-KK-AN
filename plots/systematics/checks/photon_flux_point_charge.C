@@ -1,5 +1,5 @@
 // Check (read-only): simpler estimate of the XnXn photon flux n(k+) + n(k-) for phi at mid-rapidity with the flux
-// of a point charge (sec:theory, "5.1"), from inputs OUTSIDE the repository:
+// of a point charge (5.1, no longer in the note), from inputs OUTSIDE the repository:
 //   n(k) = k dN/dk = Int 2 pi b db  (Z^2 alpha / pi^2) x^2 K1(x)^2 / b^2  *  P_XnXn(b) * P_noHadronic(b)
 //   x = k b / (gamma hbarc),  k = (M_phi / 2) exp(y)
 // P_XnXn(b):       hnxnx in ~/phi-kk-results/calculation/XnXn_differential.root (b from 12 fm, 1 fm bins)

@@ -1,0 +1,20 @@
+UPC = true
+A = 1
+modesToCalculate = 0
+rootfile = phi
+vectorMesonId = 333
+dipoleModel = bSat
+dipoleModelParameterSet = KMW
+tableSetType = coherent_and_incoherent
+numberOfConfigurations = 1
+hasSubstructure = false
+xmin = 0.0025
+xmax = 0.013
+tmin = -0.9
+tmax = -0.000000001
+xbins = 13
+tbins = 91
+useBackupFile = false
+priority = 1
+seed = 180532
+

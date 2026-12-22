@@ -314,7 +314,7 @@ These counts suffice to extract two differential yields using a shared sideband 
     table.hline(),
     table.header([Requirement], [Motivation], [Correction]),
     table.hline(),
-    [`zdcmb` trigger], [Selects mutual Coulomb neutron emission ($X n X n$) without requiring TOF hits on soft kaons.], [Part of cross-section definition],
+    [`zdcmb` trigger], [Selects neutron emission on both sides ($X n X n$) without requiring TOF hits on soft kaons.], [Part of cross-section definition],
     [Bad runs removed], [Excludes five runs flagged by BES-II TPC quality assurance.], [Good-run luminosity $L_"nominal"$],
     [$abs(V_z + 5 thin "cm") <= 45 thin "cm"$], [Centered on the luminous diamond ($-5.4 thin "cm"$); suppresses out-of-time TPC pileup tails.], [$epsilon_(V_z)$ from data (@sec:vz_nominal)],
     [$V_r <= 5 thin "cm"$], [Removes outer boundary artifacts at $10 thin "cm"$; background-subtracted $V_r$ matches embedding (@fig:mc_vr_coh).], [MC embedding],

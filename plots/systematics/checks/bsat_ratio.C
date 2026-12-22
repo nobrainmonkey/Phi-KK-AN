@@ -1,4 +1,4 @@
-// Check (read-only): data / bSat integrated over the measured pT^2 bins, as quoted in sec:theory.
+// Check (read-only): data / bSat integrated over the measured pT^2 bins, for the old bSat comparison (no longer in the note).
 //   coherent:   the bSat histogram summed over 0 < t < 0.01 (GeV/c)^2, extended from its first edge
 //               (t = 1e-4) to t = 0 with the content of its first bin; the size of that extension
 //   incoherent: the bSat histogram x 5.83 summed over 0.09 < t < 0.81, from the bin contents (nominal)

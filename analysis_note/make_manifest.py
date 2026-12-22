@@ -53,6 +53,10 @@ PRODUCERS = [
     ("plots/systematics/", None, "plots/systematics/draw_systematics.C"),
     ("results/combined/output/", r"^joint_fit", "results/combined/joint_fit.C"),
     ("results/combined/output/", r"^final_", "results/combined/final_plots.C"),
+    ("plots/final/", r"^fig1_mass", "plots/final/fig1_mass.C"),
+    ("plots/final/", r"^fig2_spectrum", "plots/final/fig2_spectrum.C"),
+    ("plots/final/", r"^fig3_incoherent", "plots/final/fig3_incoherent.C"),
+    ("plots/final/", r"^fig4_suppression", "plots/final/fig4_suppression.C"),
     ("plots/events/", r"^(all_|zdc_ua)", "plots/events/event_quantities.C"),
     ("plots/events/", r"^(zdc_rate_vs_lumi|lumi_vs_events)", "plots/events/lumi_vs_events.C"),
     ("plots/events/", r"^vz_pion", "plots/events/vz_pion.C"),
@@ -279,7 +283,7 @@ def main():
         "written. See [Figure audit](FIGURE_AUDIT.md) for the independent ROOT rebuild and rendering checks.",
         "",
         "Style: all figures use the look of `plots/events/PlotStyle.h` / `plots/NoteStyle.h`, except the final result",
-        "plots of `results/combined/` (cross sections, combined fit, theory comparison), which keep their own.",
+        "plots of `results/combined/` (cross sections, combined fit) and `plots/final/` (publication), which keep their own.",
     ]
     with open(os.path.join(NOTE_DIR, "FIGURE_MANIFEST.md"), "w") as f:
         f.write("\n".join(header + lines) + "\n")

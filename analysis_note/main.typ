@@ -61,7 +61,7 @@
 #include "sections/10_cross_sections.typ"
 #include "sections/11_systematics.typ"
 #include "sections/12_combined_fit.typ"
-#include "sections/13_theory.typ"
+#include "sections/13_final_figures.typ"
 #include "sections/14_summary.typ"
 
 // ---- Appendix --------------------------------------------------------------

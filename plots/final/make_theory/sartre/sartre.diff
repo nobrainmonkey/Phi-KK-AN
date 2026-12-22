@@ -1,0 +1,83 @@
+diff --git a/src/Amplitudes.cpp b/src/Amplitudes.cpp
+index e441a79..f3e7bc3 100644
+--- a/src/Amplitudes.cpp
++++ b/src/Amplitudes.cpp
+@@ -410,7 +410,7 @@ static void accumulateFFT(
+     //     2. Uniform tmin/tmax/tbins from the runcard (fallback)
+     // ─────────────────────────────────────────────────────────────────────────
+     TableGeneratorSettings* settings = TableGeneratorSettings::instance();
+-    const bool useArb = settings->useArbitraryTGrid() && !isUPC;
++    const bool useArb = settings->useArbitraryTGrid();
+ 
+     std::vector<double> deltas;  // Δ = √|t| for each desired output bin
+     int nDelta;
+diff --git a/src/DipoleModel.cpp b/src/DipoleModel.cpp
+index 148af58..65ae3f9 100644
+--- a/src/DipoleModel.cpp
++++ b/src/DipoleModel.cpp
+@@ -86,7 +86,6 @@ DipoleModel_bSat::~DipoleModel_bSat()
+ {  
+     delete mSigma_ep_LookupTable;
+     delete mBDependence;
+-    delete mParameters;
+ }
+ 
+ DipoleModel_bSat& DipoleModel_bSat::operator=(const DipoleModel_bSat& dp)  
+@@ -532,7 +531,6 @@ DipoleModel_bNonSat::DipoleModel_bNonSat(Settings* settings)
+ }
+ 
+ DipoleModel_bNonSat::~DipoleModel_bNonSat(){
+-    delete mParameters;
+ }
+ 
+ 
+diff --git a/src/DipoleModelParameters.cpp b/src/DipoleModelParameters.cpp
+index 6aacf02..122957a 100644
+--- a/src/DipoleModelParameters.cpp
++++ b/src/DipoleModelParameters.cpp
+@@ -58,7 +58,7 @@ void DipoleModelParameters::setup_bSat()
+         //  KMW paper (arXiv:hep-ph/0606272), Table 3
+         Settings::setQuarkMass(0, 0.14);
+         Settings::setQuarkMass(1, 0.14);
+-        Settings::setQuarkMass(2, 0.14);
++        Settings::setQuarkMass(2, 0.314);
+         Settings::setQuarkMass(3, 1.4);
+ 
+         mBG = 4.;
+@@ -374,10 +374,10 @@ void DipoleModelParameters::setup_boostedGaussiansWaveFunction()
+         mBoostedGaussianNT_rho = 0.911;
+         mBoostedGaussianQuarkMass_rho = 0.14;
+         
+-        mBoostedGaussianR2_phi = 11.2;
+-        mBoostedGaussianNL_phi  = 0.825;
+-        mBoostedGaussianNT_phi= 0.919;
+-        mBoostedGaussianQuarkMass_phi = 0.14;
++        mBoostedGaussianR2_phi = 10.37643;
++        mBoostedGaussianNL_phi  = 0.75113;
++        mBoostedGaussianNT_phi= 0.77168;
++        mBoostedGaussianQuarkMass_phi = 0.314;
+         
+         mBoostedGaussianR2_jpsi = 2.3;
+         mBoostedGaussianNL_jpsi = 0.575;
+diff --git a/src/TableGeneratorNucleus.cpp b/src/TableGeneratorNucleus.cpp
+index 4a69a92..5c4f9f4 100644
+--- a/src/TableGeneratorNucleus.cpp
++++ b/src/TableGeneratorNucleus.cpp
+@@ -201,7 +201,7 @@ bool TableGeneratorNucleus::generateProton() {
+     //  This function generate a SubNucleon in the format of a vector of TVector3
+     //  It generates the position of each subnucleon according to the gaussian distribution
+     
+-    TRandom rn(0);
++    TRandom& rn = *random;
+     TVector3 centerOfMassQ;
+     centerOfMassQ.SetXYZ(0,0,0);
+     TVector3 tmpSubNucleon;
+@@ -241,7 +241,7 @@ bool TableGeneratorNucleus::generateSatScales() {
+     //
+     //  This function generates SatScales for the subnucleons in the format of a vector of vector
+     //
+-    TRandom rn(0);
++    TRandom& rn = *random;
+     
+     double Nq=3, sigma = 0.5;
+     double sigma2=sigma*sigma;
