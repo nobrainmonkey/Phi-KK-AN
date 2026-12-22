@@ -27,7 +27,7 @@ Each macro reads our results from `results/` and everything else from `theory.ro
 1. φ → K⁺K⁻ is seen where the whole nucleus scatters (pT ≤ 0.10 GeV/c) and where a single nucleon does (0.30 < pT < 0.90 GeV/c).
 2. One spectrum over three decades in pT² contains both: a steep fall that gives the radius of the nucleus, R_WS = 7.0 fm, and a slow one, b = 3.3 (GeV/c)⁻², from scattering on a single nucleon.
 3. Above 0.3 GeV/c the data favour breakup of the struck nucleon. Sartre agrees with them if the nucleons fluctuate. Smooth nucleons are disfavoured.
-4. Coherent φ is 30% of the impulse approximation. After division by quantum Glauber multiple scattering, φ and J/ψ are compatible with one trend.
+4. Coherent φ is 31% of the impulse approximation. After division by quantum Glauber multiple scattering, φ and J/ψ are compatible with one trend.
 
 ## What XnXn means here
 
@@ -53,7 +53,18 @@ The cross sections are quoted for the trigger condition. Their ratio is not the 
 
 **Figure 3.** Incoherent cross section. (a) Fit with two shapes measured on free protons, χ²/ndf = 6.4/13: γp → φp from E401 [3] and γp → φY, where the proton breaks up, from ZEUS [4]. The proton data are drawn with the fitted scales. Breakup supplies 0.69 ± 0.22 of the yield. Without it χ²/ndf is 40.0/14. The orange line is dotted where ZEUS has no data. (b) Sartre [5] with smooth (dashed) and fluctuating (solid) nucleons, not scaled to the data. Thin lines: XnXn from Coulomb excitation alone, 0.068 and 0.102 mb for 0.30 < pT < 0.90 GeV/c. Thick lines: with ½(0nXn + Xn0n) added, 0.169 and 0.253 mb. The measured value is 0.264 ± 0.018 ± 0.020 mb. χ² of the thick lines for the seven points is 43.0 and 6.0.
 
-**Figure 4.** Suppression of coherent φ and J/ψ. (a) S_coh, the coherent cross section divided by the impulse approximation. This work: 0.30 ± 0.05 (stat) ± 0.02 (syst) +0.06 −0.03 (reference). CMS [6], STAR [2] and ALICE [7]; ALICE publishes √S_coh, squared here. Bars are statistical; for ALICE they include the uncorrelated systematic part, for STAR all of it except the luminosity. Boxes are the remaining systematic uncertainties, with those of the impulse approximation where quoted. Bands: Glauber multiple scattering as in STARlight [8], quantum (solid) and classical (dashed), for Pb. (b) S_coh divided by the quantum Glauber value. Line and band: power law fitted to the J/ψ points only.
+**Figure 4.** Suppression of coherent φ and J/ψ. (a) S_coh, the coherent cross section divided by the impulse approximation. This work gives 0.312 ± 0.053 (stat) ± 0.025 (syst) +0.066 −0.035 (reference). CMS [6], STAR [2] and ALICE [7]; ALICE publishes √S_coh, squared here. Bars are statistical; for ALICE they include the uncorrelated systematic part, for STAR all of it except the luminosity. Boxes are the remaining systematic uncertainties, with those of the impulse approximation where quoted. Bands: Glauber multiple scattering as in STARlight [8], quantum (solid) and classical (dashed), for Pb. (b) S_coh divided by the quantum Glauber value. The line and pointwise 68% band come from a power law fitted to the ten J/ψ points only. The fit treats the points as independent and uses the bar and box errors added in quadrature. In log space each point is weighted by the inverse square of its relative uncertainty.
+
+## STARlight reference for Figure 4
+
+For Au+Au at 200 GeV, XnXn and |y| < 0.5, [the input card](make_theory/starlight_impulse.in) selects coherent φ production in impulse mode with interference off. STARlight gives 3.593 mb before decay. Of 1,000,000 generated K⁺K⁻ pairs, 888,451 have pair pT ≤ 0.10 GeV/c. Their fraction is 0.888451 ± 0.000315 (MC statistics), giving 3.1922 mb in the measured window. The 3% reference uncertainty for the pT cut is retained. The ratio uses the measured cross section after subtracting the fitted incoherent contribution.
+
+The plot build reads [the production rate and counts](make_theory/starlight_impulse.txt). To regenerate them after changing the card, run the following from `plots/final/` with the project STARlight executable or set `STARLIGHT` to its absolute path.
+
+```bash
+./make_theory/run_impulse.sh
+./build.sh fig4_suppression
+```
 
 ## bSat and Sartre
 
@@ -62,7 +73,7 @@ bSat describes the photon as a quark-antiquark pair that scatters off the gluons
 ## Open before submission
 
 - Uncertainties of tracking efficiency and luminosity are not assigned.
-- The impulse approximation uses the forward γp → φp rate of STARlight. With the lower E401 rate S_coh is 0.35. The box covers this.
+- The impulse approximation uses the forward γp → φp rate of STARlight. With the lower E401 rate S_coh is 0.37. The box covers this.
 - Ref. [10] is a preprint and gives no uncertainty for 0.314 GeV.
 - STAR has shown coherent K⁺K⁻ photoproduction in proceedings (J. Subatomic Part. Cosmol. 6, 100561). Check them before calling anything a first measurement.
 

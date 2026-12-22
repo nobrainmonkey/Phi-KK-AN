@@ -16,14 +16,15 @@
 #include "Math/Functor.h"
 #include "Math/Minimizer.h"
 #include "TFile.h"
+#include "TFitResult.h"
 #include "TGraphAsymmErrors.h"
 #include "TGraphErrors.h"
 #include "TH1D.h"
-#include "TMatrixD.h"
 #include "TParameter.h"
 #include <cmath>
 #include <cstdio>
 #include <fstream>
+#include <stdexcept>
 
 const double massPhi = 1.019461, massJpsi = 3.0969, massProton = 0.938272; // GeV
 
@@ -48,21 +49,6 @@ const double aliceStat[9] = {0.0295, 0.0160, 0.0317, 0.1071, 0.0118, 0.1026, 0.0
 const double aliceSyst[9] = {0.0798, 0.0898, 0.0851, 0.1272, 0.0324, 0.1172, 0.0393, 0.0377, 0.0466};
 const double starW[1] = {25.0}, starS[1] = {0.71}, starStat[1] = {0.07}, starSyst[1] = {0.0806}; // STAR J/psi, arXiv:2311.13637
 const double cmsW[1] = {73.92}, cmsS[1] = {0.1926}, cmsStat[1] = {0.0021}, cmsSyst[1] = {0.0142}; // CMS phi, arXiv:2504.05193
-
-// Correlation matrix of the ten J/psi points (nine ALICE, one STAR), from the ALICE error table. Edit it by hand if a point changes.
-// Common 3.3% (luminosity 2.5, branching ratio 0.5, feed-down 0.6, flux 2), detector 4.5% (|y| < 0.8) or 7.0% (forward), impulse approximation 5%, shared with STAR;
-// migration, flux fraction and neutron veto move the two W of one |y| interval in opposite directions
-const double jpsiCorrelation[10][10] = {
-    {1.00, 0.92, 0.87, 0.13, 0.45, 0.05, 0.39, 0.36, 0.08, 0.19},
-    {0.92, 1.00, 0.92, 0.15, 0.47, 0.05, 0.36, 0.28, 0.16, 0.20},
-    {0.87, 0.92, 1.00, 0.17, 0.45, 0.01, 0.18, 0.26, 0.12, 0.19},
-    {0.13, 0.15, 0.17, 1.00, 0.29, -0.92, -0.22, -0.27, -0.21, 0.05},
-    {0.45, 0.47, 0.45, 0.29, 1.00, 0.06, 0.12, 0.09, 0.03, 0.22},
-    {0.05, 0.05, 0.01, -0.92, 0.06, 1.00, 0.29, 0.33, 0.24, 0.04},
-    {0.39, 0.36, 0.18, -0.22, 0.12, 0.29, 1.00, 0.57, 0.36, 0.09},
-    {0.36, 0.28, 0.26, -0.27, 0.09, 0.33, 0.57, 1.00, 0.39, 0.08},
-    {0.08, 0.16, 0.12, -0.21, 0.03, 0.24, 0.36, 0.39, 1.00, 0.04},
-    {0.19, 0.20, 0.19, 0.05, 0.22, 0.04, 0.09, 0.08, 0.04, 1.00}};
 
 // ---------------------------------------------------------------------------------
 // Figure 3(a): one fit to three spectra
@@ -131,6 +117,15 @@ void writePoints(const char *name, bool jpsi, int A, int n, const double *W, con
 
 void make_theory()
 {
+    // STARlight production rate before decay, and pair counts from the same run.
+    std::ifstream impulse("starlight_impulse.txt");
+    std::string header;
+    std::getline(impulse, header);
+    double totalMb;
+    int generated, accepted;
+    if (!(impulse >> totalMb >> generated >> accepted) || totalMb <= 0 || accepted <= 0 || accepted > generated)
+        throw std::runtime_error("Invalid starlight_impulse.txt. Run ./run_impulse.sh");
+
     TFile *results = TFile::Open("../../../results/combined/output/final_results.root");
     ourData = (TH1D *)results->Get("incoherent/dsigma_dpt2");
     TGraphAsymmErrors *ourSyst = (TGraphAsymmErrors *)results->Get("incoherent/dsigma_dpt2_syst");
@@ -259,57 +254,39 @@ void make_theory()
     writePoints("star", true, 197, 1, starW, starS, starStat, starSyst);
     writePoints("cms", false, 208, 1, cmsW, cmsS, cmsStat, cmsSyst);
 
-    // ---- figure 4(b): S / S_Glauber = exp(a) (x / 0.001)^b through the ten J/psi points, once with independent and once with correlated errors
-    double logX[10], logY[10], jpsiError[10], a[2], b[2], va[2], vb[2], cab[2];
-    for (int i = 0; i < 10; i++)
+    // ---- figure 4(b): one weighted line in log space, treating the J/psi points as independent
+    TGraphErrors logRatio;
+    for (int i = 0; i <= nAlice; i++)
     {
-        double W = i < 9 ? aliceW[i] : starW[0], S = i < 9 ? aliceS[i] : starS[0];
-        logX[i] = log(pow(massJpsi / W, 2) / 1e-3);
-        logY[i] = log(S / glauber(true, W, i < 9 ? 208 : 197, true));
-        jpsiError[i] = (i < 9 ? hypot(aliceStat[i], aliceSyst[i]) : hypot(starStat[0], starSyst[0])) / S; // relative
+        bool alice = i < nAlice;
+        double W = alice ? aliceW[i] : starW[0], S = alice ? aliceS[i] : starS[0];
+        double error = alice ? hypot(aliceStat[i], aliceSyst[i]) : hypot(starStat[0], starSyst[0]);
+        double x = pow(massJpsi / W, 2), ratio = S / glauber(true, W, alice ? 208 : 197, true);
+        logRatio.SetPoint(i, log(x / 1e-3), log(ratio));
+        logRatio.SetPointError(i, 0, error / S);
     }
-    for (int correlated = 0; correlated < 2; correlated++)
-    {
-        TMatrixD V(10, 10);
-        for (int i = 0; i < 10; i++)
-            for (int j = 0; j < 10; j++) V(i, j) = jpsiError[i] * jpsiError[j] * (i == j ? 1 : correlated * jpsiCorrelation[i][j]);
-        V.Invert();
-        double s = 0, sx = 0, sxx = 0, sy = 0, sxy = 0; // straight line by least squares
-        for (int i = 0; i < 10; i++)
-            for (int j = 0; j < 10; j++)
-            {
-                s += V(i, j);
-                sx += V(i, j) * logX[i];
-                sxx += V(i, j) * logX[i] * logX[j];
-                sy += V(i, j) * logY[j];
-                sxy += V(i, j) * logX[i] * logY[j];
-            }
-        double d = s * sxx - sx * sx;
-        a[correlated] = (sxx * sy - sx * sxy) / d;
-        b[correlated] = (s * sxy - sx * sy) / d;
-        va[correlated] = sxx / d;
-        vb[correlated] = s / d;
-        cab[correlated] = -sx / d;
-        printf("J/psi trend, %s errors: %.3f (x / 0.001)^%.3f\n", correlated ? "correlated" : "independent", exp(a[correlated]), b[correlated]);
-    }
-    TGraphAsymmErrors trend; // line: mean of the two fits. Band: covers both 68% bands
+    TFitResultPtr fit = logRatio.Fit("pol1", "QSN");
+    if (int(fit) != 0 || !fit->IsValid()) throw std::runtime_error("J/psi trend fit failed");
+    double a = fit->Parameter(0), b = fit->Parameter(1);
+    printf("J/psi trend: %.6f (x / 0.001)^%.6f, chi2/ndf = %.3f/%d\n", exp(a), b, fit->Chi2(), fit->Ndf());
+
+    // Pointwise 68% band from the intercept and slope of the same fit.
+    TGraphAsymmErrors trend;
     for (int i = 0; i <= 80; i++)
     {
-        double x = 1.1e-5 * pow(3.4e-2 / 1.1e-5, i / 80.), l = log(x / 1e-3), value[2], error[2];
-        for (int k = 0; k < 2; k++)
-        {
-            value[k] = a[k] + b[k] * l;
-            error[k] = sqrt(va[k] + 2 * cab[k] * l + vb[k] * l * l);
-        }
-        double centre = exp(0.5 * (value[0] + value[1]));
-        trend.SetPoint(i, x, centre);
-        trend.SetPointError(i, 0, 0, centre - exp(std::min(value[0] - error[0], value[1] - error[1])), exp(std::max(value[0] + error[0], value[1] + error[1])) - centre);
+        double x = 1.1e-5 * pow(3.4e-2 / 1.1e-5, i / 80.), l = log(x / 1e-3);
+        double value = a + b * l;
+        double error = sqrt(fit->CovMatrix(0, 0) + 2 * l * fit->CovMatrix(0, 1) + l * l * fit->CovMatrix(1, 1));
+        trend.SetPoint(i, x, exp(value));
+        trend.SetPointError(i, 0, 0, exp(value) - exp(value - error), exp(value + error) - exp(value));
     }
     trend.Write("jpsi_trend");
 
     // ---- numbers for our phi point. S = (sigma_coh - incoherent part in it) / phi_impulse
-    // Impulse approximation: STARlight r313 with starlight_impulse.in gives 3.593 mb for all pT, and 0.932 of it is below pT = 0.10 GeV/c
-    TParameter<double>("phi_impulse", 3.593 * 0.932).Write();
+    // XnXn, |y| < 0.5, pair pT <= 0.10 GeV/c. See run_impulse.sh.
+    double fraction = double(accepted) / generated;
+    TParameter<double>("phi_impulse", totalMb * fraction).Write();
+    printf("STARlight IA: %.3f mb x %d/%d = %.6f mb\n", totalMb, accepted, generated, totalMb * fraction);
     TParameter<double>("phi_glauber", glauber(false, sqrt(200 * massPhi), 197, true)).Write();
     // Its relative uncertainty, up and down in S: forward gamma p rate (STARlight 4.27, E401 about 3.6, HERA scaled 4.2 ub/GeV^2), form factor 5%, flux 8%, pT cut 3%.
     // In S / S_Glauber the forward rate enters with the power 0.63, because the Glauber value depends on it as well

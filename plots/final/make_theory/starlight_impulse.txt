@@ -1,0 +1,2 @@
+# total_mb  generated  pair_pt_le_0.10_GeV_c
+3.593  1000000  888451

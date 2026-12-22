@@ -522,6 +522,7 @@ These macros in `plots/` write no figure of the current note (superseded studies
 - [plots/events/pile_up/weights/closure/phi_vz_closure.C](../plots/events/pile_up/weights/closure/phi_vz_closure.C)
 - [plots/events/pile_up/weights/closure/phi_y_closure.C](../plots/events/pile_up/weights/closure/phi_y_closure.C)
 - [plots/events/pile_up/weights/pileup_weight.C](../plots/events/pile_up/weights/pileup_weight.C)
+- [plots/final/make_theory/count_impulse.C](../plots/final/make_theory/count_impulse.C)
 - [plots/final/make_theory/make_theory.C](../plots/final/make_theory/make_theory.C)
 - [plots/final/make_theory/sartre/wave.C](../plots/final/make_theory/sartre/wave.C)
 - [plots/mc/checks/coherent_eff_asymmetry.C](../plots/mc/checks/coherent_eff_asymmetry.C)
