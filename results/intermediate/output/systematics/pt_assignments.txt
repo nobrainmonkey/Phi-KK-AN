@@ -1,10 +1,10 @@
 # pT in GeV/c. delta = signed shift, sd = sqrt(abs(var_stat^2 - nom_stat^2)), both relative to nominal [%].
 # Barlow: |delta|/sd > 2 gives sqrt(delta^2 - sd^2), otherwise zero. Full gives |delta|. Take the maximum contribution [%] per source and bin.
 source               variation             i      low     high      delta        sd    ratio test         contrib
-nhits                nhits15               1    0.100    0.200    -0.0002    0.9251    0.000 pass          0.0000
-nhits                nhits15               2    0.200    0.300    -0.1034    1.3221    0.078 pass          0.0000
-nhits                nhits25               1    0.100    0.200   +10.6025   35.6269    0.298 pass          0.0000
-nhits                nhits25               2    0.200    0.300   +14.1444   21.7660    0.650 pass          0.0000
+nhits                nhits15               1    0.100    0.200    +0.0004    0.9142    0.000 pass          0.0000
+nhits                nhits15               2    0.200    0.300    -0.1028    1.3176    0.078 pass          0.0000
+nhits                nhits25               1    0.100    0.200   +10.5848   35.6137    0.297 pass          0.0000
+nhits                nhits25               2    0.200    0.300   +14.1261   21.7551    0.649 pass          0.0000
 chi2_kk              chi2kk8               1    0.100    0.200    -0.9569    6.4842    0.148 pass          0.0000
 chi2_kk              chi2kk8               2    0.200    0.300    +0.8095    4.3563    0.186 pass          0.0000
 chi2_kk              chi2kk15              1    0.100    0.200    +1.0998    1.7739    0.620 pass          0.0000

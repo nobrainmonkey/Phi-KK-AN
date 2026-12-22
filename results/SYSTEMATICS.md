@@ -9,9 +9,9 @@ varied spectra to determine the uncertainties on R and b.
 
 | | σ(\|y\| < 0.5) | statistical | systematic |
 |---|---|---|---|
-| coherent, pT ≤ 0.1 GeV/c | 1.0064 mb | ± 0.1677 (16.7%) | +0.0783 −0.0770 (+7.8 −7.7%) |
-| intermediate, 0.1 < pT ≤ 0.3 GeV/c | 0.1476 mb | ± 0.0473 (32.1%) | ± 0.0175 (11.9%) |
-| incoherent, 0.3 < pT < 0.9 GeV/c | 0.2630 mb | ± 0.0181 (6.9%) | ± 0.0197 (7.5%) |
+| coherent, pT ≤ 0.1 GeV/c | 1.0084 mb | ± 0.1680 (16.7%) | +0.0799 −0.0787 (+7.9 −7.8%) |
+| intermediate, 0.1 < pT ≤ 0.3 GeV/c | 0.1480 mb | ± 0.0475 (32.1%) | ± 0.0177 (12.0%) |
+| incoherent, 0.3 < pT < 0.9 GeV/c | 0.2637 mb | ± 0.0182 (6.9%) | ± 0.0202 (7.7%) |
 
 All samples use sideband yields and correct in pT. For coherent production 46–72% of selected
 pairs stay in their generated bin, so the correction uses three iterations of
@@ -28,8 +28,8 @@ points and the two outer rapidity spectra.
 
 | pT [GeV/c] | pT² [(GeV/c)²] | dσ/dpT² [mb/(GeV/c)²] | stat | syst |
 |---|---|---|---|---|
-| (0.10, 0.20] | (0.01, 0.04] | 3.4358 | ±1.4039 | ±0.6342 (18.46%) |
-| (0.20, 0.30] | (0.04, 0.09] | 0.8900 | ±0.2817 | ±0.1068 (12.00%) |
+| (0.10, 0.20] | (0.01, 0.04] | 3.4467 | ±1.4084 | ±0.6385 (18.52%) |
+| (0.20, 0.30] | (0.04, 0.09] | 0.8928 | ±0.2826 | ±0.1080 (12.10%) |
 
 ## How to run
 
@@ -165,7 +165,7 @@ Values are relative uncertainties of the integrated cross section.
 
 | source | coherent | intermediate | incoherent | treatment |
 |---|---|---|---|---|
-| N_prim cut | 4.1% | 4.1% | 4.1% | common scale from incoherent |
+| N_prim cut | 4.38% | 4.38% | 4.38% | common scale from incoherent |
 | vertex r | 2.8% | 0 | 3.9% | full / check / Barlow |
 | vertex z | 0 | 0 | 0 | check |
 | nhits | 0 | 0 | 0 | Barlow |
@@ -181,12 +181,12 @@ Values are relative uncertainties of the integrated cross section.
 | pileup weight | 3.1% | 2.7% | 2.7% | map and closure |
 | generated pT shape | 0.0% | 0.1% | 0.3% | full |
 | generated rapidity shape | 0 | — | 0 | check |
-| overlap | −1.45% | — | −0.226% | joint fit, downward only |
+| overlap | −1.45% | — | −0.225% | joint fit, downward only |
 | ε_BBC | 0.5% | 2.8% | 1.9% | step 8 |
 | ε_Vz | 0.1% | 0.1% | 0.1% | step 7 |
 | kaon PID | +2.0% | — | — | coherent count limit |
 | branching ratio | 1.0% | 1.0% | 1.0% | PDG |
-| **total** | **+7.8 −7.7%** | **±11.9%** | **±7.5%** | in quadrature |
+| **total** | **+7.9 −7.8%** | **±12.0%** | **±7.7%** | in quadrature |
 
 ### N_prim cut (exactly two primary tracks in the event)
 
@@ -194,9 +194,9 @@ Variation `no_nprim2`: the cut is dropped in data and MC and f_Nprim = 1.
 
 | | shift | ratio |
 |---|---|---|
-| coherent | −14.7% | 1.88 (grey) |
-| intermediate | −5.9% | 0.40 (pass) |
-| incoherent | −4.6% | 2.28 (fail) |
+| coherent | −14.9% | 1.89 (grey) |
+| intermediate | −6.2% | 0.42 (pass) |
+| incoherent | −4.84% | 2.36 (fail) |
 
 The cut loses good events to extra tracks from other collisions (pileup). The correction
 (MC efficiency times f_Nprim) expects that loss to be about 14 to 15% in the outer samples. The φ
@@ -204,14 +204,14 @@ data lose less: about 11% in the incoherent sample, and 2 of 56 pairs (3.6%) in 
 mass window, where 7.7 are expected.
 
 **Decision.** We model the random pileup mismatch as common to all three samples. The incoherent sample measures it with
-eight times the pairs: √(4.6² − 2.0²) = **4.1%**. The coherent shift is compatible with that value
-(with a 4-point mismatch about 5 failing pairs are expected, 2 are seen: 1.3σ). The same 4.1%
+eight times the pairs: √(4.838² − 2.053²) = **4.38%**. The coherent shift is compatible with that value
+(with a 4-point mismatch about 5 failing pairs are expected, 2 are seen: 1.3σ). The same 4.38%
 is used for all three samples. The central values are not changed. The Barlow formula is not
 trusted for the coherent case, because the events barely change and only the correction does.
-No further uncertainty is added for f_Nprim. The common-scale assumption
+Step 09 weights both pass and fail by the step 11 run/ZDC and generated vertex maps. The stored 0.015 on f_Nprim is not added to the cut uncertainty. The common Barlow result is recorded in PtSystematics.h and checked against the incoherent result by run_systematics.sh. The common-scale assumption
 refers to random extra tracks on other vertices. With a fixed coherent ρ⁰
 data efficiency, evaluating the embedding factor in separate incoherent pT
-bins changes each cross section by at most 0.36%. This checks the embedding
+bins changes each cross section by at most 0.41%. This checks the embedding
 contribution only. The control is implemented in `incoherent/check_nprim_pt.C`.
 
 ### Vertex r
@@ -251,9 +251,9 @@ Variations `vz35` (|vz + 5| ≤ 35 cm) and `vz100` (|vz| ≤ 100 cm).
 
 | | vz35 | ratio | vz100 | ratio |
 |---|---|---|---|---|
-| coherent | −5.8% | 1.90 | −1.7% | 0.46 |
-| intermediate | −1.72% | 0.21 | −1.62% | 0.25 |
-| incoherent | −0.5% | 0.25 | −1.9% | 1.20 (grey) |
+| coherent | −5.8% | 1.89 | −1.7% | 0.45 |
+| intermediate | −1.75% | 0.21 | −1.62% | 0.25 |
+| incoherent | −0.5% | 0.26 | −1.9% | 1.18 (grey) |
 
 **Decision: nothing assigned.** Coherent `vz35` is close to 2, but the formula is unreliable
 for it: its error shrinks together with its value, which makes σ_Δ too small. Counting the pairs it removes directly: 3.7
@@ -269,8 +269,8 @@ and +9.4% (ratios 0.07 and 0.59), incoherent shifts are −0.05% and +2.1%
 (0.04 and 0.45). No hit-count error enters any integral or rapidity bin.
 
 Only the last incoherent pT bin (0.825–0.900 GeV/c) receives a contribution.
-For `nhits25`, Δ = −10.07%, σ_Δ = 3.85% and the ratio is 2.62, giving 9.31%.
-The coherent second-bin shift of +34.08% has σ_Δ = 29.90% and ratio 1.14.
+For `nhits25`, Δ = −10.07%, σ_Δ = 3.85% and the ratio is 2.61, giving 9.31%.
+The coherent second-bin shift of +34.01% has σ_Δ = 29.87% and ratio 1.14.
 It receives zero.
 
 ### χ²_KK and χ²_ππ (kaon PID cuts)
@@ -468,7 +468,7 @@ The alternative is A_inc/(1 + pT²/Q₀²)⁴. The photon pT is not folded in.
 | incoherent parameter | b = 3.327 ± 0.292 (GeV/c)⁻² | Q₀² = 0.841 ± 0.098 (GeV/c)² |
 | χ²/ndf | 3.01/9 | 4.81/9 |
 
-The nominal predictions in the intermediate bins are 2.4952 and 1.0978
+The nominal predictions in the intermediate bins are 2.5015 and 1.1011
 mb/(GeV/c)², with pulls of +0.67 and −0.74. Omitting low-pT suppression
 in a comparison fit gives χ²/ndf = 5.55/9 and R = 6.03 ± 0.57 fm.
 For comparison, the frozen 11-point exponential fit used for the intermediate
@@ -479,14 +479,14 @@ response gives R = 7.204 ± 0.803 fm, b = 3.395 ± 0.314 (GeV/c)⁻² and
 |---|---|---|
 | integrated coherent sample | 1.22% | 1.45% |
 | coherent pT bins, in order | 0.81, 0.58, 0.84, 2.60% | 0.95, 0.69, 1.00, 3.11% |
-| integrated incoherent sample | 0.220% | 0.226% |
-| first incoherent bin | 0.669% | 0.668% |
+| integrated incoherent sample | 0.220% | 0.225% |
+| first incoherent bin | 0.668% | 0.667% |
 
 The pT intervals are disjoint. Overlap here means the contribution of
 the other production process in a component measurement. Take the larger
 prediction in each outer bin as a downward uncertainty and leave its
 central value unchanged. Apply the integrated downward fractions, 1.45%
-and 0.226%, to the outer rapidity spectra. The two intermediate points
+and 0.225%, to the outer rapidity spectra. The two intermediate points
 measure both processes together and carry no overlap uncertainty.
 
 ### Fit band and uncertainties on R and b
@@ -524,19 +524,19 @@ refits is in `combined/output/joint_fit_variations.tsv` and `joint_fit.txt`.
 | BBC veto | 0 | 0 | check |
 | mass window | 0.217 | 0.053 | full |
 | signal shape | 0.005 | 0.004 | full |
-| fit range | 0.116 | 0.012 | 1.15 in all three, 1.10 in outer samples only |
+| fit range | 0.117 | 0.012 | 1.15 in all three, 1.10 in outer samples only |
 | yield method | 0.068 | 0.049 | full |
-| correction method | 0.166 | 0.025 | switch 1-D correction in all three or 2-D in both outer samples |
+| correction method | 0.167 | 0.025 | switch 1-D correction in all three or 2-D in both outer samples |
 | background shape | 0 | 0 | check |
 | pileup window | 0.017 | 0.003 | full, 1.5σ and 2.5σ |
 | generated pT shape | 0.005 | 0.006 | largest of separate φ, dipole and slope-bound tests |
 | generated y shape | 0 | 0 | check |
 | incoherent form | 0.045 | — | dipole versus exponential in the fit |
-| **total** | **0.785** | **0.243** | in quadrature |
+| **total** | **0.786** | **0.243** | in quadrature |
 
 - The diagnostic `no_nprim2` refit shifts R by +0.034 fm and b by +0.094
-  (GeV/c)⁻² (ratios 0.17 and 2.75). The assigned N_prim uncertainty is a
-  common 4.1% scale. Both free amplitudes absorb it, so it contributes
+  (GeV/c)⁻² (ratios 0.17 and 2.74). The assigned N_prim uncertainty is a
+  common 4.38% scale. Both free amplitudes absorb it, so it contributes
   zero to R and b. The parameter budget also excludes the normalization
   assignments from ε_BBC, ε_Vz, the coherent PID count and the branching ratio.
 - `vr3` moves all three input spectra in the common refit. Its full shift

@@ -165,10 +165,10 @@ void systematics(TString folder = "systematics")
                                            {"ptshape_phi", "", ""}, {"", "", ""}, {"", "", ""}, {"", "", ""}, {"", "", ""}, {"", "", ""}, {"", "", ""}};
     // N_prim: the value measured with the incoherent sample (results/incoherent/systematics.C, source "N_prim cut").
     // kaon PID: eps_PID = 1.00 - 0.02 (step 15). Branching ratio: PDG 0.491 +- 0.005.
-    double fixedUp[nSources] = {0.041, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.005 / 0.491};
-    double fixedDown[nSources] = {0.041, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.005 / 0.491};
+    double fixedUp[nSources] = {PtSystematics::nPrimScale, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.005 / 0.491};
+    double fixedDown[nSources] = {PtSystematics::nPrimScale, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.005 / 0.491};
     const char *reason[nSources] = {
-        "The cut loses events to random pileup tracks, the same in both samples. The incoherent sample measures the data-MC mismatch of that loss (it fails the Barlow test: 4.1%). The coherent count of two failing pairs is consistent with that scale. Same uncertainty for both samples; the central value is not changed.",
+        "Common normalization from the incoherent no_nprim2 Barlow test. The coherent count of two failing pairs is consistent with that scale.",
         "Full difference of vr3, by decision. The Barlow test passes, but the shift has the same origin as in the incoherent sample, which fails it: R refitted and the pileup map rebuilt on the reduced sample (the vr distributions of data and MC agree).",
         "Nothing assigned. vz35 fails the formula only because its error shrinks with its value; the pairs it removes (3.7 where 2.2 are expected) are a 1 sigma change. vz100 passes.",
         "Barlow test of nhits15 and nhits25. Test the integral and each pT and y bin separately because track acceptance depends on momentum.",
@@ -260,7 +260,7 @@ void systematics(TString folder = "systematics")
                           (treatment[k] == 1 && TString(sourceName[k]) != "vertex r");
             if (treatment[k] == 1 && !noTest) test = "full";
             if (noTest) fprintf(out, "%-20s %-20s %+8.1f%%\n", sourceName[k], shownName.Data(), 100 * delta / nominal);
-            else fprintf(out, "%-20s %-20s %+8.1f%% %11.1f%% %7.2f %-6s\n", sourceName[k], variation.Data(), 100 * delta / nominal, 100 * sigmaDelta / nominal, ratio, test);
+            else fprintf(out, "%-20s %-20s %+8.1f%% %11.1f%% %7.2f%s%s\n", sourceName[k], variation.Data(), 100 * delta / nominal, 100 * sigmaDelta / nominal, ratio, *test ? " " : "", test);
         }
         up[k] = down[k] = assigned;
         if (treatment[k] == 2)

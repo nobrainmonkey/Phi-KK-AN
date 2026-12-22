@@ -14,6 +14,10 @@
 // to estimate an integral or use them as independent shifts in a fit.
 // The macros save the signed variation spectra for those two operations.
 namespace PtSystematics {
+// Integrated incoherent no_nprim2 Barlow result, shared across the three spectra.
+// Keep standalone sample jobs independent. The combined driver checks the assignment.
+constexpr double nPrimScale = 0.043803482773;
+
 // A tighter track requirement can change the acceptance as a function of
 // momentum. Apply the subset test separately in each analysis bin.
 inline bool cut(const TString &tag)

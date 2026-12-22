@@ -79,7 +79,7 @@ $N_\text{hits}\ge20$, $\lvert n\sigma_\pi\rvert<3$, $0.6<M<0.95$ GeV/$c^2$, $\lv
 2-track vertex, at least one TOF-matched pion; ULS $-$ LS. Coherent $\rho^0$ (the sample of step 9):
 $p_T^{\pi\pi}<0.1$ GeV/$c$, files without suffix. Incoherent $\rho^0$: $0.3<p_T^{\pi\pi}<0.9$ GeV/$c$, files
 with `_incoherent`. Embedding: the selection of step 9 (analysis cuts without $N_\text{prim}=2$ and
-without PID, both kaons on one stored vertex with exactly 2 primaries).
+without PID, both kaons on one stored vertex with exactly 2 primaries). The embedding panel reads the weighted mc_extra_primaries histogram from step 09. Its uncertainties use the sum of squared event weights per class.
 
 Story order: extra primaries of coherent $\rho^0$ → they are out of time (vertex distance, TOF hits) →
 the embedding has the same loss (data against embedding) → incoherent $\rho^0$ loses more, and that part
@@ -90,14 +90,14 @@ is in time (the `_incoherent` figures and the profile): not an inefficiency, not
 | `nprim_extra_primaries.pdf` | `nprim_figures.C` | Number of primary tracks in the event beyond the two of the pair, for all selected $\rho^0$ pairs (the last bin holds everything above 40). | $N_\text{prim}=2$: 85.9%; 1–5 extra 7.0%, 6–20 extra 4.3%, more than 20: 2.7%; loss$_\text{data}=0.1408\pm0.0012$ |
 | `nprim_vertex_dz.pdf` | same | Pairs failing $N_\text{prim}=2$ whose vertex is not the highest-ranked one: $z$ of the highest-ranked vertex minus $z$ of the pair vertex, compared with the expectation for a second collision in the same bunch crossing ($z_2-z_1$, both from the in-time $V_z$ distribution; same area). The extra vertices are spread over the whole TPC: they are out of time. | 6460 pairs, RMS 112 cm against 28 cm expected |
 | `nprim_extra_tof.pdf` | same | Extra in-time TOF hits (trigger TofMult minus the TOF-matched pions) for the pairs passing and failing $N_\text{prim}=2$. The failing events have almost as few as the passing ones: the extra primaries are not in time. | at most one extra hit: 94.0% (pass), 89.8% (fail) |
-| `nprim_data_vs_embedding.pdf` (NEW) | same | Fraction of pairs with 0, 1–4 and 5 or more extra primary tracks: coherent $\rho^0$ data, embedded coherent $\phi$, embedded incoherent $\phi$ (the UPCDst of the embedding does not store vertices with more than 4 tracks, so the pairs are sorted in these three classes). The zero-bias events of the embedding carry the same extra vertices as the data. | data 0.859 / 0.061 / 0.080; coherent embedding 0.873 / 0.056 / 0.071; incoherent embedding 0.864 / 0.056 / 0.080 |
+| `nprim_data_vs_embedding.pdf` (NEW) | same | Fraction of pairs with 0, 1–4 and 5 or more extra primary tracks: coherent $\rho^0$ data, embedded coherent $\phi$, embedded incoherent $\phi$ (the UPCDst of the embedding does not store vertices with more than 4 tracks, so the pairs are sorted in these three classes). The zero-bias events of the embedding carry the same extra vertices as the data. | data 0.859 / 0.061 / 0.080; coherent embedding 0.875 / 0.055 / 0.070; incoherent embedding 0.866 / 0.055 / 0.078 |
 | `nprim_extra_primaries_incoherent.pdf` (NEW) | same | As `nprim_extra_primaries.pdf` for incoherent $\rho^0$. | 1–5 extra 10.5%, 6–20: 6.2%, more than 20: 3.9%; loss $0.2054\pm0.0022$, that is 0.065 more than coherent $\rho^0$ |
 | `nprim_vertex_dz_incoherent.pdf` (NEW) | same | As `nprim_vertex_dz.pdf` for incoherent $\rho^0$: the pairs with another, higher-ranked vertex are out-of-time pileup as in the coherent sample. | 3526 pairs, RMS 100 cm against 28 cm expected |
 | `nprim_extra_tof_incoherent.pdf` (NEW) | same | As `nprim_extra_tof.pdf` for incoherent $\rho^0$: here the failing events do have extra in-time TOF hits. | at most one extra hit: 87.6% (pass), 64.2% (fail); five or more: 0.7%, 13.6% (coherent: 0.3%, 1.3%) |
 | `nprim_tof_profile.pdf` (NEW) | same | Mean number of extra in-time TOF hits against the number of extra primaries, for coherent and incoherent $\rho^0$; line: the expectation if every extra primary were in time (TOF matching efficiency per track times the number of extra tracks). Coherent stays flat (out of time); incoherent rises with the number of extra tracks (in-time particles of the same collision). | coherent 0.26 to 0.5 in all bins; incoherent 0.49, 0.92, 1.39, 1.72, 2.26, 4.6, 7.3; TOF efficiency per pion 0.49 (coherent), 0.42 (incoherent) |
 
 Factors of the chain (`results/<sample>/output/nominal/nprim_factor/`): loss$_\text{data}=0.1408$ (both
-chains, coherent $\rho^0$); loss$_\text{embedding}=0.1269$ (coherent $\phi$), 0.1363 (incoherent $\phi$);
-$f_{N_\text{prim}}=0.984$ (coherent), 0.995 (incoherent), assigned uncertainty 0.015.
+chains, coherent $\rho^0$); loss$_\text{embedding}=0.1252$ (coherent $\phi$), 0.1337 (incoherent $\phi$);
+$f_{N_\text{prim}}=0.9822$ (coherent), 0.9919 (incoherent). The intermediate chain gives 0.9854 for a weighted embedding loss of 0.1280. The final uncertainty uses the common cut-removal test.
 
 Numbers quoted in the note without a figure come from the read-only macros in `checks/` (see `checks/README.md`).

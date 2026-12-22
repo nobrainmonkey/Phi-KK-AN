@@ -1,10 +1,11 @@
 // From results/incoherent: root -l -b -q check_nprim_pt.C
-// Step 09 check only. Same cuts and unweighted counting, split by reconstructed pT.
+// Step 09 check only. Same cuts and step 11 event weights, split by reconstructed pT.
 // Keep the coherent rho data efficiency common. High-pT rho includes extra in-time
 // activity and is shown as a control only. Do not apply its loss to the phi.
 #include "TFile.h"
 #include "TParameter.h"
 #include "TH1D.h"
+#include "TH2D.h"
 #include "TTreeReader.h"
 #include "TTreeReaderValue.h"
 #include "TSystem.h"
@@ -40,25 +41,36 @@ void check_nprim_pt(){
     const double f0=par(nominal,"f_nprim"),data=1-par(nominal,"loss_data"),mc0=1-par(nominal,"loss_embedding");
     if(!spectrum || spectrum->GetNbinsX()!=nPtBins || std::abs(data/mc0-f0)>1e-12)
         throw std::runtime_error("Check nominal input");
-    TH1D denominator("mc_total",";Reconstructed pair p_{T} [GeV/c];Pairs",nPtBins,ptEdges);
-    TH1D passed("mc_pass",";Reconstructed pair p_{T} [GeV/c];Pairs",nPtBins,ptEdges);
+    TH1D denominator("mc_total",";Reconstructed pair p_{T} [GeV/c];Weighted pairs",nPtBins,ptEdges);
+    TH1D passed("mc_pass",";Reconstructed pair p_{T} [GeV/c];Weighted pairs",nPtBins,ptEdges);
+    denominator.Sumw2();
+    passed.Sumw2();
+    TFile weights(base+"mc_event_weights/mc_event_weights.root");
+    auto runMap=weights.Get<TH2D>("w_run_zdc");
+    auto zMap=weights.Get<TH1D>("w_vz");
+    if (!runMap || !zMap) throw std::runtime_error("Missing step 11 weights");
     TFile mcFile(minitreeFile);
     TTreeReader r("mc",&mcFile);
     using I=TTreeReaderValue<Int_t>;
     using F=TTreeReaderValue<Float_t>;
+    I run(r,"run");
+    F rate(r,"zdc_rate"),genZ(r,"mc_vz");
     I sample(r,"sample"),east(r,"bbc_east"),west(r,"bbc_west"),both(r,"rc_both"),same(r,"rc_same_vertex");
     I qp(r,"rc_kp_charge"),qm(r,"rc_km_charge"),hp(r,"rc_kp_nhits_fit"),hm(r,"rc_km_nhits_fit");
     I vtx(r,"rc_kp_vtx_nprim"),sum(r,"n_prim_sum"),nv(r,"n_prim_vertices"),stored(r,"n_stored_vertices");
     F x(r,"rc_kp_vx"),y(r,"rc_kp_vy"),z(r,"rc_kp_vz"),pt(r,"rc_pt"),rap(r,"rc_y");
     while(r.Next()){
         if(*sample!=mcSample || !passBbcVeto(*east,*west) || *both!=1 || *same!=1 || *qp * *qm>=0) continue;
-        if(*hp<cutNHitsMin+1 || *hm<cutNHitsMin+1 || *vtx==-999 || *vtx>2) continue;
+        if(*hp<cutNHitsMin+1 || *hm<cutNHitsMin+1 || *vtx!=2) continue;
         if(std::abs(*z-cutVzCentre)>cutVzHalfWidth || std::hypot(*x,*y)>cutVrMax) continue;
         if(std::abs(*rap)>=cutPairYMax || *pt<=cutPairPtMin || *pt>=cutPairPtMax) continue;
-        denominator.Fill(*pt);
-        if(*sum==2 && *nv==*stored) passed.Fill(*pt);
+        if (*run==-999) continue;
+        double w=runMap->GetBinContent(runMap->FindBin(*run,*rate))*zMap->Interpolate(*genZ);
+        if (w==0) continue;
+        denominator.Fill(*pt,w);
+        if(*sum==2 && *nv==*stored) passed.Fill(*pt,w);
     }
-    if(denominator.Integral()<=0 || std::abs(passed.Integral()/denominator.Integral()-mc0)>1e-12)
+    if(denominator.Integral()<=0 || std::abs(passed.Integral()/denominator.Integral()-mc0)>1e-9)
         throw std::runtime_error("Embedding counts do not reproduce Step 09");
     Counts rho[2][nPtBins+1]; // column zero = nominal coherent rho
     TFile control(inputRhoAllVertices);
@@ -88,7 +100,7 @@ void check_nprim_pt(){
     TFile output(dir+"nprim_pt.root","RECREATE");
     std::ofstream log((dir+"nprim_pt.txt").Data());
     log<<"# Common coherent rho efficiency "<<data<<"   integrated f "<<f0<<"\n"
-       <<"# Low High MCpass MCtotal MCeff MCstat f f_MCstat dsigma_dpt2 shift_pct shift_MCstat_pct rhoULSpass rhoULSfail rhoLSpass rhoLSfail rhoHighEff rhoHighStat\n";
+       <<"# Low High sumWpass sumWtotal MCeff MCstat f f_MCstat dsigma_dpt2 shift_pct shift_MCstat_pct rhoULSpass rhoULSfail rhoLSpass rhoLSfail rhoHighEff rhoHighStat\n";
     log.precision(10);
     TH1D eff("eff_mc",";Reconstructed pair p_{T} [GeV/c];MC efficiency",nPtBins,ptEdges);
     eff.Divide(&passed,&denominator,1,1,"B");

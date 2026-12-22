@@ -80,6 +80,13 @@ for sample in "${samples[@]}"; do
     run_macro "$sample" systematics "${sample}_systematics" output/systematics/{systematics.root,systematics.txt,pt_assignments.txt,pt_summary.tsv}
     grep 'sigma =' "log_systematics/${sample}_systematics.log"
 done
+# All three inherit one normalization. Compare the per-bin fractions at the
+# precision of the summaries before publishing the combined spectra.
+awk -F '\t' '
+    FNR==1 {col=0; for(i=1;i<=NF;i++) if($i=="nprim_cut_up_pct") col=i; if(!col) exit 1; next}
+    {if (!n++) scale=$col; if ($col-scale>0.00001 || scale-$col>0.00001) exit 1}
+    END {if(n!=13) exit 1}' {coherent,intermediate,incoherent}/output/systematics/pt_summary.tsv ||
+    { echo "Inconsistent N_prim scales. Check PtSystematics::nPrimScale against incoherent no_nprim2." >&2; exit 1; }
 run_macro combined final_plots final_plots output/{final_results.txt,final_dpt.pdf,final_dy.pdf,final_dpt2_log.pdf,final_dpt2_linear.pdf,final_dpt2_log_theory.pdf,final_dpt2_linear_theory.pdf}
 run_macro ../plots/systematics draw_systematics draw_systematics systematics_numbers.txt
 run_macro ../plots/systematics draw_fit_variations draw_fit_variations fit_variations_numbers.txt

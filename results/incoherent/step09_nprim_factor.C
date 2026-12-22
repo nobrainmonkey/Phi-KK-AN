@@ -1,10 +1,10 @@
-// Run from results/incoherent/:   root -l -b -q 'step09_nprim_factor.C("nominal")'
+// Run after step 11 from results/incoherent/:   root -l -b -q 'step09_nprim_factor.C("nominal")'
 //
 // STEP 9. Data / MC factor of the cut "exactly 2 primary tracks in the event" (N_prim == 2).
 //
 // The MC efficiency (step 16) already contains the N_prim == 2 cut. What the embedding does not
 // describe well is the loss from extra primary tracks on OTHER vertices of the event: random
-// activity that is not related to the phi (out of time, flat in the ZDC rate). That loss is
+// activity that is not related to the phi from other crossings. That loss is
 // measured in data with coherent rho0 -> pi+ pi- (also for the incoherent phi: the random loss does
 // not depend on the pair; the extra, in-time loss seen in incoherent rho belongs to the exclusive
 // definition and is not corrected), and the efficiency is multiplied by
@@ -15,12 +15,14 @@
 //   inputRhoAllVertices      rho0 -> pi+ pi- pairs at a 2-track vertex, with the number of primary
 //                            tracks of the whole event (trees uls_data, ls_data)
 //   minitreeFile             MC minitree, tree "mc" (step 1)
+//   output/<variation>/mc_event_weights/mc_event_weights.root   w_run_zdc and w_vz (step 11)
 // Writes
 //   output/<variation>/nprim_factor/nprim_factor.root   TParameter<double>:
 //       f_nprim          the factor
 //       f_nprim_err      its uncertainty (assigned, see nPrimFactorError below)
 //       loss_data        fraction of coherent rho pairs that fail N_prim == 2
 //       loss_embedding   the same fraction for the embedded incoherent phi
+//       mc_extra_primaries (TH1D)   weighted counts for 0, 1-4, >=5 extra tracks, with Sumw2
 //   output/<variation>/nprim_factor/nprim_factor.txt    the counts and the numbers
 //
 // Method
@@ -28,14 +30,15 @@
 //     coherent rho, pair at a 2-track vertex, at least one pion matched to the TOF (in time),
 //     unlike-sign minus like-sign pairs.
 //         loss_data = (pairs with event N_prim != 2) / (all pairs)
-//   loss_embedding (as plots/events/n_prim_cut/nprim_embed.C, the "pair vertex == 2 (as the rho
-//   file): f_loss" number of the incoherent sample, here from the minitree branches):
-//     embedded phi with both kaons reconstructed on one vertex that has exactly 2 primary tracks
-//     (the same starting point as the rho pairs), every event counted once, no event weight.
-//         loss_embedding = (events that fail N_prim == 2) / (all such events)
+//   loss_embedding: start from reconstructed two-track pair vertices. Weight pass and fail
+//   by w_run_zdc(run, rate) * w_vz(generated z). The maps are fixed for the counting error.
+//   No PID or generated momentum weight enters this event-level comparison.
 //     N_prim == 2 in the MC: n_prim_sum == 2 and no unstored vertex
 //     (n_prim_vertices == n_stored_vertices; the UPCDst does not store vertices with > 4 tracks).
 #include "TFile.h"
+#include "TH1D.h"
+#include "TH2D.h"
+#include <stdexcept>
 #include "TTree.h"
 #include "TParameter.h"
 #include "TString.h"
@@ -147,6 +150,12 @@ void step09_nprim_factor(TString variation = "nominal")
     TFile *mcFile = TFile::Open(minitreeFile, "READ");
     TTree *mc = (TTree *)mcFile->Get("mc");
 
+    TFile weights("output/" + variation + "/mc_event_weights/mc_event_weights.root", "READ");
+    auto runZdcWeight = weights.Get<TH2D>("w_run_zdc");
+    auto vzWeight = weights.Get<TH1D>("w_vz");
+    if (!runZdcWeight || !vzWeight) throw std::runtime_error("Missing MC event weights: run step 11 first");
+    Int_t run;
+    Float_t zdcRate, mcVz;
     Int_t sample, bbcEastMc, bbcWestMc;
     Int_t nPrimVertices, nStoredVertices, nPrimSum;
     Int_t rcBoth, rcSameVertex;
@@ -154,6 +163,11 @@ void step09_nprim_factor(TString variation = "nominal")
     Int_t rcVtxNPrim;
     Float_t rcVx, rcVy, rcVz, rcPairPt, rcPairY;
     mc->SetBranchStatus("*", 0);
+    mc->SetBranchStatus("run", 1);
+    mc->SetBranchStatus("zdc_rate", 1);
+    mc->SetBranchStatus("mc_vz", 1);
+    if (mc->SetBranchAddress("run", &run) < 0 || mc->SetBranchAddress("zdc_rate", &zdcRate) < 0 ||
+        mc->SetBranchAddress("mc_vz", &mcVz) < 0) throw std::runtime_error("Missing step 01 weight inputs");
     mc->SetBranchStatus("sample", 1);
     mc->SetBranchStatus("bbc_east", 1);
     mc->SetBranchStatus("bbc_west", 1);
@@ -191,10 +205,14 @@ void step09_nprim_factor(TString variation = "nominal")
     mc->SetBranchAddress("rc_pt", &rcPairPt);
     mc->SetBranchAddress("rc_y", &rcPairY);
 
-    double nAllMc = 0;        // pairs at a stored vertex (2 - 4 primary tracks)
-    double nPairVertex2 = 0;  // of those: the pair vertex has exactly 2 primary tracks
-    double nPassMc = 0;       // of those: the event passes N_prim == 2
-    double nFailMc = 0;       // of those: the event fails N_prim == 2
+    double allWeight = 0, passWeight = 0, failWeight = 0;
+    double passW2 = 0, failW2 = 0;
+    TH1D extraTracks("mc_extra_primaries", ";Extra primary tracks;Weighted pairs", 3, 0, 3);
+    extraTracks.SetDirectory(nullptr);
+    extraTracks.Sumw2();
+    extraTracks.GetXaxis()->SetBinLabel(1, "0");
+    extraTracks.GetXaxis()->SetBinLabel(2, "1-4");
+    extraTracks.GetXaxis()->SetBinLabel(3, "5+");
 
     // ---------------------------------------------------------------------------------
     // Loop over the generated phi
@@ -214,20 +232,34 @@ void step09_nprim_factor(TString variation = "nominal")
         if (std::hypot(rcVx, rcVy) > cutVrMax) continue;                                   // vertex r
         if (std::abs(rcPairY) >= cutPairYMax) continue;                                    // pair rapidity
         if (rcPairPt <= cutPairPtMin || rcPairPt >= cutPairPtMax) continue;                // incoherent pair pT
-        nAllMc++;
+        if (run == -999) continue;
+        const double wRunZdc = runZdcWeight->GetBinContent(runZdcWeight->FindBin(run, zdcRate));
+        const double w = wRunZdc * vzWeight->Interpolate(mcVz);
+        if (!std::isfinite(w) || w < 0) throw std::runtime_error("Invalid MC event weight");
+        if (w == 0) continue;
+        allWeight += w;
 
-        // Start from a pair at a 2-track vertex, as the rho pairs of the data.
-        if (rcVtxNPrim > 2) continue;
-        nPairVertex2++;
-
-        // N_prim == 2 of the event: 2 primaries over all stored vertices, no unstored vertex.
-        bool unstoredVertex = (nPrimVertices != nStoredVertices);
-        if (nPrimSum == 2 && !unstoredVertex) nPassMc++;
-        else nFailMc++;
+        // Match the starting point in data: exactly two tracks on the pair vertex.
+        if (rcVtxNPrim != 2) continue;
+        const bool unstoredVertex = nPrimVertices != nStoredVertices;
+        const bool pass = nPrimSum == 2 && !unstoredVertex;
+        // A missing vertex has at least five tracks in this UPCDst production.
+        extraTracks.Fill(pass ? 0.5 : (unstoredVertex || nPrimSum > 6 ? 2.5 : 1.5), w);
+        if (pass) {
+            passWeight += w;
+            passW2 += w * w;
+        } else {
+            failWeight += w;
+            failW2 += w * w;
+        }
     }
 
-    double lossEmbedding = nFailMc / nPairVertex2;
-    double lossEmbeddingStat = std::sqrt(lossEmbedding * (1 - lossEmbedding) / nPairVertex2);
+    const double pairWeight = passWeight + failWeight;
+    if (!(passWeight > 0)) throw std::runtime_error("No passing weighted MC pairs");
+    const double lossEmbedding = failWeight / pairWeight;
+    // Independent weighted pass/fail sums, propagated through fail / (pass + fail).
+    const double lossEmbeddingStat = std::hypot(lossEmbedding * std::sqrt(passW2),
+                                               (1 - lossEmbedding) * std::sqrt(failW2)) / pairWeight;
 
     // =================================================================================
     // Part 3. The factor
@@ -237,10 +269,10 @@ void step09_nprim_factor(TString variation = "nominal")
     printf("\nData, coherent rho (ULS - LS): pass %.0f, fail %.0f\n", nPassData, nFailData);
     printf("    ULS pass %.0f fail %.0f, LS pass %.0f fail %.0f\n", nPassSign[0], nFailSign[0], nPassSign[1], nFailSign[1]);
     printf("    loss_data      = %.6f +- %.6f (stat)\n", lossData, lossDataStat);
-    printf("Embedding, incoherent phi: %.0f pairs at a 2-4 track vertex, %.0f at a 2-track vertex\n", nAllMc, nPairVertex2);
-    printf("    pass %.0f, fail %.0f\n", nPassMc, nFailMc);
+    printf("Weighted embedding, incoherent phi: %.0f pairs at a 2-4 track vertex, %.0f at a 2-track vertex\n", allWeight, pairWeight);
+    printf("    pass %.0f, fail %.0f\n", passWeight, failWeight);
     printf("    loss_embedding = %.6f +- %.6f (stat)\n", lossEmbedding, lossEmbeddingStat);
-    printf("    eps(N_prim == 2) in the embedding, all pairs = %.6f (already in the MC efficiency)\n", nPassMc / nAllMc);
+    printf("    eps(N_prim == 2) in the embedding, all pairs = %.6f (already in the MC efficiency)\n", passWeight / allWeight);
     printf("f_nprim = (1 - loss_data) / (1 - loss_embedding) = %.6f / %.6f = %.6f +- %.3f\n", 1 - lossData, 1 - lossEmbedding,
            fNPrim, nPrimFactorError);
 
@@ -256,6 +288,7 @@ void step09_nprim_factor(TString variation = "nominal")
     parFactorErr.Write();
     parLossData.Write();
     parLossEmbedding.Write();
+    extraTracks.Write();
     outFile->Close();
 
     FILE *summary = fopen(outDir + "nprim_factor.txt", "w");
@@ -264,7 +297,7 @@ void step09_nprim_factor(TString variation = "nominal")
     fprintf(summary, "#   BBC veto, vr <= %g cm, |vz - (%g)| <= %g cm, nhits >= %d, |nSigmaPion| < %g, %g < M < %g GeV/c^2,\n", cutVrMax,
             cutVzCentre, cutVzHalfWidth, cutNHitsMin, nSigmaPionMax, rhoMassMin, rhoMassMax);
     fprintf(summary, "#   |y| < %g, pair pT <= %g GeV/c, >= %d TOF-matched pion, ULS - LS\n", rhoYMax, rhoPtMax, nTofMatchedMin);
-    fprintf(summary, "# embedding: incoherent phi, %s, no event weight\n", minitreeFile);
+    fprintf(summary, "# embedding: incoherent phi, %s, weight = w_run_zdc(run,rate) * w_vz(mc_vz)\n", minitreeFile);
     fprintf(summary, "#   BBC veto, both kaons on one vertex, unlike sign, nhits_fit >= %d, |vz - (%g)| <= %g cm, vr <= %g cm,\n",
             cutNHitsMin + 1, cutVzCentre, cutVzHalfWidth, cutVrMax);
     fprintf(summary, "#   |y| < %g, %g < pair pT < %g GeV/c, pair vertex with exactly 2 primary tracks\n", cutPairYMax, cutPairPtMin, cutPairPtMax);
@@ -275,12 +308,13 @@ void step09_nprim_factor(TString variation = "nominal")
     fprintf(summary, "data_pass              %.0f\n", nPassData);
     fprintf(summary, "data_fail              %.0f\n", nFailData);
     fprintf(summary, "loss_data              %.6f +- %.6f (stat)\n", lossData, lossDataStat);
-    fprintf(summary, "mc_pairs_vertex_2to4   %.0f\n", nAllMc);
-    fprintf(summary, "mc_pairs_vertex_2      %.0f\n", nPairVertex2);
-    fprintf(summary, "mc_pass                %.0f\n", nPassMc);
-    fprintf(summary, "mc_fail                %.0f\n", nFailMc);
+    fprintf(summary, "# MC entries below are sums of event weights. Statistical errors use fixed maps.\n");
+    fprintf(summary, "mc_pairs_vertex_2to4   %.6f\n", allWeight);
+    fprintf(summary, "mc_pairs_vertex_2      %.6f\n", pairWeight);
+    fprintf(summary, "mc_pass                %.6f\n", passWeight);
+    fprintf(summary, "mc_fail                %.6f\n", failWeight);
     fprintf(summary, "loss_embedding         %.6f +- %.6f (stat)\n", lossEmbedding, lossEmbeddingStat);
-    fprintf(summary, "mc_eps_nprim_all_pairs %.6f\n", nPassMc / nAllMc);
+    fprintf(summary, "mc_eps_nprim_all_pairs %.6f\n", passWeight / allWeight);
     fprintf(summary, "f_nprim                %.6f = %.6f / %.6f\n", fNPrim, 1 - lossData, 1 - lossEmbedding);
     fprintf(summary, "f_nprim_err            %.3f (assigned)\n", nPrimFactorError);
     fclose(summary);

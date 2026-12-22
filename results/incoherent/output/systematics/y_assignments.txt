@@ -1,16 +1,16 @@
 # Pair rapidity y. delta = signed shift, sd = sqrt(abs(var_stat^2 - nom_stat^2)), both relative to nominal [%].
 # Barlow: |delta|/sd > 2 gives sqrt(delta^2 - sd^2), otherwise zero. Full gives |delta|. Take the maximum contribution [%] per source and bin.
 source               variation             i      low     high      delta        sd    ratio test         contrib
-nhits                nhits15               1   -0.500   -0.300    -0.0212    0.7258    0.029 pass          0.0000
-nhits                nhits15               2   -0.300   -0.100    -0.0187    0.6120    0.031 pass          0.0000
-nhits                nhits15               3   -0.100    0.100    -0.0428    0.6426    0.067 pass          0.0000
-nhits                nhits15               4    0.100    0.300    -0.0334    0.8571    0.039 pass          0.0000
-nhits                nhits15               5    0.300    0.500    -0.1193    1.0841    0.110 pass          0.0000
-nhits                nhits25               1   -0.500   -0.300    -0.1890    4.7115    0.040 pass          0.0000
-nhits                nhits25               2   -0.300   -0.100    +3.8615    4.9502    0.780 pass          0.0000
-nhits                nhits25               3   -0.100    0.100    +3.3417    5.3198    0.628 pass          0.0000
-nhits                nhits25               4    0.100    0.300    +1.8325    5.1095    0.359 pass          0.0000
-nhits                nhits25               5    0.300    0.500    +3.1661    5.2163    0.607 pass          0.0000
+nhits                nhits15               1   -0.500   -0.300    -0.0211    0.7260    0.029 pass          0.0000
+nhits                nhits15               2   -0.300   -0.100    -0.0186    0.6123    0.030 pass          0.0000
+nhits                nhits15               3   -0.100    0.100    -0.0427    0.6429    0.066 pass          0.0000
+nhits                nhits15               4    0.100    0.300    -0.0333    0.8573    0.039 pass          0.0000
+nhits                nhits15               5    0.300    0.500    -0.1192    1.0843    0.110 pass          0.0000
+nhits                nhits25               1   -0.500   -0.300    -0.1918    4.7105    0.041 pass          0.0000
+nhits                nhits25               2   -0.300   -0.100    +3.8586    4.9491    0.780 pass          0.0000
+nhits                nhits25               3   -0.100    0.100    +3.3388    5.3187    0.628 pass          0.0000
+nhits                nhits25               4    0.100    0.300    +1.8296    5.1083    0.358 pass          0.0000
+nhits                nhits25               5    0.300    0.500    +3.1632    5.2153    0.607 pass          0.0000
 chi2_kk              chi2kk8               1   -0.500   -0.300    -2.9643    2.4678    1.201 GREY          0.0000
 chi2_kk              chi2kk8               2   -0.300   -0.100    +0.0596    0.2311    0.258 pass          0.0000
 chi2_kk              chi2kk8               3   -0.100    0.100    -0.5370    0.2974    1.805 GREY          0.0000

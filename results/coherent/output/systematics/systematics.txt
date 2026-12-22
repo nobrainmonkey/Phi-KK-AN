@@ -1,19 +1,19 @@
 # Systematic uncertainties, Coherent phi -> K+K-. Rules: header of systematics.C and ../SYSTEMATICS.md.
 # nominal method: yield sideband, correction unfolding
-# Integrated cut tests: 1.0064 +- 0.1615 mb (bins in quadrature). The quoted statistical uncertainty in part 3 includes the common R term.
+# Integrated cut tests: 1.0084 +- 0.1618 mb (bins in quadrature). The quoted statistical uncertainty in part 3 includes the common R term.
 
 PART 1: integrated variation tests
 source               variation                Delta  sigma_Delta   ratio test  
-N_prim cut           no_nprim2               -14.7%         7.8%    1.88       
-vertex r             vr3                      +2.8%         7.7%    0.37 full  
-vertex z             vz35                     -5.8%         3.0%    1.90       
-vertex z             vz100                    -1.7%         3.7%    0.46       
-nhits                nhits15                  -0.0%         0.4%    0.07 pass  
-nhits                nhits25                  +9.4%        16.0%    0.59 pass  
-chi2_KK              chi2kk10                 -0.4%         2.1%    0.19 pass  
-chi2_KK              chi2kk20                 +0.0%         1.3%    0.03 pass  
-BBC veto             no_bbc_veto              -2.4%         5.7%    0.42       
-BBC veto             bbc_both_sides           -1.7%         5.4%    0.31       
+N_prim cut           no_nprim2               -14.9%         7.9%    1.89
+vertex r             vr3                      +2.8%         7.7%    0.36 full
+vertex z             vz35                     -5.8%         3.1%    1.89
+vertex z             vz100                    -1.7%         3.7%    0.45
+nhits                nhits15                  -0.0%         0.4%    0.07 pass
+nhits                nhits25                  +9.4%        16.0%    0.59 pass
+chi2_KK              chi2kk10                 -0.4%         2.1%    0.19 pass
+chi2_KK              chi2kk20                 +0.0%         1.3%    0.03 pass
+BBC veto             no_bbc_veto              -2.4%         5.7%    0.42
+BBC veto             bbc_both_sides           -1.7%         5.4%    0.31
 mass window          mass_narrow              +2.2%
 mass window          mass_wide                -0.3%
 signal shape         signal_template          +1.3%
@@ -28,7 +28,7 @@ generated pT shape   ptshape_phi              -0.0%
 
 PART 2: integrated assignments (see pt_assignments.txt and y_assignments.txt for differential tests)
 source               assigned      treatment decision
-N_prim cut             4.1%        fixed     The cut loses events to random pileup tracks, the same in both samples. The incoherent sample measures the data-MC mismatch of that loss (it fails the Barlow test: 4.1%). The coherent count of two failing pairs is consistent with that scale. Same uncertainty for both samples; the central value is not changed.
+N_prim cut             4.4%        fixed     Common normalization from the incoherent no_nprim2 Barlow test. The coherent count of two failing pairs is consistent with that scale.
 vertex r               2.8%        full      Full difference of vr3, by decision. The Barlow test passes, but the shift has the same origin as in the incoherent sample, which fails it: R refitted and the pileup map rebuilt on the reduced sample (the vr distributions of data and MC agree).
 vertex z               0.0%        none      Nothing assigned. vz35 fails the formula only because its error shrinks with its value; the pairs it removes (3.7 where 2.2 are expected) are a 1 sigma change. vz100 passes.
 nhits                  0.0%        Barlow    Barlow test of nhits15 and nhits25. Test the integral and each pT and y bin separately because track acceptance depends on momentum.
@@ -50,31 +50,31 @@ kaon PID             +2.0 -0.0%   fixed     eps_PID = 1.00 - 0.02 from the count
 branching ratio        1.0%        fixed     PDG: 0.491 +- 0.005.
 
 PART 3: totals
-TOTAL systematic     +7.8 -7.7%   in quadrature
+TOTAL systematic     +7.9 -7.8%   in quadrature
 statistical           16.7%
 Global placeholders excluded from total: tracking efficiency 0.0%, luminosity 0.0%
 
-result: sigma = 1.0064 +- 0.1677 (stat) +0.0783 -0.0770 (syst) mb
+result: sigma = 1.0084 +- 0.1680 (stat) +0.0799 -0.0787 (syst) mb
 
 per bin, dsigma/dpT [mb/(GeV/c)]: value, statistical, systematic
-   0.000 -  0.030      4.8610 +-  1.9279 (stat) + 0.6226 - 0.6167 (syst)   [+12.8 -12.7%]
-   0.030 -  0.050     16.8692 +-  4.1070 (stat) + 3.3565 - 3.3415 (syst)   [+19.9 -19.8%]
-   0.050 -  0.065     19.2023 +-  5.0761 (stat) + 2.7428 - 2.7225 (syst)   [+14.3 -14.2%]
-   0.065 -  0.100      6.7186 +-  2.8852 (stat) + 1.0424 - 1.0546 (syst)   [+15.5 -15.7%]
+   0.000 -  0.030      4.8706 +-  1.9317 (stat) + 0.6281 - 0.6223 (syst)   [+12.9 -12.8%]
+   0.030 -  0.050     16.9028 +-  4.1152 (stat) + 3.3728 - 3.3578 (syst)   [+20.0 -19.9%]
+   0.050 -  0.065     19.2405 +-  5.0862 (stat) + 2.7635 - 2.7433 (syst)   [+14.4 -14.3%]
+   0.065 -  0.100      6.7319 +-  2.8909 (stat) + 1.0494 - 1.0615 (syst)   [+15.6 -15.8%]
 per bin, dsigma/dpT^2 [mb/(GeV/c)^2]: value, statistical, systematic
-  0.0000 - 0.0009    162.0322 +- 64.2635 (stat) +20.7536 -20.5570 (syst)
-  0.0009 - 0.0025    210.8648 +- 51.3376 (stat) +41.9563 -41.7690 (syst)
-  0.0025 - 0.0042    166.9766 +- 44.1397 (stat) +23.8506 -23.6741 (syst)
-  0.0042 - 0.0100     40.7185 +- 17.4859 (stat) + 6.3174 - 6.3912 (syst)
+  0.0000 - 0.0009    162.3548 +- 64.3914 (stat) +20.9380 -20.7425 (syst)
+  0.0009 - 0.0025    211.2846 +- 51.4398 (stat) +42.1600 -41.9728 (syst)
+  0.0025 - 0.0042    167.3090 +- 44.2275 (stat) +24.0304 -23.8546 (syst)
+  0.0042 - 0.0100     40.7996 +- 17.5207 (stat) + 6.3597 - 6.4336 (syst)
 per bin, dsigma/dy [mb]: value, statistical, systematic
-   -0.50 to -0.25      0.6742 +-  0.2315 (stat) + 0.0692 - 0.0686 (syst)   [+10.3 -10.2%]
-   -0.25 to  0.25      1.1031 +-  0.4380 (stat) + 0.1407 - 0.1399 (syst)   [+12.8 -12.7%]
-    0.25 to  0.50      1.1826 +-  0.2646 (stat) + 0.0983 - 0.0969 (syst)   [+8.3 -8.2%]
+   -0.50 to -0.25      0.6755 +-  0.2319 (stat) + 0.0701 - 0.0694 (syst)   [+10.4 -10.3%]
+   -0.25 to  0.25      1.1053 +-  0.4388 (stat) + 0.1420 - 0.1411 (syst)   [+12.8 -12.8%]
+    0.25 to  0.50      1.1850 +-  0.2651 (stat) + 0.1001 - 0.0987 (syst)   [+8.4 -8.3%]
 
 PART 4: relative pT and pT^2 uncertainties [%], +up/-down, in increasing bin order
 source                 pT rule               0.000- 0.030   0.030- 0.050   0.050- 0.065   0.065- 0.100
-nprim_cut              sample-wide         +4.100/-4.100 +4.100/-4.100 +4.100/-4.100 +4.100/-4.100
-vertex_r               sample-wide         +2.815/-2.815 +2.815/-2.815 +2.815/-2.815 +2.815/-2.815
+nprim_cut              sample-wide         +4.380/-4.380 +4.380/-4.380 +4.380/-4.380 +4.380/-4.380
+vertex_r               sample-wide         +2.795/-2.795 +2.795/-2.795 +2.795/-2.795 +2.795/-2.795
 vertex_z               no assignment       +0.000/-0.000 +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
 nhits                  per-bin Barlow      +0.000/-0.000 +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
 chi2_kk                per-bin Barlow      +0.000/-0.000 +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
@@ -88,7 +88,7 @@ background_shape       no assignment       +0.000/-0.000 +0.000/-0.000 +0.000/-0
 pileup_weight          sample-wide         +3.128/-3.128 +3.128/-3.128 +3.128/-3.128 +3.128/-3.128
 generated_pt_shape     per-bin full        +0.201/-0.201 +0.249/-0.249 +0.493/-0.493 +0.090/-0.090
 generated_y_shape      no assignment       +0.000/-0.000 +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
-incoherent_overlap     per-bin down only   +0.000/-0.952 +0.000/-0.687 +0.000/-0.996 +0.000/-3.108
+incoherent_overlap     per-bin down only   +0.000/-0.953 +0.000/-0.688 +0.000/-0.997 +0.000/-3.112
 eps_bbc                sample-wide         +0.518/-0.518 +0.518/-0.518 +0.518/-0.518 +0.518/-0.518
 eps_vz                 sample-wide         +0.107/-0.107 +0.107/-0.107 +0.107/-0.107 +0.107/-0.107
 kaon_pid               sample-wide         +2.000/-0.000 +2.000/-0.000 +2.000/-0.000 +2.000/-0.000
@@ -96,8 +96,8 @@ branching_ratio        sample-wide         +1.018/-1.018 +1.018/-1.018 +1.018/-1
 
 PART 5: relative y uncertainties [%], +up/-down, in increasing bin order
 source                 y rule               -0.500--0.250  -0.250- 0.250   0.250- 0.500
-nprim_cut              sample-wide         +4.100/-4.100 +4.100/-4.100 +4.100/-4.100
-vertex_r               sample-wide         +2.815/-2.815 +2.815/-2.815 +2.815/-2.815
+nprim_cut              sample-wide         +4.380/-4.380 +4.380/-4.380 +4.380/-4.380
+vertex_r               sample-wide         +2.795/-2.795 +2.795/-2.795 +2.795/-2.795
 vertex_z               no assignment       +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
 nhits                  per-bin Barlow      +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
 chi2_kk                per-bin Barlow      +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
@@ -111,7 +111,7 @@ background_shape       no assignment       +0.000/-0.000 +0.000/-0.000 +0.000/-0
 pileup_weight          sample-wide         +3.128/-3.128 +3.128/-3.128 +3.128/-3.128
 generated_pt_shape     per-bin full        +0.761/-0.761 +0.489/-0.489 +0.720/-0.720
 generated_y_shape      no assignment       +0.000/-0.000 +0.000/-0.000 +0.000/-0.000
-incoherent_overlap     sample down only    +0.000/-1.446 +0.000/-1.446 +0.000/-1.446
+incoherent_overlap     sample down only    +0.000/-1.448 +0.000/-1.448 +0.000/-1.448
 eps_bbc                sample-wide         +0.518/-0.518 +0.518/-0.518 +0.518/-0.518
 eps_vz                 sample-wide         +0.107/-0.107 +0.107/-0.107 +0.107/-0.107
 kaon_pid               sample-wide         +2.000/-0.000 +2.000/-0.000 +2.000/-0.000

@@ -24,7 +24,7 @@ Step 14 uses the [11-point reference fit](../combined/reference_11pt/README.md).
 Its two shape parameter sets are fixed in the macro so the two measured bins
 do not enter their own response or unfolding prior.
 
-- The data control tuple for step 09 has the mode 1 BBC veto built in. The embedding uses the requested mode.
+- The data control tuple for step 09 has the mode 1 BBC veto built in. The embedding uses the requested mode. Step 11 runs before step 09 to supply run/ZDC and generated vertex weights for the pass and fail sums.
 - The signal-template test uses the nominal step 16 reconstructed mass before the mass-window cut.
 - Run nominal first for template, prior and iteration checks. The three prior checks use matched responses and starting spectra with the same data, one iteration, PID weights and feed-in treatment. Flat and scan minimum use the separate step 18 directories and the corresponding step 16 efficiencies. The dipole rebuilds the MC weights and response with the frozen 11-point dipole parameters. It retains the low-pT interference term. Its last fit parameter is Q0 squared. The step 15 exponential scan is kept as a separate reference.
 - The scan minimum uses the same two data bins and has zero fit degrees of freedom. Its uncertainty is conditional on that slope. Iteration checks change only the number of iterations.
@@ -33,7 +33,7 @@ do not enter their own response or unfolding prior.
 
 The outputs are in `output/systematics/`. The source files in `sources/` retain
 the signed variations as complete spectra. The [shared rules](../SYSTEMATICS.md)
-apply to the pT bins. Nprim (4.1%), pileup weight, BBC and vertex efficiency,
+apply to the pT bins. Nprim (4.38%), pileup weight, BBC and vertex efficiency,
 and branching ratio are common within the region.
 
 | File | Contents |

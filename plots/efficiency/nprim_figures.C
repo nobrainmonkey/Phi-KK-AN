@@ -15,7 +15,7 @@
 // All distributions are ULS - LS.
 //   pass = N_prim = 2 in the event,  fail = N_prim > 2
 // Embedding selection (as step 9, per chain): the analysis cuts on the reconstructed pair without N_prim = 2 and
-// without PID, both kaons on one stored vertex with exactly 2 primary tracks, no event weight.
+// without PID, both kaons on one stored vertex with exactly 2 primary tracks, weighted by the step 11 run/ZDC and generated vertex maps.
 //
 // Writes, in this folder (coherent rho without suffix, incoherent rho with _incoherent):
 //   nprim_extra_primaries(_incoherent).pdf   number of extra primary tracks in the event, N_prim - 2, of all selected pairs
@@ -31,7 +31,7 @@
 //
 // Reads   ../../data/rho-pipi-mudst-pileup.root      trees uls_data, ls_data
 //         ../../results/<sample>/output/nominal/nprim_factor/nprim_factor.root     f_nprim, loss_data, loss_embedding
-//         ../../results/<sample>/output/mc_minitree/minitree.root                  tree mc
+#include <stdexcept>
 #include "../NoteStyle.h"
 #include "TFile.h"
 #include "TTree.h"
@@ -328,64 +328,29 @@ void nprim_figures()
         }
         for (int s = 0; s < 2; s++)
         {
-            TFile *mcFile = TFile::Open(Form("../../results/%s/output/mc_minitree/minitree.root", regionName[s]));
-            TTree *mc = (TTree *)mcFile->Get("mc");
-            Int_t bbcEastMc, bbcWestMc, nPrimVertices, nStoredVertices, nPrimSum, rcBoth, rcSameVertex, rcChargePlus, rcChargeMinus, rcNHitsFitPlus, rcNHitsFitMinus, rcVtxNPrim;
-            Float_t rcVx, rcVy, rcVz, rcPairPt, rcPairY;
-            mc->SetBranchStatus("*", 0);
-            const char *usedMc[17] = {"bbc_east", "bbc_west", "n_prim_vertices", "n_stored_vertices", "n_prim_sum", "rc_both", "rc_same_vertex", "rc_kp_charge", "rc_km_charge",
-                                      "rc_kp_nhits_fit", "rc_km_nhits_fit", "rc_kp_vtx_nprim", "rc_kp_vx", "rc_kp_vy", "rc_kp_vz", "rc_pt", "rc_y"};
-            for (int i = 0; i < 17; i++) mc->SetBranchStatus(usedMc[i], 1);
-            mc->SetBranchAddress("bbc_east", &bbcEastMc);
-            mc->SetBranchAddress("bbc_west", &bbcWestMc);
-            mc->SetBranchAddress("n_prim_vertices", &nPrimVertices);
-            mc->SetBranchAddress("n_stored_vertices", &nStoredVertices);
-            mc->SetBranchAddress("n_prim_sum", &nPrimSum);
-            mc->SetBranchAddress("rc_both", &rcBoth);
-            mc->SetBranchAddress("rc_same_vertex", &rcSameVertex);
-            mc->SetBranchAddress("rc_kp_charge", &rcChargePlus);
-            mc->SetBranchAddress("rc_km_charge", &rcChargeMinus);
-            mc->SetBranchAddress("rc_kp_nhits_fit", &rcNHitsFitPlus);
-            mc->SetBranchAddress("rc_km_nhits_fit", &rcNHitsFitMinus);
-            mc->SetBranchAddress("rc_kp_vtx_nprim", &rcVtxNPrim);
-            mc->SetBranchAddress("rc_kp_vx", &rcVx);
-            mc->SetBranchAddress("rc_kp_vy", &rcVy);
-            mc->SetBranchAddress("rc_kp_vz", &rcVz);
-            mc->SetBranchAddress("rc_pt", &rcPairPt);
-            mc->SetBranchAddress("rc_y", &rcPairY);
-            double nClass[3] = {0, 0, 0}, nAll = 0;
-            for (Long64_t i = 0; i < mc->GetEntries(); i++)
-            {
-                mc->GetEntry(i);
-                if (rcBoth != 1 || rcSameVertex != 1) continue;
-                // BBC veto of the zero-bias event: coherent neither side, incoherent not both sides
-                if (s == 0 && (bbcEastMc != 0 || bbcWestMc != 0)) continue;
-                if (s == 1 && (bbcEastMc != 0 && bbcWestMc != 0)) continue;
-                if (rcChargePlus * rcChargeMinus >= 0) continue;
-                if (rcNHitsFitPlus < nHitsMin + 1 || rcNHitsFitMinus < nHitsMin + 1) continue;
-                if (rcVtxNPrim == -999) continue;
-                if (std::abs(rcVz - vzCentre) > vzHalfWidth) continue;
-                if (std::hypot(rcVx, rcVy) > vrMax) continue;
-                if (std::abs(rcPairY) >= 0.5) continue;
-                if (s == 0 && rcPairPt > 0.1) continue;
-                if (s == 1 && (rcPairPt <= 0.3 || rcPairPt >= 0.9)) continue;
-                if (rcVtxNPrim > 2) continue; // a pair at a 2-track vertex, as the rho pairs
-                nAll++;
-                bool unstoredVertex = (nPrimVertices != nStoredVertices);
-                int extra = nPrimSum - 2;
-                if (extra == 0 && !unstoredVertex) nClass[0]++;
-                else if (extra <= 4 && !unstoredVertex) nClass[1]++;
-                else nClass[2]++;
-            }
-            mcFile->Close();
-            gROOT->cd();
+            TFile factors(Form("../../results/%s/output/nominal/nprim_factor/nprim_factor.root", regionName[s]));
+            auto classes = factors.Get<TH1D>("mc_extra_primaries");
+            auto lossMC = factors.Get<TParameter<double>>("loss_embedding");
+            if (!classes || !lossMC || classes->Integral() <= 0)
+                throw std::runtime_error("Missing weighted step 09 classes");
+            const double sum = classes->Integral();
             for (int k = 0; k < 3; k++)
             {
-                fractions[s + 1][k] = nClass[k] / nAll;
-                errors[s + 1][k] = std::sqrt(fractions[s + 1][k] * (1 - fractions[s + 1][k]) / nAll);
+                const double p = classes->GetBinContent(k + 1) / sum;
+                fractions[s + 1][k] = p;
+                // Propagate each class sum through its own contribution to the total.
+                double variance = 0;
+                for (int j = 0; j < 3; j++)
+                    variance += std::pow(((j == k ? 1. : 0.) - p) * classes->GetBinError(j + 1) / sum, 2);
+                errors[s + 1][k] = std::sqrt(variance);
             }
-            fprintf(out, "%s embedding: pairs at a 2-track vertex %.0f, failing N_prim = 2: %.0f (loss %.4f)\n", regionName[s], nAll, nClass[1] + nClass[2], (nClass[1] + nClass[2]) / nAll);
+            const double fail = classes->Integral(2, 3);
+            if (std::abs(fail / sum - lossMC->GetVal()) > 1e-9)
+                throw std::runtime_error("Weighted classes disagree with step 09");
+            fprintf(out, "%s embedding: weighted pairs at a 2-track vertex %.2f, failing N_prim = 2: %.2f (loss %.4f)\n",
+                    regionName[s], sum, fail, fail / sum);
         }
+        gROOT->cd();
         const char *who[3] = {"coherent rho data", "coherent phi embedding", "incoherent phi embedding"};
         for (int k = 0; k < 3; k++) fprintf(out, "%-26s extra primaries 0: %.4f, 1 to 4: %.4f, 5 or more: %.4f\n", who[k], fractions[k][0], fractions[k][1], fractions[k][2]);
 

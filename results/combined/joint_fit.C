@@ -446,7 +446,7 @@ void joint_fit()
                                         "yield method", "correction method", "background shape", "pileup window", "generated pT shape", "generated y shape"};
     const int treatment[nSources] = {2, 1, 2, 0, 0, 0, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2};
     const char *decision[nSources] = {
-        "Shared 4.1% normalization. Dropping the cut is a diagnostic only. The common scale changes amplitudes only.",
+        "Shared normalization from the incoherent cut test. Dropping the cut is a diagnostic only. The common scale changes amplitudes only.",
         "Full difference of vr3, as for the coherent cross section. The shift comes mostly from the refitted sideband ratio and pileup map, not from the vertex resolution.",
         "Nothing assigned, as for the cross sections.",
         "Barlow test, as for the cross sections.",

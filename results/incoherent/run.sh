@@ -58,10 +58,10 @@ run_step step06_yield_1d          "$OUT/yield_1d/yield_1d.root"
 # event-level efficiencies and luminosity
 run_step step07_vz_efficiency     "$OUT/vz_efficiency/vz_efficiency.root"
 run_step step08_bbc_efficiency    "$OUT/bbc_efficiency/bbc_efficiency.root"
+# Step 09 uses both event-weight maps from step 11.
+run_step step11_mc_event_weights  "$OUT/mc_event_weights/mc_event_weights.root"
 run_step step09_nprim_factor      "$OUT/nprim_factor/nprim_factor.root"
 run_step step10_luminosity        "$OUT/luminosity/luminosity.root"
-# MC event weights
-run_step step11_mc_event_weights  "$OUT/mc_event_weights/mc_event_weights.root"
 # PID efficiency from data (TOF kaons), as a weight on every reconstructed MC pair
 run_step step12_pid_map           "$OUT/pid_map/pid_map.root"
 run_step step13_pid_mc_weight     "$OUT/pid_mc_weight/pid_friend.root"

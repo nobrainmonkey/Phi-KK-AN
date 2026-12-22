@@ -23,7 +23,7 @@ In the intermediate and incoherent regions, momentum-dependent kaon PID survival
     [$epsilon_"PID"$], [1.000], [1 (via $w_"PID"$ in $N_"corr"$)], [1 (via $w_"PID"$ in $N_"corr"$)], [@sec:pid_eff],
     [$epsilon_(V_z)$], [0.960], [0.959], [0.959], [@sec:vz_nominal],
     [$epsilon_"BBC"$], [0.826], [0.975], [0.955], [@sec:bbc_coh, @sec:bbc_intermediate, @sec:bbc_incoh],
-    [$f_(N_"prim")$], [0.984], [0.989], [0.995], [@sec:nprim],
+    [$f_(N_"prim")$], [0.9822], [0.9854], [0.9919], [@sec:nprim],
     [$L$ [$upright(mu)"b"^(-1)$]], [12.676], [12.676], [12.676], [@eq:lumi_nominal],
     [$cal(B)(phi.alt -> K^+ K^-)$], [0.491], [0.491], [0.491], [PDG],
     table.hline(),
@@ -45,10 +45,10 @@ Three physical scope conditions define the reported cross sections:
 == Integrated and Differential Cross Sections
 
 Summing the differential $p_T$ bins across each region yields the mid-rapidity ($abs(y) < 0.5$) integrated cross sections:
-$ sigma_"coh" (p_T <= 0.10 thin "GeV"\/c) &= 1.006 plus.minus 0.168 "(stat)" thin ""^(+0.078)_(-0.077) "(syst)" thin "mb", \
-  sigma_"int" (0.10 < p_T <= 0.30 thin "GeV"\/c) &= 0.1476 plus.minus 0.0473 "(stat)" plus.minus 0.0175 "(syst)" thin "mb", \
-  sigma_"incoh" (0.30 < p_T < 0.90 thin "GeV"\/c) &= 0.263 plus.minus 0.018 "(stat)" plus.minus 0.020 "(syst)" thin "mb". $ <eq:xsec_result>
-(Integrating over the rapidity spectra $dif sigma \/ dif y$ instead of $dif sigma \/ dif p_T$ gives consistent totals of $1.016 thin "mb"$ in coherent and $0.264 thin "mb"$ in incoherent, differing slightly only because 1-D corrections treat the two projections differently.)
+$ sigma_"coh" (p_T <= 0.10 thin "GeV"\/c) &= 1.008 plus.minus 0.168 "(stat)" thin ""^(+0.080)_(-0.079) "(syst)" thin "mb", \
+  sigma_"int" (0.10 < p_T <= 0.30 thin "GeV"\/c) &= 0.1480 plus.minus 0.0475 "(stat)" plus.minus 0.0177 "(syst)" thin "mb", \
+  sigma_"incoh" (0.30 < p_T < 0.90 thin "GeV"\/c) &= 0.264 plus.minus 0.018 "(stat)" plus.minus 0.020 "(syst)" thin "mb". $ <eq:xsec_result>
+(Integrating over the rapidity spectra $dif sigma \/ dif y$ instead of $dif sigma \/ dif p_T$ gives consistent totals of $1.0178 thin "mb"$ in coherent and $0.2645 thin "mb"$ in incoherent, differing slightly only because 1-D corrections treat the two projections differently.)
 Quoted systematic uncertainties include all internal analysis and branching-ratio sources from @sec:systematics; global STAR tracking-efficiency and luminosity scale uncertainties are excluded (@sec:syst_fixed).
 
 @fig:xsec_dpt and @fig:xsec_dy display the differential spectra $dif sigma \/ dif p_T$ and $dif sigma \/ dif y$, while @fig:xsec_dpt2_lin and @fig:xsec_dpt2_log present $dif sigma \/ dif p_T^2$ on linear and logarithmic scales overlaid with the 13-point combined fit (@sec:joint_fit).

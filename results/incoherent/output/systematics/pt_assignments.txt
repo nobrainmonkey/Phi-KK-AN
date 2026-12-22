@@ -1,20 +1,20 @@
 # pT in GeV/c. delta = signed shift, sd = sqrt(abs(var_stat^2 - nom_stat^2)), both relative to nominal [%].
 # Barlow: |delta|/sd > 2 gives sqrt(delta^2 - sd^2), otherwise zero. Full gives |delta|. Take the maximum contribution [%] per source and bin.
 source               variation             i      low     high      delta        sd    ratio test         contrib
-nhits                nhits15               1    0.300    0.425    -0.0516    0.5457    0.095 pass          0.0000
-nhits                nhits15               2    0.425    0.525    -0.0430    0.6617    0.065 pass          0.0000
-nhits                nhits15               3    0.525    0.600    -0.0026    0.6614    0.004 pass          0.0000
-nhits                nhits15               4    0.600    0.675    -0.0337    0.4847    0.069 pass          0.0000
-nhits                nhits15               5    0.675    0.750    -0.1828    0.7390    0.247 pass          0.0000
-nhits                nhits15               6    0.750    0.825    -0.0240    0.9803    0.025 pass          0.0000
-nhits                nhits15               7    0.825    0.900    -0.0094    1.3470    0.007 pass          0.0000
-nhits                nhits25               1    0.300    0.425    +4.5181    7.9765    0.566 pass          0.0000
-nhits                nhits25               2    0.425    0.525    +7.9402    6.7583    1.175 GREY          0.0000
-nhits                nhits25               3    0.525    0.600    -2.5337    4.2307    0.599 pass          0.0000
-nhits                nhits25               4    0.600    0.675    +3.0127    4.5735    0.659 pass          0.0000
-nhits                nhits25               5    0.675    0.750    -3.2321    2.6974    1.198 GREY          0.0000
-nhits                nhits25               6    0.750    0.825    +0.2701    3.7994    0.071 pass          0.0000
-nhits                nhits25               7    0.825    0.900   -10.0707    3.8507    2.615 FAIL          9.3054
+nhits                nhits15               1    0.300    0.425    -0.0515    0.5462    0.094 pass          0.0000
+nhits                nhits15               2    0.425    0.525    -0.0429    0.6620    0.065 pass          0.0000
+nhits                nhits15               3    0.525    0.600    -0.0025    0.6617    0.004 pass          0.0000
+nhits                nhits15               4    0.600    0.675    -0.0336    0.4850    0.069 pass          0.0000
+nhits                nhits15               5    0.675    0.750    -0.1827    0.7393    0.247 pass          0.0000
+nhits                nhits15               6    0.750    0.825    -0.0239    0.9806    0.024 pass          0.0000
+nhits                nhits15               7    0.825    0.900    -0.0093    1.3472    0.007 pass          0.0000
+nhits                nhits25               1    0.300    0.425    +4.5151    7.9754    0.566 pass          0.0000
+nhits                nhits25               2    0.425    0.525    +7.9372    6.7573    1.175 GREY          0.0000
+nhits                nhits25               3    0.525    0.600    -2.5364    4.2294    0.600 pass          0.0000
+nhits                nhits25               4    0.600    0.675    +3.0098    4.5723    0.658 pass          0.0000
+nhits                nhits25               5    0.675    0.750    -3.2348    2.6949    1.200 GREY          0.0000
+nhits                nhits25               6    0.750    0.825    +0.2673    3.7968    0.070 pass          0.0000
+nhits                nhits25               7    0.825    0.900   -10.0732    3.8533    2.614 FAIL          9.3071
 chi2_kk              chi2kk8               1    0.300    0.425    -4.5628    2.2339    2.043 FAIL          3.9786
 chi2_kk              chi2kk8               2    0.425    0.525    -4.8798    2.6887    1.815 GREY          0.0000
 chi2_kk              chi2kk8               3    0.525    0.600    -2.0936    0.5303    3.948 FAIL          2.0254

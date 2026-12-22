@@ -19,7 +19,7 @@ $ (dif sigma) / (dif t) = A_"coh" thin abs(F_"WS" (t; R_"WS", a))^2 thin [1 - c 
 == Fit Parameters and Comparison with the 11-Point Reference <sec:joint_results>
 
 @tab:joint_fit lists the 13-point fit parameters for both incoherent parameterizations, and @fig:joint_fit and @fig:joint_fit_lin display the fitted curves on logarithmic and linear scales.
-Both models yield an excellent fit ($chi^2\/"ndf" = 3.01\/9$ exponential, $4.81\/9$ dipole); in the two intermediate bins, the nominal bin-averaged predictions ($2.495$ and $1.098 thin "mb"/("GeV"\/c)^2$) agree with the measured cross sections within $+0.67$ and $-0.74$ statistical standard deviations.
+Both models yield an excellent fit ($chi^2\/"ndf" = 3.01\/9$ exponential, $4.81\/9$ dipole); in the two intermediate bins, the nominal bin-averaged predictions ($2.502$ and $1.101 thin "mb"/("GeV"\/c)^2$) agree with the measured cross sections within $+0.67$ and $-0.74$ statistical standard deviations.
 
 #figure(
   kind: table,
@@ -29,7 +29,7 @@ Both models yield an excellent fit ($chi^2\/"ndf" = 3.01\/9$ exponential, $4.81\
     table.hline(),
     [$R_"WS"$ [fm]], [$6.980 plus.minus 0.770$], [$7.025 plus.minus 0.736$],
     [Incoherent shape], [$b = 3.33 plus.minus 0.29 thin ("GeV"\/c)^(-2)$], [$Q_0^2 = 0.84 plus.minus 0.10 thin ("GeV"\/c)^2$],
-    [$A_"coh"$ [mb/(GeV/$c$)$""^2$]], [$419 plus.minus 103$], [$421 plus.minus 100$],
+    [$A_"coh"$ [mb/(GeV/$c$)$""^2$]], [$419 plus.minus 103$], [$422 plus.minus 100$],
     [$A_"incoh"$ [mb/(GeV/$c$)$""^2$]], [$1.28 plus.minus 0.16$], [$1.52 plus.minus 0.23$],
     [$chi^2\/"ndf"$], [$3.01\/9$], [$4.81\/9$],
     table.hline(),
@@ -42,7 +42,7 @@ $ R_"WS" &= 6.98 plus.minus 0.77 "(stat)" plus.minus 0.79 "(syst)" plus.minus 0.
   b &= 3.33 plus.minus 0.29 "(stat)" plus.minus 0.24 "(syst)" thin ("GeV"\/c)^(-2). $ <eq:joint_result>
 Within each component, scale and slope correlate strongly ($rho(A_"coh", R_"WS") = +0.787$, $rho(A_"incoh", b) = +0.891$), whereas cross-component correlations between coherent and incoherent parameters are below $0.06$.
 
-*Comparison with the frozen 11-point outer-region fit:* Fitting only the 11 coherent and incoherent bins gives $R_"WS" = 7.204 plus.minus 0.803 thin "fm"$ and $b = 3.395 plus.minus 0.314 thin ("GeV"\/c)^(-2)$ ($chi^2\/"ndf" = 1.87\/7$); adding the two intermediate measurements shifts $R_"WS"$ by $-0.224 thin "fm"$ and $b$ by $-0.068 thin ("GeV"\/c)^(-2)$ while tightening both statistical errors.
+*Comparison with the frozen 11-point outer-region fit:* The frozen reference used to construct the intermediate prior gives $R_"WS" = 7.204 plus.minus 0.803 thin "fm"$ and $b = 3.395 plus.minus 0.314 thin ("GeV"\/c)^(-2)$ ($chi^2\/"ndf" = 1.87\/7$); relative to that reference, the current 13-point fit shifts $R_"WS"$ by $-0.224 thin "fm"$ and $b$ by $-0.068 thin ("GeV"\/c)^(-2)$ while tightening both statistical errors.
 
 #figure(image("../../results/combined/output/joint_fit.pdf", width: 100%), caption: [Combined 13-point fit to $dif sigma \/ dif p_T^2$ using the nominal exponential (left) and alternative dipole (right) incoherent models, showing total, coherent, and incoherent curves with 68% statistical+$(c,s)$ bands (@sec:joint_band).]) <fig:joint_fit>
 
@@ -59,9 +59,9 @@ To propagate non-linear form-factor correlations into the plotted curves without
 Because point-by-point envelope boxes carry no inter-bin sign information, we evaluate systematic errors on $R_"WS"$ and $b$ by performing *31 full refits* of the exponential model to complete signed variation spectra (@tab:joint_syst, @fig:joint_variations, @fig:joint_variations_b):
 - Shared variations (`vr3`, `vz35`, `vz100`, `nhits15`, `nhits25`, `mass_narrow`, `mass_wide`, `signal_template`, `fitmax115`, `pileup_window15`, `pileup_window25`, `@yield`, `@correction`) shift all three regions simultaneously, whereas `fitmax110` and `@correction2d` act on the coherent and incoherent regions, and region-specific PID or $w_(p_T)$ priors vary per applicable region.
 - Parameter shifts from track-hit and PID cut variations undergo the Barlow test (@sec:syst_rule); `vr3`, mass-model, method, pileup-window, and $w_(p_T)$ shifts enter at full magnitude; and switching from exponential to dipole contributes $0.045 thin "fm"$ to $R_"WS"$.
-- Pure global normalization terms (such as the common $4.1%$ $N_"prim"$ scale, $cal(B)$, and luminosity) are absorbed into $A_"coh"$ and $A_"incoh"$ without altering $R_"WS"$ or $b$ (a diagnostic `no_nprim2` refit shifts $b$ by $+0.094 thin ("GeV"\/c)^(-2)$ at ratio $2.75$, which is not double-counted on top of the normalization assignment; independent region-to-region $epsilon_"BBC"$ scale shifts are not varied in the shape fit, @sec:open_points).
+- Pure global normalization terms (such as the common $4.38%$ $N_"prim"$ scale, $cal(B)$, and luminosity) are absorbed into $A_"coh"$ and $A_"incoh"$ without altering $R_"WS"$ or $b$ (a diagnostic `no_nprim2` refit shifts $b$ by $+0.094 thin ("GeV"\/c)^(-2)$ at ratio $2.74$, which is not double-counted on top of the normalization assignment; independent region-to-region $epsilon_"BBC"$ scale shifts are not varied in the shape fit, @sec:open_points).
 
-Tightening $V_r <= 3 thin "cm"$ dominates the systematic uncertainty on $R_"WS"$ ($0.722 thin "fm"$ out of $0.785 thin "fm"$ total; `nhits25` shifts $R_"WS"$ by $+1.07 thin "fm"$ at grey-zone Barlow ratio $1.25$), while `nhits25` ($0.208$, ratio $2.28$) and `chi2kk8` ($0.069$, ratio $2.26$) lead the systematic uncertainty on $b$ ($0.243 thin ("GeV"\/c)^(-2)$ total).
+Tightening $V_r <= 3 thin "cm"$ dominates the systematic uncertainty on $R_"WS"$ ($0.722 thin "fm"$ out of $0.786 thin "fm"$ total; `nhits25` shifts $R_"WS"$ by $+1.07 thin "fm"$ at grey-zone Barlow ratio $1.25$), while `nhits25` ($0.208$, ratio $2.28$) and `chi2kk8` ($0.069$, ratio $2.26$) lead the systematic uncertainty on $b$ ($0.243 thin ("GeV"\/c)^(-2)$ total).
 
 #figure(
   kind: table,
@@ -78,16 +78,16 @@ Tightening $V_r <= 3 thin "cm"$ dominates the systematic uncertainty on $R_"WS"$
     [BBC veto mode], [0], [0], [covered by $epsilon_"BBC"$],
     [Signal mass window], [0.217], [0.053], [full difference],
     [Signal line shape], [0.005], [0.004], [full difference],
-    [Mass fit range], [0.116], [0.012], [full difference],
+    [Mass fit range], [0.117], [0.012], [full difference],
     [Yield extraction method], [0.068], [0.049], [full difference],
-    [Migration/efficiency method], [0.166], [0.025], [full difference],
+    [Migration/efficiency method], [0.167], [0.025], [full difference],
     [Background functional form], [0], [0], [covered by statistical $sigma_R$],
     [Pileup ZDC window], [0.017], [0.003], [full difference ($1.5 sigma, 2.5 sigma$)],
     [Generated $p_T$ shape], [0.005], [0.006], [largest shift across regional priors],
     [Generated $y$ shape], [0], [0], [diagnostic check],
     [Incoherent functional form], [0.045], [--], [dipole vs. exponential fit],
     table.hline(stroke: 0.5pt),
-    [*Total systematic*], [*0.785*], [*0.243*], [in quadrature],
+    [*Total systematic*], [*0.786*], [*0.243*], [in quadrature],
     table.hline(),
   )),
   caption: [Systematic uncertainty budget for $R_"WS"$ and $b$ from 31 signed-spectrum refits.],
@@ -110,8 +110,8 @@ Taking the larger of the exponential and dipole predictions per bin defines the 
     table.hline(),
     [Incoherent share inside coherent sample ($p_T <= 0.10$)], [1.22%], [1.45%],
     [#h(1em) across the 4 coherent $p_T$ bins], [0.81, 0.58, 0.84, 2.60%], [0.95, 0.69, 1.00, 3.11%],
-    [Coherent share inside incoherent sample ($0.30 < p_T < 0.90$)], [0.220%], [0.226%],
-    [#h(1em) inside first incoherent $p_T$ bin ($0.300$--$0.425$)], [0.669%], [0.668%],
+    [Coherent share inside incoherent sample ($0.30 < p_T < 0.90$)], [0.220%], [0.225%],
+    [#h(1em) inside first incoherent $p_T$ bin ($0.300$--$0.425$)], [0.668%], [0.667%],
     table.hline(),
   ),
   caption: [Fractional contribution of the subdominant production mechanism inside the coherent and incoherent regions from the 13-point combined fit.],

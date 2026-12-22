@@ -38,7 +38,7 @@ const char *sourceName[nSources]={
     "background shape","pileup weight","generated pT shape","eps_BBC","eps_Vz",
     "branching ratio","pileup window","mass binning","iterations"};
 const char *reason[nSources]={
-    "Common 4.1% from incoherent phi for the loss to random tracks on other vertices.",
+    "Common normalization from the incoherent phi cut test for the loss to random tracks on other vertices.",
     "Integrated vr3 passes the cut test.",
     "Integrated vz35 and vz100 pass the cut test.",
     "Test nhits15 and nhits25 for the integral and separately in each pT bin.",
@@ -226,7 +226,7 @@ void systematics(TString folder="systematics") {
     TFile bbc("output/nominal/bbc_efficiency/bbc_efficiency.root");
     TFile vz("output/nominal/vz_efficiency/vz_efficiency.root");
     std::map<TString,double> common={
-        {"nprim_cut",.041},
+        {"nprim_cut",PtSystematics::nPrimScale},
         {"pileup_weight",std::hypot(parameter(pile,"rel_map_stat_total"),parameter(pile,"rel_method_total"))},
         {"eps_bbc",parameter(bbc,"eps_bbc_err")/parameter(bbc,"eps_bbc")},
         {"eps_vz",parameter(vz,"eps_vz_err")/parameter(vz,"eps_vz")},

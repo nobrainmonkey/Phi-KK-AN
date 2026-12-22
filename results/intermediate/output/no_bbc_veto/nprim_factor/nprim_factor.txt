@@ -2,7 +2,7 @@
 # data: coherent rho, ../../data/rho-pipi-mudst-pileup.root, preselected with BBC mode 1 (either side)
 #   BBC veto, vr <= 5 cm, |vz - (-5)| <= 45 cm, nhits >= 20, |nSigmaPion| < 3, 0.6 < M < 0.95 GeV/c^2,
 #   |y| < 1, pair pT <= 0.1 GeV/c, >= 1 TOF-matched pion, ULS - LS
-# embedding: intermediate phi, output/mc_minitree/minitree.root, no event weight, BBC mode 0
+# embedding: intermediate phi, output/mc_minitree/minitree.root, weight = w_run_zdc(run,rate) * w_vz(mc_vz), BBC mode 0
 #   BBC veto, both kaons on one vertex, unlike sign, nhits_fit >= 21, |vz - (-5)| <= 45 cm, vr <= 5 cm,
 #   |y| < 0.5, 0.1 < pair pT <= 0.3 GeV/c, pair vertex with exactly 2 primary tracks
 data_uls_pass          75175
@@ -12,11 +12,12 @@ data_ls_fail           179
 data_pass              74847
 data_fail              12261
 loss_data              0.140756 +- 0.001178 (stat)
-mc_pairs_vertex_2to4   155157
-mc_pairs_vertex_2      149413
-mc_pass                129852
-mc_fail                19561
-loss_embedding         0.130919 +- 0.000873 (stat)
-mc_eps_nprim_all_pairs 0.836907
-f_nprim                0.988681 = 0.859244 / 0.869081
+# MC entries below are sums of event weights. Statistical errors use fixed maps.
+mc_pairs_vertex_2to4   166057.471799
+mc_pairs_vertex_2      159685.181169
+mc_pass                139217.802569
+mc_fail                20467.378600
+loss_embedding         0.128173 +- 0.000956 (stat)
+mc_eps_nprim_all_pairs 0.838371
+f_nprim                0.985567 = 0.859244 / 0.871827
 f_nprim_err            0.015 (assigned)

@@ -75,9 +75,17 @@ Steps 1–11 have the same purpose in all three chains. The intermediate yields 
 | 06 `yield_1d` | yields from a mass fit in every 1-D bin | `yield_pt_fit`, `yield_y_fit` |
 | 07 `vz_efficiency` | in-time luminous region and ε_Vz, from TOF-matched di-pions | `eps_vz`, `lum_*` |
 | 08 `bbc_efficiency` | efficiency of the BBC veto chosen in `cuts.h`, from ρ in the pair pT region of the sample | `eps_bbc` |
+| 11 `mc_event_weights` | MC event weights in (run, ZDC rate) and in true vz | `w_run_zdc`, `w_vz` |
 | 09 `nprim_factor` | data/MC factor of the N_prim = 2 cut | `f_nprim` |
 | 10 `luminosity` | integrated luminosity of the good runs | `lumi_nominal` |
-| 11 `mc_event_weights` | MC event weights in (run, ZDC rate) and in true vz | `w_run_zdc`, `w_vz` |
+
+Step 11 runs before step 09 and needs only steps 01, 04 and 07. In step 09 the
+embedded pairs on a two-track vertex receive the same event weights as in
+the MC efficiency and response. Both the passing and failing sums use
+`w_run_zdc(run, zdc_rate) * w_vz(mc_vz)`. Unmatched runs have zero weight.
+The statistical error on the embedding loss uses the two sums of squared
+weights at fixed maps. The coherent dipion data counts retain unit weights
+and like-sign subtraction. This factor uses no PID or momentum weights.
 
 ### Coherent steps 12–19
 
@@ -134,9 +142,9 @@ Check `log_systematics/` for failures.
 
 | | σ(\|y\| < 0.5) | statistical | systematic |
 |---|---|---|---|
-| coherent, pT ≤ 0.1 GeV/c (unfolded, 3 iterations) | 1.0064 mb | ± 0.1677 | +0.0783 −0.0770 |
-| intermediate, 0.1 < pT ≤ 0.3 GeV/c (unfolded, 1 iteration) | 0.1476 mb | ± 0.0473 | ± 0.0175 |
-| incoherent, 0.3 < pT < 0.9 GeV/c (bin by bin) | 0.2630 mb | ± 0.0181 | ± 0.0197 |
+| coherent, pT ≤ 0.1 GeV/c (unfolded, 3 iterations) | 1.0084 mb | ± 0.1680 | +0.0799 −0.0787 |
+| intermediate, 0.1 < pT ≤ 0.3 GeV/c (unfolded, 1 iteration) | 0.1480 mb | ± 0.0475 | ± 0.0177 |
+| incoherent, 0.3 < pT < 0.9 GeV/c (bin by bin) | 0.2637 mb | ± 0.0182 | ± 0.0202 |
 
 Tracking efficiency and luminosity are unassigned and excluded.
 The table gives the uncertainty on each integral. The same per-bin rules apply to pT and rapidity.
@@ -239,19 +247,19 @@ Integrated over |y| < 0.5, 2-D sideband yield:
 
 | | bin by bin | unfolding | 2-D bin by bin |
 |---|---|---|---|
-| coherent, pT ≤ 0.1 GeV/c | 0.998 ± 0.169 mb | **1.006 ± 0.168 mb** (nominal) | 1.003 ± 0.185 mb |
+| coherent, pT ≤ 0.1 GeV/c | 1.000 ± 0.169 mb | **1.008 ± 0.168 mb** (nominal) | 1.005 ± 0.185 mb |
 | intermediate, 0.1 < pT ≤ 0.3 GeV/c | 0.145 ± 0.046 mb | **0.148 ± 0.047 mb** (nominal) | — |
-| incoherent, 0.3 < pT < 0.9 GeV/c | **0.263 ± 0.018 mb** (nominal) | 0.263 ± 0.020 mb | 0.263 ± 0.017 mb |
+| incoherent, 0.3 < pT < 0.9 GeV/c | **0.264 ± 0.018 mb** (nominal) | 0.264 ± 0.020 mb | 0.264 ± 0.017 mb |
 
-The table sums over pT. The nominal sums over y are 1.016 mb (coherent) and 0.264 mb (incoherent).
+The table sums over pT. The nominal sums over y are 1.0178 mb (coherent) and 0.2645 mb (incoherent).
 
 | factor | coherent | intermediate | incoherent |
 |---|---|---|---|
 | BBC veto | either side | both sides | both sides |
 | ε_PID | 1.000 (separate) | 0.9874–0.9890 (MC) | 0.989–0.991 (MC) |
 | ε_Vz | 0.9596 | 0.9591 | 0.9591 |
-| ε_BBC | 0.8262 ± 0.0043 | 0.9749 ± 0.0270 | 0.9549 ± 0.0181 |
-| f_Nprim | 0.9841 | 0.9885 | 0.9948 |
+| ε_BBC | 0.8262 ± 0.0043 | 0.9749 ± 0.0270 | 0.9549 ± 0.0182 |
+| f_Nprim | 0.9822 | 0.9854 | 0.9919 |
 | L [μb⁻¹] | 12.6759 | 12.6759 | 12.6759 |
 | BR | 0.491 | 0.491 | 0.491 |
 
@@ -267,44 +275,44 @@ errors. The assignments are in [SYSTEMATICS.md](SYSTEMATICS.md).
 
 | variation | coherent [mb] | change | intermediate [mb] | change | incoherent [mb] | change |
 |---|---|---|---|---|---|---|
-| `nominal` | 1.0064 ± 0.1677 | — | 0.1476 ± 0.0473 | — | 0.2630 ± 0.0181 | — |
-| `no_nprim2` | 0.8580 ± 0.1471 | −14.74% | 0.1388 ± 0.0413 | −5.92% | 0.2510 ± 0.0167 | −4.55% |
-| `no_bbc_veto` | 0.9822 ± 0.1572 | −2.41% | 0.1552 ± 0.0483 | +5.16% | 0.2569 ± 0.0176 | −2.32% |
-| `bbc_both_sides` | 0.9892 ± 0.1583 | −1.70% | nominal | — | nominal | — |
-| `pileup_window15` | 1.0062 ± 0.1675 | −0.02% | 0.1472 ± 0.0472 | −0.27% | 0.2628 ± 0.0181 | −0.05% |
-| `pileup_window25` | 1.0087 ± 0.1682 | +0.23% | 0.1485 ± 0.0476 | +0.63% | 0.2644 ± 0.0182 | +0.55% |
-| `vz35` | 0.9484 ± 0.1634 | −5.77% | 0.1450 ± 0.0491 | −1.72% | 0.2617 ± 0.0191 | −0.46% |
-| `vz100` | 0.9892 ± 0.1625 | −1.71% | 0.1452 ± 0.0463 | −1.62% | 0.2579 ± 0.0176 | −1.91% |
-| `vr3` | 1.0347 ± 0.1845 | +2.82% | 0.1410 ± 0.0528 | −4.47% | 0.2745 ± 0.0188 | +4.37% |
-| `nhits15` | 1.0061 ± 0.1676 | −0.03% | 0.1475 ± 0.0473 | −0.03% | 0.2628 ± 0.0182 | −0.05% |
-| `nhits25` | 1.1011 ± 0.2373 | +9.41% | 0.1648 ± 0.0622 | +11.67% | 0.2685 ± 0.0199 | +2.11% |
-| `chi2kk10` | 1.0024 ± 0.1657 | −0.40% | — | — | — | — |
-| `chi2kk20` | 1.0069 ± 0.1662 | +0.05% | — | — | — | — |
-| `mass_narrow` | 1.0288 ± 0.1655 | +2.22% | 0.1359 ± 0.0438 | −7.88% | 0.2674 ± 0.0177 | +1.70% |
-| `mass_wide` | 1.0029 ± 0.1730 | −0.34% | 0.1495 ± 0.0503 | +1.33% | 0.2600 ± 0.0188 | −1.13% |
-| `fitmax115` | 1.0183 ± 0.1689 | +1.19% | 0.1509 ± 0.0483 | +2.22% | 0.2622 ± 0.0187 | −0.28% |
-| `fitmax110` | 1.0229 ± 0.1841 | +1.64% | 0.1675 ± 0.0508 | +13.53% | 0.2627 ± 0.0191 | −0.11% |
-| `bkg_sqrtlinear` | 0.9019 ± 0.1711 | −10.38% | 0.1376 ± 0.0494 | −6.76% | 0.2623 ± 0.0173 | −0.25% |
-| `bkg_power` | 0.9552 ± 0.1642 | −5.09% | 0.1446 ± 0.0482 | −2.00% | 0.2620 ± 0.0175 | −0.36% |
-| `bkg_linear` | 0.9887 ± 0.1783 | −1.76% | 0.1560 ± 0.0461 | +5.69% | 0.2633 ± 0.0176 | +0.13% |
-| `signal_template` | 1.0191 ± 0.1650 | +1.26% | 0.1450 ± 0.0475 | −1.76% | 0.2609 ± 0.0180 | −0.78% |
-| `ptshape_phi` | 1.0063 ± 0.1676 | −0.01% | — | — | — | — |
-| `yshape_data` | 1.0064 ± 0.1682 | 0.00% | — | — | 0.2628 ± 0.0181 | −0.07% |
-| `bbc_either_side` | nominal | — | 0.1445 ± 0.0514 | −2.10% | 0.2661 ± 0.0220 | +1.18% |
-| `chi2kk8` | — | — | 0.1469 ± 0.0480 | −0.42% | 0.2564 ± 0.0177 | −2.51% |
-| `chi2kk15` | — | — | 0.1487 ± 0.0475 | +0.80% | 0.2644 ± 0.0190 | +0.57% |
-| `chi2pipi10` | — | — | 0.1476 ± 0.0473 | +0.00% | 0.2630 ± 0.0181 | 0.00% |
-| `chi2pipi20` | — | — | 0.1476 ± 0.0473 | +0.00% | 0.2630 ± 0.0181 | 0.00% |
-| `ptshape_low` | — | — | — | — | 0.2621 ± 0.0180 | −0.33% |
-| `ptshape_high` | — | — | — | — | 0.2638 ± 0.0182 | +0.34% |
-| `massbins20` | — | — | 0.1461 ± 0.0474 | −1.02% | — | — |
-| `massbins30` | — | — | 0.1471 ± 0.0473 | −0.29% | — | — |
-| `ptshape_dipole` | — | — | 0.1474 ± 0.0472 | −0.10% | — | — |
-| `ptshape_flat` | — | — | 0.1473 ± 0.0470 | −0.20% | — | — |
-| `ptshape_best_b` | — | — | 0.1596 ± 0.0506 | +8.16% | — | — |
-| `iter2` | — | — | 0.1541 ± 0.0519 | +4.40% | — | — |
-| `iter3` | — | — | 0.1552 ± 0.0526 | +5.13% | — | — |
-| `iter4` | — | — | 0.1553 ± 0.0527 | +5.25% | — | — |
+| `nominal` | 1.0084 ± 0.1680 | — | 0.1480 ± 0.0475 | — | 0.2637 ± 0.0182 | — |
+| `no_nprim2` | 0.8580 ± 0.1471 | −14.91% | 0.1388 ± 0.0413 | −6.22% | 0.2510 ± 0.0167 | −4.84% |
+| `no_bbc_veto` | 0.9841 ± 0.1575 | −2.41% | 0.1557 ± 0.0485 | +5.16% | 0.2576 ± 0.0177 | −2.32% |
+| `bbc_both_sides` | 0.9912 ± 0.1586 | −1.71% | nominal | — | nominal | — |
+| `pileup_window15` | 1.0082 ± 0.1679 | −0.02% | 0.1476 ± 0.0474 | −0.27% | 0.2636 ± 0.0182 | −0.05% |
+| `pileup_window25` | 1.0107 ± 0.1685 | +0.23% | 0.1490 ± 0.0477 | +0.63% | 0.2652 ± 0.0183 | +0.55% |
+| `vz35` | 0.9500 ± 0.1637 | −5.79% | 0.1455 ± 0.0493 | −1.75% | 0.2625 ± 0.0192 | −0.47% |
+| `vz100` | 0.9917 ± 0.1629 | −1.66% | 0.1456 ± 0.0464 | −1.62% | 0.2588 ± 0.0176 | −1.87% |
+| `vr3` | 1.0366 ± 0.1848 | +2.80% | 0.1414 ± 0.0530 | −4.49% | 0.2753 ± 0.0189 | +4.38% |
+| `nhits15` | 1.0081 ± 0.1680 | −0.03% | 0.1480 ± 0.0475 | −0.03% | 0.2636 ± 0.0183 | −0.05% |
+| `nhits25` | 1.1027 ± 0.2376 | +9.35% | 0.1653 ± 0.0623 | +11.65% | 0.2693 ± 0.0199 | +2.10% |
+| `chi2kk10` | 1.0044 ± 0.1660 | −0.40% | — | — | — | — |
+| `chi2kk20` | 1.0089 ± 0.1665 | +0.05% | — | — | — | — |
+| `mass_narrow` | 1.0308 ± 0.1658 | +2.22% | 0.1364 ± 0.0439 | −7.88% | 0.2682 ± 0.0177 | +1.70% |
+| `mass_wide` | 1.0049 ± 0.1734 | −0.34% | 0.1500 ± 0.0504 | +1.33% | 0.2608 ± 0.0189 | −1.13% |
+| `fitmax115` | 1.0204 ± 0.1692 | +1.19% | 0.1513 ± 0.0485 | +2.22% | 0.2630 ± 0.0188 | −0.28% |
+| `fitmax110` | 1.0249 ± 0.1845 | +1.64% | 0.1681 ± 0.0510 | +13.53% | 0.2634 ± 0.0191 | −0.11% |
+| `bkg_sqrtlinear` | 0.9037 ± 0.1714 | −10.38% | 0.1380 ± 0.0496 | −6.76% | 0.2631 ± 0.0173 | −0.25% |
+| `bkg_power` | 0.9571 ± 0.1645 | −5.09% | 0.1451 ± 0.0484 | −2.00% | 0.2628 ± 0.0176 | −0.36% |
+| `bkg_linear` | 0.9907 ± 0.1787 | −1.76% | 0.1565 ± 0.0463 | +5.69% | 0.2641 ± 0.0177 | +0.13% |
+| `signal_template` | 1.0212 ± 0.1654 | +1.26% | 0.1454 ± 0.0476 | −1.76% | 0.2617 ± 0.0180 | −0.78% |
+| `ptshape_phi` | 1.0083 ± 0.1680 | −0.01% | — | — | — | — |
+| `yshape_data` | 1.0084 ± 0.1685 | 0.00% | — | — | 0.2635 ± 0.0181 | −0.07% |
+| `bbc_either_side` | nominal | — | 0.1449 ± 0.0516 | −2.10% | 0.2668 ± 0.0221 | +1.18% |
+| `chi2kk8` | — | — | 0.1474 ± 0.0482 | −0.42% | 0.2571 ± 0.0178 | −2.51% |
+| `chi2kk15` | — | — | 0.1492 ± 0.0476 | +0.80% | 0.2652 ± 0.0190 | +0.57% |
+| `chi2pipi10` | — | — | 0.1480 ± 0.0475 | 0.00% | 0.2637 ± 0.0182 | −0.00% |
+| `chi2pipi20` | — | — | 0.1480 ± 0.0475 | 0.00% | 0.2637 ± 0.0182 | 0.00% |
+| `ptshape_low` | — | — | — | — | 0.2629 ± 0.0181 | −0.33% |
+| `ptshape_high` | — | — | — | — | 0.2646 ± 0.0182 | +0.34% |
+| `massbins20` | — | — | 0.1465 ± 0.0475 | −1.02% | — | — |
+| `massbins30` | — | — | 0.1476 ± 0.0475 | −0.29% | — | — |
+| `ptshape_dipole` | — | — | 0.1479 ± 0.0473 | −0.10% | — | — |
+| `ptshape_flat` | — | — | 0.1477 ± 0.0471 | −0.20% | — | — |
+| `ptshape_best_b` | — | — | 0.1601 ± 0.0508 | +8.16% | — | — |
+| `iter2` | — | — | 0.1546 ± 0.0521 | +4.40% | — | — |
+| `iter3` | — | — | 0.1556 ± 0.0528 | +5.13% | — | — |
+| `iter4` | — | — | 0.1558 ± 0.0529 | +5.25% | — | — |
 
 The method variations below use the same nominal cuts. For the yield
 test change only the extraction. For the correction test keep the sideband
@@ -312,11 +320,11 @@ yield and compare the available alternative corrections with nominal.
 
 | yield and correction | coherent [mb] | change | intermediate [mb] | change | incoherent [mb] | change |
 |---|---|---|---|---|---|---|
-| sideband, 1-D bin by bin | 0.9979 ± 0.1688 | −0.85% | 0.1449 ± 0.0456 | −1.80% | 0.2630 ± 0.0181 | 0.00% |
-| sideband, unfolding | 1.0064 ± 0.1677 | 0.00% | 0.1476 ± 0.0473 | 0.00% | 0.2633 ± 0.0200 | +0.11% |
-| sideband, 2-D bin by bin | 1.0030 ± 0.1845 | −0.34% | — | — | 0.2629 ± 0.0169 | −0.03% |
-| bin fits, 1-D bin by bin | 0.9651 ± 0.1538 | −4.11% | 0.1370 ± 0.0395 | −7.16% | 0.2674 ± 0.0166 | +1.71% |
-| bin fits, unfolding | 0.9735 ± 0.1519 | −3.27% | 0.1389 ± 0.0409 | −5.86% | 0.2677 ± 0.0186 | +1.80% |
+| sideband, 1-D bin by bin | 0.9999 ± 0.1691 | −0.85% | 0.1454 ± 0.0457 | −1.80% | 0.2637 ± 0.0182 | 0.00% |
+| sideband, unfolding | 1.0084 ± 0.1680 | 0.00% | 0.1480 ± 0.0475 | 0.00% | 0.2640 ± 0.0201 | +0.11% |
+| sideband, 2-D bin by bin | 1.0050 ± 0.1849 | −0.34% | — | — | 0.2637 ± 0.0170 | −0.03% |
+| bin fits, 1-D bin by bin | 0.9670 ± 0.1541 | −4.11% | 0.1374 ± 0.0396 | −7.16% | 0.2682 ± 0.0167 | +1.71% |
+| bin fits, unfolding | 0.9754 ± 0.1522 | −3.27% | 0.1394 ± 0.0411 | −5.86% | 0.2685 ± 0.0186 | +1.80% |
 
 - The intermediate uncertainty uses `fitmax115` and `ptshape_dipole`. The shorter
   `fitmax110` sideband, histogram binning, flat and best-scan priors and iterations
@@ -325,7 +333,7 @@ yield and compare the available alternative corrections with nominal.
 - `bkg_sqrtlinear` is excluded for coherent production because the efficiency turns on at threshold. The free threshold exponent describes the measured spectrum better.
 - The nhits variations regenerate the pileup map and the embedding efficiency.
 - `no_nprim2`, coherent: the data gain 2 pairs in the mass window (54 → 56) while the MC
-  efficiency rises by 14% and f_Nprim goes from 0.984 to 1.
+  efficiency rises by 14% and f_Nprim goes from 0.982 to 1.
 - `nhits25`, coherent: the yield drops from 38.7 to 23.1.
 - Incoherent `chi2pipi10`, `chi2pipi20`: no unlike-sign pair has χ²_ππ between 10 and 20 after the χ²_KK
   cut, and the PID map moves by less than 10⁻⁴.
@@ -351,7 +359,6 @@ veto and the corresponding measured efficiency enter together.
 
 ## Things to know
 
-- The N_prim factor (step 9) counts every embedded event, including events outside the good-run list. Using only good-run events would give 0.981 for coherent, compared with the nominal 0.984.
 - The N_prim data control uses the input tuple
   `data/rho-pipi-mudst-pileup.root`, skimmed with the either-side veto already applied. In
   the intermediate and incoherent chains only the embedding side of f_Nprim uses the both-sides veto.

@@ -1,12 +1,12 @@
 # Pair rapidity y. delta = signed shift, sd = sqrt(abs(var_stat^2 - nom_stat^2)), both relative to nominal [%].
 # Barlow: |delta|/sd > 2 gives sqrt(delta^2 - sd^2), otherwise zero. Full gives |delta|. Take the maximum contribution [%] per source and bin.
 source               variation             i      low     high      delta        sd    ratio test         contrib
-nhits                nhits15               1   -0.500   -0.250    -0.0078    0.4687    0.017 pass          0.0000
-nhits                nhits15               2   -0.250    0.250    -0.0054    0.8925    0.006 pass          0.0000
-nhits                nhits15               3    0.250    0.500    -0.0431    0.6853    0.063 pass          0.0000
-nhits                nhits25               1   -0.500   -0.250   +53.8698   48.2156    1.117 GREY          0.0000
-nhits                nhits25               2   -0.250    0.250   -18.0868   27.0584    0.668 pass          0.0000
-nhits                nhits25               3    0.250    0.500    +9.0999   24.8242    0.367 pass          0.0000
+nhits                nhits15               1   -0.500   -0.250    -0.0084    0.4840    0.017 pass          0.0000
+nhits                nhits15               2   -0.250    0.250    -0.0060    0.9033    0.007 pass          0.0000
+nhits                nhits15               3    0.250    0.500    -0.0437    0.6898    0.063 pass          0.0000
+nhits                nhits25               1   -0.500   -0.250   +53.7890   48.1774    1.116 GREY          0.0000
+nhits                nhits25               2   -0.250    0.250   -18.1299   27.0136    0.671 pass          0.0000
+nhits                nhits25               3    0.250    0.500    +9.0426   24.8006    0.365 pass          0.0000
 chi2_kk              chi2kk10              1   -0.500   -0.250    +0.9676    2.5777    0.375 pass          0.0000
 chi2_kk              chi2kk10              2   -0.250    0.250    -5.7687    9.8890    0.583 pass          0.0000
 chi2_kk              chi2kk10              3    0.250    0.500    +0.3760    1.3763    0.273 pass          0.0000

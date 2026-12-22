@@ -260,7 +260,7 @@ void systematics(TString folder = "systematics")
                           (treatment[k] == 1 && TString(sourceName[k]) != "vertex r");
             if (treatment[k] == 1 && !noTest) test = "full";
             if (noTest) fprintf(out, "%-20s %-20s %+8.1f%%\n", sourceName[k], shownName.Data(), 100 * delta / nominal);
-            else fprintf(out, "%-20s %-20s %+8.1f%% %11.1f%% %7.2f %-6s\n", sourceName[k], variation.Data(), 100 * delta / nominal, 100 * sigmaDelta / nominal, ratio, test);
+            else fprintf(out, "%-20s %-20s %+8.1f%% %11.1f%% %7.2f%s%s\n", sourceName[k], variation.Data(), 100 * delta / nominal, 100 * sigmaDelta / nominal, ratio, *test ? " " : "", test);
         }
         up[k] = down[k] = assigned;
         if (treatment[k] == 2)

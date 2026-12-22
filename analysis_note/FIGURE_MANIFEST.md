@@ -1,6 +1,6 @@
 # Analysis note figure manifest
 
-STAR Run 19, Au+Au at 200 GeV · generated 14 December 2026 by `make_manifest.py`
+STAR Run 19, Au+Au at 200 GeV · generated 21 December 2026 by `make_manifest.py`
 
 Look up a figure by its number or Typst label. Each row links to the page of the compiled note, the
 declaration in the section file, the ROOT macro that writes the figure, and the PDF files included.
@@ -221,14 +221,14 @@ Figure declarations are in [08_data_efficiencies.typ](sections/08_data_efficienc
 | 153 | [p. 88](main.pdf#page=88) | [fig:pid_map](sections/08_data_efficiencies.typ#L413) | [pid_figures.C](../plots/efficiency/pid_figures.C) | [pid_incoherent_map_zoom.pdf](../plots/efficiency/pid_incoherent_map_zoom.pdf) |
 | 154 | [p. 88](main.pdf#page=88) | [fig:pid_eff_pt](sections/08_data_efficiencies.typ#L414) | [pid_figures.C](../plots/efficiency/pid_figures.C) | [pid_incoherent_eff_pt.pdf](../plots/efficiency/pid_incoherent_eff_pt.pdf) |
 | 155 | [p. 88](main.pdf#page=88) | [fig:pid_eff_y](sections/08_data_efficiencies.typ#L415) | [pid_figures.C](../plots/efficiency/pid_figures.C) | [pid_incoherent_eff_y.pdf](../plots/efficiency/pid_incoherent_eff_y.pdf) |
-| 156 | [p. 90](main.pdf#page=90) | [fig:nprim_extra](sections/08_data_efficiencies.typ#L438) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_primaries.pdf](../plots/efficiency/nprim_extra_primaries.pdf) |
-| 157 | [p. 90](main.pdf#page=90) | [fig:nprim_compare](sections/08_data_efficiencies.typ#L443) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_data_vs_embedding.pdf](../plots/efficiency/nprim_data_vs_embedding.pdf) |
-| 158 | [p. 90](main.pdf#page=90) | [fig:nprim_dz](sections/08_data_efficiencies.typ#L444) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_vertex_dz.pdf](../plots/efficiency/nprim_vertex_dz.pdf) |
-| 159 | [p. 91](main.pdf#page=91) | [fig:nprim_tof](sections/08_data_efficiencies.typ#L445) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_tof.pdf](../plots/efficiency/nprim_extra_tof.pdf) |
-| 160 | [p. 91](main.pdf#page=91) | [fig:nprim_extra_incoh](sections/08_data_efficiencies.typ#L446) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_primaries_incoherent.pdf](../plots/efficiency/nprim_extra_primaries_incoherent.pdf) |
-| 161 | [p. 91](main.pdf#page=91) | [fig:nprim_dz_incoh](sections/08_data_efficiencies.typ#L447) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_vertex_dz_incoherent.pdf](../plots/efficiency/nprim_vertex_dz_incoherent.pdf) |
-| 162 | [p. 91](main.pdf#page=91) | [fig:nprim_tof_incoh](sections/08_data_efficiencies.typ#L448) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_tof_incoherent.pdf](../plots/efficiency/nprim_extra_tof_incoherent.pdf) |
-| 163 | [p. 91](main.pdf#page=91) | [fig:nprim_tof_profile](sections/08_data_efficiencies.typ#L449) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_tof_profile.pdf](../plots/efficiency/nprim_tof_profile.pdf) |
+| 156 | [p. 90](main.pdf#page=90) | [fig:nprim_extra](sections/08_data_efficiencies.typ#L440) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_primaries.pdf](../plots/efficiency/nprim_extra_primaries.pdf) |
+| 157 | [p. 91](main.pdf#page=91) | [fig:nprim_compare](sections/08_data_efficiencies.typ#L445) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_data_vs_embedding.pdf](../plots/efficiency/nprim_data_vs_embedding.pdf) |
+| 158 | [p. 91](main.pdf#page=91) | [fig:nprim_dz](sections/08_data_efficiencies.typ#L446) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_vertex_dz.pdf](../plots/efficiency/nprim_vertex_dz.pdf) |
+| 159 | [p. 91](main.pdf#page=91) | [fig:nprim_tof](sections/08_data_efficiencies.typ#L447) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_tof.pdf](../plots/efficiency/nprim_extra_tof.pdf) |
+| 160 | [p. 91](main.pdf#page=91) | [fig:nprim_extra_incoh](sections/08_data_efficiencies.typ#L448) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_primaries_incoherent.pdf](../plots/efficiency/nprim_extra_primaries_incoherent.pdf) |
+| 161 | [p. 91](main.pdf#page=91) | [fig:nprim_dz_incoh](sections/08_data_efficiencies.typ#L449) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_vertex_dz_incoherent.pdf](../plots/efficiency/nprim_vertex_dz_incoherent.pdf) |
+| 162 | [p. 91](main.pdf#page=91) | [fig:nprim_tof_incoh](sections/08_data_efficiencies.typ#L450) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_extra_tof_incoherent.pdf](../plots/efficiency/nprim_extra_tof_incoherent.pdf) |
+| 163 | [p. 92](main.pdf#page=92) | [fig:nprim_tof_profile](sections/08_data_efficiencies.typ#L451) | [nprim_figures.C](../plots/efficiency/nprim_figures.C) | [nprim_tof_profile.pdf](../plots/efficiency/nprim_tof_profile.pdf) |
 
 ## Monte Carlo Embedding: Acceptance, Efficiency, and Unfolding
 
@@ -236,53 +236,53 @@ Figure declarations are in [09_monte_carlo.typ](sections/09_monte_carlo.typ).
 
 | Figure | Page | Typst label | ROOT macro | PDF panels in reading order |
 |---:|---:|---|---|---|
-| 164 | [p. 94](main.pdf#page=94) | [fig:mc_decay_coh](sections/09_monte_carlo.typ#L52) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [decay_angle_coherent.pdf](../plots/mc/decay_angle_coherent.pdf) |
-| 165 | [p. 94](main.pdf#page=94) | [fig:mc_decay_incoh](sections/09_monte_carlo.typ#L53) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [decay_angle_incoherent.pdf](../plots/mc/decay_angle_incoherent.pdf) |
-| 166 | [p. 96](main.pdf#page=96) | [fig:mc_weight_map](sections/09_monte_carlo.typ#L91) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [run_zdc_weight_coherent.pdf](../plots/mc/run_zdc_weight_coherent.pdf) |
+| 164 | [p. 95](main.pdf#page=95) | [fig:mc_decay_coh](sections/09_monte_carlo.typ#L52) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [decay_angle_coherent.pdf](../plots/mc/decay_angle_coherent.pdf) |
+| 165 | [p. 95](main.pdf#page=95) | [fig:mc_decay_incoh](sections/09_monte_carlo.typ#L53) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [decay_angle_incoherent.pdf](../plots/mc/decay_angle_incoherent.pdf) |
+| 166 | [p. 97](main.pdf#page=97) | [fig:mc_weight_map](sections/09_monte_carlo.typ#L91) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [run_zdc_weight_coherent.pdf](../plots/mc/run_zdc_weight_coherent.pdf) |
 | 167 | [p. 97](main.pdf#page=97) | [fig:mc_weight_closure](sections/09_monte_carlo.typ#L96) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [weight_closure_rate.pdf](../plots/mc/weight_closure_rate.pdf) |
 | 168 | [p. 97](main.pdf#page=97) | [fig:mc_weight_closure_fill](sections/09_monte_carlo.typ#L97) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [weight_closure_fill.pdf](../plots/mc/weight_closure_fill.pdf) |
-| 169 | [p. 97](main.pdf#page=97) | [fig:mc_weight_closure_run](sections/09_monte_carlo.typ#L98) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [weight_closure_run.pdf](../plots/mc/weight_closure_run.pdf) |
-| 170 | [p. 97](main.pdf#page=97) | [fig:mc_weights_misplaced](sections/09_monte_carlo.typ#L99) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [weights_misplaced_coherent.pdf](../plots/mc/weights_misplaced_coherent.pdf) |
+| 169 | [p. 98](main.pdf#page=98) | [fig:mc_weight_closure_run](sections/09_monte_carlo.typ#L98) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [weight_closure_run.pdf](../plots/mc/weight_closure_run.pdf) |
+| 170 | [p. 98](main.pdf#page=98) | [fig:mc_weights_misplaced](sections/09_monte_carlo.typ#L99) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [weights_misplaced_coherent.pdf](../plots/mc/weights_misplaced_coherent.pdf) |
 | 171 | [p. 98](main.pdf#page=98) | [fig:mc_weights_misplaced_incoh](sections/09_monte_carlo.typ#L100) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [weights_misplaced_incoherent.pdf](../plots/mc/weights_misplaced_incoherent.pdf) |
 | 172 | [p. 98](main.pdf#page=98) | [fig:mc_weights_east](sections/09_monte_carlo.typ#L101) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [weights_closure_east_coherent.pdf](../plots/mc/weights_closure_east_coherent.pdf) |
-| 173 | [p. 98](main.pdf#page=98) | [fig:mc_weights_west](sections/09_monte_carlo.typ#L102) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [weights_closure_west_coherent.pdf](../plots/mc/weights_closure_west_coherent.pdf) |
-| 174 | [p. 98](main.pdf#page=98) | [fig:mc_eff_rate_coh](sections/09_monte_carlo.typ#L103) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_rate_coherent.pdf](../plots/mc/efficiency_rate_coherent.pdf) |
-| 175 | [p. 98](main.pdf#page=98) | [fig:mc_eff_rate_incoh](sections/09_monte_carlo.typ#L104) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_rate_incoherent.pdf](../plots/mc/efficiency_rate_incoherent.pdf) |
-| 176 | [p. 99](main.pdf#page=99) | [fig:mc_vz_weight](sections/09_monte_carlo.typ#L123) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [vz_generated_coherent.pdf](../plots/mc/vz_generated_coherent.pdf) |
-| 177 | [p. 99](main.pdf#page=99) | [fig:mc_vz_weight_fn](sections/09_monte_carlo.typ#L124) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [vz_weight.pdf](../plots/mc/vz_weight.pdf) |
+| 173 | [p. 99](main.pdf#page=99) | [fig:mc_weights_west](sections/09_monte_carlo.typ#L102) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [weights_closure_west_coherent.pdf](../plots/mc/weights_closure_west_coherent.pdf) |
+| 174 | [p. 99](main.pdf#page=99) | [fig:mc_eff_rate_coh](sections/09_monte_carlo.typ#L103) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_rate_coherent.pdf](../plots/mc/efficiency_rate_coherent.pdf) |
+| 175 | [p. 99](main.pdf#page=99) | [fig:mc_eff_rate_incoh](sections/09_monte_carlo.typ#L104) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_rate_incoherent.pdf](../plots/mc/efficiency_rate_incoherent.pdf) |
+| 176 | [p. 100](main.pdf#page=100) | [fig:mc_vz_weight](sections/09_monte_carlo.typ#L123) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [vz_generated_coherent.pdf](../plots/mc/vz_generated_coherent.pdf) |
+| 177 | [p. 100](main.pdf#page=100) | [fig:mc_vz_weight_fn](sections/09_monte_carlo.typ#L124) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [vz_weight.pdf](../plots/mc/vz_weight.pdf) |
 | 178 | [p. 100](main.pdf#page=100) | [fig:mc_vz_closure](sections/09_monte_carlo.typ#L125) | [draw_event_weights.C](../plots/mc/draw_event_weights.C) | [vz_closure.pdf](../plots/mc/vz_closure.pdf) |
 | 179 | [p. 100](main.pdf#page=100) | [fig:mc_eff_vz_coh](sections/09_monte_carlo.typ#L126) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_vz_coherent.pdf](../plots/mc/efficiency_vz_coherent.pdf) |
-| 180 | [p. 100](main.pdf#page=100) | [fig:mc_eff_vz_incoh](sections/09_monte_carlo.typ#L127) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_vz_incoherent.pdf](../plots/mc/efficiency_vz_incoherent.pdf) |
-| 181 | [p. 101](main.pdf#page=101) | [fig:mc_mass_shape](sections/09_monte_carlo.typ#L151) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_generated_coherent.pdf](../plots/mc/mass_generated_coherent.pdf) |
-| 182 | [p. 101](main.pdf#page=101) | [fig:mc_mass_shift](sections/09_monte_carlo.typ#L152) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_shift_coherent.pdf](../plots/mc/mass_shift_coherent.pdf) |
+| 180 | [p. 101](main.pdf#page=101) | [fig:mc_eff_vz_incoh](sections/09_monte_carlo.typ#L127) | [draw_efficiency.C](../plots/mc/draw_efficiency.C) | [efficiency_vz_incoherent.pdf](../plots/mc/efficiency_vz_incoherent.pdf) |
+| 181 | [p. 102](main.pdf#page=102) | [fig:mc_mass_shape](sections/09_monte_carlo.typ#L151) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_generated_coherent.pdf](../plots/mc/mass_generated_coherent.pdf) |
+| 182 | [p. 102](main.pdf#page=102) | [fig:mc_mass_shift](sections/09_monte_carlo.typ#L152) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_shift_coherent.pdf](../plots/mc/mass_shift_coherent.pdf) |
 | 183 | [p. 102](main.pdf#page=102) | [fig:mc_mass_reco](sections/09_monte_carlo.typ#L153) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_reconstructed_coherent.pdf](../plots/mc/mass_reconstructed_coherent.pdf) |
 | 184 | [p. 102](main.pdf#page=102) | [fig:mc_template_fit](sections/09_monte_carlo.typ#L154) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_template_fit_coherent.pdf](../plots/mc/mass_template_fit_coherent.pdf) |
-| 185 | [p. 102](main.pdf#page=102) | [fig:mc_smear_coh](sections/09_monte_carlo.typ#L155) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_smearing_scan_coherent.pdf](../plots/mc/mass_smearing_scan_coherent.pdf) |
-| 186 | [p. 102](main.pdf#page=102) | [fig:mc_smear_incoh](sections/09_monte_carlo.typ#L156) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_smearing_scan_incoherent.pdf](../plots/mc/mass_smearing_scan_incoherent.pdf) |
+| 185 | [p. 103](main.pdf#page=103) | [fig:mc_smear_coh](sections/09_monte_carlo.typ#L155) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_smearing_scan_coherent.pdf](../plots/mc/mass_smearing_scan_coherent.pdf) |
+| 186 | [p. 103](main.pdf#page=103) | [fig:mc_smear_incoh](sections/09_monte_carlo.typ#L156) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_smearing_scan_incoherent.pdf](../plots/mc/mass_smearing_scan_incoherent.pdf) |
 | 187 | [p. 103](main.pdf#page=103) | [fig:mc_mass_shift_incoh](sections/09_monte_carlo.typ#L157) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_shift_incoherent.pdf](../plots/mc/mass_shift_incoherent.pdf) |
 | 188 | [p. 103](main.pdf#page=103) | [fig:mc_template_fit_incoh](sections/09_monte_carlo.typ#L158) | [draw_validation.C](../plots/mc/draw_validation.C) | [mass_template_fit_incoherent.pdf](../plots/mc/mass_template_fit_incoherent.pdf) |
 | 189 | [p. 104](main.pdf#page=104) | [fig:mc_hits_coh](sections/09_monte_carlo.typ#L173) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_nhits_fit_coherent.pdf](../plots/mc/kaon_nhits_fit_coherent.pdf) |
 | 190 | [p. 104](main.pdf#page=104) | [fig:mc_dedx_coh](sections/09_monte_carlo.typ#L174) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_nhits_dedx_coherent.pdf](../plots/mc/kaon_nhits_dedx_coherent.pdf) |
-| 191 | [p. 104](main.pdf#page=104) | [fig:mc_kaon_pt_coh](sections/09_monte_carlo.typ#L175) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_pt_coherent.pdf](../plots/mc/kaon_pt_coherent.pdf) |
-| 192 | [p. 104](main.pdf#page=104) | [fig:mc_kaon_eta_coh](sections/09_monte_carlo.typ#L176) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_eta_coherent.pdf](../plots/mc/kaon_eta_coherent.pdf) |
+| 191 | [p. 105](main.pdf#page=105) | [fig:mc_kaon_pt_coh](sections/09_monte_carlo.typ#L175) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_pt_coherent.pdf](../plots/mc/kaon_pt_coherent.pdf) |
+| 192 | [p. 105](main.pdf#page=105) | [fig:mc_kaon_eta_coh](sections/09_monte_carlo.typ#L176) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_eta_coherent.pdf](../plots/mc/kaon_eta_coherent.pdf) |
 | 193 | [p. 105](main.pdf#page=105) | [fig:mc_hits_incoh](sections/09_monte_carlo.typ#L177) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_nhits_fit_incoherent.pdf](../plots/mc/kaon_nhits_fit_incoherent.pdf) |
 | 194 | [p. 105](main.pdf#page=105) | [fig:mc_dedx_incoh](sections/09_monte_carlo.typ#L178) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_nhits_dedx_incoherent.pdf](../plots/mc/kaon_nhits_dedx_incoherent.pdf) |
 | 195 | [p. 105](main.pdf#page=105) | [fig:mc_kaon_pt_incoh](sections/09_monte_carlo.typ#L179) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_pt_incoherent.pdf](../plots/mc/kaon_pt_incoherent.pdf) |
 | 196 | [p. 105](main.pdf#page=105) | [fig:mc_kaon_eta_incoh](sections/09_monte_carlo.typ#L180) | [draw_validation.C](../plots/mc/draw_validation.C) | [kaon_eta_incoherent.pdf](../plots/mc/kaon_eta_incoherent.pdf) |
-| 197 | [p. 105](main.pdf#page=105) | [fig:mc_minhits_coh](sections/09_monte_carlo.typ#L181) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [min_hits_coherent.pdf](../plots/mc/min_hits_coherent.pdf) |
-| 198 | [p. 105](main.pdf#page=105) | [fig:mc_minhits_incoh](sections/09_monte_carlo.typ#L182) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [min_hits_incoherent.pdf](../plots/mc/min_hits_incoherent.pdf) |
+| 197 | [p. 106](main.pdf#page=106) | [fig:mc_minhits_coh](sections/09_monte_carlo.typ#L181) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [min_hits_coherent.pdf](../plots/mc/min_hits_coherent.pdf) |
+| 198 | [p. 106](main.pdf#page=106) | [fig:mc_minhits_incoh](sections/09_monte_carlo.typ#L182) | [draw_mc_checks.C](../plots/mc/draw_mc_checks.C) | [min_hits_incoherent.pdf](../plots/mc/min_hits_incoherent.pdf) |
 | 199 | [p. 106](main.pdf#page=106) | [fig:mc_vr_coh](sections/09_monte_carlo.typ#L183) | [vr_data.C](../plots/mc/vr_data.C) | [vr_data_coherent.pdf](../plots/mc/vr_data_coherent.pdf) |
 | 200 | [p. 106](main.pdf#page=106) | [fig:mc_vr_incoh](sections/09_monte_carlo.typ#L184) | [vr_data.C](../plots/mc/vr_data.C) | [vr_data_incoherent.pdf](../plots/mc/vr_data_incoherent.pdf) |
 | 201 | [p. 106](main.pdf#page=106) | [fig:mc_zdc_selected](sections/09_monte_carlo.typ#L185) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_rate_coherent.pdf](../plots/mc/zdc_rate_coherent.pdf) |
 | 202 | [p. 106](main.pdf#page=106) | [fig:mc_zdc_selected_incoh](sections/09_monte_carlo.typ#L186) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_rate_incoherent.pdf](../plots/mc/zdc_rate_incoherent.pdf) |
-| 203 | [p. 106](main.pdf#page=106) | [fig:mc_zdc_east_coh](sections/09_monte_carlo.typ#L187) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_east_coherent.pdf](../plots/mc/zdc_east_coherent.pdf) |
-| 204 | [p. 106](main.pdf#page=106) | [fig:mc_zdc_west_coh](sections/09_monte_carlo.typ#L188) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_west_coherent.pdf](../plots/mc/zdc_west_coherent.pdf) |
+| 203 | [p. 107](main.pdf#page=107) | [fig:mc_zdc_east_coh](sections/09_monte_carlo.typ#L187) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_east_coherent.pdf](../plots/mc/zdc_east_coherent.pdf) |
+| 204 | [p. 107](main.pdf#page=107) | [fig:mc_zdc_west_coh](sections/09_monte_carlo.typ#L188) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_west_coherent.pdf](../plots/mc/zdc_west_coherent.pdf) |
 | 205 | [p. 107](main.pdf#page=107) | [fig:mc_zdc_east_incoh](sections/09_monte_carlo.typ#L189) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_east_incoherent.pdf](../plots/mc/zdc_east_incoherent.pdf) |
 | 206 | [p. 107](main.pdf#page=107) | [fig:mc_zdc_west_incoh](sections/09_monte_carlo.typ#L190) | [draw_validation.C](../plots/mc/draw_validation.C) | [zdc_west_incoherent.pdf](../plots/mc/zdc_west_incoherent.pdf) |
 | 207 | [p. 107](main.pdf#page=107) | [fig:mc_vz_selected_coh](sections/09_monte_carlo.typ#L191) | [draw_validation.C](../plots/mc/draw_validation.C) | [vz_selected_coherent.pdf](../plots/mc/vz_selected_coherent.pdf) |
 | 208 | [p. 107](main.pdf#page=107) | [fig:mc_vz_selected_incoh](sections/09_monte_carlo.typ#L192) | [draw_validation.C](../plots/mc/draw_validation.C) | [vz_selected_incoherent.pdf](../plots/mc/vz_selected_incoherent.pdf) |
-| 209 | [p. 108](main.pdf#page=108) | [fig:mc_rho_pt](sections/09_monte_carlo.typ#L220) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [pt_shape_rho_coherent.pdf](../plots/mc/pt_shape_rho_coherent.pdf) |
-| 210 | [p. 108](main.pdf#page=108) | [fig:mc_gen_pt_coh](sections/09_monte_carlo.typ#L221) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [generated_pt_coherent.pdf](../plots/mc/generated_pt_coherent.pdf) |
+| 209 | [p. 109](main.pdf#page=109) | [fig:mc_rho_pt](sections/09_monte_carlo.typ#L220) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [pt_shape_rho_coherent.pdf](../plots/mc/pt_shape_rho_coherent.pdf) |
+| 210 | [p. 109](main.pdf#page=109) | [fig:mc_gen_pt_coh](sections/09_monte_carlo.typ#L221) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [generated_pt_coherent.pdf](../plots/mc/generated_pt_coherent.pdf) |
 | 211 | [p. 109](main.pdf#page=109) | [fig:mc_coh_scan](sections/09_monte_carlo.typ#L222) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [pt_shape_chi2_coherent.pdf](../plots/mc/pt_shape_chi2_coherent.pdf) |
 | 212 | [p. 109](main.pdf#page=109) | [fig:mc_coh_check](sections/09_monte_carlo.typ#L223) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [pt_shape_check_coherent.pdf](../plots/mc/pt_shape_check_coherent.pdf) |
 | 213 | [p. 110](main.pdf#page=110) | [fig:mc_incoh_scan](sections/09_monte_carlo.typ#L243) | [draw_shapes.C](../plots/mc/draw_shapes.C) | [pt_shape_chi2_incoherent.pdf](../plots/mc/pt_shape_chi2_incoherent.pdf) |

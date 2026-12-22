@@ -44,7 +44,7 @@ Visual summaries of the coherent and incoherent budgets, variation Barlow tests,
     table.hline(),
     table.header([Source], [Coherent], [Intermediate], [Incoherent], [Treatment]),
     table.hline(),
-    [$N_"prim" = 2$ exclusivity], [4.1%], [4.1%], [4.1%], [common scale (@sec:syst_nprim)],
+    [$N_"prim" = 2$ exclusivity], [4.38%], [4.38%], [4.38%], [common scale (@sec:syst_nprim)],
     [Radial vertex $V_r$], [2.8%], [0], [3.9%], [@sec:syst_vr],
     [Longitudinal vertex $V_z$], [0], [0], [0], [check (@sec:syst_vz)],
     [Track hits $N_"hits"$], [0], [0], [0], [Barlow (per-bin in @tab:syst_pt)],
@@ -66,7 +66,7 @@ Visual summaries of the coherent and incoherent budgets, variation Barlow tests,
     [Coherent PID bound $epsilon_"PID"^"coh"$], [$+2.0%$], [--], [--], [one-sided gap limit],
     [Branching ratio $cal(B)$], [1.0%], [1.0%], [1.0%], [PDG ($0.491 plus.minus 0.005$)],
     table.hline(stroke: 0.5pt),
-    [*Total systematic*], [$""^(+7.8)_(-7.7)$%], [11.9%], [7.5%], [in quadrature],
+    [*Total systematic*], [$""^(+7.9)_(-7.8)$%], [12.0%], [7.7%], [in quadrature],
     [Statistical uncertainty], [16.7%], [32.1%], [6.9%], [],
     table.hline(),
   )),
@@ -117,7 +117,7 @@ Visual summaries of the coherent and incoherent budgets, variation Barlow tests,
 === Overview of the Intermediate Region <sec:syst_mid>
 
 In the two-bin intermediate region ($0.10 < p_T <= 0.30 thin "GeV"\/c$), systematic uncertainties are dominated by the narrow mass window ($-13.87%$ and $+6.00%$ in the low and high bins) and 1-D bin-fit yield extraction ($-10.26%$ and $+4.33%$), together with switching from 1-iteration unfolding to 1-D bin-by-bin ($+0.43%$ and $-6.95%$; no 2-D cell correction is used with 25 pairs).
-Because the leading variations shift the two bins in opposite directions and partially cancel in the sum, the lower bin's differential systematic ($18.5%$) exceeds the integrated systematic ($11.9%$).
+Because the leading variations shift the two bins in opposite directions and partially cancel in the sum, the lower bin's differential systematic ($18.5%$) exceeds the integrated systematic ($12.0%$).
 
 Two intermediate-specific range/prior settings apply (@tab:var_mid):
 - *Fit range:* We evaluate the fit-range systematic at the $1.15 thin "GeV"\/c^2$ upper endpoint ($+2.2%$, 985/1,000 bootstrap fits converging), treating the severely truncated $1.10 thin "GeV"\/c^2$ endpoint (where only 707/1,000 bootstrap fits converge) and 20/30-bin histograms as stability checks.
@@ -126,20 +126,20 @@ All intermediate vertex, BBC, track-hit, and PID cut tests pass ($abs(Delta)\/si
 
 === Two-Primary-Track Exclusivity ($N_"prim" = 2$) <sec:syst_nprim>
 
-Dropping $N_"prim" = 2$ in both data and embedding (and setting $f_(N_"prim") = 1$) shifts the integrated cross sections by $-14.7%$ in coherent (Barlow ratio $1.88$), $-5.9%$ in intermediate (ratio $0.40$), and $-4.6%$ in incoherent (ratio $2.28$, $sigma_Delta = 2.0%$).
+Dropping $N_"prim" = 2$ in both data and embedding (and setting $f_(N_"prim") = 1$) shifts the integrated cross sections by $-14.9%$ in coherent (Barlow ratio $1.89$), $-6.2%$ in intermediate (ratio $0.42$), and $-4.84%$ in incoherent (ratio $2.36$, $sigma_Delta = 2.05%$).
 Physically, embedding times $f_(N_"prim")$ predicts a $14$--$15%$ random-pileup loss to $N_"prim" > 2$, whereas the $phi.alt$ candidates lose slightly less ($approx 11%$ in incoherent, and 2 of 56 coherent window pairs vs. $7.7$ expected).
 
-*Decision:* Because random out-of-time extra tracks on secondary vertices are independent of $phi.alt$ momentum (splitting $ell_"emb"$ across incoherent $p_T$ bins shifts any bin by $<= 0.36%$), we measure this data-vs.-calibration scale difference from the high-statistics incoherent sample—$sqrt(4.6^2 - 2.0^2) = 4.1%$—and assign *4.1%* uniformly as a common normalization uncertainty across all three regions (with a $4$-point mismatch, $approx 5$ failing coherent pairs are expected vs. 2 observed, consistent within $1.3 sigma$, whereas the coherent Barlow formula is unreliable because data counts barely change while MC efficiency jumps $14%$).
+*Decision:* We take the integrated incoherent Barlow contribution, $sqrt(4.838^2 - 2.053^2)% approx 4.38%$, as a common normalization uncertainty across all three regions. It covers the full correction for this cut. We add no separate uncertainty for $f_(N_"prim")$. Repeating the weighted embedding measurement in each incoherent $p_T$ bin with the same data efficiency shifts the cross section by at most $0.41%$. The coherent cut test is diagnostic because removing the cut adds only two observed pairs while the embedding efficiency increases by about $14%$.
 
 === Transverse Vertex Radius ($V_r$) <sec:syst_vr>
 
-Tightening $V_r <= 5 thin "cm"$ to $V_r <= 3 thin "cm"$ across data, MC, and all $rho^0$ calibration steps shifts the integrated cross sections by $+2.8%$ in coherent ($sigma_Delta = 7.7%$, ratio $0.37$), $-4.5%$ in intermediate (ratio $0.30$, passing check), and $+4.4%$ in incoherent ($sigma_Delta = 2.0%$, ratio $2.17$, fail).
+Tightening $V_r <= 5 thin "cm"$ to $V_r <= 3 thin "cm"$ across data, MC, and all $rho^0$ calibration steps shifts the integrated cross sections by $+2.8%$ in coherent ($sigma_Delta = 7.7%$, ratio $0.36$), $-4.5%$ in intermediate (ratio $0.30$, passing check), and $+4.4%$ in incoherent ($sigma_Delta = 2.0%$, ratio $2.17$, fail).
 
 As shown by the step-by-step decomposition in @tab:syst_vr, this upward shift in the coherent and incoherent regions does *not* come from mis-modeled $V_r$ resolution (direct data-vs.-MC pair removal differs by only $-1.5%$ and $-0.8%$, consistent with @fig:mc_vr_coh and @fig:mc_vr_incoh).
 Instead, it comes almost entirely from recalibrating the pileup map at $V_r <= 3 thin "cm"$ ($+2.8%$ and $+1.8%$, as tighter $V_r$ suppresses slightly broader out-of-time vertices) and refitting $R$ on the reduced sideband ($+3.3%$ and $+2.9%$, a $approx 1 sigma_R$ statistical shift).
 
 *Decision:* In the incoherent sample we assign the Barlow-subtracted shift $sqrt(4.4^2 - 2.0^2) = 3.9%$.
-Although the coherent sample passes the Barlow test ($0.37$) due to larger statistical error, @tab:syst_vr proves that the identical calibration mechanism acts in both samples; we therefore assign the full *2.8%* shift in the coherent sample as well (accepting modest double-counting of $sigma_R$ rather than freezing $R$ ad hoc across cut variations).
+Although the coherent sample passes the Barlow test ($0.36$) due to larger statistical error, @tab:syst_vr proves that the identical calibration mechanism acts in both samples; we therefore assign the full *2.8%* shift in the coherent sample as well (accepting modest double-counting of $sigma_R$ rather than freezing $R$ ad hoc across cut variations).
 
 #figure(
   kind: table,
@@ -160,15 +160,15 @@ Although the coherent sample passes the Barlow test ($0.37$) due to larger stati
 
 === Longitudinal Vertex Window ($V_z$) <sec:syst_vz>
 
-Varying $abs(V_z + 5 thin "cm") <= 45 thin "cm"$ to $abs(V_z + 5 thin "cm") <= 35 thin "cm"$ and $abs(V_z) <= 100 thin "cm"$ (rebuilding the pileup map, $epsilon_(V_z)$, $f_(N_"prim")$, and MC $w_(V_z)$ for each window) shifts the cross sections by $-5.8%$ (ratio $1.90$) and $-1.7%$ ($0.46$) in coherent, $-1.7%$ ($0.21$) and $-1.6%$ ($0.25$) in intermediate, and $-0.5%$ ($0.25$) and $-1.9%$ ($1.20$) in incoherent.
+Varying $abs(V_z + 5 thin "cm") <= 45 thin "cm"$ to $abs(V_z + 5 thin "cm") <= 35 thin "cm"$ and $abs(V_z) <= 100 thin "cm"$ (rebuilding the pileup map, $epsilon_(V_z)$, $f_(N_"prim")$, and MC $w_(V_z)$ for each window) shifts the cross sections by $-5.8%$ (ratio $1.89$) and $-1.7%$ ($0.45$) in coherent, $-1.7%$ ($0.21$) and $-1.6%$ ($0.25$) in intermediate, and $-0.5%$ ($0.26$) and $-1.9%$ ($1.18$) in incoherent.
 
 *Decision:* *0* assigned.
-The $1.90$ ratio in coherent `vz35` is an artifact of the breakdown noted in @sec:syst_rule (the absolute error shrinks from $0.168$ to $0.163 thin "mb"$ alongside the central value, artificially collapsing $sigma_Delta$): counting directly, tightening to $35 thin "cm"$ removes $3.7$ weighted background-subtracted pairs versus $2.2$ predicted by $f_"lum"$, a normal $1 sigma$ fluctuation. All other tests pass or lie weakly in the grey zone without corroboration.
+The $1.89$ ratio in coherent `vz35` is an artifact of the breakdown noted in @sec:syst_rule (the absolute error shrinks from $0.168$ to $0.164 thin "mb"$ alongside the central value, artificially collapsing $sigma_Delta$): counting directly, tightening to $35 thin "cm"$ removes $3.7$ weighted background-subtracted pairs versus $2.2$ predicted by $f_"lum"$, a normal $1 sigma$ fluctuation. All other tests pass or lie weakly in the grey zone without corroboration.
 
 === Number of TPC Fit Points ($N_"hits"$) <sec:syst_nhits>
 
 Varying $N_"hits" >= 20$ to $>= 15$ and $>= 25$ across data, MC, $rho^0$ calibrations, and TOF kaon donors passes all three integrated tests: shifts (and Barlow ratios) are $0.0%$ ($0.07$) and $+9.4%$ ($0.59$, where 25 hits retains $23.1$ of $38.7$ pairs) in coherent, $-0.03%$ ($0.04$) and $+11.7%$ ($0.45$) in intermediate, and $-0.05%$ ($0.18$) and $+2.1%$ ($0.73$) in incoherent.
-In differential bins (@tab:syst_pt), only the highest incoherent $p_T$ bin ($0.825$--$0.900 thin "GeV"\/c$) fails under $N_"hits" >= 25$ ($Delta = -10.07%$, $sigma_Delta = 3.85%$, ratio $2.62$), receiving a *9.31%* uncertainty (the $+34.08%$ shift in the second coherent bin has $sigma_Delta = 29.90%$, ratio $1.14$, and receives zero).
+In differential bins (@tab:syst_pt), only the highest incoherent $p_T$ bin ($0.825$--$0.900 thin "GeV"\/c$) fails under $N_"hits" >= 25$ ($Delta = -10.07%$, $sigma_Delta = 3.85%$, ratio $2.61$), receiving a *9.31%* uncertainty (the $+34.01%$ shift in the second coherent bin has $sigma_Delta = 29.87%$, ratio $1.14$, and receives zero).
 
 === Kaon and Pion Identification ($chi^2_(K K)$, $chi^2_(pi pi)$, and $epsilon_"PID"^"coh"$) <sec:syst_pid>
 

@@ -1,4 +1,23 @@
-# Figure audit, 14 December 2026
+# Figure audit
+
+## 21 December 2026 — Weighted N_prim factor
+
+The 176-page rewritten note uses 360 distinct PDFs in 362 placements.
+The ROOT reruns covered 83 result and supporting PDFs. Their two renders
+matched at 125 dpi. Among the note panels, 21 changed and the other 339
+retain their previous hashes. The file and producer hashes for all 362
+placements match [OUTPUT_CHECKS.tsv](OUTPUT_CHECKS.tsv). All 331 figure
+and 45 table links in [the manifest](FIGURE_MANIFEST.md) point to the
+pages with the corresponding numbered captions.
+
+The rebuild used the existing per-selection event maps, minitrees, yields,
+efficiencies and unfolding products. It refreshed the 80 full-chain factors
+and all 86 cross-section outputs, including six intermediate checks that
+reuse the nominal factor. The 13-point refits, uncertainty assignments,
+final spectra and note panels use these cross sections. The frozen 11-point
+prior remains independent of this normalization update.
+
+## 14 December 2026 — Full figure audit
 
 All 331 numbered figures in the [176-page note](main.pdf) were checked against
 independent ROOT runs. The 362 panel placements use 360 distinct PDFs. Two

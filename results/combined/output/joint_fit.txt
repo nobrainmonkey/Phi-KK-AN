@@ -4,93 +4,93 @@
 
 === incoherent exponential ===
 fit status 0, chi2/ndf = 3.01/9
-A_coh  = 418.6823 +- 102.7475
-R      = 6.9804 +- 0.7700 fm
-A_inc  = 1.2805 +- 0.1600
-b      = 3.3271 +- 0.2921
+A_coh  = 419.4980 +- 102.9719
+R      = 6.9802 +- 0.7704 fm
+A_inc  = 1.2844 +- 0.1605
+b      = 3.3272 +- 0.2922
 correlation of (A_coh, R, A_inc, b):
  +1.000 +0.787 +0.016 +0.015
  +0.787 +1.000 +0.052 +0.046
  +0.016 +0.052 +1.000 +0.891
  +0.015 +0.046 +0.891 +1.000
 bin [pT^2]              data                   fit (bin average)    pull
-0.000000 - 0.000900     162.0322 +-  64.2635     158.3808          +0.06
-0.000900 - 0.002500     210.8648 +-  51.3376     219.2600          -0.16
-0.002500 - 0.004225     166.9766 +-  44.1397     151.0395          +0.36
-0.004225 - 0.010000      40.7185 +-  17.4859      48.1088          -0.42
-0.010000 - 0.040000       3.4358 +-   1.4039       2.4952          +0.67
-0.040000 - 0.090000       0.8900 +-   0.2817       1.0978          -0.74
-0.090000 - 0.180625       0.8525 +-   0.1354       0.8250          +0.20
-0.180625 - 0.275625       0.5639 +-   0.0807       0.6026          -0.48
-0.275625 - 0.360000       0.4819 +-   0.0653       0.4464          +0.54
-0.360000 - 0.455625       0.3653 +-   0.0480       0.3311          +0.71
-0.455625 - 0.562500       0.2341 +-   0.0352       0.2367          -0.07
-0.562500 - 0.680625       0.1435 +-   0.0260       0.1630          -0.75
-0.680625 - 0.810000       0.1125 +-   0.0215       0.1081          +0.21
+0.000000 - 0.000900     162.3548 +-  64.3914     158.6920          +0.06
+0.000900 - 0.002500     211.2846 +-  51.4398     219.6939          -0.16
+0.002500 - 0.004225     167.3090 +-  44.2275     151.3428          +0.36
+0.004225 - 0.010000      40.7996 +-  17.5207      48.2094          -0.42
+0.010000 - 0.040000       3.4467 +-   1.4084       2.5015          +0.67
+0.040000 - 0.090000       0.8928 +-   0.2826       1.1011          -0.74
+0.090000 - 0.180625       0.8550 +-   0.1359       0.8275          +0.20
+0.180625 - 0.275625       0.5656 +-   0.0810       0.6044          -0.48
+0.275625 - 0.360000       0.4833 +-   0.0655       0.4477          +0.54
+0.360000 - 0.455625       0.3664 +-   0.0481       0.3321          +0.71
+0.455625 - 0.562500       0.2348 +-   0.0353       0.2374          -0.07
+0.562500 - 0.680625       0.1439 +-   0.0261       0.1634          -0.75
+0.680625 - 0.810000       0.1129 +-   0.0216       0.1084          +0.21
 
 === incoherent dipole ===
 fit status 0, chi2/ndf = 4.81/9
-A_coh  = 420.8111 +- 100.1851
-R      = 7.0250 +- 0.7361 fm
-A_inc  = 1.5196 +- 0.2267
-Q02    = 0.8409 +- 0.0981
+A_coh  = 421.6773 +- 100.4109
+R      = 7.0252 +- 0.7365 fm
+A_inc  = 1.5243 +- 0.2274
+Q02    = 0.8408 +- 0.0981
 correlation of (A_coh, R, A_inc, Q02):
  +1.000 +0.768 +0.012 -0.011
  +0.768 +1.000 +0.057 -0.052
  +0.012 +0.057 +1.000 -0.924
  -0.011 -0.052 -0.924 +1.000
 bin [pT^2]              data                   fit (bin average)    pull
-0.000000 - 0.000900     162.0322 +-  64.2635     159.1399          +0.05
-0.000900 - 0.002500     210.8648 +-  51.3376     219.3390          -0.17
-0.002500 - 0.004225     166.9766 +-  44.1397     150.2031          +0.38
-0.004225 - 0.010000      40.7185 +-  17.4859      47.2748          -0.37
-0.010000 - 0.040000       3.4358 +-   1.4039       2.6271          +0.58
-0.040000 - 0.090000       0.8900 +-   0.2817       1.1953          -1.08
-0.090000 - 0.180625       0.8525 +-   0.1354       0.8483          +0.03
-0.180625 - 0.275625       0.5639 +-   0.0807       0.5862          -0.28
-0.275625 - 0.360000       0.4819 +-   0.0653       0.4234          +0.89
-0.360000 - 0.455625       0.3653 +-   0.0480       0.3141          +1.07
-0.455625 - 0.562500       0.2341 +-   0.0352       0.2300          +0.12
-0.562500 - 0.680625       0.1435 +-   0.0260       0.1670          -0.90
-0.680625 - 0.810000       0.1125 +-   0.0215       0.1207          -0.38
+0.000000 - 0.000900     162.3548 +-  64.3914     159.4678          +0.04
+0.000900 - 0.002500     211.2846 +-  51.4398     219.7861          -0.17
+0.002500 - 0.004225     167.3090 +-  44.2275     150.5053          +0.38
+0.004225 - 0.010000      40.7996 +-  17.5207      47.3676          -0.37
+0.010000 - 0.040000       3.4467 +-   1.4084       2.6338          +0.58
+0.040000 - 0.090000       0.8928 +-   0.2826       1.1989          -1.08
+0.090000 - 0.180625       0.8550 +-   0.1359       0.8509          +0.03
+0.180625 - 0.275625       0.5656 +-   0.0810       0.5880          -0.28
+0.275625 - 0.360000       0.4833 +-   0.0655       0.4247          +0.89
+0.360000 - 0.455625       0.3664 +-   0.0481       0.3150          +1.07
+0.455625 - 0.562500       0.2348 +-   0.0353       0.2307          +0.12
+0.562500 - 0.680625       0.1439 +-   0.0261       0.1675          -0.90
+0.680625 - 0.810000       0.1129 +-   0.0216       0.1210          -0.38
 
 === for comparison: exponential, coherent part WITHOUT the low-pT suppression ===
-chi2/ndf = 5.55/9, A_coh = 253.3 +- 51.4, R = 6.03 +- 0.57 fm
+chi2/ndf = 5.55/9, A_coh = 253.8 +- 51.6, R = 6.03 +- 0.57 fm
 
 === sensitivity to c and s (refits at +-1 sigma: c +- 0.0072, s +- 1.0 MeV/c) ===
 exponential  R: +0.010 fm from c, +0.077 fm from s, together 0.077 fm;   b: +0.0000 from c, -0.0006 from s, together 0.0006
-dipole       R: +0.009 fm from c, +0.069 fm from s, together 0.069 fm;   Q02: -0.0000 from c, +0.0001 from s, together 0.0001
+dipole       R: +0.009 fm from c, +0.069 fm from s, together 0.070 fm;   Q02: -0.0000 from c, +0.0001 from s, together 0.0001
 
 === 68% band of the total curve, exponential shape: -low +high, relative to the curve ===
 pT^2          curve      statistical only        with c and s
-0.00044    170.9016     -23.1% +21.9%          -23.6% +22.3%
-0.00170    224.8087     -19.8% +16.5%          -19.6% +16.1%
-0.00334    151.2356     -18.6% +12.3%          -19.2% +12.4%
-0.00702     42.1557     -39.2% +33.2%          -39.6% +32.7%
-0.02515      2.9168     -37.6% + 5.0%          -38.4% + 5.2%
-0.06546      1.1604     -15.7% + 5.3%          -15.8% + 5.3%
-0.13297      0.8298     - 9.6% + 8.0%          - 9.5% + 8.1%
-0.22623      0.6033     - 7.8% + 6.7%          - 7.8% + 6.7%
-0.32242      0.4380     - 6.6% + 5.5%          - 6.6% + 5.5%
-0.41317      0.3239     - 6.4% + 5.1%          - 6.5% + 5.0%
-0.51104      0.2339     - 7.5% + 6.0%          - 7.5% + 5.9%
-0.63208      0.1563     - 9.3% + 8.7%          - 9.3% + 8.7%
-0.75459      0.1040     -12.4% +11.7%          -12.4% +11.7%
+0.00044    171.2369     -23.1% +22.0%          -23.6% +22.3%
+0.00170    225.2535     -19.8% +16.5%          -19.6% +16.1%
+0.00334    151.5393     -18.6% +12.3%          -19.3% +12.4%
+0.00702     42.2448     -39.2% +33.2%          -39.6% +32.8%
+0.02515      2.9237     -37.6% + 5.0%          -38.4% + 5.2%
+0.06546      1.1638     -15.7% + 5.3%          -15.7% + 5.3%
+0.13297      0.8323     - 9.6% + 8.0%          - 9.5% + 8.1%
+0.22623      0.6051     - 7.8% + 6.7%          - 7.8% + 6.7%
+0.32242      0.4394     - 6.6% + 5.5%          - 6.6% + 5.5%
+0.41317      0.3249     - 6.4% + 5.0%          - 6.5% + 5.0%
+0.51104      0.2346     - 7.5% + 6.0%          - 7.5% + 5.9%
+0.63208      0.1568     - 9.3% + 8.7%          - 9.3% + 8.7%
+0.75459      0.1043     -12.4% +11.7%          -12.4% +11.7%
 
 === systematic errors of R and b: the exponential fit for every variation ===
 nominal: R = 6.980 +- 0.770 fm, b = 3.327 +- 0.292 (GeV/c)^-2
 source              variation (coherent / intermediate / incoherent)             | R [fm]          Delta   ratio test  | b               Delta   ratio test
-N_prim cut          no_nprim2 / no_nprim2 / no_nprim2                            |  7.01 +- 0.80   +0.03    0.17 none  |  3.42 +- 0.29   +0.09    2.75 none
+N_prim cut          no_nprim2 / no_nprim2 / no_nprim2                            |  7.01 +- 0.80   +0.03    0.17 none  |  3.42 +- 0.29   +0.09    2.74 none
 vertex r            vr3 / vr3 / vr3                                              |  7.70 +- 0.86   +0.72    1.87 full  |  3.40 +- 0.30   +0.07    1.57 full
 vertex z            vz35 / vz35 / vz35                                           |  7.06 +- 0.84   +0.08    0.24 none  |  3.40 +- 0.31   +0.07    0.73 none
-vertex z            vz100 / vz100 / vz100                                        |  7.01 +- 0.79   +0.03    0.20 none  |  3.23 +- 0.29   -0.10    3.26 none
+vertex z            vz100 / vz100 / vz100                                        |  7.01 +- 0.79   +0.03    0.20 none  |  3.23 +- 0.29   -0.10    3.25 none
 nhits               nhits15 / nhits15 / nhits15                                  |  6.98 +- 0.77   +0.00    0.05 pass  |  3.33 +- 0.29   +0.00    0.03 pass
 nhits               nhits25 / nhits25 / nhits25                                  |  8.05 +- 1.15   +1.07    1.25 GREY  |  3.56 +- 0.31   +0.23    2.28 FAIL
 chi2_KK             chi2kk10 / chi2kk8 / chi2kk8                                 |  6.84 +- 0.74   -0.14    0.69 pass  |  3.25 +- 0.29   -0.08    2.26 FAIL
-chi2_KK             chi2kk20 / chi2kk15 / chi2kk15                               |  6.98 +- 0.77   +0.00    0.03 pass  |  3.35 +- 0.30   +0.03    0.62 pass
+chi2_KK             chi2kk20 / chi2kk15 / chi2kk15                               |  6.98 +- 0.77   +0.00    0.03 pass  |  3.36 +- 0.30   +0.03    0.62 pass
 chi2_pipi           nominal / chi2pipi10 / chi2pipi10                            |  6.98 +- 0.77   -0.00    0.00 pass  |  3.33 +- 0.29   -0.00    0.01 pass
 chi2_pipi           nominal / chi2pipi20 / chi2pipi20                            |  6.98 +- 0.77   -0.00    0.00 pass  |  3.33 +- 0.29   -0.00    0.01 pass
-BBC veto            no_bbc_veto / no_bbc_veto / no_bbc_veto                      |  6.82 +- 0.76   -0.16    1.69 none  |  3.41 +- 0.29   +0.08    2.67 none
+BBC veto            no_bbc_veto / no_bbc_veto / no_bbc_veto                      |  6.82 +- 0.76   -0.16    1.70 none  |  3.41 +- 0.29   +0.08    2.67 none
 BBC veto            bbc_both_sides / nominal / nominal                           |  6.88 +- 0.76   -0.10    0.74 none  |  3.33 +- 0.29   +0.00    0.08 none
 BBC veto            nominal / bbc_either_side / bbc_either_side                  |  7.05 +- 0.79   +0.07    0.43 none  |  3.35 +- 0.37   +0.03    0.12 none
 mass window         mass_narrow / mass_narrow / mass_narrow                      |  6.93 +- 0.71   -0.05    0.17 full  |  3.38 +- 0.29   +0.05    1.21 full
@@ -103,7 +103,7 @@ correction method   @correction / @correction / @correction                     
 correction method   @correction2d / nominal / @correction2d                      |  6.81 +- 0.80   -0.17    0.75 full  |  3.33 +- 0.29   +0.00    0.07 full
 background shape    bkg_power / bkg_power / bkg_power                            |  7.07 +- 0.82   +0.09    0.31 none  |  3.33 +- 0.29   +0.00    0.19 none
 background shape    bkg_linear / bkg_linear / bkg_linear                         |  6.91 +- 0.82   -0.07    0.24 none  |  3.34 +- 0.29   +0.01    0.40 none
-background shape    nominal / bkg_sqrtlinear / bkg_sqrtlinear                    |  7.05 +- 0.75   +0.07    0.43 none  |  3.31 +- 0.29   -0.01    0.39 none
+background shape    nominal / bkg_sqrtlinear / bkg_sqrtlinear                    |  7.05 +- 0.75   +0.07    0.43 none  |  3.32 +- 0.29   -0.01    0.39 none
 pileup window       pileup_window15 / pileup_window15 / pileup_window15          |  6.96 +- 0.77   -0.02    0.23 full  |  3.33 +- 0.29   +0.00    0.10 full
 pileup window       pileup_window25 / pileup_window25 / pileup_window25          |  6.99 +- 0.77   +0.01    0.19 full  |  3.33 +- 0.29   +0.00    0.28 full
 generated pT shape  ptshape_phi / nominal / nominal                              |  6.99 +- 0.77   +0.00    0.10 full  |  3.33 +- 0.29   -0.00    0.00 full
@@ -113,7 +113,7 @@ generated pT shape  nominal / nominal / ptshape_high                            
 generated y shape   nominal / nominal / yshape_data                              |  6.98 +- 0.77   -0.00    0.00 none  |  3.33 +- 0.29   +0.00    0.10 none
 
 source                  R [fm]          b   decision
-N_prim cut               0.000      0.000   Shared 4.1% normalization. Dropping the cut is a diagnostic only. The common scale changes amplitudes only.
+N_prim cut               0.000      0.000   Shared normalization from the incoherent cut test. Dropping the cut is a diagnostic only. The common scale changes amplitudes only.
 vertex r                 0.722      0.073   Full difference of vr3, as for the coherent cross section. The shift comes mostly from the refitted sideband ratio and pileup map, not from the vertex resolution.
 vertex z                 0.000      0.000   Nothing assigned, as for the cross sections.
 nhits                    0.000      0.208   Barlow test, as for the cross sections.
@@ -122,15 +122,15 @@ chi2_pipi                0.000      0.000   Barlow test (no pair is affected).
 BBC veto                 0.000      0.000   Nothing assigned, as for the cross sections: the BBC treatments agree, what is left is in the error of eps_BBC (a scale).
 mass window              0.217      0.053   Full difference, the larger of mass_narrow and mass_wide.
 signal shape             0.005      0.004   Full difference of signal_template.
-fit range                0.116      0.012   Full difference. fitmax115 in all samples, fitmax110 in the outer samples only.
+fit range                0.117      0.012   Full difference. fitmax115 in all samples, fitmax110 in the outer samples only.
 yield method             0.068      0.049   Full difference: 1-D bin fits against the sideband yield.
-correction method        0.166      0.025   Full difference. Switch 1-D correction for all regions, or use 2-D bin by bin in the two outer regions.
+correction method        0.167      0.025   Full difference. Switch 1-D correction for all regions, or use 2-D bin by bin in the two outer regions.
 background shape         0.000      0.000   Nothing assigned, as for the cross sections: the shape only enters through the sideband ratio, whose bootstrap uncertainty is in the statistical errors the fit uses.
 pileup window            0.017      0.003   Full difference, the larger of the 1.5 and 2.5 sigma windows of the pileup weight.
 generated pT shape       0.005      0.006   Maximum of independent input shape tests: phi (coherent), dipole (intermediate), slope bounds (incoherent).
 generated y shape        0.000      0.000   Rapidity reweighting is a diagnostic only.
 incoherent form          0.045          -   Dipole against exponential incoherent shape in the fit.
-TOTAL systematic         0.785      0.243   in quadrature
+TOTAL systematic         0.786      0.243   in quadrature
 
 result (exponential incoherent shape):
 R = 6.98 +- 0.77 (stat) +- 0.79 (syst) +- 0.08 (c, s) fm     Woods-Saxon half-density radius, a = 0.535 fm fixed
@@ -138,7 +138,7 @@ b = 3.33 +- 0.29 (stat) +- 0.24 (syst) +- 0.0006 (c, s) (GeV/c)^-2
 
 === overlap of the two samples ===
 exponential: incoherent part inside the coherent bins: 0.81% 0.58% 0.84% 2.60%; all coherent bins 1.22%
-exponential: coherent part inside the incoherent bins: 0.669% 0.109% 0.018% 0.006% 0.002% 0.001% 0.000%; all incoherent bins 0.220%
+exponential: coherent part inside the incoherent bins: 0.668% 0.109% 0.018% 0.006% 0.002% 0.001% 0.000%; all incoherent bins 0.220%
 dipole: incoherent part inside the coherent bins: 0.95% 0.69% 1.00% 3.11%; all coherent bins 1.45%
-dipole: coherent part inside the incoherent bins: 0.668% 0.108% 0.017% 0.006% 0.002% 0.001% 0.000%; all incoherent bins 0.226%
-used as the uncertainty (the larger of the two shapes): incoherent part in the coherent sample 1.45%, coherent part in the incoherent sample 0.226%
+dipole: coherent part inside the incoherent bins: 0.667% 0.108% 0.017% 0.006% 0.002% 0.001% 0.000%; all incoherent bins 0.225%
+used as the uncertainty (the larger of the two shapes): incoherent part in the coherent sample 1.45%, coherent part in the incoherent sample 0.225%

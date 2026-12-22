@@ -1,6 +1,6 @@
-=== coherent: statistical 16.66%, total systematic +7.78 -7.65% ===
-nprim_cut              +4.10 -4.10%
-vertex_r               +2.82 -2.82%
+=== coherent: statistical 16.66%, total systematic +7.92 -7.80% ===
+nprim_cut              +4.38 -4.38%
+vertex_r               +2.80 -2.80%
 vertex_z               +0.00 -0.00%
 nhits                  +0.00 -0.00%
 chi2_kk                +0.00 -0.00%
@@ -19,12 +19,12 @@ eps_bbc                +0.52 -0.52%
 eps_vz                 +0.11 -0.11%
 kaon_pid               +2.00 -0.00%
 branching_ratio        +1.02 -1.02%
-per bin in pt: statistical / systematic up / down [%]:  39.7 / 12.8 / 12.7  24.3 / 19.9 / 19.8  26.4 / 14.3 / 14.2  42.9 / 15.5 / 15.7
-per bin in y: statistical / systematic up / down [%]:  34.3 / 10.3 / 10.2  39.7 / 12.8 / 12.7  22.4 / 8.3 / 8.2
-variation no nprim2              Delta  -14.7%  sigma_Delta   7.8%  ratio 1.88
-variation vr3                    Delta   +2.8%  sigma_Delta   7.7%  ratio 0.37
-variation vz35                   Delta   -5.8%  sigma_Delta   3.0%  ratio 1.90
-variation vz100                  Delta   -1.7%  sigma_Delta   3.7%  ratio 0.46
+per bin in pt: statistical / systematic up / down [%]:  39.7 / 12.9 / 12.8  24.3 / 20.0 / 19.9  26.4 / 14.4 / 14.3  42.9 / 15.6 / 15.8
+per bin in y: statistical / systematic up / down [%]:  34.3 / 10.4 / 10.3  39.7 / 12.8 / 12.8  22.4 / 8.4 / 8.3
+variation no nprim2              Delta  -14.9%  sigma_Delta   7.9%  ratio 1.89
+variation vr3                    Delta   +2.8%  sigma_Delta   7.7%  ratio 0.36
+variation vz35                   Delta   -5.8%  sigma_Delta   3.1%  ratio 1.89
+variation vz100                  Delta   -1.7%  sigma_Delta   3.7%  ratio 0.45
 variation nhits15                Delta   -0.0%  sigma_Delta   0.4%  ratio 0.07
 variation nhits25                Delta   +9.4%  sigma_Delta  16.0%  ratio 0.59
 variation chi2kk10               Delta   -0.4%  sigma_Delta   2.1%  ratio 0.19
@@ -43,8 +43,8 @@ variation bkg power              Delta   -5.1%  (no subset test)
 variation bkg linear             Delta   -1.8%  (no subset test)
 variation ptshape phi            Delta   -0.0%  (no subset test)
 
-=== incoherent: statistical 6.88%, total systematic +7.49 -7.49% ===
-nprim_cut              +4.09 -4.09%
+=== incoherent: statistical 6.88%, total systematic +7.65 -7.65% ===
+nprim_cut              +4.38 -4.38%
 vertex_r               +3.88 -3.88%
 vertex_z               +0.00 -0.00%
 nhits                  +0.00 -0.00%
@@ -64,12 +64,12 @@ coherent_overlap       +0.00 -0.23%
 eps_bbc                +1.90 -1.90%
 eps_vz                 +0.15 -0.15%
 branching_ratio        +1.02 -1.02%
-per bin in pt: statistical / systematic up / down [%]:  15.9 / 9.6 / 9.6  14.3 / 8.9 / 8.9  13.6 / 9.8 / 9.8  13.1 / 7.3 / 7.3  15.1 / 7.2 / 7.2  18.2 / 9.4 / 9.4  19.1 / 13.3 / 13.3
-per bin in y: statistical / systematic up / down [%]:  12.2 / 8.3 / 8.3  13.0 / 7.8 / 7.8  13.5 / 8.8 / 8.8  13.4 / 10.5 / 10.5  12.7 / 13.9 / 13.9
-variation no nprim2              Delta   -4.6%  sigma_Delta   2.0%  ratio 2.28
+per bin in pt: statistical / systematic up / down [%]:  15.9 / 9.7 / 9.7  14.3 / 9.0 / 9.0  13.6 / 9.9 / 9.9  13.1 / 7.4 / 7.4  15.1 / 7.3 / 7.3  18.2 / 9.6 / 9.6  19.1 / 13.4 / 13.4
+per bin in y: statistical / systematic up / down [%]:  12.2 / 8.5 / 8.5  13.0 / 8.0 / 8.0  13.5 / 8.9 / 9.0  13.4 / 10.6 / 10.6  12.7 / 14.0 / 14.0
+variation no nprim2              Delta   -4.8%  sigma_Delta   2.1%  ratio 2.36
 variation vr3                    Delta   +4.4%  sigma_Delta   2.0%  ratio 2.17
-variation vz35                   Delta   -0.5%  sigma_Delta   1.8%  ratio 0.25
-variation vz100                  Delta   -1.9%  sigma_Delta   1.6%  ratio 1.20
+variation vz35                   Delta   -0.5%  sigma_Delta   1.8%  ratio 0.26
+variation vz100                  Delta   -1.9%  sigma_Delta   1.6%  ratio 1.18
 variation nhits15                Delta   -0.0%  sigma_Delta   0.3%  ratio 0.18
 variation nhits25                Delta   +2.1%  sigma_Delta   2.9%  ratio 0.73
 variation chi2kk8                Delta   -2.5%  sigma_Delta   0.9%  ratio 2.92
