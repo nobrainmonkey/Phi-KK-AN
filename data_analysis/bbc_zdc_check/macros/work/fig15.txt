@@ -1,0 +1,18 @@
+window pairs pT<0.10, mode 2: 64, with >=1 kaon in TOF 0, both 0
+pT<0.06, mode 1  window 39 sideband 41 phi 35.0 raw -0.182+-0.258 | expected raw for true 0: -0.289, for true 0.29: -0.069 | fit A2 = +0.18 (+0.28 -0.32)
+pT<0.06, mode 2  window 46 sideband 57 phi 40.4 raw +0.035+-0.240 | expected raw for true 0: -0.289, for true 0.29: -0.071 | fit A2 = +0.43 (+0.23 -0.27)
+pT<0.10, mode 1  window 54 sideband 72 phi 46.9 raw -0.316+-0.226 | expected raw for true 0: -0.416, for true 0.29: -0.195 | fit A2 = +0.14 (+0.24 -0.27)
+pT<0.10, mode 2  window 64 sideband 96 phi 54.6 raw -0.202+-0.211 | expected raw for true 0: -0.424, for true 0.29: -0.206 | fit A2 = +0.26 (+0.21 -0.24)
+  background ratio 0.000: A2 = +0.26
+  background ratio 0.050: A2 = +0.22
+  background ratio 0.087: A2 = +0.19
+  background ratio 0.150: A2 = +0.13
+  pT shape exp(-280 pT^2), no dip: A2 = +0.19
+  pT shape flat dN/dpT^2: A2 = +0.32
+pseudo-experiments, 35 phi, mean window pT 0.039
+  true 0                           mean -0.088 median -0.006 half 68% range 0.373
+  true +0.29                       mean +0.238 median +0.285 half 68% range 0.311
+  A2 = 0 toys above a typical 0.29 result: 0.18; above our value: 0.29; A2 = 0.29 toys below our value: 0.37
+  6x more phi, true 0              mean -0.005 median -0.002 half 68% range 0.152
+  6x more phi, true +0.29          mean +0.283 median +0.277 half 68% range 0.115
+  phi needed for 3 sigma on 0.29: 521

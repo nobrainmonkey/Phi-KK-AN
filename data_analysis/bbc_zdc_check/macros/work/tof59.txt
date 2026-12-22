@@ -1,0 +1,19 @@
+both kaons in TOF, 0.5<pT<0.9: window 46, sideband 31. MC predicts raw -0.478 (beam axis) / -0.539 (helicity kept)
+  nominal, beam-axis MC                          N  41.3 raw -0.500+-0.219 w2 -0.618  corrected +0.139 +- 0.248
+  helicity-kept MC                               N  41.3 raw -0.500+-0.219 w2 -0.567  corrected +0.078 +- 0.249
+  no background subtraction                      N  46.0 raw -0.551+-0.195 w2 -0.618  corrected +0.081 +- 0.230
+  sideband 1.04-1.10                             N  43.8 raw -0.536+-0.208 w2 -0.618  corrected +0.098 +- 0.242
+  sideband above 1.10                            N  40.2 raw -0.469+-0.226 w2 -0.618  corrected +0.174 +- 0.250
+  pT slope 3.08                                  N  41.3 raw -0.500+-0.219 w2 -0.602  corrected +0.119 +- 0.248
+  pT slope 3.71                                  N  41.3 raw -0.500+-0.219 w2 -0.635  corrected +0.160 +- 0.247
+  WRONG: TOF left out of the MC efficiency       N  41.3 raw -0.500+-0.219 w2 -0.165  corrected -0.350 +- 0.235
+  TOF efficiency varied within its errors: spread of the corrected A2 0.077
+  both kaons with a valid TOF time               N  20.0 raw -0.817+-0.272 w2 -0.633  corrected -0.247 +- 0.396
+  pseudo-experiments, true A2 +0.17: mean +0.156, spread 0.244, fraction above our value 0.56
+  pseudo-experiments, true A2 +0.03: mean +0.061, spread 0.252, fraction above our value 0.39
+  bin  0-15 deg: raw   3.7+-2.0, relative efficiency 0.40, corrected   9.2+-5.0
+  bin 15-30 deg: raw   4.0+-2.0, relative efficiency 0.57, corrected   7.0+-3.5
+  bin 30-45 deg: raw   6.7+-2.7, relative efficiency 0.84, corrected   8.0+-3.2
+  bin 45-60 deg: raw   8.8+-3.2, relative efficiency 1.16, corrected   7.6+-2.7
+  bin 60-75 deg: raw   7.8+-3.0, relative efficiency 1.44, corrected   5.4+-2.1
+  bin 75-90 deg: raw  10.3+-3.5, relative efficiency 1.58, corrected   6.5+-2.2

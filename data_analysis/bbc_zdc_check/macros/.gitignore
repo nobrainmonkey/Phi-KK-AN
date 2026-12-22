@@ -1,0 +1,4 @@
+build/
+work/*.root
+work/*.pdf
+work/*.png

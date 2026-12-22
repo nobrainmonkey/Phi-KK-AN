@@ -1,0 +1,6 @@
+pT<0.06 |y|<0.5 mode 1     window 39 sideband  41 -> phi 35.0
+pT<0.06 |y|<0.5 no veto    window 46 sideband  57 -> phi 40.4
+pT<0.06 |y|<1 mode 1       window 39 sideband 371 -> phi 2.6
+pT<0.06 |y|<1 no veto      window 46 sideband 450 -> phi 1.9
+pT<0.10 |y|<0.5 mode 1     window 54 sideband  72 -> phi 46.9
+pT<0.10 |y|<1 no veto      window 65 sideband 658 -> phi 0.5

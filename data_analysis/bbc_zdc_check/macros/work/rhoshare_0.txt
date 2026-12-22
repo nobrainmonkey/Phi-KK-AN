@@ -1,0 +1,2 @@
+SHARE coherent model 0: eps 0.8256, rho0 yield in window 37729 of 40777 unlike-like = 0.93
+SHARE coherent model 1: eps 0.8230, rho0 yield in window 38128 of 40777 unlike-like = 0.94

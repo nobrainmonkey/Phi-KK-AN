@@ -1,0 +1,5 @@
+#include "common.h"
+// vertex z of incoherent rho0 pairs (unlike minus like sign), neither side fired against exactly one side fired
+void g_vz(){ TFile*F=new TFile("work/g_vz.root","RECREATE"); TH1D*h[2]; for(int k=0;k<2;k++){ h[k]=new TH1D(Form("vz_%s",k?"one":"none"),"",18,-50,40); h[k]->Sumw2(); }
+  loop(true,[&](const Ev&e){ if(!rhoSel(e)||!rhoWin(e)||e.pt<=0.3||e.pt>=0.9||e.pat==3) return; h[e.pat?1:0]->Fill(e.vz,e.sign?-1:1); }); for(auto*x:h) x->Scale(1/x->Integral()); double c=0; for(int i=1;i<=18;i++) c+=pow(h[0]->GetBinContent(i)-h[1]->GetBinContent(i),2)/(pow(h[0]->GetBinError(i),2)+pow(h[1]->GetBinError(i),2)); printf("VZSHAPE chi2 %.1f / 17, p = %.2f\n",c,TMath::Prob(c,17));
+  double num=0,den=0; for(int i=1;i<=18;i++){ double fl=1/18.,a=h[0]->GetBinContent(i),b=h[1]->GetBinContent(i),v=pow(h[0]->GetBinError(i),2)+pow(h[1]->GetBinError(i),2); num+=(b-a)*(fl-a)/v; den+=(fl-a)*(fl-a)/v; } printf("VZSHAPE flat (beam-gas) share in one-side events: %.3f +- %.3f\n",num/den,1/sqrt(den)); F->Write(); F->Close(); }

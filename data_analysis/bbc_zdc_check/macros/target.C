@@ -1,0 +1,13 @@
+#include "common.h"
+// (a) does the fired side follow the pair rapidity?  (b) pass fraction against the ZDC coincidence rate
+void target(){
+  double lr[3]={0,0.1,0.3},hr[3]={0.1,0.3,0.9}; const char*nm[3]={"coherent","intermediate","incoherent"};
+  const int NY=8; double ye[NY+1]={-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1}; static double D[3][NY][4],V[3][NY][4]; const int NQ=5; static double Dq[3][NQ][4],Vq[3][NQ][4],rq[3][NQ]; std::vector<double> rates;
+  loop(true,[&](const Ev&e){ if(rhoSel(e)&&rhoWin(e)&&e.pt<0.9&&!e.sign) rates.push_back(e.rate); }); std::sort(rates.begin(),rates.end()); double q[NQ+1]; for(int i=0;i<=NQ;i++) q[i]=rates[TMath::Min((size_t)(i*rates.size()/NQ),rates.size()-1)]; q[NQ]+=1;
+  loop(true,[&](const Ev&e){ if(!rhoSel(e,1.0)||!rhoWin(e)) return; double s=e.sign?-1:1; for(int r=0;r<3;r++) if(e.pt>lr[r]&&e.pt<hr[r]){ for(int i=0;i<NY;i++) if(e.y>=ye[i]&&e.y<ye[i+1]){D[r][i][e.pat]+=s;V[r][i][e.pat]++;} if(std::abs(e.y)<0.5) for(int i=0;i<NQ;i++) if(e.rate>=q[i]&&e.rate<q[i+1]){Dq[r][i][e.pat]+=s;Vq[r][i][e.pat]++;rq[r][i]+=s*e.rate;} } });
+  for(int r=0;r<3;r++){ printf("%s: P(E fires), P(W fires) by pair rapidity\n",nm[r]); for(int i=0;i<NY;i++){ double*d=D[r][i],*v=V[r][i]; Val fe=frac(d[1]+d[3],v[1]+v[3],d[0]+d[2],v[0]+v[2]),fw=frac(d[2]+d[3],v[2]+v[3],d[0]+d[1],v[0]+v[1]); Val eo=frac(d[1],v[1],d[0]+d[2]+d[3],v[0]+v[2]+v[3]),wo=frac(d[2],v[2],d[0]+d[1]+d[3],v[0]+v[1]+v[3]); printf("  y %+.2f..%+.2f  E %.4f+-%.4f  W %.4f+-%.4f   E only %.4f+-%.4f W only %.4f+-%.4f  N %.0f\n",ye[i],ye[i+1],fe.v,fe.e,fw.v,fw.e,eo.v,eo.e,wo.v,wo.e,d[0]+d[1]+d[2]+d[3]); }
+    // antisymmetric combination: [W-E](+|y|) - [W-E](-|y|)
+    for(int m=0;m<3;m++){ int a0=m==0?0:(m==1?2:0),a1=m==0?NY/2:(m==1?NY/2:2); double p[4]={},pv[4]={},n[4]={},nv[4]={}; for(int i=a0;i<a1;i++) for(int k=0;k<4;k++){ n[k]+=D[r][i][k];nv[k]+=V[r][i][k];p[k]+=D[r][NY-1-i][k];pv[k]+=V[r][NY-1-i][k]; }
+      auto diff=[&](double*d,double*v,double&err){ double s=d[0]+d[1]+d[2]+d[3]; double x=(d[2]-d[1])/s; double vv=v[2]*pow((1-x)/s,2)+v[1]*pow((-1-x)/s,2)+(v[0]+v[3])*pow(-x/s,2); err=sqrt(vv); return x; }; double e1,e2,x1=diff(p,pv,e1),x2=diff(n,nv,e2); printf("  |y| %s: (W only - E only) at y>0 %.4f+-%.4f, at y<0 %.4f+-%.4f -> difference %.4f +- %.4f (%.1f sigma)\n",m==0?"0-1":m==1?"0-0.5":"0.5-1",x1,e1,x2,e2,x1-x2,hypot(e1,e2),(x1-x2)/hypot(e1,e2)); } }
+  for(int r=0;r<3;r++){ printf("%s pass fractions by ZDC coincidence rate\n",nm[r]); for(int i=0;i<NQ;i++){ double*d=Dq[r][i],*v=Vq[r][i],s=d[0]+d[1]+d[2]+d[3]; Val a=frac(d[0],v[0],s-d[0],v[1]+v[2]+v[3]),b=frac(s-d[3],v[0]+v[1]+v[2],d[3],v[3]); printf("  RATE %.2f kHz  mode1 %.4f+-%.4f  mode2 %.4f+-%.4f\n",rq[r][i]/s/1000,a.v,a.e,b.v,b.e);} }
+}

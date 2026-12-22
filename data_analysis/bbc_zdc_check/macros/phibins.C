@@ -1,0 +1,4 @@
+#include "common.h"
+// phi pass fractions in the seven pT bins of the chain, one sideband ratio for all patterns (as g_phi.C)
+void phibins(){ double ed[8]={0.3,0.425,0.525,0.6,0.675,0.75,0.825,0.9},S[7][4]={},V[7][4]={},sp[7]={},sn[7]={}; loop(false,[&](const Ev&e){ if(!phiBase(e)||e.sign||e.m<=2*0.493677||e.m>=1.2||e.pt<=0.3||e.pt>=0.9||e.x2kk>10||e.x2pipi<15) return; int b=0; while(b<6&&e.pt>ed[b+1]) b++; bool in=e.m>1.00&&e.m<1.04; double c=in?1:-0.1506; S[b][e.pat]+=c*e.w; V[b][e.pat]+=c*c*e.w*e.w; if(in){sp[b]+=e.pt*e.w;sn[b]+=e.w;} });
+  for(int b=0;b<7;b++){ double s=S[b][0]+S[b][1]+S[b][2]+S[b][3]; Val a=frac(S[b][0],V[b][0],s-S[b][0],V[b][1]+V[b][2]+V[b][3]),c=frac(s-S[b][3],V[b][0]+V[b][1]+V[b][2],S[b][3],V[b][3]); printf("PHIB %.3f %.3f %.4f  %.4f %.4f  %.4f %.4f  S %.1f\n",ed[b],ed[b+1],sp[b]/sn[b],a.v,a.e,c.v,c.e,s); } }

@@ -1,0 +1,2 @@
+SHARE intermediate model 0: eps 0.7705, rho0 yield in window 8515 of 12500 unlike-like = 0.68
+SHARE intermediate model 1: eps 0.7573, rho0 yield in window 9159 of 12500 unlike-like = 0.73

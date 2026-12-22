@@ -1,0 +1,27 @@
+pT<0.10 mode 1, 46.9 phi
+   2 angle bins (45 deg)                A2 = +0.09 (+0.28 -0.31)   expected error for true 0: 0.35
+   3 angle bins (30 deg)                A2 = +0.15 (+0.24 -0.27)   expected error for true 0: 0.34
+   6 angle bins (15 deg)                A2 = +0.13 (+0.25 -0.28)   expected error for true 0: 0.34
+   9 angle bins (10 deg), used so far   A2 = +0.14 (+0.24 -0.27)   expected error for true 0: 0.34
+   18 angle bins (5 deg)                A2 = +0.10 (+0.25 -0.28)   expected error for true 0: 0.34
+   9 angle bins, 5 pT bins              A2 = +0.11 (+0.24 -0.27)   expected error for true 0: 0.34
+   9 angle bins, 1 pT bin               A2 = +0.15 (+0.24 -0.27)   expected error for true 0: 0.33
+   no angle bins, mean of cos 2dphi     A2 = +0.14 +- 0.30          expected error for true 0: 0.32
+pT<0.10 mode 2, 54.6 phi
+   2 angle bins (45 deg)                A2 = +0.21 (+0.25 -0.28)   expected error for true 0: 0.32
+   3 angle bins (30 deg)                A2 = +0.27 (+0.21 -0.24)   expected error for true 0: 0.31
+   6 angle bins (15 deg)                A2 = +0.25 (+0.22 -0.25)   expected error for true 0: 0.33
+   9 angle bins (10 deg), used so far   A2 = +0.26 (+0.21 -0.24)   expected error for true 0: 0.32
+   18 angle bins (5 deg)                A2 = +0.23 (+0.22 -0.24)   expected error for true 0: 0.31
+   9 angle bins, 5 pT bins              A2 = +0.22 (+0.21 -0.24)   expected error for true 0: 0.32
+   9 angle bins, 1 pT bin               A2 = +0.28 (+0.21 -0.24)   expected error for true 0: 0.30
+   no angle bins, mean of cos 2dphi     A2 = +0.30 +- 0.25          expected error for true 0: 0.29
+pT<0.06 mode 1, 35.0 phi
+   2 angle bins (45 deg)                A2 = +0.13 (+0.32 -0.37)   expected error for true 0: 0.39
+   3 angle bins (30 deg)                A2 = +0.14 (+0.30 -0.34)   expected error for true 0: 0.38
+   6 angle bins (15 deg)                A2 = +0.14 (+0.30 -0.34)   expected error for true 0: 0.36
+   9 angle bins (10 deg), used so far   A2 = +0.18 (+0.28 -0.32)   expected error for true 0: 0.36
+   18 angle bins (5 deg)                A2 = +0.11 (+0.30 -0.34)   expected error for true 0: 0.36
+   9 angle bins, 5 pT bins              A2 = +0.13 (+0.29 -0.33)   expected error for true 0: 0.36
+   9 angle bins, 1 pT bin               A2 = +0.32 (+0.25 -0.29)   expected error for true 0: 0.33
+   no angle bins, mean of cos 2dphi     A2 = +0.15 +- 0.34          expected error for true 0: 0.35

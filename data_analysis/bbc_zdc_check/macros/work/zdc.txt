@@ -1,0 +1,34 @@
+=== |y|<1.0, all: N 55033 A2 +0.2934+-0.0059 low-pT 0.0777+-0.0011
+ADC sum    0- 350 mean  264 N   5227 A2 +0.252+-0.019 low-pT 0.087+-0.004
+ADC sum  350- 700 mean  509 N   7462 A2 +0.282+-0.016 low-pT 0.080+-0.003
+ADC sum  700-1200 mean  935 N   6147 A2 +0.298+-0.018 low-pT 0.076+-0.003
+ADC sum 1200-1800 mean 1501 N   6373 A2 +0.269+-0.017 low-pT 0.080+-0.003
+ADC sum 1800-2400 mean 2092 N   6303 A2 +0.271+-0.018 low-pT 0.079+-0.003
+ADC sum 2400-3000 mean 2689 N   5600 A2 +0.322+-0.019 low-pT 0.078+-0.004
+ADC sum 3000-4000 mean 3464 N   6979 A2 +0.322+-0.017 low-pT 0.075+-0.003
+ADC sum 4000-5000 mean 4374 N   6860 A2 +0.314+-0.017 low-pT 0.073+-0.003
+ADC sum 5000-9000 mean 6039 N   4082 A2 +0.311+-0.022 low-pT 0.071+-0.004
+  A2 constant against ADC sum: chi2 16.2 / 8 (p 0.0396); slope in ln(ADC sum) +0.0187+-0.0063 (3.0 sigma); low-pT fraction constant: chi2 12.9 / 8
+1n1n         N   4585 A2 +0.248+-0.021 low-pT 0.0827+-0.0041 | pT<0.10 +0.173+-0.018 | 0.15-0.5 -0.121+-0.044
+1n + (>=2n)  N  21714 A2 +0.277+-0.009 low-pT 0.0815+-0.0019 | pT<0.10 +0.208+-0.008 | 0.15-0.5 -0.143+-0.016
+>=2n both    N  28734 A2 +0.313+-0.008 low-pT 0.0740+-0.0016 | pT<0.10 +0.240+-0.007 | 0.15-0.5 -0.187+-0.012
+  three classes constant: chi2 13.3 / 2 (p 0.00126); >=2n both minus 1n1n: +0.064+-0.022 (2.9 sigma); minus 1n+2n: +0.036+-0.012 (2.9 sigma)
+BBC: neither +0.288+-0.006, one side +0.319+-0.015, difference +0.031+-0.016 (1.9 sigma); low-pT 0.0780+-0.0013 vs 0.0761+-0.0028
+  same ZDC class, one side minus neither: 1n+2n +0.040+-0.028 (1.5 sigma); >=2n both +0.015+-0.020 (0.7 sigma)
+=== |y|<0.5, all: N 32763 A2 +0.2952+-0.0077 low-pT 0.0740+-0.0015
+ADC sum    0- 350 mean  264 N   3099 A2 +0.258+-0.025 low-pT 0.081+-0.005
+ADC sum  350- 700 mean  511 N   4490 A2 +0.271+-0.021 low-pT 0.077+-0.004
+ADC sum  700-1200 mean  936 N   3660 A2 +0.291+-0.023 low-pT 0.078+-0.004
+ADC sum 1200-1800 mean 1503 N   3736 A2 +0.282+-0.023 low-pT 0.074+-0.004
+ADC sum 1800-2400 mean 2088 N   3778 A2 +0.278+-0.022 low-pT 0.079+-0.004
+ADC sum 2400-3000 mean 2690 N   3315 A2 +0.327+-0.024 low-pT 0.074+-0.005
+ADC sum 3000-4000 mean 3468 N   4181 A2 +0.322+-0.021 low-pT 0.071+-0.004
+ADC sum 4000-5000 mean 4373 N   4093 A2 +0.332+-0.022 low-pT 0.064+-0.004
+ADC sum 5000-9000 mean 6045 N   2411 A2 +0.289+-0.028 low-pT 0.068+-0.005
+  A2 constant against ADC sum: chi2 10.8 / 8 (p 0.2121); slope in ln(ADC sum) +0.0206+-0.0081 (2.5 sigma); low-pT fraction constant: chi2 13.7 / 8
+1n1n         N   2719 A2 +0.261+-0.027 low-pT 0.0780+-0.0051 | pT<0.10 +0.189+-0.023 | 0.15-0.5 -0.118+-0.056
+1n + (>=2n)  N  13017 A2 +0.284+-0.012 low-pT 0.0814+-0.0024 | pT<0.10 +0.206+-0.010 | 0.15-0.5 -0.141+-0.020
+>=2n both    N  17027 A2 +0.309+-0.011 low-pT 0.0678+-0.0019 | pT<0.10 +0.235+-0.009 | 0.15-0.5 -0.177+-0.015
+  three classes constant: chi2 4.2 / 2 (p 0.12044); >=2n both minus 1n1n: +0.048+-0.029 (1.7 sigma); minus 1n+2n: +0.025+-0.016 (1.6 sigma)
+BBC: neither +0.286+-0.008, one side +0.340+-0.019, difference +0.054+-0.020 (2.7 sigma); low-pT 0.0744+-0.0016 vs 0.0724+-0.0035
+  same ZDC class, one side minus neither: 1n+2n +0.051+-0.035 (1.4 sigma); >=2n both +0.049+-0.026 (1.9 sigma)

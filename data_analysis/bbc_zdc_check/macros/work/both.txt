@@ -1,0 +1,18 @@
+  no TOF, pool same bin: 316 candidates, 11026 mixed pairs
+  no TOF, pool all: 487 candidates, 21808 mixed pairs
+no TOF          N 242.2 raw -0.093+-0.091
+   MC efficiency    w2 -0.165+-0.000  formula +0.072+-0.091  | fit +0.064+-0.095 chi2 4.1/4 norm 39.95
+   mixed, same bin  w2 -0.308+-0.049  formula +0.219+-0.102  | fit +0.202+-0.093 chi2 5.5/4 norm 40.72
+   mixed, all       w2 -0.024+-0.043  formula -0.069+-0.100  | fit -0.092+-0.093 chi2 4.8/4 norm 39.57
+  >=1 kaon TOF, pool same bin: 192 candidates, 4155 mixed pairs
+  >=1 kaon TOF, pool all: 237 candidates, 5909 mixed pairs
+>=1 kaon TOF    N 171.4 raw -0.129+-0.112
+   MC efficiency    w2 -0.229+-0.000  formula +0.101+-0.112  | fit +0.120+-0.117 chi2 3.6/4 norm 28.33
+   mixed, same bin  w2 -0.329+-0.064  formula +0.205+-0.128  | fit +0.227+-0.114 chi2 4.4/4 norm 28.85
+   mixed, all       w2 -0.231+-0.055  formula +0.104+-0.125  | fit +0.118+-0.117 chi2 4.5/4 norm 28.14
+  both kaons TOF, pool same bin: 46 candidates, 270 mixed pairs
+  both kaons TOF, pool all: 62 candidates, 411 mixed pairs
+both kaons TOF  N 41.3 raw -0.500+-0.219
+   MC efficiency    w2 -0.618+-0.000  formula +0.139+-0.248  | fit +0.171+-0.242 chi2 0.4/4 norm 7.17
+   mixed, same bin  w2 -0.617+-0.142  formula +0.139+-0.286  | fit +0.121+-0.234 chi2 2.0/4 norm 6.73
+   mixed, all       w2 -0.400+-0.134  formula -0.112+-0.282  | fit -0.099+-0.251 chi2 0.8/4 norm 6.60

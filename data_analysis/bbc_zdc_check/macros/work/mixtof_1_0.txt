@@ -1,0 +1,2 @@
+MC true +0.03  TOF none  pool all       raw -0.127+-0.002  mixed w2 -0.049+-0.001  corrected -0.078
+MC true +0.03  TOF none  pool same bin  raw -0.127+-0.002  mixed w2 -0.287+-0.001  corrected +0.163

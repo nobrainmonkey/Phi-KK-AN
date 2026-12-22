@@ -1,0 +1,14 @@
+test 1, 1n cut moved:
+  ADC 170: 1n1n +0.219+-0.024 ( 3473), mixed +0.276+-0.010, >=2n both +0.313+-0.008, difference +0.093+-0.025
+  ADC 200: 1n1n +0.248+-0.021 ( 4585), mixed +0.277+-0.009, >=2n both +0.313+-0.008, difference +0.064+-0.022
+  ADC 230: 1n1n +0.242+-0.019 ( 5414), mixed +0.282+-0.009, >=2n both +0.313+-0.008, difference +0.071+-0.021
+test 2, pileup left in the TOF-matched sample (upper limit): TOF fraction of tail 0.045
+  1n1n       pileup pairs   765, contamination < 0.011, shift of A2 > -0.0016; A2 of the pileup itself in this class +0.074+-0.052
+  mixed      pileup pairs  2930, contamination < 0.009, shift of A2 > -0.0016; A2 of the pileup itself in this class +0.119+-0.026
+  >=2n both  pileup pairs  3086, contamination < 0.007, shift of A2 > -0.0015; A2 of the pileup itself in this class +0.088+-0.026
+BBC 0: N 45810 A2 +0.2882+-0.0065
+BBC 1: N 55033 A2 +0.2934+-0.0059
+BBC 2: N 55538 A2 +0.2935+-0.0059
+BBC 3: N 9223 A2 +0.3192+-0.0145
+BBC 4: N 505 A2 +0.3074+-0.0638
+trend: +0.0187+-0.0063, chi2 7.3/7

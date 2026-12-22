@@ -1,0 +1,2 @@
+SHARE incoherent model 0: eps 0.6864, rho0 yield in window 9725 of 17653 unlike-like = 0.55
+SHARE incoherent model 1: eps 0.6848, rho0 yield in window 9975 of 17653 unlike-like = 0.57
