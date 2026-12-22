@@ -63,7 +63,7 @@ The ZDC confirms the side. In incoherent events 72% of the struck sides have a s
 
 == 3. The events are not hadronic
 
-#fig("fig8_other_side_quiet.pdf", w: 94%, [BBC East against BBC West signal, in percent of events. Bins are factors of two, labelled by their lower edge. Hadronic Au+Au collisions with an identified kaon, from the same ZDC trigger and with no BBC requirement, fill the region where both sides fire. Incoherent events lie along the two axes: one side has a small signal and the other is quiet. These are raw counts; @pat has the background removed.]) <map>
+#fig("fig8_other_side_quiet.pdf", w: 94%, [BBC East against BBC West signal, in percent of events. Bins are factors of two, labelled by their lower edge. Hadronic Au+Au collisions with an identified kaon, from the same ZDC trigger, fill the region where both sides fire. They have no BBC requirement and no $N_"prim"$ cut; the #sym.rho#super[0] and #sym.phi events have $N_"prim" = 2$. Incoherent events lie along the two axes: one side has a small signal and the other is quiet. These are raw counts; @pat has the background removed.]) <map>
 
 #fig("fig9_bbc_patterns.pdf", w: 62%, [Share of events by BBC pattern. From coherent to incoherent, 14 points leave "neither" and 12 of them go to "only one side". If the extra activity were hadronic they would go to "both sides".]) <pat>
 
