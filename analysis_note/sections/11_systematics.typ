@@ -258,8 +258,8 @@ Using the larger of the exponential and dipole 13-point combined-fit decompositi
 
 == Fixed Inputs and External Global Uncertainties <sec:syst_fixed>
 
-Five inputs are held fixed by physical definition or deferred to global STAR normalization:
-- *Global tracking efficiency and ZDC luminosity:* Common STAR external scale uncertainties, excluded from @tab:syst_summary (@sec:open_points).
+We treat the overall normalization separately from the inputs held fixed in the analysis.
+- *Global tracking efficiency and ZDC luminosity:* The tracking efficiency uncertainty is 5% for the reconstructed kaon pair. The independent luminosity uncertainty is 10%. Their quadrature sum, $sqrt(0.05^2 + 0.10^2) = 11.2%$ after rounding, is fully correlated across all bins and all three regions. We quote it separately from the totals in @tab:syst_summary and the systematic boxes.
 - *2-D MC event weight $w(r, R_"ZDC")$:* Uniquely required to close run, fill, and luminosity-rate profiles simultaneously (@sec:mc_event_weight).
 - *TOF-kaon donor PID map ($w_"PID"$):* Measured directly on $17.4 times 10^6$ Run-19 kaons without TPC bias and rebuilt under every track/PID variation (@sec:pid_incoh).
 - *`zdcmb` hardware trigger:* Defines the $X n X n$ mutual-dissociation sample, taken as 100% efficient for $>= 1$ neutron per ZDC (@sec:dataset).

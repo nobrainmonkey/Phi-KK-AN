@@ -56,7 +56,7 @@ branching ratio        1.0%        fixed     PDG: 0.491 +- 0.005.
 PART 3: totals
 TOTAL systematic     +7.7 -7.7%   in quadrature
 statistical            6.9%
-Global placeholders excluded from total: tracking efficiency 0.0%, luminosity 0.0%
+Common scale (separate from syst): 11.2% (pair tracking 5.0%, luminosity 10.0%)
 
 result: sigma = 0.2637 +- 0.0182 (stat) +0.0202 -0.0202 (syst) mb
 

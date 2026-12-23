@@ -146,7 +146,7 @@ Check `log_systematics/` for failures.
 | intermediate, 0.1 < pT ≤ 0.3 GeV/c (unfolded, 1 iteration) | 0.1480 mb | ± 0.0475 | ± 0.0177 |
 | incoherent, 0.3 < pT < 0.9 GeV/c (bin by bin) | 0.2637 mb | ± 0.0182 | ± 0.0202 |
 
-Tracking efficiency and luminosity are unassigned and excluded.
+The common 11.2% scale uncertainty combines 5% tracking efficiency per kaon pair and 10% luminosity in quadrature. It is quoted separately from the systematic boxes. The sample and combined ROOT files store the fractional uncertainties in `rel_tracking_pair`, `rel_luminosity`, and `rel_scale`.
 The table gives the uncertainty on each integral. The same per-bin rules apply to pT and rapidity.
 Use the same relative errors in the matching pT² bin.
 

@@ -6,7 +6,7 @@
 // Each pT, pT^2 and y point uses the assigned errors for its bin.
 // Integrated results use shifts of the complete integral. The fit uses whole varied
 // spectra. Its band is independent of how the systematic boxes are drawn.
-// Tracking efficiency and luminosity are unassigned and excluded from the boxes.
+// One scale uncertainty applies to all samples and is reported outside the boxes.
 //
 // Reads   ../<sample>/output/systematics/systematics.root (all three regions)
 //             dsigma_dpt, dsigma_dpt2, dsigma_dy (outer samples only) (TH1D, statistical) and <name>_syst (TGraphAsymmErrors, systematic)
@@ -27,6 +27,7 @@
 // The incoherent curve is multiplied by 5.83, the photon flux n(k+) + n(k-) for mutual neutron emission
 // averaged over |y| < 0.5. The curves are drawn as lines through the bin centres of the histograms.
 #include "joint_fit.C" // only for its include files
+#include "../CrossSectionScale.h"
 #include "TGraphErrors.h"
 #include "TGraph.h"
 
@@ -123,6 +124,7 @@ void final_plots()
 
     // Export each native histogram and its corresponding statistical and systematic errors.
     TFile output(outDir+"final_results.root","RECREATE");
+    CrossSectionScale::writeParameters();
     for(int s=0;s<3;s++){
         auto directory=output.mkdir(folder[s]);directory->cd();
         TParameter<double>("sigma",sigma[s]).Write();
@@ -367,7 +369,8 @@ void final_plots()
     // ---------------------------------------------------------------------------------
     FILE *out = fopen(outDir + "final_results.txt", "w");
     fprintf(out, "# phi -> K+K-, Au+Au 200 GeV, zdcmb (mutual neutron emission), |y| < 0.5\n");
-    fprintf(out, "# value +- statistical +systematic -systematic. Tracking efficiency and luminosity are unassigned.\n");
+    fprintf(out, "# value +- statistical +systematic -systematic.\n# ");
+    CrossSectionScale::print(out);
     fprintf(out, "# Per-bin systematics for pT and rapidity. The pT^2 bins use the corresponding pT fractions.\n\n");
     const char *range[] = {"pT <= 0.1 GeV/c", "0.1 < pT <= 0.3 GeV/c (inclusive)", "0.3 < pT < 0.9 GeV/c"};
     const char *unit[3] = {"dsigma/dpT [mb/(GeV/c)]", "dsigma/dpT^2 [mb/(GeV/c)^2]", "dsigma/dy [mb]"};

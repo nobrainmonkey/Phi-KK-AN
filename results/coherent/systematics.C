@@ -36,7 +36,7 @@
 //   5  overlap with the other sample, from ../combined/joint_fit.C, per pT bin; one-sided (the cross
 //      section can only be too high by it). For dsigma/dy the value of the whole sample is used.
 //
-// Tracking efficiency and luminosity are unassigned and excluded from the band.
+// The common scale is reported separately from the systematic band.
 //
 // Reads   output/<variation>/cross_section/cross_section.root of nominal and of every variation,
 //         output/nominal/bbc_efficiency, vz_efficiency, pileup_uncertainty, ../combined/output/joint_fit.root
@@ -54,6 +54,7 @@
 //   systematics_sources.pdf/.png    every source on its own
 #include "TFile.h"
 #include "../PtSystematics.h"
+#include "../CrossSectionScale.h"
 #include "TH1D.h"
 #include "TGraphAsymmErrors.h"
 #include "TParameter.h"
@@ -67,10 +68,6 @@
 #include <cmath>
 #include <vector>
 #include <cstdio>
-
-// Placeholders only. Neither enters the systematic total.
-const double globalTracking = 0;   // TO BE SET
-const double globalLuminosity = 0; // TO BE SET
 
 // The nominal method of this sample, read from the nominal run (cuts.h: yieldMethod, correctionMethod).
 // Coherent: sideband yield, unfolding. Incoherent: sideband yield, bin by bin.
@@ -354,7 +351,7 @@ void systematics(TString folder = "systematics")
     fprintf(out, "\nPART 3: totals\n");
     fprintf(out, "%-20s +%.1f -%.1f%%   in quadrature\n", "TOTAL systematic", 100 * totalUp, 100 * totalDown);
     fprintf(out, "%-20s %5.1f%%\n", "statistical", 100 * statError / nominal);
-    fprintf(out, "Global placeholders excluded from total: tracking efficiency %.1f%%, luminosity %.1f%%\n", 100 * globalTracking, 100 * globalLuminosity);
+    CrossSectionScale::print(out);
     fprintf(out, "\nresult: sigma = %.4f +- %.4f (stat) +%.4f -%.4f (syst) mb\n", nominal, statError, nominal * totalUp, nominal * totalDown);
     fprintf(out, "\nper bin, dsigma/dpT [mb/(GeV/c)]: value, statistical, systematic\n");
     for (int b = 1; b <= nPt; b++)
@@ -460,6 +457,7 @@ void systematics(TString folder = "systematics")
     TParameter<double>("stat", statError / nominal).Write();
     TParameter<double>("sigma", nominal).Write();
     TParameter<double>("sigma_stat", statError).Write();
+    CrossSectionScale::writeParameters();
 
     // ---------------------------------------------------------------------------------
     // Plot: cross sections with the band; dsigma/dpT^2 in linear and in log scale

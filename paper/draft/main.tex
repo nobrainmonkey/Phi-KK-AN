@@ -1,0 +1,379 @@
+% !TeX root = main.tex
+% Build with latexmk -pdf main.tex from this folder.
+\documentclass[aps,prl,reprint,linenumbers,superscriptaddress,amsmath,amssymb,floatfix,nobalancelastpage]{revtex4-2}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+% Common notation (math mode)
+\newcommand{\pt}{p_{T}}
+\newcommand{\gevc}{\mathrm{GeV}/c}
+\newcommand{\snn}{\sqrt{s_{NN}}}
+\newcommand{\jpsi}{J/\psi}
+\newcommand{\xnxn}{X\!nX\!n}
+\newcommand{\scoh}{S_{\mathrm{coh}}}
+\newcommand{\sgl}{S_{\mathrm{Gl}}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+
+% Keep the main figures near their discussion and restore the default spacing for End Matter.
+\newlength{\savedTextFloatSep}
+\newlength{\savedDoubleFloatSep}
+\setlength{\savedTextFloatSep}{\textfloatsep}
+\setlength{\savedDoubleFloatSep}{\dbltextfloatsep}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\title{Simultaneous Measurement of Coherent and Incoherent $\phi(1020)$ Photoproduction in Ultraperipheral Au+Au Collisions at RHIC}
+\author{STAR Collaboration}
+\noaffiliation
+\date{Internal draft --- \today}
+
+\begin{abstract}
+We report the first simultaneous measurement of coherent and incoherent $\phi(1020)$ photoproduction in ultraperipheral Au+Au collisions at $\snn = 200$~GeV.
+We measure the differential cross sections as functions of squared transverse momentum, $\pt^2$, and rapidity, $y$, for $|y|<0.5$.
+The coherent cross section is approximately one third of the impulse approximation prediction.
+The incoherent $\pt^2$ spectrum favors a substantial contribution from nucleon dissociation.
+In the color dipole model, subnucleonic gluon density fluctuations account for both its shape and absolute normalization.
+\end{abstract}
+\maketitle
+
+% Introduction
+\textit{Introduction.}---A fundamental question in high-energy nuclear physics is how gluons are distributed within nuclei and how this distribution fluctuates from one configuration to another.
+Deep-inelastic scattering at HERA revealed that the gluon density in the proton rises rapidly as the longitudinal momentum fraction $x$ decreases~\cite{H1:2015ubc}.
+At sufficiently small $x$, quantum chromodynamics (QCD) predicts that gluon recombination counteracts the growth driven by gluon splitting, leading to gluon saturation~\cite{Gribov:1983ivg,Mueller:1985wy,Gelis:2010nm}.
+The overlap of nucleons in the transverse plane enhances these nonlinear effects in heavy nuclei~\cite{Mantysaari:2017slo}.
+Nonlinear QCD dynamics can modify both the average gluon density and its spatial fluctuations~\cite{Mantysaari:2020axf}.
+Measurements sensitive to both quantities therefore provide complementary constraints on gluon saturation.
+
+In ultraperipheral collisions (UPCs), the impact parameter exceeds the sum of the nuclear radii, strongly suppressing hadronic interactions~\cite{Bertulani:2005ru}.
+In the color dipole picture, a quasireal photon emitted by one nucleus can fluctuate into a quark--antiquark pair that scatters diffractively from the gluon field of the other nucleus and forms a vector meson~\cite{Klein:2019qfb}.
+Coherent photoproduction leaves the target nucleus in its ground state, whereas incoherent photoproduction excites or dissociates it.
+In the Good--Walker formalism~\cite{Good:1960ba,Miettinen:1978jb,Mantysaari:2020axf}, the coherent and incoherent differential cross sections are given by
+
+
+% Measurement
+
+\begin{align}
+  \frac{d\sigma_{\rm coh}}{dt}
+    &= \frac{1}{16\pi}\left|\langle\mathcal{A}\rangle\right|^2,
+    \label{eq:gw-coh}\\
+  \frac{d\sigma_{\rm inc}}{dt}
+    &= \frac{1}{16\pi}\left(\langle|\mathcal{A}|^2\rangle
+       -\left|\langle\mathcal{A}\rangle\right|^2\right),
+    \label{eq:gw-inc}
+\end{align}
+where $t$ is the squared four-momentum transfer to the target, $\mathcal{A}$ is the diffractive scattering amplitude, and the brackets denote an average over target configurations.
+For a nuclear target, fluctuations in $\mathcal{A}$ arise from variations in both the positions of nucleons and the gluon distribution within individual nucleons~\cite{Mantysaari:2017dwh}.
+
+Measurements at RHIC and the LHC show that coherent $\jpsi$ photoproduction on gold and lead is suppressed relative to the impulse approximation~\cite{STAR:2023nos,ALICE:2023jgu}.
+For incoherent $\jpsi$ photoproduction on lead, ALICE found that models incorporating subnucleonic gluon density fluctuations better describe the measured $|t|$ spectrum~\cite{ALICE:2023gcs}.
+The corresponding STAR data on gold do not clearly distinguish between two color glass condensate calculations, one with strong subnucleonic fluctuations and one without them~\cite{STAR:2023vvb}.
+In the color dipole picture, $\phi$ photoproduction probes larger dipoles than $\jpsi$ photoproduction~\cite{Kowalski:2006hc,Klein:2019qfb}.
+At midrapidity, $x\simeq M_V/\snn$, where $M_V$ is the vector meson mass. At fixed $\snn$, the characteristic $x$ for the $\phi$ is thus about one third of that for the $\jpsi$.
+Both features may enhance the sensitivity to nonlinear QCD dynamics.
+CMS observed coherent $\phi$ photoproduction on lead at $x\sim10^{-4}$ and measured a cross section about one fifth of the impulse approximation prediction~\cite{CMS:2025lsm}.
+The $x$ dependence of this suppression and the role of subnucleonic fluctuations in incoherent $\phi$ photoproduction remain poorly constrained.
+
+In this Letter, we report the first simultaneous measurement of coherent and incoherent $\phi(1020)$ photoproduction in Au+Au UPCs at $\snn=200$~GeV.
+We reconstruct $\phi\to K^+K^-$ decays at $|y|<0.5$ in data recorded by STAR in 2019.
+At midrapidity, the photon--nucleon center-of-mass energy is $W_{\gamma N}\simeq14.3$~GeV, corresponding to $x\simeq5.1\times10^{-3}$.
+Our coherent measurement on gold and the CMS result on lead span more than an order of magnitude in $x$, allowing us to study the $x$ dependence of nuclear suppression at fixed meson mass.
+The incoherent $\pt^2$ spectrum tests whether fluctuations in nucleon positions alone can account for the data.
+
+
+% Measurement
+\textit{Experimental setup and event selection.}---The data sample corresponds to an integrated luminosity of $12.68~\mu\mathrm{b}^{-1}$.
+The 2019 run was the first in which STAR recorded Au+Au collisions at $\snn=200$~GeV with both the full inner time projection chamber (iTPC) upgrade~\cite{Tlusty:2018rif} and a minimum-bias trigger independent of the time-of-flight (TOF) detector.
+This combination made the coherent $\phi$ measurement possible.
+Each kaon from $\phi\to K^+K^-$ has a momentum of only $127~\mathrm{MeV}/c$ in the $\phi$ rest frame.
+At the low $\pt$ characteristic of coherent production, most decay kaons do not reach the TOF detector.
+The iTPC upgrade extended tracking down to $\pt\simeq60~\mathrm{MeV}/c$, allowing us to reconstruct these kaons.
+The trigger required coincident signals in the two zero-degree calorimeters (ZDCs), corresponding to at least one neutron on each side ($\xnxn$).
+
+Hadronic Au+Au collisions can also satisfy the ZDC trigger.
+To suppress this background, we select events with exactly two oppositely charged primary tracks from a common vertex and require a forward rapidity gap.
+For pair $\pt\leq0.10~\gevc$, both beam-beam counters (BBCs) must be quiet.
+In incoherent production, breakup of the struck nucleus can produce a signal on one side.
+We therefore relax the gap requirement at higher $\pt$, where at least one BBC must be quiet.
+
+We identify kaons by their specific energy loss ($dE/dx$) in the time projection chamber (TPC).
+To correct for out-of-time pileup, we weight $K^+K^-$ pairs by the in-time fraction estimated from $\rho^0\to\pi^+\pi^-$ decays (see End Matter).
+
+% Invariant mass and pair transverse momentum
+\begin{figure}[!tp]
+  \includegraphics[width=.9\columnwidth]{fig1_mass.pdf}
+  \caption{Pileup-weighted $K^+K^-$ pairs in ultraperipheral Au+Au collisions with neutrons on both sides ($\xnxn$).
+  (a),(b) Invariant mass spectra and sideband-subtracted yields $N_\phi$ at low and high $\pt$, respectively.
+  (c) Pair $\pt$ in the $\phi$ mass window before efficiency corrections. The sidebands (gray shading) are scaled to the fitted background in each of the three $\pt$ intervals separated by dashed lines. Vertical bars are statistical.}
+  \label{fig:mass}
+\end{figure}
+
+Figures~\ref{fig:mass}(a) and \ref{fig:mass}(b) show a clear $\phi$ peak in the weighted $K^+K^-$ invariant mass spectra at low and high $\pt$.
+In the $\phi$ mass window [Fig.~\ref{fig:mass}(c)], the narrow peak at $\pt\leq0.10~\gevc$ is characteristic of coherent production.
+The much broader distribution at higher $\pt$ reflects the larger momentum transfers in incoherent scattering from individual nucleons.
+
+We extract the $\phi$ yield in each bin by sideband subtraction, using fits to the $K^+K^-$ mass spectra to normalize the background separately in the three $\pt$ intervals.
+We correct for acceptance, reconstruction efficiency, and bin migration using simulated $\phi$ decays embedded in zero-bias data, and for event selection efficiencies using control samples.
+Dividing the corrected yields by the integrated luminosity, the $\phi\to K^+K^-$ branching fraction, and the corresponding bin widths gives the differential cross sections.
+The corrections and systematic uncertainties are described in the End Matter.
+
+% Transverse momentum
+\begin{figure}[!tp]
+  \includegraphics[width=.9\columnwidth]{fig2_spectrum.pdf}
+  \caption{Differential cross section for $\phi$ photoproduction at $|y|<0.5$ ($\xnxn$).
+  The joint fit (68\% band), Sartre bSat with fluctuating nucleons~\cite{Toll:2013gda,Toll:2026rqt}, and STARlight~\cite{Klein:2016yzr} include coherent and incoherent production. The mVMD-GGM estimate~\cite{GuzeyPhiRHIC} includes only coherent production without interference.
+  Horizontal bars span the bins. Vertical bars and boxes show statistical and systematic uncertainties, respectively. The uncertainties on $R_{\rm WS}$ and $b$ follow the same order.}
+  \label{fig:spectrum}
+\end{figure}
+
+\textit{Results.}---Figure~\ref{fig:spectrum} shows the differential cross section $d\sigma/d\pt^2$ for $\phi$ photoproduction in the $\xnxn$ class at $|y|<0.5$ over the range $0\leq\pt^2<0.81~(\gevc)^2$.
+The spectrum spans more than three orders of magnitude and exhibits two distinct momentum scales associated with scattering from the gold nucleus as a whole and from individual nucleons.
+For $\pt\leq0.10~\gevc$, where coherent production dominates, the integrated cross section is $1.01\pm0.17~(\mathrm{stat})\pm0.08~(\mathrm{syst})$~mb.
+For $0.30<\pt<0.90~\gevc$, where incoherent production dominates, it is $0.264\pm0.018~(\mathrm{stat})\pm0.020~(\mathrm{syst})$~mb.
+
+% Incoherent t
+\begin{figure*}[!tp]
+  \includegraphics[width=.9\textwidth]{fig3_incoherent.pdf}
+  \caption{Incoherent $\phi$ photoproduction at $0.30<\pt<0.90~\gevc$. The STAR points and uncertainties are as in Fig.~\ref{fig:spectrum}.
+  (a) Simultaneous fit to the STAR $\pt^2$ spectrum and the $|t|$ spectra for elastic (E401~\cite{Busenitz:1989gq}) and proton-dissociative (ZEUS~\cite{ZEUS:1999ptu}) photoproduction. For display, the proton data are scaled to the fitted contributions on gold. The dotted segment shows the extrapolation below the lowest ZEUS point.
+  (b) Absolute predictions for the same spectrum. Thin Sartre curves require Coulomb excitation of both ions. Thick curves also include events in which target breakup supplies the neutron on the struck side. STARlight and the mVMD-GGM estimate use the latter neutron selection and omit dissociation of the struck nucleon.}
+  \label{fig:incoherent}
+\end{figure*}
+
+To quantify these scales, we fit the full spectrum using $|t|\simeq\pt^2$~\cite{STAR:2023vvb}, neglecting the longitudinal momentum transfer and the photon transverse momentum.
+We parametrize the sum of the two contributions as
+\begin{equation}
+  \frac{\dd\sigma}{\dd|t|}
+  = A_{\rm coh}\,\lvert F_{\rm WS}(t)\rvert^2\,\mathcal{I}(|t|)
+  + A_{\rm inc}\,e^{-b|t|}.
+  \label{eq:joint-fit}
+\end{equation}
+Here $F_{\rm WS}(t)$ is the normalized Fourier transform of a Woods--Saxon density with half-density radius $R_{\rm WS}$.
+We fix the two-source interference factor $\mathcal{I}(|t|)$ using coherent $\rho^0$ production in the same data set.
+We fit $R_{\rm WS}$, the incoherent slope $b$, and the normalizations $A_{\rm coh}$ and $A_{\rm inc}$.
+
+The fit to all 13 points yields $R_{\rm WS}=6.98\pm0.77\pm0.79$~fm and $b=3.33\pm0.29\pm0.24~(\gevc)^{-2}$, with $\chi^2/\mathrm{ndf}=3.01/9$.
+The first uncertainty is statistical and the second systematic.
+The effective radius $R_{\rm WS}$ is consistent with the half-density radius of the gold charge distribution~\cite{STAR:rhoTomography}.
+Larger radius parameters have been used to describe coherent $\rho^0$ production at RHIC~\cite{STAR:rhoTomography} and $\phi$ production at the LHC~\cite{CMS:2025lsm}.
+
+For $\pt\leq0.10~\gevc$, STARlight and Sartre bSat predict cross sections approximately 20--30\% below the measured central value.
+The coherent mVMD-GGM estimate, which omits two-source interference, lies above the data at the lowest $\pt$.
+At higher $\pt$, the measured spectrum falls more slowly than predicted by STARlight, motivating a closer examination of incoherent photoproduction.
+
+\begingroup
+\clubpenalty=10000
+\textit{Incoherent photoproduction.}---Nuclear breakup does not require the struck nucleon to dissociate.
+We therefore first compare the $|t|$ spectrum on gold with that for elastic $\gamma p\to\phi p$ photoproduction measured by E401~\cite{Busenitz:1989gq} [Fig.~\ref{fig:incoherent}(a)].
+The E401 range, $W_{\gamma p}\simeq8$--$18$~GeV, includes the STAR midrapidity value of $14.3$~GeV.
+To test whether nucleon dissociation can explain the slower falloff on gold, we include the broader $\gamma p\to\phi Y$ spectrum measured by ZEUS~\cite{ZEUS:1999ptu}, where $Y$ denotes the dissociation products.
+We fit all three spectra simultaneously, describing the gold spectrum by two exponentials with the respective proton slopes and independent normalizations.
+Including the dissociative component on gold reduces the combined $\chi^2/\mathrm{ndf}$ from $40.0/14$ to $6.4/13$, with a fitted fraction of $0.69\pm0.22$ for $0.30<\pt<0.90~\gevc$.
+\par\endgroup
+
+In the Good--Walker formalism [Eqs.~\eqref{eq:gw-coh} and \eqref{eq:gw-inc}], the elastic and dissociative proton spectra in Fig.~\ref{fig:incoherent}(a) probe $|\langle\mathcal{A}\rangle|^2$ and the variance of $\mathcal{A}$, respectively~\cite{Kumar:2021zbn}.
+In nuclei, nucleon positions also fluctuate.
+To test whether these fluctuations alone suffice, we compare the data with Sartre bSat predictions with and without gluon density fluctuations within nucleons [Fig.~\ref{fig:incoherent}(b)].
+
+Both predictions depend on the origin of the forward neutrons.
+For coherent production we use the photon flux for mutual Coulomb excitation~\cite{Baltz:2002pp}.
+In incoherent production, breakup of the target nucleus can itself supply a neutron, even when the struck nucleon remains intact.
+Assuming that target breakup always supplies at least one neutron, we require Coulomb excitation only of the photon emitter.
+The effective photon flux is then
+\begin{equation}
+  n_{\rm eff}=n_{\xnxn}+\tfrac{1}{2}\left(n_{0nXn}+n_{Xn0n}\right),
+  \label{eq:flux-inc}
+\end{equation}
+where the subscripts denote neutron emission from Coulomb excitation alone.
+By symmetry, the photon emitter accounts for half of the single-sided excitations, giving $n_{\rm eff}\simeq2.5\,n_{\xnxn}$ in our rapidity interval.
+
+Even with this larger flux, the smooth-nucleon calculation falls well below the data at large $\pt^2$.
+Subnucleonic fluctuations increase the variance of the scattering amplitude at large momentum transfer.
+Including them at fixed flux reduces $\chi^2$ from 43.0 to 6.0 for seven points.
+Sartre then reproduces both the shape and absolute normalization without tuning to the Au+Au data.
+
+% Coherent suppression
+\begin{figure*}[!tp]
+  \includegraphics[width=\textwidth]{fig4_suppression.pdf}
+  \caption{(a) Coherent photoproduction cross sections relative to the impulse approximation, $\scoh$, for $\phi$ (this work and CMS~\cite{CMS:2025lsm}) and $\jpsi$ (STAR~\cite{STAR:2023nos} and ALICE~\cite{ALICE:2023jgu}). The ALICE reported amplitude ratios are squared. Shading spans the predictions for Pb from quantum Glauber (solid) and classical Glauber (dashed, STARlight default).
+  (b) Each ratio divided by the quantum Glauber prediction for the corresponding meson and nucleus. The curve and band show a power-law fit to the $\jpsi$ points alone and its pointwise 68\% uncertainty.
+  For this work, bars show statistical uncertainties and boxes combine systematic and reference uncertainties.}
+  \label{fig:suppression}
+\end{figure*}
+
+\textit{Nuclear suppression of coherent photoproduction.}---In the impulse approximation (IA), the nuclear amplitude is the coherent sum of the photoproduction amplitudes on free nucleons.
+We quantify nuclear suppression by the ratio $\scoh=\sigma_{\rm coh}/\sigma_{\rm IA}$, evaluating the denominator with STARlight~\cite{Klein:2016yzr} for the same $\xnxn$ selection and kinematic range as the data.
+After subtracting the fitted incoherent contribution for $\pt\leq0.10~\gevc$, we obtain
+\begin{equation}
+  \scoh=0.312\pm0.053\,(\mathrm{stat})\pm0.025\,(\mathrm{syst}){}^{+0.066}_{-0.035}\,(\mathrm{IA}),
+  \label{eq:phi-suppression}
+\end{equation}
+where the last uncertainty is due to the IA reference.
+The coherent $\phi$ cross section on gold is thus about one third of the IA prediction.
+
+Figure~\ref{fig:suppression}(a) compares $\scoh$ for $\phi$ and $\jpsi$ photoproduction as a function of $W_{\gamma N}$.
+The two $\phi$ measurements probe characteristic $x$ values that differ by a factor of about 27.
+The central value of $\scoh$ is $0.31$ on gold at $x\simeq5.1\times10^{-3}$, compared with $0.19$ on lead at $x\simeq1.9\times10^{-4}$ from our average of the CMS rapidity bins~\cite{CMS:2025lsm}.
+At both RHIC and the LHC, $\phi$ production is more strongly suppressed than $\jpsi$ production at comparable $W_{\gamma N}$~\cite{STAR:2023nos,ALICE:2023jgu}.
+
+In the vector meson dominance picture, the larger $\phi$--nucleon cross section leads to stronger attenuation~\cite{Klein:1999qj,Klein:2016yzr}.
+We estimate the suppression from multiple scattering using the quantum Glauber formalism, consistent with the optical theorem~\cite{Frankfurt:2015cwa}.
+To test for additional suppression beyond that expected from multiple scattering, we divide $\scoh$ by the quantum Glauber prediction $\sgl$ for each meson and nucleus [Fig.~\ref{fig:suppression}(b)].
+Both $\phi$ measurements indicate additional suppression relative to this baseline, with $\scoh/\sgl=0.71$ on gold and $0.50$ on lead.
+The STAR result is about $1.5$ standard deviations below unity, including the reference and overall normalization uncertainties.
+
+For the $\jpsi$, the additional suppression grows as $x=(M_V/W_{\gamma N})^2$ decreases, with $\scoh/\sgl$ falling from near unity at $x\sim10^{-2}$ to about 0.3 at $x\sim10^{-5}$.
+Although the characteristic scales $Q_{\rm eff}^2\simeq M_V^2$ differ by nearly an order of magnitude~\cite{CMS:2025lsm}, both $\phi$ measurements are consistent within uncertainties with the trend obtained from the $\jpsi$ data alone.
+
+% Summary
+\textit{Summary.}---STAR has made the first simultaneous measurement of coherent and incoherent $\phi(1020)$ photoproduction in ultraperipheral Au+Au collisions at $\snn=200$~GeV.
+The incoherent $\pt^2$ spectrum favors a substantial contribution from dissociation of the struck nucleon.
+When neutron emission from target breakup is included, the bSat calculation with subnucleonic gluon density fluctuations reproduces the shape and absolute normalization of the spectrum without tuning to the Au+Au data.
+The coherent cross section on gold is about one third of the impulse approximation prediction.
+The STAR and CMS $\phi$ measurements suggest additional suppression beyond the quantum Glauber prediction for multiple scattering.
+Both are consistent within uncertainties with the $x$ dependence of this additional suppression for the $\jpsi$.
+By measuring both $\phi$ production channels, we probe the mean and variance of the scattering amplitude at a scale between those of $\rho^0$ and $\jpsi$ photoproduction.
+
+% \begin{acknowledgments}
+% \end{acknowledgments}
+
+% Data availability
+
+\setlength{\textfloatsep}{\savedTextFloatSep}
+\setlength{\dbltextfloatsep}{\savedDoubleFloatSep}
+\bibliography{refs}
+
+% End Matter
+\clearpage
+\onecolumngrid
+\begin{center}\textbf{End Matter}\end{center}
+\twocolumngrid
+\setlength{\textfloatsep}{9pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+
+% Source: results/combined/output/final_results.txt and analysis note, Secs. 6--13.
+\textit{Differential cross sections.}---In both $\pt$ intervals shown in Fig.~\ref{fig:rapidity}, integrating the rapidity spectrum gives the same cross section to within 1\% as integrating the corresponding part of the $\pt^2$ spectrum in Fig.~\ref{fig:spectrum}. Table~\ref{tab:bins} lists the results for the generated mass range $2m_K\le M_{KK}\le M_\phi+5\Gamma_\phi$.
+
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=.80\columnwidth]{fig5_rapidity.pdf}
+  \caption{Rapidity spectra for $\xnxn$ events at (a) $\pt\leq0.10~\gevc$ and (b) $0.30<\pt<0.90~\gevc$. Uncertainties follow Fig.~\ref{fig:spectrum}.}
+  \label{fig:rapidity}
+\end{figure}
+
+In fitting Eq.~\eqref{eq:joint-fit} we average over each $\pt^2$ bin and fix the Woods--Saxon diffuseness to $0.535$~fm. The fit band includes the uncertainties on $c=0.914\pm0.007$ and $s=20.5\pm1.0~\mathrm{MeV}/c$ from the coherent $\rho^0$ interference factor $\mathcal{I}(|t|)=1-c\exp[-|t|/(2s^2)]$.
+
+\begin{table}[!h]
+\renewcommand{\arraystretch}{0.95}
+\caption{Bin-averaged cross sections in Fig.~\ref{fig:spectrum} for $\xnxn$ events at $|y|<0.5$. All columns except the first are in $\mathrm{mb}/(\gevc)^2$.}
+\label{tab:bins}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+$\pt$ ($\gevc$) & $d\sigma/d\pt^2$ & Stat. & Syst.$\uparrow$ & Syst.$\downarrow$\\
+\hline
+0--0.030     & 162.35 & 64.39 & 20.94 & 20.74\\
+0.030--0.050 & 211.28 & 51.44 & 42.16 & 41.97\\
+0.050--0.065 & 167.31 & 44.23 & 24.03 & 23.85\\
+0.065--0.100 & 40.80 & 17.52 & 6.36 & 6.43\\
+\hline
+0.100--0.200 & 3.447 & 1.408 & 0.639 & 0.639\\
+0.200--0.300 & 0.893 & 0.283 & 0.108 & 0.108\\
+\hline
+0.300--0.425 & 0.8550 & 0.1359 & 0.0830 & 0.0832\\
+0.425--0.525 & 0.5656 & 0.0810 & 0.0508 & 0.0508\\
+0.525--0.600 & 0.4833 & 0.0655 & 0.0479 & 0.0479\\
+0.600--0.675 & 0.3664 & 0.0481 & 0.0272 & 0.0272\\
+0.675--0.750 & 0.2348 & 0.0353 & 0.0172 & 0.0172\\
+0.750--0.825 & 0.1439 & 0.0261 & 0.0138 & 0.0138\\
+0.825--0.900 & 0.1129 & 0.0216 & 0.0151 & 0.0151\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\newpage
+\begingroup
+\setlength{\parskip}{5pt}
+\textit{Event reconstruction and pileup.}---For each particle hypothesis $h$, we sum the squared TPC $dE/dx$ pulls of the two tracks to obtain $\chi^2_{hh}$. At $\pt\leq0.10~\gevc$ we require $\chi^2_{KK}\leq15$. At higher $\pt$ we require both $\chi^2_{KK}\leq10$ and $\chi^2_{\pi\pi}\geq15$.
+
+The TPC drift time spans several bunch crossings. For an out-of-time collision, reconstructed hits shift in opposite $z$ directions in the two TPC halves. This displacement can split a track crossing the central membrane or prevent tracks in opposite halves from forming a common vertex. Two tracks in the same half, however, shift together and retain a common vertex at a displaced $V_z$.
+
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=\columnwidth]{fig6_pileup.pdf}
+  \caption{In-time fraction of $\rho^0$ candidates with both BBCs quiet. The band shows the weighted mean and uncertainty for the control sample (open squares). The dashed line marks unity.}
+  \label{fig:pileup}
+\end{figure}
+
+Since no low-$\pt$ candidate has a TOF match, we determine the in-time fraction using $\rho^0\to\pi^+\pi^-$ decays. In each $V_z$ bin, we measure the fraction $f$ of pairs for which the TPC and ZDC vertices agree within $2\sigma$. TOF-matched pairs give the in-time matching probability $f_{\rm in}$ and mixed events give the accidental probability $f_{\rm acc}$. The weight for same-half kaon pairs is then
+\begin{equation}
+  w=\frac{f-f_{\rm acc}}{f_{\rm in}-f_{\rm acc}}.
+  \label{eq:in-time}
+\end{equation}
+For pairs with a membrane-crossing track or tracks in opposite halves, the mean in-time fraction measured with $\rho^0$ decays is $0.969\pm0.012$ (Fig.~\ref{fig:pileup}). We assign unit weight to kaon pairs with either topology and include the deviation from unity in the pileup uncertainty. In the $\phi$ mass window the mean weights are 0.82 at low $\pt$ and 0.88 at higher $\pt$.
+
+\par\endgroup
+
+\clearpage
+\textit{Signal extraction and corrections.}---In each of the three $\pt$ intervals we fit the weighted mass spectrum from threshold to $1.20~\mathrm{GeV}/c^2$ with a Voigt profile and a continuum $Aq^\alpha e^{-\beta q}$, $q=M_{KK}-2m_K$. The ratio $R$ of the continuum integral in $1.00<M_{KK}<1.04~\mathrm{GeV}/c^2$ to that in the sidebands is 0.087, 0.074, and 0.136 at low, intermediate, and high $\pt$, respectively. We subtract $R$ times the weighted sideband yield in each bin. The Poisson bootstrap error on $R$ is shared across bins in each interval.
+
+We reweight embedded events to match the run, collision rate, and vertex distributions in data. The mean pair efficiency is 0.8\% at low $\pt$ and 21\% at high $\pt$. Assuming $s$-channel helicity conservation (SCHC), we generate $dN/d\cos\theta^*\propto\sin^2\theta^*$, where $\theta^*$ is the angle of the $K^+$ relative to the beam in the $\phi$ rest frame. At low $\pt$, the simulation reproduces the shapes of the reconstructed $\cos\theta^*$ and kaon $\pt$ distributions.
+
+The pair $\pt$ resolution is about $12~\mathrm{MeV}/c$. We use Bayesian unfolding~\cite{DAgostini:1994fjx} with three iterations at low $\pt$ and one at intermediate $\pt$, where the fit to the 11 outer bins sets the prior. At high $\pt$ we correct bin by bin. Above $0.10~\gevc$ we apply kaon identification efficiencies measured in data to the simulation. The BBC veto efficiencies from $\rho^0$ decays are 82.6\%, 97.5\%, and 95.5\%, respectively. We use $\mathcal{B}(\phi\to K^+K^-)=0.491$~\cite{ParticleDataGroup:2024cfk}.
+
+We evaluate track, yield, and migration uncertainties per bin and event selection and pileup uncertainties per $\pt$ interval. Table~\ref{tab:syst} uses the integral of each varied spectrum. Figures and tables omit the common 11.2\% scale uncertainty from pair tracking (5\%) and luminosity (10\%) in quadrature.
+
+\begin{table}[!h]
+\renewcommand{\arraystretch}{0.95}
+\caption{Relative uncertainties (\%) on the integrated cross sections for $\pt\leq0.10$, $0.10<\pt\leq0.30$, and $0.30<\pt<0.90~\gevc$, respectively. Signed entries denote one-sided shifts.}
+\label{tab:syst}
+\begin{ruledtabular}
+\begin{tabular}{lrrr}
+Source & Low & Intermediate & High\\
+\hline
+Two-track requirement & 4.4 & 4.4 & 4.4\\
+Vertex position & 2.8 & 0.1 & 3.9\\
+Out-of-time pairs & 3.1 & 2.7 & 2.7\\
+Beam-beam counter veto & 0.5 & 2.8 & 1.9\\
+Kaon identification & $+2.0$ & 0 & 2.4\\
+Mass window & 2.2 & 7.9 & 1.7\\
+Signal line shape & 1.3 & 1.8 & 0.8\\
+Fit range & 1.6 & 2.2 & 0.3\\
+Yield extraction method & 3.3 & 5.9 & 1.7\\
+Correction method & 0.8 & 1.8 & 0.1\\
+Generated $\pt$ spectrum & 0.0 & 0.1 & 0.3\\
+Process overlap & $-1.45$ & --- & $-0.23$\\
+Branching fraction & 1.0 & 1.0 & 1.0\\
+\hline
+Total systematic & $^{+7.9}_{-7.8}$ & 12.0 & 7.7\\
+Statistical & 16.7 & 32.1 & 6.9\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\newpage
+% Source: plots/final/make_theory/ and analysis note, Secs. 12 and 13.
+\begingroup
+\setlength{\parskip}{5pt}
+\textit{Model comparisons and nuclear suppression.}---The Sartre 2.20.1 bSat calculations~\cite{Toll:2013gda,Kowalski:2006hc} use $m_s=0.314$~GeV from HERA $\phi$ data~\cite{Toll:2026rqt} and include skewedness and real-part corrections. We sample $10^4$ gold configurations per model. Nucleon positions fluctuate in both models. In the second model the positions and saturation scales of three hot spots per nucleon also fluctuate~\cite{Kumar:2021zbn}. In a shape-only comparison [Fig.~\ref{fig:incoherent}(b)], floating the normalization gives $\chi^2/\mathrm{ndf}=16.8/6$ for smooth nucleons and $6.0/6$ with hot spots.
+
+Both STARlight and Sartre include two-source interference for coherent production in Fig.~\ref{fig:spectrum}. In Sartre we use the STARlight probability for mutual excitation without a hadronic collision and correct the numerical integration over ion separation. For mVMD-GGM~\cite{GuzeyPhiRHIC} we fold the midrapidity spectra with the selected photon fluxes over $|y|<0.5$, using an elastic slope of $7~\mathrm{GeV}^{-2}$ for the incoherent term.
+
+For Eq.~\eqref{eq:phi-suppression}, STARlight in IA mode without interference gives $3.192$~mb for $\pt\leq0.10~\gevc$, compared with $0.996$~mb in data after incoherent subtraction.
+
+The dominant reference uncertainty comes from the forward $\gamma p\to\phi p$ cross section $F=(d\sigma/d|t|)_{t=0}$. At $W_{\gamma p}=14.3$~GeV, STARlight gives $F=4.27~\mu\mathrm{b}/\mathrm{GeV}^2$. Our fit to the E401 hydrogen data~\cite{Busenitz:1989gq} over the full energy range gives $b_{\rm el}=5.91\pm0.27~\mathrm{GeV}^{-2}$. Using this slope with the E401 cross section at photon energies of 105--125~GeV gives $F\simeq b_{\rm el}\sigma_{\rm el}=3.6~\mu\mathrm{b}/\mathrm{GeV}^2$. We take the resulting 18.6\% increase in $\scoh$ as the upward uncertainty and assign 5\% downward. We add the form factor (5\%), flux (8\%), and $\pt$ selection (3\%) uncertainties in quadrature.
+
+With STARlight inputs~\cite{Klein:1999qj,Klein:2016yzr}, the quantum Glauber calculation gives $\sgl=[\sigma_{VA}/(A\sigma_{VN})]^2=0.436$ for $\phi$ production on gold at midrapidity. We propagate the same variation of $F$ through $\scoh$ and $\sgl$. Combining the statistical, systematic, reference, and scale uncertainties in quadrature gives $\scoh/\sgl=0.715^{+0.190}_{-0.172}$.
+
+We average the seven CMS $\phi$ ratios~\cite{CMS:2025lsm} with inverse statistical variance weights and fully correlated systematic uncertainties. We plot both $\phi$ measurements at the $x$ values corresponding to $y=0$.
+
+For Fig.~\ref{fig:suppression}(b), a log--log fit to the ten $\jpsi$ points, treated as independent with bar and box uncertainties added in quadrature, gives
+\begin{equation}
+  \frac{\scoh}{\sgl}=0.605\left(\frac{x}{10^{-3}}\right)^{0.181}.
+  \label{eq:jpsi-trend}
+\end{equation}
+The pointwise 68\% band follows from the fit covariance at fixed Glauber inputs.
+
+\par\endgroup
+\end{document}

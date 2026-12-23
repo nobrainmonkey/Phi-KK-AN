@@ -1,8 +1,10 @@
-// Makes ../theory.root: every theory curve and every published point of figures 3 and 4.
+// Makes ../theory.root: every theory curve and every published point of figures 2 to 4.
 // Run in this folder:   root -l -b -q make_theory.C
 // The fit of figure 3(a) uses our incoherent points, so run it again when the results change (../build.sh does).
 //
 // In theory.root
+//   <sartre,starlight>_pt2_<coherent,incoherent,total>       absolute spectra in Fig. 2, mb/(GeV/c)^2
+//   guzey_pt2_coherent_<1,2>, guzey_pt2_incoherent          XnXn estimates from the supplied y=0 spectra
 //   sartre_smooth_XnXn, sartre_smooth_XnXn_half             Sartre, smooth nucleons: Coulomb XnXn, and with 1/2 (0nXn + Xn0n) added
 //   sartre_fluctuating_XnXn, sartre_fluctuating_XnXn_half   the same with fluctuating nucleons            [mb/(GeV/c)^2 against pT^2]
 //   E401, ZEUS                                              gamma p -> phi p and gamma p -> phi Y, scaled to our points
@@ -12,9 +14,8 @@
 //   ratio_<alice, star, cms>, ratio_<...>_syst              S_coh / S_Glauber against x = (M / W)^2
 //   jpsi_trend                                              power law through the J/psi points, with 68% band
 //   phi_impulse, phi_glauber, phi_..._up, phi_..._down      numbers for our own phi point, used in fig4_suppression.C
-#include "Math/Factory.h"
 #include "Math/Functor.h"
-#include "Math/Minimizer.h"
+#include "Minuit2/Minuit2Minimizer.h"
 #include "TFile.h"
 #include "TFitResult.h"
 #include "TGraphAsymmErrors.h"
@@ -25,6 +26,7 @@
 #include <cstdio>
 #include <fstream>
 #include <stdexcept>
+#include <vector>
 
 const double massPhi = 1.019461, massJpsi = 3.0969, massProton = 0.938272; // GeV
 
@@ -51,22 +53,166 @@ const double starW[1] = {25.0}, starS[1] = {0.71}, starStat[1] = {0.07}, starSys
 const double cmsW[1] = {73.92}, cmsS[1] = {0.1926}, cmsStat[1] = {0.0021}, cmsSyst[1] = {0.0142}; // CMS phi, arXiv:2504.05193
 
 // ---------------------------------------------------------------------------------
-// Figure 3(a): one fit to three spectra
-//   E401 = p0 exp(-p1 t),   ZEUS = p2 exp(-p3 t),   our incoherent points = p4 exp(-p1 t) + p5 exp(-p3 t)
+// Figure 3(a). Fit E401, ZEUS and STAR together. Only the two slopes are shared.
 // ---------------------------------------------------------------------------------
-TH1D *ourData = 0;
-double binAverage(double slope, double low, double high) { return (exp(-slope * low) - exp(-slope * high)) / (slope * (high - low)); } // of exp(-slope t)
-double chi2(const double *p)
+double exponentialIntegral(double slope, double low, double high)
 {
-    double sum = 0;
-    for (int i = 0; i < nE401; i++) sum += pow((e401Y[i] - p[0] * binAverage(p[1], e401Edge[i], e401Edge[i + 1])) / e401Error[i], 2);
-    for (int i = 0; i < nZeus; i++) sum += pow((zeusY[i] - p[2] * exp(-p[3] * zeusT[i])) / hypot(zeusStat[i], zeusSyst[i]), 2);
-    for (int i = 1; i <= ourData->GetNbinsX(); i++)
+    if (slope == 0) return high - low;
+    return (exp(-slope * low) - exp(-slope * high)) / slope;
+}
+
+double binAverage(double slope, double low, double high)
+{
+    return exponentialIntegral(slope, low, high) / (high - low);
+}
+
+// Coefficients of the exponentials used in both the fit and the plot.
+struct ProtonSpectra
+{
+    double e401Norm, intactSlope;
+    double zeusNorm, breakupSlope;
+    double starIntactNorm, starBreakupNorm;
+};
+
+ProtonSpectra protonSpectra(const double *p, const TH1D &star)
+{
+    ProtonSpectra model;
+    model.e401Norm = p[0];
+    model.intactSlope = p[1];
+    model.zeusNorm = p[2];
+    model.breakupSlope = p[3];
+    const double totalMb = p[4];
+    const double breakupFraction = p[5];
+
+    // The two areas in the measured pT^2 range (0.09 to 0.81) sum to totalMb.
+    const double low = star.GetXaxis()->GetXmin();
+    const double high = star.GetXaxis()->GetXmax();
+    const double intactMb = totalMb * (1.0 - breakupFraction);
+    const double breakupMb = totalMb * breakupFraction;
+
+    model.starIntactNorm = intactMb / exponentialIntegral(model.intactSlope, low, high);
+    model.starBreakupNorm = breakupMb / exponentialIntegral(model.breakupSlope, low, high);
+    return model;
+}
+
+double protonChi2(const ProtonSpectra &model, const TH1D &star)
+{
+    // E401 reports bin averages for an intact proton.
+    double chi2E401 = 0;
+    for (int i = 0; i < nE401; i++)
     {
-        double low = ourData->GetBinLowEdge(i), high = ourData->GetBinLowEdge(i + 1);
-        sum += pow((ourData->GetBinContent(i) - p[4] * binAverage(p[1], low, high) - p[5] * binAverage(p[3], low, high)) / ourData->GetBinError(i), 2);
+        double shape = binAverage(model.intactSlope, e401Edge[i], e401Edge[i + 1]);
+        double prediction = model.e401Norm * shape;
+        chi2E401 += pow((e401Y[i] - prediction) / e401Error[i], 2);
     }
-    return sum;
+
+    // ZEUS reports proton breakup at specific values of |t|.
+    double chi2Zeus = 0;
+    for (int i = 0; i < nZeus; i++)
+    {
+        double prediction = model.zeusNorm * exp(-model.breakupSlope * zeusT[i]);
+        double error = hypot(zeusStat[i], zeusSyst[i]);
+        chi2Zeus += pow((zeusY[i] - prediction) / error, 2);
+    }
+
+    // STAR uses the sum of the two bin averages and the statistical error.
+    double chi2Star = 0;
+    for (int bin = 1; bin <= star.GetNbinsX(); bin++)
+    {
+        double low = star.GetXaxis()->GetBinLowEdge(bin);
+        double high = star.GetXaxis()->GetBinUpEdge(bin);
+        double intact = model.starIntactNorm * binAverage(model.intactSlope, low, high);
+        double breakup = model.starBreakupNorm * binAverage(model.breakupSlope, low, high);
+        double residual = star.GetBinContent(bin) - (intact + breakup);
+        chi2Star += pow(residual / star.GetBinError(bin), 2);
+    }
+    return chi2E401 + chi2Zeus + chi2Star;
+}
+
+ProtonSpectra fitProtonSpectra(const TH1D &star, bool allowBreakup)
+{
+    auto chi2 = [&](const double *p)
+    {
+        const ProtonSpectra model = protonSpectra(p, star);
+        return protonChi2(model, star);
+    };
+    ROOT::Math::Functor objective(chi2, 6);
+    ROOT::Minuit2::Minuit2Minimizer fit("Migrad");
+    fit.SetFunction(objective);
+    fit.SetTolerance(1e-4);
+
+    fit.SetVariable(0, "E401 normalization", 3.0, 0.05);
+    fit.SetVariable(1, "intact slope", 5.7, 0.05);
+    fit.SetVariable(2, "ZEUS normalization", 2.0, 0.05);
+    fit.SetVariable(3, "breakup slope", 2.5, 0.05);
+    fit.SetVariable(4, "STAR cross section (mb)", star.Integral("width"), 0.01);
+    if (allowBreakup)
+        fit.SetVariable(5, "STAR breakup fraction", 0.65, 0.05);
+    else
+        fit.SetFixedVariable(5, "STAR breakup fraction", 0.0);
+
+    const char *hypothesis = allowBreakup ? "with breakup" : "intact proton only";
+    if (!fit.Minimize() || !fit.Hesse() || fit.CovMatrixStatus() != 3)
+        throw std::runtime_error(Form("Invalid proton fit or covariance (%s)", hypothesis));
+
+    const int ndf = nE401 + nZeus + star.GetNbinsX() - fit.NFree();
+    const ProtonSpectra model = protonSpectra(fit.X(), star);
+    printf("Free-proton shapes, %s: chi2/ndf = %.1f/%d, slopes %.2f +- %.2f and %.2f +- %.2f, status %d\n",
+           hypothesis, fit.MinValue(), ndf, model.intactSlope, fit.Errors()[1],
+           model.breakupSlope, fit.Errors()[3], fit.Status());
+
+    if (allowBreakup)
+    {
+        const double fraction = fit.X()[5];
+        const double error = fit.Errors()[5];
+        printf("   breakup supplies %.2f +- %.2f of our yield\n", fraction, error);
+    }
+    return model;
+}
+
+void writeProtonCurves(const ProtonSpectra &model)
+{
+    TGraph intact, breakup, extrapolated, total;
+    for (int i = 0; i <= 200; i++)
+    {
+        double t = i / 200.0;
+        double intactValue = model.starIntactNorm * exp(-model.intactSlope * t);
+        double breakupValue = model.starBreakupNorm * exp(-model.breakupSlope * t);
+        intact.SetPoint(i, t, intactValue);
+
+        // Below the first ZEUS point the breakup component is drawn dotted.
+        if (t >= zeusT[0]) breakup.SetPoint(breakup.GetN(), t, breakupValue);
+        if (t <= zeusT[0]) extrapolated.SetPoint(extrapolated.GetN(), t, breakupValue);
+        if (t >= 0.05 && t <= 0.85) total.SetPoint(total.GetN(), t, intactValue + breakupValue);
+    }
+    intact.Write("proton_intact");
+    breakup.Write("proton_breakup");
+    extrapolated.Write("proton_breakup_extrapolated");
+    total.Write("proton_sum");
+}
+
+// Scale the published points and their errors for display only, after fitting.
+void writeScaledProtonData(const ProtonSpectra &model)
+{
+    const double e401Scale = model.starIntactNorm / model.e401Norm;
+    TGraphErrors e401(nE401);
+    for (int i = 0; i < nE401; i++)
+    {
+        double center = 0.5 * (e401Edge[i] + e401Edge[i + 1]);
+        e401.SetPoint(i, center, e401Y[i] * e401Scale);
+        e401.SetPointError(i, 0, e401Error[i] * e401Scale);
+    }
+    e401.Write("E401");
+
+    const double zeusScale = model.starBreakupNorm / model.zeusNorm;
+    TGraphErrors zeus(nZeus);
+    for (int i = 0; i < nZeus; i++)
+    {
+        double error = hypot(zeusStat[i], zeusSyst[i]);
+        zeus.SetPoint(i, zeusT[i], zeusY[i] * zeusScale);
+        zeus.SetPointError(i, 0, error * zeusScale);
+    }
+    zeus.Write("ZEUS");
 }
 
 // ---------------------------------------------------------------------------------
@@ -115,6 +261,82 @@ void writePoints(const char *name, bool jpsi, int A, int n, const double *W, con
     ratioBoxes.Write(Form("ratio_%s_syst", name));
 }
 
+// Figure 2 uses the same neutron selection for both generators. The last
+// column is already the emitter half of single-sided Coulomb excitation.
+void writeSpectrum(const char *model, const char *filename)
+{
+    std::ifstream input(filename);
+    std::string header;
+    std::getline(input, header);
+    TGraph coherent, incoherent, total;
+    double low, high, mutual, emitter, coh, previous = 0;
+    while (input >> low >> high >> coh >> mutual >> emitter)
+    {
+        if (std::abs(low - previous) > 1e-10 || high <= low || coh < 0 || mutual < 0 || emitter < 0)
+            throw std::runtime_error(Form("Invalid spectrum in %s", filename));
+        const double t = (low + high) / 2;
+        const int i = total.GetN();
+        coherent.SetPoint(i, t, coh);
+        incoherent.SetPoint(i, t, mutual + emitter);
+        total.SetPoint(i, t, coh + mutual + emitter);
+        previous = high;
+    }
+    if (!input.eof() || std::abs(previous - .81) > 1e-10)
+        throw std::runtime_error(Form("Incomplete spectrum in %s", filename));
+    coherent.Write(Form("%s_pt2_coherent", model));
+    incoherent.Write(Form("%s_pt2_incoherent", model));
+    total.Write(Form("%s_pt2_total", model));
+}
+
+// V. Guzey, Au+Au at 200 GeV (14 March 2024), Eqs. (2), (11), (13), (16), (17).
+// Hold the photonuclear spectrum at y=0 and replace the untagged two-beam
+// flux 2 x 23.9 by the appropriate integral over our unit rapidity interval.
+void writeGuzey()
+{
+    std::ifstream flux("sartre/photon_flux.txt");
+    std::string comment;
+    while (flux.peek() == '#') std::getline(flux, comment);
+    double y, both, single, fluxC = 0, fluxI = 0;
+    for (int i = 0; i < 100; ++i)
+    {
+        if (!(flux >> y >> both >> single)) throw std::runtime_error("Incomplete photon flux");
+        fluxC += 2 * both / 100;
+        fluxI += 2 * (both + single) / 100;
+    }
+    const double untagged = 2 * 23.9;
+    const double slope = 7., incoherentMb = 1.44 * fluxI / untagged;
+    TGraph incoherent;
+    for (int i = 0; i <= 900; ++i)
+    {
+        const double pt2 = std::pow(.001 * i, 2);
+        incoherent.SetPoint(i, pt2, incoherentMb * slope * std::exp(-slope * pt2));
+    }
+    incoherent.Write("guzey_pt2_incoherent");
+    printf("Guzey flux factors %.6f (coh), %.6f (incoh). Incoherent, 0.30 < pT < 0.90: %.6f mb\n",
+           fluxC / untagged, fluxI / untagged, incoherentMb * (exp(-slope * .09) - exp(-slope * .81)));
+
+    // His Fig. 2. Keep the two visible lobes separate where the PDF clips
+    // the minimum. No modification for photon pT or two-source interference.
+    std::ifstream input("guzey_coherent.txt");
+    while (input.peek() == '#') std::getline(input, comment);
+    const double tMin = std::pow(massProton * massPhi * massPhi / (14.3 * 14.3), 2);
+    TGraph coherent[2];
+    int segment;
+    double t, rate;
+    while (input >> segment >> t >> rate)
+    {
+        if (segment < 1 || segment > 2 || t < tMin || rate < 0)
+            throw std::runtime_error("Invalid Guzey curve");
+        auto &curve = coherent[segment - 1];
+        curve.SetPoint(curve.GetN(), t - tMin, rate * fluxC / untagged);
+    }
+    for (int i = 0; i < 2; ++i)
+    {
+        if (coherent[i].GetN() < 2) throw std::runtime_error("Missing Guzey coherent input");
+        coherent[i].Write(Form("guzey_pt2_coherent_%d", i + 1));
+    }
+}
+
 void make_theory()
 {
     // STARlight production rate before decay, and pair counts from the same run.
@@ -127,15 +349,19 @@ void make_theory()
         throw std::runtime_error("Invalid starlight_impulse.txt. Run ./run_impulse.sh");
 
     TFile *results = TFile::Open("../../../results/combined/output/final_results.root");
-    ourData = (TH1D *)results->Get("incoherent/dsigma_dpt2");
+    TH1D *ourData = (TH1D *)results->Get("incoherent/dsigma_dpt2");
     TGraphAsymmErrors *ourSyst = (TGraphAsymmErrors *)results->Get("incoherent/dsigma_dpt2_syst");
     TFile *systematics = TFile::Open("../../../results/incoherent/output/systematics/systematics.root");
     TFile *out = new TFile("../theory.root", "RECREATE");
+    writeSpectrum("sartre", "sartre_spectrum.txt");
+    writeSpectrum("starlight", "starlight.txt");
+    writeGuzey();
 
     // ---- Sartre: sartre.txt is made by sartre/run.sh. Columns: pT^2 low, high, and the four curves
     const char *sartreName[4] = {"sartre_smooth_XnXn", "sartre_smooth_XnXn_half", "sartre_fluctuating_XnXn", "sartre_fluctuating_XnXn_half"};
     TGraph sartre[4];
-    double average[4][20] = {}; // of each curve over our bins
+    const int nBins = ourData->GetNbinsX();
+    std::vector<std::vector<double>> average(4, std::vector<double>(nBins, 0.0));
     std::ifstream table("sartre.txt");
     std::string comment;
     while (table.peek() == '#') std::getline(table, comment);
@@ -147,89 +373,84 @@ void make_theory()
         for (int k = 0; k < 4; k++)
         {
             sartre[k].SetPoint(sartre[k].GetN(), t, y[k]);
-            if (bin >= 1 && bin <= ourData->GetNbinsX()) average[k][bin - 1] += y[k] * (high - low) / ourData->GetBinWidth(bin);
+            if (bin >= 1 && bin <= nBins)
+                average[k][bin - 1] += y[k] * (high - low) / ourData->GetBinWidth(bin);
         }
     }
     // systematic error that moves all our incoherent points together, relative
     const char *source[6] = {"nprim_cut", "vertex_r", "pileup_weight", "eps_bbc", "branching_ratio", "eps_vz"};
     double common = 0;
-    for (int i = 0; i < 6; i++) common = hypot(common, ((TH1D *)systematics->Get(Form("rel_up_%s_pt", source[i])))->GetBinContent(1));
+    for (int i = 0; i < 6; i++)
+    {
+        TH1D *relativeError = (TH1D *)systematics->Get(Form("rel_up_%s_pt", source[i]));
+        common = hypot(common, relativeError->GetBinContent(1));
+    }
+
+    // Remove the shared normalization uncertainty here. It enters the fit once as a penalty.
+    std::vector<double> data(nBins), uncorrelatedVariance(nBins);
+    for (int i = 0; i < nBins; i++)
+    {
+        data[i] = ourData->GetBinContent(i + 1);
+        double stat = ourData->GetBinError(i + 1);
+        double syst = 0.5 * (ourSyst->GetErrorYlow(i) + ourSyst->GetErrorYhigh(i));
+        uncorrelatedVariance[i] = stat * stat + syst * syst - pow(common * data[i], 2);
+        if (uncorrelatedVariance[i] <= 0)
+            throw std::runtime_error(Form("Invalid Sartre comparison variance in bin %d", i + 1));
+    }
+
     printf("Sartre for 0.30 < pT < 0.90 GeV/c (measured %.3f mb)\n", ourData->Integral("width"));
     for (int k = 0; k < 4; k++)
     {
+        // Keep the plotted curve and its integral at the original Sartre normalization.
         sartre[k].Write(sartreName[k]);
-        double sum = 0, rr = 0, rm = 0, mm = 0; // chi2 with the common error treated as correlated
-        for (int i = 1; i <= ourData->GetNbinsX(); i++)
+        const auto &model = average[k];
+        double crossSection = 0;
+        for (int i = 0; i < nBins; i++)
+            crossSection += model[i] * ourData->GetBinWidth(i + 1);
+
+        // For the shape test, remove the normalization penalty. Keep the
+        // same point-to-point errors and the original curves in theory.root.
+        for (bool shapeOnly : {false, true})
         {
-            double data = ourData->GetBinContent(i), model = average[k][i - 1], syst = 0.5 * (ourSyst->GetErrorYlow(i - 1) + ourSyst->GetErrorYhigh(i - 1));
-            double variance = pow(ourData->GetBinError(i), 2) + syst * syst - pow(common * data, 2);
-            sum += model * ourData->GetBinWidth(i);
-            rr += (data - model) * (data - model) / variance;
-            rm += (data - model) * model / variance;
-            mm += model * model / variance;
+            auto sartreChi2 = [&](const double *p)
+            {
+                double normalization = p[0];
+                double chi2 = 0;
+                for (int i = 0; i < nBins; i++)
+                {
+                    double residual = data[i] - normalization * model[i];
+                    chi2 += residual * residual / uncorrelatedVariance[i];
+                }
+                if (!shapeOnly && common > 0)
+                    chi2 += pow((normalization - 1.0) / common, 2);
+                return chi2;
+            };
+
+            double normalization = 1.0;
+            if (shapeOnly || common > 0)
+            {
+                ROOT::Math::Functor objective(sartreChi2, 1);
+                ROOT::Minuit2::Minuit2Minimizer fit("Migrad");
+                fit.SetFunction(objective);
+                fit.SetVariable(0, "normalization", 1.0, 0.01);
+                if (!fit.Minimize())
+                    throw std::runtime_error(Form("Normalization fit failed for %s", sartreName[k]));
+                normalization = fit.X()[0];
+            }
+            if (shapeOnly)
+                printf("   %-29s shape only: chi2/ndf = %.1f/%d, free normalization = %.5f\n",
+                       sartreName[k], sartreChi2(&normalization), nBins - 1, normalization);
+            else
+                printf("   %-29s %.3f mb, chi2 = %.1f for %d points, fitted normalization = %.5f\n",
+                       sartreName[k], crossSection, sartreChi2(&normalization), nBins, normalization);
         }
-        printf("   %-29s %.3f mb, chi2 = %.1f for %d points\n", sartreName[k], sum, rr - pow(common * rm, 2) / (1 + common * common * mm), ourData->GetNbinsX());
     }
 
-    // ---- figure 3(a): E401, ZEUS and our points together, without and with breakup of the proton
-    ROOT::Math::Functor function(chi2, 6);
-    const double start[6] = {3, 5.7, 2, 2.5, 0.9, 0.6};
-    double p[6], covariance[6][6];
-    for (int breakup = 0; breakup < 2; breakup++)
-    {
-        ROOT::Math::Minimizer *fit = ROOT::Math::Factory::CreateMinimizer("Minuit2", "Migrad");
-        fit->SetFunction(function);
-        fit->SetTolerance(1e-4);
-        for (int i = 0; i < 6; i++) fit->SetVariable(i, Form("p%d", i), start[i], 0.05);
-        if (!breakup) fit->SetFixedVariable(5, "p5", 0);
-        fit->Minimize();
-        fit->Hesse();
-        for (int i = 0; i < 6; i++)
-        {
-            p[i] = fit->X()[i];
-            for (int j = 0; j < 6; j++) covariance[i][j] = fit->CovMatrix(i, j);
-        }
-        printf("Free-proton shapes, %s: chi2/ndf = %.1f/%d, slopes %.2f +- %.2f and %.2f +- %.2f, status %d\n", breakup ? "with breakup" : "intact proton only", fit->MinValue(), nE401 + nZeus + ourData->GetNbinsX() - (breakup ? 6 : 5), p[1], fit->Errors()[1], p[3], fit->Errors()[3], fit->Status());
-    }
-    // share of breakup in our yield, with the error from the covariance matrix
-    double share = 0, derivative[6], variance = 0;
-    for (int i = -1; i < 6; i++) // i = -1: the value itself
-    {
-        double value[2];
-        for (int side = 0; side < 2; side++)
-        {
-            double q[6];
-            for (int j = 0; j < 6; j++) q[j] = p[j] + (i == j ? (side ? 1e-4 : -1e-4) : 0);
-            double intact = q[4] * binAverage(q[1], 0.09, 0.81), broken = q[5] * binAverage(q[3], 0.09, 0.81);
-            value[side] = broken / (intact + broken);
-        }
-        if (i < 0) share = value[0];
-        else derivative[i] = (value[1] - value[0]) / 2e-4;
-    }
-    for (int i = 0; i < 6; i++)
-        for (int j = 0; j < 6; j++) variance += derivative[i] * covariance[i][j] * derivative[j];
-    printf("   breakup supplies %.2f +- %.2f of our yield\n", share, sqrt(variance));
-
-    TGraph intact, broken, extrapolated, total;
-    for (int i = 0; i <= 200; i++)
-    {
-        double t = i / 200., a = p[4] * exp(-p[1] * t), b = p[5] * exp(-p[3] * t);
-        intact.SetPoint(i, t, a);
-        if (t >= zeusT[0]) broken.SetPoint(broken.GetN(), t, b);
-        if (t <= zeusT[0]) extrapolated.SetPoint(extrapolated.GetN(), t, b); // ZEUS has no data below |t| = 0.47
-        if (t >= 0.05 && t <= 0.85) total.SetPoint(total.GetN(), t, a + b);  // around our points
-    }
-    intact.Write("proton_intact");
-    broken.Write("proton_breakup");
-    extrapolated.Write("proton_breakup_extrapolated");
-    total.Write("proton_sum");
-    TGraphErrors e401(nE401), zeus(nZeus);
-    for (int i = 0; i < nE401; i++) e401.SetPoint(i, 0.5 * (e401Edge[i] + e401Edge[i + 1]), e401Y[i] * p[4] / p[0]);
-    for (int i = 0; i < nE401; i++) e401.SetPointError(i, 0, e401Error[i] * p[4] / p[0]);
-    for (int i = 0; i < nZeus; i++) zeus.SetPoint(i, zeusT[i], zeusY[i] * p[5] / p[2]);
-    for (int i = 0; i < nZeus; i++) zeus.SetPointError(i, 0, hypot(zeusStat[i], zeusSyst[i]) * p[5] / p[2]);
-    e401.Write("E401");
-    zeus.Write("ZEUS");
+    // Figure 3(a). Both fits include all three experiments. Plot the two-component fit.
+    fitProtonSpectra(*ourData, false);
+    const ProtonSpectra withBreakup = fitProtonSpectra(*ourData, true);
+    writeProtonCurves(withBreakup);
+    writeScaledProtonData(withBreakup);
 
     // ---- figure 4: Glauber curves for lead, and the published points
     for (int jpsi = 0; jpsi < 2; jpsi++)

@@ -7,6 +7,7 @@
 // variation_shifts.txt retains the signed changes and step 05 bootstrap counts.
 #include "CombinedPt.h"
 #include "../PtSystematics.h"
+#include "../CrossSectionScale.h"
 #include "TGraphAsymmErrors.h"
 #include "TLegend.h"
 #include "TH2D.h"
@@ -328,13 +329,15 @@ void systematics(TString folder="systematics") {
     fprintf(text,"\nPART 3: totals\n");
     fprintf(text,"%-20s +%.1f -%.1f%%   in quadrature\n","TOTAL systematic",100*total,100*total);
     fprintf(text,"%-20s %5.1f%%\n","statistical",100*nom.stat/nom.sigma);
-    fprintf(text,"Tracking and luminosity unassigned. The inclusive spectrum has no overlap uncertainty.\n");
+    CrossSectionScale::print(text);
+    fprintf(text,"The inclusive spectrum has no overlap uncertainty.\n");
     fprintf(text,"\nresult: sigma = %.4f +- %.4f (stat) +%.4f -%.4f (syst) mb\n",nom.sigma,nom.stat,nom.sigma*total,nom.sigma*total);
     printf("Intermediate: sigma = %.4f +- %.4f (stat) +%.4f -%.4f (syst) mb;  systematic +%.1f -%.1f%%\n",
            nom.sigma,nom.stat,nom.sigma*total,nom.sigma*total,100*total,100*total);
     out.cd();
     TParameter<double>("syst_up",total).Write();TParameter<double>("syst_down",total).Write();
     TParameter<double>("stat",nom.stat/nom.sigma).Write();
+    CrossSectionScale::writeParameters();
     gStyle->SetOptStat(0);
     TH1D *hist[]={nom.pt,nom.pt2};
     TGraphAsymmErrors band[2];

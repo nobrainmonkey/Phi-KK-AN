@@ -1,5 +1,6 @@
 # phi -> K+K-, Au+Au 200 GeV, zdcmb (mutual neutron emission), |y| < 0.5
-# value +- statistical +systematic -systematic. Tracking efficiency and luminosity are unassigned.
+# value +- statistical +systematic -systematic.
+# Common scale (separate from syst): 11.2% (pair tracking 5.0%, luminosity 10.0%)
 # Per-bin systematics for pT and rapidity. The pT^2 bins use the corresponding pT fractions.
 
 Coherent, pT <= 0.1 GeV/c:  sigma = 1.0084 +- 0.1680 +0.0799 -0.0787 mb   (stat 16.7%, syst +7.9 -7.8%)

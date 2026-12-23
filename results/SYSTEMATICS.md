@@ -20,7 +20,7 @@ with a matched response and prior. For incoherent production the fraction is 87�
 correction uses 1-D bin by bin. Each `cuts.h` specifies `correctionMethod`.
 The systematics and joint fit macros use the nominal `cross_section.root`.
 
-Tracking efficiency and luminosity are unassigned. The table gives integrated
+A separate 11.2% normalization uncertainty is common to every bin and region. The table gives integrated
 uncertainties. See `combined/output/final_results.txt` for all 13 pT and pT²
 points and the two outer rapidity spectra.
 
@@ -556,9 +556,9 @@ refits is in `combined/output/joint_fit_variations.tsv` and `joint_fit.txt`.
 | kaon PID, intermediate and incoherent | no entry | the PID map is taken as correct |
 | branching ratio | 0.491 ± 0.005 (1.0%) | PDG |
 
-## 4. Fixed inputs and unassigned uncertainties
+## 4. Common normalization and fixed inputs
 
-- **Tracking efficiency and luminosity** are unassigned.
+- **Tracking efficiency and luminosity** contribute 5% per reconstructed kaon pair and 10%, respectively. These independent contributions combine in quadrature. The common scale is fully correlated across bins and samples, with covariance (0.05² + 0.10²) × σᵢ × σⱼ. The systematic totals and boxes exclude this term. See `CrossSectionScale.h`.
 - **MC run and ZDC-rate event weight:** taken as the best description, not varied.
 - **Intermediate and incoherent PID maps** are taken as correct (TOF kaons of the same runs).
 - **zdcmb trigger:** assumed 100% efficient.

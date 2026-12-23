@@ -1,0 +1,13 @@
+--- CrossSection.cpp
++++ CrossSectionNormalized.cpp
+@@ -1016 +1016 @@
+-//    double delta_B = 2.0 * M_PI * root_delta_k; //Physical momentum spacing GeV-1
++    const double delta_B = 2.0 * M_PI * root_delta_k; // GeV^-1
+@@ -1128 +1128 @@
+-//    total_integral *= delta_B * delta_B; // d²B in GeV-²
++    total_integral *= delta_B * delta_B; // d^2B in GeV^-2
+@@ -1131 +1131,3 @@
+-    return total_integral / (4 * M_PI) * 2; //#TT there seems to be a factor 2 missing.
++    // Both photon directions are already summed. The FFT uses the full
++    // photonuclear amplitude, normalized as in dsigdt_coherent().
++    return total_integral / (16 * M_PI);

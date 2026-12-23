@@ -49,7 +49,7 @@ $ sigma_"coh" (p_T <= 0.10 thin "GeV"\/c) &= 1.008 plus.minus 0.168 "(stat)" thi
   sigma_"int" (0.10 < p_T <= 0.30 thin "GeV"\/c) &= 0.1480 plus.minus 0.0475 "(stat)" plus.minus 0.0177 "(syst)" thin "mb", \
   sigma_"incoh" (0.30 < p_T < 0.90 thin "GeV"\/c) &= 0.264 plus.minus 0.018 "(stat)" plus.minus 0.020 "(syst)" thin "mb". $ <eq:xsec_result>
 (Integrating over the rapidity spectra $dif sigma \/ dif y$ instead of $dif sigma \/ dif p_T$ gives consistent totals of $1.0178 thin "mb"$ in coherent and $0.2645 thin "mb"$ in incoherent, differing slightly only because 1-D corrections treat the two projections differently.)
-Quoted systematic uncertainties include all internal analysis and branching-ratio sources from @sec:systematics; global STAR tracking-efficiency and luminosity scale uncertainties are excluded (@sec:syst_fixed).
+The quoted systematic uncertainties include the analysis and branching-ratio sources in @sec:systematics. The separate 11.2% scale uncertainty (@sec:syst_fixed) contributes 0.113, 0.0165, and 0.029 mb to the three integrals, respectively.
 
 @fig:xsec_dpt and @fig:xsec_dy display the differential spectra $dif sigma \/ dif p_T$ and $dif sigma \/ dif y$, while @fig:xsec_dpt2_lin and @fig:xsec_dpt2_log present $dif sigma \/ dif p_T^2$ on linear and logarithmic scales overlaid with the 13-point combined fit (@sec:joint_fit).
 Numerical values for all bins are tabulated in @tab:xsec_coh, @tab:xsec_mid, and @tab:xsec_incoh (corresponding $p_T$ and $p_T^2$ bins share identical relative statistical and systematic uncertainties).

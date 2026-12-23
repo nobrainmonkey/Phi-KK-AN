@@ -129,10 +129,10 @@ In any bin or cell, the statistical variance of $S = W_"win" - R thin W_"out"$ c
 $ sigma_S^2 = sum_(i in "win") w_i^2 + R^2 sum_(i in "out") w_i^2 + (W_"out" sigma_R)^2. $ <eq:S_err>
 Because *all* bins within a region share the exact same global value of $R$, the third term $(W_"out" sigma_R)^2$ is 100% positively correlated across bins; when summing differential bins to form an integrated yield or cross section, this $sigma_R$ component adds *linearly* ($sum_b W_("out",b) sigma_R$) rather than in quadrature (@sec:syst_stat).
 
-@fig:yield_bootstrap_S and @fig:yield_bootstrap_S_incoh verify @eq:S_err directly: across the 1,000 bootstrap trials, the total yield $S$ follows a near-Gaussian distribution with width $6.4$ pairs (coherent) and $20.5$ pairs (incoherent), matching the analytic formula values of $6.5$ and $19.9$ pairs.
+@fig:yield_bootstrap_S and @fig:yield_bootstrap_S_incoh verify @eq:S_err directly: across the 1,000 bootstrap trials, the total yield $S$ follows a near-Gaussian distribution with width $6.4$ pairs (coherent) and $20.5$ pairs (incoherent), matching the analytic formula values of $6.4$ and $19.9$ pairs.
 @fig:yield_cells through @fig:yield_proj_incoh_y display the 2-D $(y, p_T)$ cell yields and their 1-D projections in the coherent and incoherent regions.
 Summing over all cells gives the total in-time, background-subtracted signal yields
-$ S_"coh" = 38.7 plus.minus 6.5, wide S_"incoh" = 319.9 plus.minus 19.9, $
+$ S_"coh" = 38.7 plus.minus 6.4, wide S_"incoh" = 319.9 plus.minus 19.9, $
 extracted from 54 and 412 raw mass-window ULS candidates, respectively.
 
 #table(

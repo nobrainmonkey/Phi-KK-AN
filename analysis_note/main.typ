@@ -65,6 +65,7 @@
 #include "sections/14_summary.typ"
 
 // ---- Appendix --------------------------------------------------------------
+#pagebreak(weak: true)
 #counter(heading).update(0)
 #set heading(numbering: "A.1", supplement: [Appendix])
 #include "sections/A_candidate_tracks.typ"

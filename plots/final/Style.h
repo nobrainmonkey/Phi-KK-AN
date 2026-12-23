@@ -1,4 +1,4 @@
-// Common look of the four figures. One canvas pixel is 0.1 mm in print:
+// Common look of the publication figures. One canvas pixel is 0.1 mm in print:
 // 860 pixels are one column (86 mm), 1780 pixels the full page width. Text of size 30 is 2 mm high.
 #ifndef FINAL_STYLE_H
 #define FINAL_STYLE_H
@@ -90,6 +90,12 @@ void drawLine(TGraph *g, int color, int width, int style = 1)
     g->SetBit(TGraph::kClipFrame); // nothing outside the frame
     g->Draw("LX");
 }
+
+// The same models appear in Figs. 2 and 3(b). Only the Sartre line width
+// changes with the neutron selection in Fig. 3(b).
+void drawSartreFluctuating(TGraph *g, int width = 4) { drawLine(g, blue, width); }
+void drawSTARlight(TGraph *g) { drawLine(g, orange, 4, 7); }
+void drawMVMDGGM(TGraph *g) { drawLine(g, TColor::GetColor("#834A95"), 4, 4); }
 
 // Colour between a curve and the bottom of the frame
 void fillBelow(TGraph *g, int color, double bottom)

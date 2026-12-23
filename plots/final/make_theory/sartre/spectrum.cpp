@@ -1,8 +1,9 @@
-// spectrum <hot|smooth> <number of blocks> <card> <photon flux>: incoherent phi in Au+Au, |y| < 0.5, 0.29 < pT < 0.90 GeV/c
+// spectrum <hot|smooth> <number of blocks> <card> <photon flux>: incoherent phi in Au+Au, |y| < 0.5
 // 1. average the blocks and write them as Sartre tables. 2. Sartre's d sigma/dt (gamma Au -> phi Au*). 3. times the photon flux.
 #include "Constants.h"
 #include "CrossSection.h"
 #include "EventGeneratorSettings.h"
+#include "Kinematics.h"
 #include "Table.h"
 #include "TableCollection.h"
 #include <TH1.h>
@@ -10,6 +11,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -56,15 +58,24 @@ int main(int argc, char **argv)
     //         so only the photon emitter has to be excited by a further photon: XnXn + 1/2 (0nXn + Xn0n) of the photon flux
     vector<double> y, both, emitter; { ifstream f(argv[4]); for (string l; getline(f, l);) if (l[0] != '#') { double a, b, c; demand(sscanf(l.c_str(), "%lf %lf %lf", &a, &b, &c) == 3, "flux"); y.push_back(a); both.push_back(b); emitter.push_back(c); } }
     demand(y.size() == 100, "flux"); ofstream out(geometry + ".txt"); double total[2] = {};
-    for (int i = 0; i < 244; ++i)
+    ofstream full(geometry + "_full.txt");
+    full << setprecision(10);
+    // Figure 2 covers the full spectrum. Figure 3(b) starts at 0.29 GeV/c.
+    const double step = .0025;
+    for (int i = 0; i < 360; ++i)
     {
-        const double low = .29 + .0025 * i, high = low + .0025, pt = low + .00125, width = high * high - low * low; double sum[2] = {};
+        const double low = i * step, high = (i + 1) * step, pt = (i + .5) * step;
+        const double width = high * high - low * low;
+        double sum[2] = {};
         for (size_t j = 0; j < y.size(); ++j)
         {
-            const double sigma = 1e-6 * sartre.dsigdt_incoherent(-pt * pt, sqrt(mass * mass + pt * pt) / 200 * exp(-y[j]));   // mb
+            const double x = sqrt(mass * mass + pt * pt) / 200 * exp(-y[j]);
+            if (!Kinematics::validUPC(100, 100, -pt * pt, x, mass, false)) continue;
+            const double sigma = 1e-6 * sartre.dsigdt_incoherent(-pt * pt, x);   // mb
             sum[0] += 2 * sigma * both[j] / y.size(); sum[1] += 2 * sigma * (both[j] + emitter[j]) / y.size();   // 2: the photon comes from either nucleus
         }
-        out << low * low << " " << high * high << " " << sum[0] << " " << sum[1] << "\n";
+        full << low * low << " " << high * high << " " << sum[0] << " " << sum[1] << "\n";
+        if (pt > .29) out << low * low << " " << high * high << " " << sum[0] << " " << sum[1] << "\n";
         if (pt > .3) for (int k : {0, 1}) total[k] += sum[k] * width;
     }
     cout << geometry << " nucleons, 0.30 < pT < 0.90 GeV/c: XnXn " << total[0] << " mb, XnXn + 1/2 (0nXn + Xn0n) " << total[1] << " mb" << endl;

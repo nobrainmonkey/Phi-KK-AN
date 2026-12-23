@@ -1,9 +1,15 @@
 #!/bin/sh
-# Draws the figures.   ./build.sh   all four        ./build.sh fig2_spectrum   one of them
+# Draw all publication figures, or specify names, e.g. ./build.sh fig5_rapidity
 set -e
 cd "$(dirname "$0")"
-(cd make_theory && root -l -b -q make_theory.C) # theory.root
-[ $# -gt 0 ] || set -- fig1_mass fig2_spectrum fig3_incoherent fig4_suppression
+[ $# -gt 0 ] || set -- fig1_mass fig2_spectrum fig3_incoherent fig4_suppression fig5_rapidity fig6_pileup
+for f in "$@"; do
+    case "$f" in
+        fig2_spectrum|fig3_incoherent|fig4_suppression)
+            (cd make_theory && root -l -b -q make_theory.C)
+            break ;;
+    esac
+done
 for f in "$@"; do
     rm -f "$f.pdf"
     root -l -b -q "$f.C"
